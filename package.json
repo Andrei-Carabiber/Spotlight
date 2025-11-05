@@ -4,5 +4,12 @@
   "main": "app.js",
   "repository": "git@github.com:USI-Web-Atelier-2025/prj-spotilyzer.git",
   "author": "",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "ejsc-views": "^2.0.0",
+    "express": "^5.1.0",
+    "method-override": "^3.0.0",
+    "morgan": "^1.10.1",
+    "multer": "^2.0.2"
+  }
 }

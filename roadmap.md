@@ -2,7 +2,7 @@
 ## Project Setup & Basic Server
 
 - [ ] Initialize a new Git repository and create a project-level `.gitignore` (especially for `node_modules`).
-- [ ] Initialize the Node.js project and install initial dependencies: `npm install express ejs`.
+- [ ] Initialize the Node.js project and install initial dependencies: `yarn add express ejs`.
 - [ ] Create the core server file (app.js).
 - [ ] Set up the Express server:
     - [ ] Require `express`.

@@ -50,17 +50,15 @@ function initControllers(app) {
 
     const routers = require("./routes");
 
+    app.use("/testing", routers["testing"]);
 
-    // TODO: Still have to implement the spotify router.
-    // app.use("/spotify", routers["spotify"]);
-
-    app.use(function(req, res, next) {
+    app.use(function (req, res, next) {
         const err = new Error('Not Found');
         err.status = 404;
         next(err)
     });
 
-    app.use(function(err, req, res, next) {
+    app.use(function (err, req, res, next) {
         res.status(err.status || 500);
         res.json({
             message: err.message,
@@ -78,7 +76,7 @@ function initServer(app) {
 
     let server = app.listen(app.get("port"));
 
-    server.on('listening', function() {
+    server.on('listening', function () {
         console.log('Express server listening on http://localhost:' + server.address().port);
     });
 

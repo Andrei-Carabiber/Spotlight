@@ -21,7 +21,7 @@
     |   |   ├── views.js (for client-side rendering)
     │   |   └── other.js  (for other scripts)
     |   └────index.html(for loading the scripts)
-    ├── views/
+    ├── views/ (Server-side templates)
     │   ├── index.ejs   (our main app page)
     |   └──others.ejs
     ├── .gitignore (node_modules and others)
@@ -78,7 +78,8 @@
     - [ ] `spotifyId` (to identify them)
     - [ ] `displayName`
     - [ ] `refreshToken`.
-    - [ ] `Data already gathered`
+    - [ ] `accessToken` (with an expiry time)
+    - [ ] `processedData` (or similar, to cache results)
 - [ ] **Update Auth Flow:**
     - [ ] Find or create a user in your DB based on their `spotifyId`.
     - [ ] **Securely store the `refreshToken`** in the DB for that user.

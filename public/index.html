@@ -4,11 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spotilyzer</title>
-    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
+<!-- Load with init the ejs -->
 <body onload="init()">
     <h1>Testing</h1>
     <a href="/testing">Test router</a>
-    <script src="js/index.js"></script>
+
+    <!-- Link all the scripts necessary as EJS cannot load scripts -->
+    <script src="js/ejs.min.js"></script>
+    <script src="js/views.js"></script>
+    <script src="js/init.js"></script>
 </body>
 </html>

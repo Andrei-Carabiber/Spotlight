@@ -1,14 +1,14 @@
 # Spotify Stats Web App - Project Roadmap
 ## Project Setup & Basic Server
 
-- [ ] Initialize a new Git repository and create a project-level `.gitignore` (especially for `node_modules`).
-- [ ] Initialize the Node.js project and install initial dependencies: `yarn add express ejs`.
-- [ ] Create the core server file (app.js).
-- [ ] Set up the Express server:
-    - [ ] Require `express`.
-    - [ ] Set EJS as the view engine (`app.set('view engine', 'ejs')`).
-    - [ ] Set up a `public` directory for static assets (CSS, client-side JS) using `app.use(express.static('public'))`.
-- [ ] Create the basic file structure:
+- [✓] Initialize a new Git repository and create a project-level `.gitignore` (especially for `node_modules`).
+- [✓] Initialize the Node.js project and install initial dependencies: `yarn add express`.
+- [✓] Create the core server file (app.js).
+- [✓] Set up the Express server:
+    - [✓] Require `express`.
+    - [✓] Set EJS as the view engine (`app.set('view engine', 'ejs')`).
+    - [✓] Set up a `public` directory for static assets (CSS, client-side JS) using `app.use(express.static('public'))`.
+- [✓] Create the basic file structure:
     ```
     /
     ├── public/
@@ -34,8 +34,8 @@
     ├── modules/ (Modules for the server)
     └── package.json
     ```
-- [ ] Create a "home" route (`/`) in `app.js` that renders the `index.ejs` view (`res.render('index')`).
-- [ ] Start the server (`node app.js`) and confirm you can see the (mostly empty) `index.ejs` page in your browser.
+- [✓] Create a "home" route (`/`) in `app.js` that renders the `index.ejs` view (`res.render('index')`).
+- [✓] Start the server (`node app.js`) and confirm you can see the (mostly empty) `index.ejs` page in your browser.
 
 ## Grab data (Authentification / Data upload)
 

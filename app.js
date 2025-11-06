@@ -18,7 +18,10 @@ const server = initServer(initControllers(initMiddleware(initApp())));
 function initApp() {
     let app = express();
 
-    require('ejsc-views').compile();
+    // EJS views are precompiled via the `npm prestart` script
+
+    require('ejsc-views').compileAsync();
+
 
     app.set("view engine", "ejs");
 

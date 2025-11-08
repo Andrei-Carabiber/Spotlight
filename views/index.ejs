@@ -3,13 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spotilyzer</title>
+    <title>Spotilyzer | Homepage</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body onload="init()">
-    <h1>Testing</h1>
-    <h2>Ejs page - loaded</h2>
-    <a href="/testing">Test router</a>
+    <header>
+        <!-- logo -->
+        <!-- title -->
+        <h1>Spotify Data Analyzer</h1>
+    </header>
+    <main>
+        <!-- description -->
+        <p class="description">Upload your Spotify data export to discover insights about your music taste, see your top artists and songs, and track how your preferences have evolved over time.</p>
+
+        <section class="features">
+            <div class="feature1">
+                <!-- image -->
+                <h2>Top Artists & Songs</h2>
+                <p>Discover your most played artists, songs, and albums with detailed statistics.</p>
+            </div>
+
+            <div class="feature2">
+                <!-- image -->
+                <h3>Music Evolution</h3>
+                <p>See how your music taste has changed and evolved over the years.</p>
+            </div>
+
+            <div class="feature3">
+                <!-- image -->
+                <h4>Listening Patterns</h4>
+                <p>Analyze your listening habits and discover patterns in your music consumption.</p>
+            </div>
+        </section>
+
+        <!-- upload data -->
+        <section class="upload-section">
+            <div class="upload-box">
+                <img class="upload-icon" src="/icons/upload-icon.png" alt="Upload icon">
+                <h5>Upload Your Spotify Data</h5>
+                <p class="instructions">Drag and drop your Spotify data export file here, or click to browse</p>
+                <label for="file-upload" class="custom-file-upload">Choose File</label>
+                <input id="file-upload" type="file"/>
+            </div>
+            <p>Don't have your Spotify data? <a class="request-data" href="https://www.spotify.com/it/safetyandprivacy/personal-data-collected">Request it from Spotify</a></p>
+        </section>
+
+    </main>
+
+    <footer>
+        <!-- credits -->
+        <!-- about us page -->
+    </footer>
 
     
     <script src="js/index.js"></script>

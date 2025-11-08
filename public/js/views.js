@@ -1,4 +1,4 @@
-// EJS Compiled Views - Generated on 2025-11-06T12:39:43.440Z
+// EJS Compiled Views - Generated on 2025-11-08T18:59:39.917Z
 ejs.views_include = function(locals) {
   
   return function(path, d) {
@@ -10,7 +10,7 @@ ejs.views_include = function(locals) {
     );
   };
 };
-ejs.views_testing = function(locals, escapeFn, include = ejs.views_include(locals), rethrow
+ejs._Users_sofiamamone_prj_spotilyzer_views_testing = function(locals, escapeFn, include = ejs.views_include(locals), rethrow
 ) {
 rethrow = rethrow || function rethrow(err, str, flnm, lineno, esc) {
   var lines = str.split('\n');
@@ -54,13 +54,13 @@ function encode_char(c) {
 };
 ;
 var __line = 1
-  , __lines = "Test sucessfull<br><br>\r\n\r\nObject passed is: <%= obj %>"
+  , __lines = "Test sucessfull<br><br>\n\nObject passed is: <%= obj %>"
   , __filename = undefined;
 try {
   var __output = "";
   function __append(s) { if (s !== undefined && s !== null) __output += s }
   with (locals || {}) {
-    ; __append("Test sucessfull<br><br>\r\n\r\nObject passed is: ")
+    ; __append("Test sucessfull<br><br>\n\nObject passed is: ")
     ; __line = 3
     ; __append(escapeFn( obj ))
   }
@@ -70,7 +70,7 @@ try {
 }
 
 }
-ejs.views_index = function(locals, escapeFn, include = ejs.views_include(locals), rethrow
+ejs._Users_sofiamamone_prj_spotilyzer_views_index = function(locals, escapeFn, include = ejs.views_include(locals), rethrow
 ) {
 rethrow = rethrow || function rethrow(err, str, flnm, lineno, esc) {
   var lines = str.split('\n');
@@ -114,14 +114,14 @@ function encode_char(c) {
 };
 ;
 var __line = 1
-  , __lines = "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <title>Spotilyzer</title>\r\n    <link rel=\"stylesheet\" href=\"css/style.css\">\r\n</head>\r\n<body onload=\"init()\">\r\n    <h1>Testing</h1>\r\n    <h2>Ejs page - loaded</h2>\r\n    <a href=\"/testing\">Test router</a>\r\n\r\n    \r\n    <script src=\"js/index.js\"></script>\r\n    <script src=\"js/ejs.min.js\"></script>\r\n    <script src=\"js/views.js\"></script>\r\n</body>\r\n</html>"
+  , __lines = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Spotilyzer</title>\n    <link rel=\"stylesheet\" href=\"css/style.css\">\n</head>\n<body onload=\"init()\">\n    <header>\n        <!-- logo -->\n        <!-- title -->\n    </header>\n    <main>\n        <!-- description -->\n        <p>Upload your Spotify data export to discover insights about your music taste, see your top artists and songs, and track how your preferences have evolved over time.</p>\n\n        <!-- image -->\n        <h1>Top Artists & Songs</h1>\n        <p>Discover your most played artists, songs, and albums with detailed statistics.</p>\n\n        <!-- image -->\n        <h2>Music Evolution</h2>\n        <p>See how your music taste has changed and evolved over the years.</p>\n\n        <!-- image -->\n        <h3>Listening Patterns</h3>\n        <p>Analyze your listening habits and discover patterns in your music consumption.</p>\n\n        <!-- upload data -->\n        <section class=\"upload-section\">\n            <div class=\"upload-box\">\n                <div class=\"upload-icon\">⬆</div>\n                <h4>Upload Your Spotify Data</h4>\n                <p class=\"instructions\">Drag and drop your Spotify data export file here, or click to browse</p>\n                <label for=\"file-upload\" class=\"custom-file-upload\">Choose File</label>\n                <input id=\"file-upload\" type=\"file\"/>\n            </div>\n        </section>\n\n    </main>\n\n    <footer>\n        <!-- credits -->\n        <!-- about us page -->\n    </footer>\n\n    \n    <script src=\"js/index.js\"></script>\n    <script src=\"js/ejs.min.js\"></script>\n    <script src=\"js/views.js\"></script>\n</body>\n</html>"
   , __filename = undefined;
 try {
   var __output = "";
   function __append(s) { if (s !== undefined && s !== null) __output += s }
   with (locals || {}) {
-    ; __append("<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <title>Spotilyzer</title>\r\n    <link rel=\"stylesheet\" href=\"css/style.css\">\r\n</head>\r\n<body onload=\"init()\">\r\n    <h1>Testing</h1>\r\n    <h2>Ejs page - loaded</h2>\r\n    <a href=\"/testing\">Test router</a>\r\n\r\n    \r\n    <script src=\"js/index.js\"></script>\r\n    <script src=\"js/ejs.min.js\"></script>\r\n    <script src=\"js/views.js\"></script>\r\n</body>\r\n</html>")
-    ; __line = 19
+    ; __append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Spotilyzer</title>\n    <link rel=\"stylesheet\" href=\"css/style.css\">\n</head>\n<body onload=\"init()\">\n    <header>\n        <!-- logo -->\n        <!-- title -->\n    </header>\n    <main>\n        <!-- description -->\n        <p>Upload your Spotify data export to discover insights about your music taste, see your top artists and songs, and track how your preferences have evolved over time.</p>\n\n        <!-- image -->\n        <h1>Top Artists & Songs</h1>\n        <p>Discover your most played artists, songs, and albums with detailed statistics.</p>\n\n        <!-- image -->\n        <h2>Music Evolution</h2>\n        <p>See how your music taste has changed and evolved over the years.</p>\n\n        <!-- image -->\n        <h3>Listening Patterns</h3>\n        <p>Analyze your listening habits and discover patterns in your music consumption.</p>\n\n        <!-- upload data -->\n        <section class=\"upload-section\">\n            <div class=\"upload-box\">\n                <div class=\"upload-icon\">⬆</div>\n                <h4>Upload Your Spotify Data</h4>\n                <p class=\"instructions\">Drag and drop your Spotify data export file here, or click to browse</p>\n                <label for=\"file-upload\" class=\"custom-file-upload\">Choose File</label>\n                <input id=\"file-upload\" type=\"file\"/>\n            </div>\n        </section>\n\n    </main>\n\n    <footer>\n        <!-- credits -->\n        <!-- about us page -->\n    </footer>\n\n    \n    <script src=\"js/index.js\"></script>\n    <script src=\"js/ejs.min.js\"></script>\n    <script src=\"js/views.js\"></script>\n</body>\n</html>")
+    ; __line = 53
   }
   return __output;
 } catch (e) {

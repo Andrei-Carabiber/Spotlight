@@ -1,5 +1,8 @@
 // Streaming Analyzer Model
 
+const fs = require('fs-extra');
+const path = require('path');
+
 // Main factory function — returns a model object with all analysis methods
 let analyzer = function (folder = path.resolve("./Spotify Extended Streaming History"), filename = path.resolve("./model/streaming-state.json")) {
 

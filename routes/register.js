@@ -2,14 +2,15 @@ const express = require('express');
 const router = express.Router();
 module.exports = router;
 
+// local/register
 router.get("/", function(req,res) {
 
     res.format({
         'text/html' : function() {
-            res.render('testing', {obj: "test"})
+            res.render('register')
         },
         'application/json' : function () {
-            res.json({obj: "test"})
+            res.status(200).end();
         },
         'default' : function() {
             res.status(406).send(

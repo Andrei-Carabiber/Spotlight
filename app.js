@@ -51,14 +51,15 @@ function initMiddleware(app) {
 
 function initControllers(app) {
 
+    //This loads index.js router, no need to setup router.get for index here!
     const routers = require("./routes");
 
-    // added this to open index.ejs
-    app.get("/index", function(req, res) {
-        res.render("index");
-    });
+    //For login page
+    app.use("/login", routers["login"]);
 
-    app.use("/testing", routers["testing"]);
+    //For register page
+    app.use("/register", routers["register"]);
+
 
     app.use(function (req, res, next) {
         const err = new Error('Not Found');

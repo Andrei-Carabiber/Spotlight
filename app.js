@@ -53,11 +53,6 @@ function initControllers(app) {
 
     const routers = require("./routes");
 
-    // added this to open index.ejs
-    app.get("/index", function(req, res) {
-        res.render("index");
-    });
-
     app.use("/testing", routers["testing"]);
 
     app.use(function (req, res, next) {

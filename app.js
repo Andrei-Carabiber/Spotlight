@@ -8,6 +8,17 @@ const methodOverride = require('method-override');
 
 const multer = require('multer');
 
+const dotenv = require('dotenv');
+
+const mongoose = require('mongoose');
+
+dotenv.config();
+
+//connect to mongodb
+mongoose.connect(process.env.MONGODB_URI)
+  .then(() => console.log('Connected to MongoDB'))
+  .catch(err => console.error('MongoDB connection error:', err));
+
 
 // Express application and HTTP server initialization sandwich
 const server = initServer(initControllers(initMiddleware(initApp())));

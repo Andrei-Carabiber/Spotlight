@@ -136,15 +136,15 @@ let analyzer = function (folder = path.resolve("./Spotify Extended Streaming His
      *  - Updates state
      *  - Returns top 5 songs, albums, and artists
      */
-    function analyze() {
+    function analyze(amount) {
         const data = getData();
         state.streams = data; // store in memory
         save(); // optional caching
 
         return {
-            topSongs: mostStreamedSongs(data).slice(0, 5),
-            topAlbums: mostStreamedAlbums(data).slice(0, 5),
-            topAuthors: mostStreamedAuthors(data).slice(0, 5)
+            topSongs: mostStreamedSongs(data).slice(0, amount),
+            topAlbums: mostStreamedAlbums(data).slice(0, amount),
+            topAuthors: mostStreamedAuthors(data).slice(0, amount)
         };
     }
 

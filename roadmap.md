@@ -42,9 +42,7 @@
 *Focus: Allow user to login / upload data
 
 - [ ] Setup Spotify LOGIN with Client ID and Client Secret from Spotify.
-- [ ] Create a `/login` route on the Express server:
-    - [ ] Redirects the user to the Spotify authorization URL.
-- [ ] Add a "Login with Spotify" button to `index.ejs` that links to your `/login` route.
+- [✓] Create a `/login` route on the Express server:
 - [ ] **Goal:** A user can click the button, approve the app on Spotify, and be redirected back, with your server successfully getting an Access Token.
 
 *Focus: Allow user to upload a file and create a non-spotify account, to not have to upload the data every time

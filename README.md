@@ -7,3 +7,4 @@
  - Mamone Sofia
  - Matthias Tugcu
  - Matias Scoglio
+ - Xiaoyang Sara Sharon

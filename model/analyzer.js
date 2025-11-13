@@ -65,9 +65,27 @@ let analyzer = function (folder = path.resolve("./Spotify Extended Streaming His
 
     /**
      * Finds the most streamed songs (played for at least 30 seconds).
-     * Returns an array of [songName, count] pairs, sorted by count.
-     */
-    function mostStreamedSongs(data) {
+     * Returns an array of [Song names], sorted by count.
+     */ 
+
+    function mostStreamedSongs(data) { // Not tested
+        let counts = [];
+        data.forEach(e => {
+            if(e.ms_played > 29999) {
+                const name = e.master_metadata_track_name;
+                if(counts.some(v => v.name == name)){
+                    const index = counts.findIndex(i => i.name == name)
+                    counts[index].count++;
+                }
+                else counts.push({name: name, count: 1})
+            }
+        })
+        const sorted = counts.sort((a, b) => b.count - a.count);
+        const sortedNames = counts.map(e => e.name);
+        return sortedNames;
+    }
+
+    /* function mostStreamedSongs(data) {
         const counts = {};
         data.forEach(e => {
             const name = e.master_metadata_track_name;
@@ -77,34 +95,53 @@ let analyzer = function (folder = path.resolve("./Spotify Extended Streaming His
         });
         const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
         return sorted;
-    }
+    } */
 
     /**
      * Returns detailed statistics about one specific song.
      * Includes total minutes played, artist, album, skips, and shuffle count.
      */
     function songDetail(name, data) {
-        let ms = 0, author = "", album = "", skipped = 0, shuffle = 0;
+        let ms = 0, author = "", album = "", count = 0, skipped = 0, shuffle = 0;
 
         data.forEach(e => {
             if (e.master_metadata_track_name === name) {
                 author = e.master_metadata_album_artist_name;
                 album = e.master_metadata_album_album_name;
                 ms += e.ms_played;
+                count++;
                 if (e.skipped) skipped++;
                 if (e.shuffle) shuffle++;
             }
         });
 
         const mins = Math.floor(ms / 1000 / 60);
-        return { name, author, album, minsPlayed: mins, skipped, shuffle };
+        return { name, author, album, minsPlayed: mins, count, skipped, shuffle };
     }
 
     /**
      * Finds the most streamed albums.
      * Each album is counted only if songs were played ≥30 seconds.
      */
-    function mostStreamedAlbums(data) {
+
+    function mostStreamedAlbums(data) { // Not tested
+        let counts = [];
+        data.forEach(e => {
+            if(e.ms_played > 29999) {
+                const album = e.master_metadata_album_album_name;
+                if(counts.some(v => v.album == album)){
+                    const index = counts.findIndex(i => i.album == album)
+                    counts[index].count++;
+                }
+                else counts.push({album: album, count: 1})
+            }
+        })
+        const sorted = counts.sort((a, b) => b.count - a.count);
+        const sortedAlbums = counts.map(e => e.album);
+        return sortedAlbums;
+    }
+
+    /* function mostStreamedAlbums(data) {
         const counts = {};
         data.forEach(e => {
             const album = e.master_metadata_album_album_name;
@@ -113,13 +150,31 @@ let analyzer = function (folder = path.resolve("./Spotify Extended Streaming His
             }
         });
         return Object.entries(counts).sort((a, b) => b[1] - a[1]);
-    }
+    } */
 
     /**
      * Finds the most streamed artists.
      * Each artist is counted only if songs were played ≥30 seconds.
      */
-    function mostStreamedAuthors(data) {
+
+    function mostStreamedAuthors(data) { // Not tested
+        let counts = [];
+        data.forEach(e => {
+            if(e.ms_played > 29999) {
+                const author = e.master_metadata_album_artist_name;
+                if(counts.some(v => v.author == author)){
+                    const index = counts.findIndex(i => i.author == author)
+                    counts[index].count++;
+                }
+                else counts.push({author: author, count: 1})
+            }
+        })
+        const sorted = counts.sort((a, b) => b.count - a.count);
+        const sortedAuthors = counts.map(e => e.author);
+        return sortedAuthors;
+    }
+
+    /* function mostStreamedAuthors(data) {
         const counts = {};
         data.forEach(e => {
             const artist = e.master_metadata_album_artist_name;
@@ -128,7 +183,7 @@ let analyzer = function (folder = path.resolve("./Spotify Extended Streaming His
             }
         });
         return Object.entries(counts).sort((a, b) => b[1] - a[1]);
-    }
+    } */
 
     /**
      * Runs the full analysis pipeline:

@@ -4,43 +4,7 @@ const fs = require('fs-extra');
 const path = require('path');
 
 // Main factory function — returns a model object with all analysis methods
-let analyzer = function (folder = path.resolve("./Spotify Extended Streaming History"), filename = path.resolve("./model/streaming-state.json")) {
-
-    // The "state" stores the last loaded or analyzed data
-    let state = {
-        _id: 0,
-        streams: []    // will hold merged streaming data
-    };
-
-    /**
-     * Save the current state to a JSON file.
-     * (Useful if you want to cache data or persist results)
-     */
-    function save() {
-        try {
-            fs.writeJSONSync(filename, state);
-        } catch (err) {
-            console.error('Could not write to ' + filename, err);
-        }
-    }
-
-    /**
-     * Load previously saved state from file.
-     * If the file doesn’t exist, create an empty one.
-     */
-    function load() {
-        try {
-            state = fs.readJSONSync(filename);
-        } catch (err) {
-            if (err.code === 'ENOENT') {
-                // File not found → create new blank state
-                state = { _id: 0, streams: [] };
-                save();
-            } else {
-                console.error('Could not read ' + filename, err);
-            }
-        }
-    }
+let analyzer = function (folder = path.resolve("./Spotify Extended Streaming History")) {
 
     /**
      * Reads and merges all .json files in the given folder.
@@ -133,13 +97,10 @@ let analyzer = function (folder = path.resolve("./Spotify Extended Streaming His
     /**
      * Runs the full analysis pipeline:
      *  - Loads and merges Spotify JSON files
-     *  - Updates state
      *  - Returns top 5 songs, albums, and artists
      */
     function analyze(amount) {
         const data = getData();
-        state.streams = data; // store in memory
-        save(); // optional caching
 
         return {
             topSongs: mostStreamedSongs(data).slice(0, amount),
@@ -147,9 +108,6 @@ let analyzer = function (folder = path.resolve("./Spotify Extended Streaming His
             topAuthors: mostStreamedAuthors(data).slice(0, amount)
         };
     }
-
-    // Initialize state when model is created
-    load();
 
     return {
         analyze,

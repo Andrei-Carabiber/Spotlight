@@ -18,11 +18,10 @@ dotenv.config();
 mongoose.connect(process.env.MONGODB_URI)
   .then(() => {
     console.log('Connected to MongoDB');
-    mongoose.connection.db.listCollections().toArray((err, collections) => {
-      collections.forEach(c => console.log('Collection:', c.name));
-    });
 })
   .catch(err => console.error('MongoDB connection error:', err));
+
+  
 
 
 

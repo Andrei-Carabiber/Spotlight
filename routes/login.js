@@ -2,9 +2,12 @@ const express = require('express');
 const bcrypt = require('bcrypt');
 const router = express.Router();
 module.exports = router;
+const mongoose = require('mongoose')
 
 // local/login
 router.get("/", function(req,res) {
+
+
 
     res.format({
         'text/html' : function() {
@@ -21,3 +24,12 @@ router.get("/", function(req,res) {
     })
 });
 
+router.get("/collections", async function(req,res) {
+    try {
+        const collections = await mongoose.connection.db.listCollections().toArray();
+        const names = collections.map(c => c.name);
+        res.json({ collections: names });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+})

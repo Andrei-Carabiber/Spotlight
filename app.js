@@ -20,6 +20,7 @@ mongoose.connect(process.env.MONGODB_URI)
   .catch(err => console.error('MongoDB connection error:', err));
 
 
+
 // Express application and HTTP server initialization sandwich
 const server = initServer(initControllers(initMiddleware(initApp())));
 

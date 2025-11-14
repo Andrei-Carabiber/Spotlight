@@ -7,7 +7,7 @@ router.get("/", function(req,res) {
 
     res.format({
         'text/html' : function() {
-            res.render('index')
+            res.render('login')
         },
         'application/json' : function () {
             res.status(200).end();
@@ -19,3 +19,4 @@ router.get("/", function(req,res) {
         }
     })
 });
+

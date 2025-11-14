@@ -5,17 +5,31 @@ const path = require('path');
 
 let db = function () {
 
-    function createUser(){
-
+    async function createUser(){
+        const user = await User.create({
+            name: this.name,
+            email: this.email,
+            password: this.password,
+            songsdata: null,
+            authorsdata: null,
+            albumsdata: null
+        })
+        return user;
     }
 
-    function addUser(){
+    async function addUser(user){
+        await user.save();
+        console.log(user);
+    }
 
+    function getUserById(id){
+        
     }
 
     return {
         createUser,
-        addUser
+        addUser,
+        getUserById
     };
 };
 

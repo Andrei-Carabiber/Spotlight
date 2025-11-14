@@ -3,5 +3,5 @@ function init() {
     console.log("Test");
 
     //render index.ejs
-    document.querySelector("html").innerHTML = ejs.views_index()
+    document.querySelector("html").innerHTML = ejs.index()
 }

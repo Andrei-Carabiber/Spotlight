@@ -31,7 +31,7 @@ function initApp() {
 
     // EJS views are precompiled via the `npm prestart` script
 
-    require('ejsc-views').compile();
+    require('ejsc-views').compileAsync();
 
 
     app.set("view engine", "ejs");

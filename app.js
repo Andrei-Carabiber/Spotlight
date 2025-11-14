@@ -1,16 +1,16 @@
 const path = require('path');
-
 const express = require('express');
-
 const logger = require('morgan');
-
 const methodOverride = require('method-override');
-
 const multer = require('multer');
-
 const dotenv = require('dotenv');
-
 const mongoose = require('mongoose');
+const passport = require('passport');
+const flash = require('express-flash');
+const session = require('express-session')
+
+const initializePassport = require("./modules/passport-config")
+initializePassport(passport)
 
 dotenv.config();
 
@@ -55,6 +55,20 @@ function initMiddleware(app) {
     app.use(express.static(path.join(__dirname, "public")));
 
     app.use(methodOverride("_method"));
+
+    app.use(flash())
+
+    app.use(session({
+        secret: process.env.SESSION_SECRET,
+        resave: false,
+        saveUninitialized: false
+    }))
+
+    app.use(passport.initialize())
+
+    app.use(passport.session())
+
+    
 
     return app;
 

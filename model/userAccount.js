@@ -13,9 +13,22 @@ let db = function () {
 
     }
 
+    //Returns an obj with the fields of user
+    function getUser(email){
+
+    }
+
+    function deleteUser(email){
+
+    }
+
+
+
     return {
         createUser,
-        addUser
+        addUser,
+        getUser,
+        deleteUser
     };
 };
 

@@ -1,4 +1,4 @@
-// EJS Compiled Views - Generated on 2025-11-14T11:08:38.230Z
+// EJS Compiled Views - Generated on 2025-11-14T11:20:10.704Z
 ejs.views_include = function(locals) {
   
   return function(path, d) {
@@ -54,12 +54,14 @@ function encode_char(c) {
 };
 ;
 var __line = 1
-  , __lines = "<%# Register view , DO NOT IMPLEMENT YET!!!%>"
+  , __lines = "<%# Implement around this form, to not break the form only add CLASSES for css %>\n<form action=\"/register\" method=\"POST\">\n    <div>\n        <label for=\"name\">Name</label>\n        <input type=\"text\" id=\"name\" name=\"name\" required>\n    </div>\n    <div>\n        <label for=\"email\">Email</label>\n        <input type=\"email\" id=\"email\" name=\"email\" required>\n    </div>\n    <div>\n        <label for=\"password\">Password</label>\n        <input type=\"password\" id=\"password\" name=\"password\" required>\n    </div>\n    <button type=\"submit\">Register</button>\n</form>\n\n\n<a href=\"/login\">Login</a>"
   , __filename = undefined;
 try {
   var __output = "";
   function __append(s) { if (s !== undefined && s !== null) __output += s }
   with (locals || {}) {
+    ; __append("\n<form action=\"/register\" method=\"POST\">\n    <div>\n        <label for=\"name\">Name</label>\n        <input type=\"text\" id=\"name\" name=\"name\" required>\n    </div>\n    <div>\n        <label for=\"email\">Email</label>\n        <input type=\"email\" id=\"email\" name=\"email\" required>\n    </div>\n    <div>\n        <label for=\"password\">Password</label>\n        <input type=\"password\" id=\"password\" name=\"password\" required>\n    </div>\n    <button type=\"submit\">Register</button>\n</form>\n\n\n<a href=\"/login\">Login</a>")
+    ; __line = 19
   }
   return __output;
 } catch (e) {
@@ -111,12 +113,14 @@ function encode_char(c) {
 };
 ;
 var __line = 1
-  , __lines = "<%# Login view , DO NOT IMPLEMENT YET!!!%>"
+  , __lines = "<%# Implement around this form, to not break the form only add CLASSES for css %>\n<form action=\"/login\" method=\"POST\">\n    <div>\n        <label for=\"email\">Email</label>\n        <input type=\"email\" id=\"email\" name=\"email\" required>\n    </div>\n    <div>\n        <label for=\"password\">Password</label>\n        <input type=\"password\" id=\"password\" name=\"password\" required>\n    </div>\n    <button type=\"submit\">Login</button>\n</form>\n\n\n<a href=\"/register\">Register</a>"
   , __filename = undefined;
 try {
   var __output = "";
   function __append(s) { if (s !== undefined && s !== null) __output += s }
   with (locals || {}) {
+    ; __append("\n<form action=\"/login\" method=\"POST\">\n    <div>\n        <label for=\"email\">Email</label>\n        <input type=\"email\" id=\"email\" name=\"email\" required>\n    </div>\n    <div>\n        <label for=\"password\">Password</label>\n        <input type=\"password\" id=\"password\" name=\"password\" required>\n    </div>\n    <button type=\"submit\">Login</button>\n</form>\n\n\n<a href=\"/register\">Register</a>")
+    ; __line = 15
   }
   return __output;
 } catch (e) {

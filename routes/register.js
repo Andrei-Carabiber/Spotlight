@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const bcrypt = require('bcrypt');
 module.exports = router;
 
 // local/register
@@ -22,8 +23,8 @@ router.get("/", function(req,res) {
 
 
 router.post("/", function(req,res) {
-    let email = req.email;
-    let password = req.password;
+    let email = req.body.email;
+    let password = req.body.password;
     let error;
     let message
 

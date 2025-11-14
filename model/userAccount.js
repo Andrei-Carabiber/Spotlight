@@ -5,14 +5,12 @@ const path = require('path');
 
 let db = function () {
 
-    async function createUser(){
+    async function createUser(name, email, password, data){
         const user = await User.create({
-            name: this.name,
-            email: this.email,
-            password: this.password,
-            songsdata: null,
-            authorsdata: null,
-            albumsdata: null
+            name: name,
+            email: email,
+            password: password,
+            data: data
         })
         return user;
     }

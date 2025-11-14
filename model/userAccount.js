@@ -22,14 +22,25 @@ let db = function () {
         console.log(user);
     }
 
-    function getUser(email){
-
+    async function getUser(email) {
+        try {
+            const user = await User.findOne({ email: email });
+            return user;
+        } catch (error) {
+            console.error("Error getting user:", error);
+            throw error;
+        }
     }
 
-    function deleteUser(email){
-
+    async function deleteUser(email) {
+        try {
+            const result = await User.deleteOne({ email: email });
+            return result;  
+        } catch (error) {
+            console.error("Error deleting user:", error);
+            throw error;
+        }
     }
-
 
 
     return {

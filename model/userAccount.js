@@ -22,14 +22,21 @@ let db = function () {
         console.log(user);
     }
 
-    function getUserById(id){
-        
+    function getUser(email){
+
     }
+
+    function deleteUser(email){
+
+    }
+
+
 
     return {
         createUser,
         addUser,
-        getUserById
+        getUser,
+        deleteUser
     };
 };
 

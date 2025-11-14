@@ -63,9 +63,9 @@ let analyzer = function (folder = path.resolve("./Spotify Extended Streaming His
 
     /**
      * Returns detailed statistics about one specific song.
-     * Includes total minutes played, artist, album, skips, and shuffle count.
+     * Includes total minutes played, artist, album, count, skips, and shuffle count.
      */
-    function songDetail(name, data) {
+    function songDetail(name, data) { // Not tested
         let ms = 0, author = "", album = "", count = 0, skipped = 0, shuffle = 0;
 
         data.forEach(e => {
@@ -117,6 +117,27 @@ let analyzer = function (folder = path.resolve("./Spotify Extended Streaming His
     } */
 
     /**
+     * Returns detailed statistics about one specific album.
+     * Includes total minutes played, artist, count, skips, and shuffle count.
+     */
+    function albumDetail(name, data) { // Not tested
+        let ms = 0, author = "", count = 0, skipped = 0, shuffle = 0;
+
+        data.forEach(e => {
+            if (e.master_metadata_album_album_name === name) {
+                author = e.master_metadata_album_artist_name;
+                ms += e.ms_played;
+                count++;
+                if (e.skipped) skipped++;
+                if (e.shuffle) shuffle++;
+            }
+        });
+
+        const mins = Math.floor(ms / 1000 / 60);
+        return { name, author, minsPlayed: mins, count, skipped, shuffle };
+    }
+
+    /**
      * Finds the most streamed artists.
      * Each artist is counted only if songs were played ≥30 seconds.
      */
@@ -150,6 +171,26 @@ let analyzer = function (folder = path.resolve("./Spotify Extended Streaming His
     } */
 
     /**
+     * Returns detailed statistics about one specific author.
+     * Includes total minutes played, count, skips, and shuffle count.
+     */
+    function authorDetail(name, data) { // Not tested 
+        let ms = 0, count = 0, skipped = 0, shuffle = 0;
+
+        data.forEach(e => {
+            if (e.master_metadata_album_artist_name === name) {
+                ms += e.ms_played;
+                count++;
+                if (e.skipped) skipped++;
+                if (e.shuffle) shuffle++;
+            }
+        });
+
+        const mins = Math.floor(ms / 1000 / 60);
+        return { name, minsPlayed: mins, count, skipped, shuffle };
+    }
+
+    /**
      * Runs the full analysis pipeline:
      *  - Loads and merges Spotify JSON files
      *  - Returns top 5 songs, albums, and artists
@@ -170,7 +211,9 @@ let analyzer = function (folder = path.resolve("./Spotify Extended Streaming His
         mostStreamedSongs,
         mostStreamedAlbums,
         mostStreamedAuthors,
-        songDetail
+        songDetail,
+        albumDetail,
+        authorDetail
     };
 };
 

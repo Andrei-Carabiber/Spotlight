@@ -1,4 +1,17 @@
 <%# Implement around this form, to not break the form only add CLASSES for css %>
+
+<% if (messages.error) { %>
+    <div>
+      <%= messages.error %>
+    </div>
+<% } %>
+
+<% if (messages.success_msg) { %>
+    <div>
+    <%= messages.success_msg %>
+    </div>
+<% } %>
+
 <form action="/login" method="POST">
     <div>
         <label for="email">Email</label>

@@ -1,6 +1,9 @@
 const express = require('express');
 const router = express.Router();
 const bcrypt = require('bcrypt');
+const make_db_model = require('../model/userAccount');
+const db_model = make_db_model();
+
 module.exports = router;
 
 // local/register
@@ -8,7 +11,11 @@ router.get("/", function(req,res) {
 
     res.format({
         'text/html' : function() {
-            res.render('register')
+            res.render('register', {
+                error: null,
+                name: '',
+                email: ''
+            })
         },
         'application/json' : function () {
             res.status(200).end();
@@ -22,60 +29,52 @@ router.get("/", function(req,res) {
 });
 
 
-router.post("/", function(req,res) {
-    let email = req.body.email;
-    let password = req.body.password;
-    let error;
-    let message
+router.post("/", async function(req,res) {
+    try {
+        const { name, email, password } = req.body;
+        let error;
 
-    if (password.length < 7) {
-        error = "Password must have at least 8 characters"
-    } else if (password === password.toLowerCase()) {
-        error = "Password must have at least one uppercase character"
-    } else if (password === password.toUpperCase()) {
-        error = "Password must have at least one lowercase character"
-    }
-
-    if (error) {
-        res.format({
-        'text/html' : function() {
-            res.render('register', {error: error})
-        },
-        'application/json' : function () {
-            res.status(400).json({error: error});
-        },
-        'default' : function() {
-            res.status(406).send(
-                'Not Acceptable')
-
+        // 1. Password validation
+        if (password.length < 8) {
+            error = "Password must have at least 8 characters";
+        } else if (password === password.toLowerCase()) {
+            error = "Password must have at least one uppercase character";
+        } else if (password === password.toUpperCase()) {
+            error = "Password must have at least one lowercase character";
         }
-    })
-    }
 
-    //Password is alright
-    else {
-        
-        //TODO: Check if user is already in database
-
-        //TODO: Add user to database with hashed password
-
-        message = "successful";
-
-        res.format({
-        'text/html' : function() {
-            //TODO: or redirect to Successful page
-            res.render('successful')
-        },
-        'application/json' : function () {
-            res.status(200).json({message: message}).end();
-        },
-        'default' : function() {
-            res.status(406).send(
-                'Not Acceptable')
-
+        // 2. Check if user already exists
+        const existingUser = await db_model.getUser(email);
+        if (existingUser) {
+            error = "An account with this email already exists.";
         }
-    })
+
+        // If there's any error, render the form again with the message
+        if (error) {
+            return res.render('register', { error: error, name: name, email: email });
+        }
+
+        // 3. Hash the password
+        const hashedPassword = await bcrypt.hash(password, 10);
+
+        // 4. Create the new user in the database
+        await db_model.createUser(name, email, hashedPassword, {
+            songs: [],
+            authors: [],
+            albums: []
+        });
+
+        // 5. Add flash message and redirect to the login page on success
+        req.flash('success_msg', 'Registration successful! You can now log in.');
+        res.redirect('/login');
+
+    } catch (e) {
+        console.error("Registration error:", e);
+        // On a server error, redirect back to register with a generic error
+        res.render('register', { 
+            error: "Something went wrong. Please try again.",
+            name: req.body.name,
+            email: req.body.email
+        });
     }
-
-
-})
+});

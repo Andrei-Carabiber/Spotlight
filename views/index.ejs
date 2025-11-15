@@ -11,6 +11,15 @@
     <header>
         <!-- logo -->
         <!-- title -->
+        <div class="user-controls">
+            <% if (user) { %>
+                <span>Welcome, <%= user.name %></span>
+                <a href="/logout">Log Out</a>
+            <% } else { %>
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+            <% } %>
+        </div>
         <h1>Spotify Data Analyzer</h1>
     </header>
 

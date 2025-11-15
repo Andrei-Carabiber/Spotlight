@@ -1,13 +1,15 @@
 const express = require('express');
 const bcrypt = require('bcrypt');
 const router = express.Router();
-module.exports = router;
 const mongoose = require('mongoose')
+const passport = require('passport')
+const make_db_model = require('../model/userAccount')
+const db_model = make_db_model();
+
+module.exports = router;
 
 // local/login
-router.get("/", function(req,res) {
-
-
+router.get("/", (req,res) => {
 
     res.format({
         'text/html' : function() {
@@ -24,7 +26,13 @@ router.get("/", function(req,res) {
     })
 });
 
-router.get("/collections", async function(req,res) {
+router.post("/", passport.authenticate('local', {
+    successRedirect : "/",
+    failureRedirect : "/login",
+    failureFlash : true
+}));
+
+router.get("/collections", async (req,res) => {
     try {
         const collections = await mongoose.connection.db.listCollections().toArray();
         const names = collections.map(c => c.name);

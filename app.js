@@ -56,8 +56,6 @@ function initMiddleware(app) {
 
     app.use(express.json({ limit: '4MB' }));
 
-    app.use(express.static(path.join(__dirname, "public")));
-
     app.use(methodOverride("_method"));
 
     app.use(flash())
@@ -90,6 +88,11 @@ function initControllers(app) {
     //For register page
     app.use("/register", routers["register"]);
 
+    //For index/home page
+    app.use("/", routers["home"]);
+
+    // Static file serving should come AFTER dynamic routes
+    app.use(express.static(path.join(__dirname, "public")));
 
     app.use(function (req, res, next) {
         const err = new Error('Not Found');

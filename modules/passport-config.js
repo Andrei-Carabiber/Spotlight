@@ -1,32 +1,33 @@
 const LocalStrategy = require('passport-local').Strategy
 const bcrypt = require('bcrypt')
 
-const db_model = require("../model/userAccount")
+const make_db_model = require("../model/userAccount")
+const db_model = make_db_model();
 
 
 function initialize(passport) {
-    
-    let authenticate = (email, password, done) => {
-    const user = db_model.getUser(email);
 
-    if (user == null) {
-        return done(null, false, {message: "No user found with that email"})
-    }
+    let authenticate = async (email, password, done) => {
+        try {
+            const user = await db_model.getUser(email);
+            if (user == null) {
+                return done(null, false, { message: "No user found with that email" });
+            }
 
-    try {
-        if (bcrypt.compare(password, user.password)) {
-
-        } else {
-            return done(null, false, {message: "Password is not matching"})
+            const isMatch = await bcrypt.compare(password, user.password);
+            if (isMatch) {
+                return done(null, user);
+            } else {
+                return done(null, false, { message: "Password is not matching" });
+            }
+        } catch (e) {
+            return done(e);
         }
-    } catch (e) {
-        return done(e);
-    }
-}
+    };
 
     passport.use(new LocalStrategy({usernameField: 'email'}, authenticate))
-    passport.serializeUser((user, done) => {});
-    passport.deserializeUser((id, done) => {})
+    passport.serializeUser((user, done) => done(null, user.email));
+    passport.deserializeUser(async (email, done) => done(null, await db_model.getUser(email)));
 }
 
 module.exports = initialize

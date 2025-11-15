@@ -6,6 +6,11 @@ const routers = {};
 
 try {
     dirEntries.forEach(function(dirEntry) {
+
+        if (dirEntry === 'index.js') {
+            return;
+        }
+        
         const stats = fs.statSync(base + dirEntry);
         
         try {

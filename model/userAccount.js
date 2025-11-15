@@ -25,7 +25,7 @@ let db = function () {
             const user = await User.findOne({ email: email });
             return user;
         } catch (error) {
-            console.error("Error getting user:", error);
+            console.error(`Error getting user ${email} : `, error);
             throw error;
         }
     }

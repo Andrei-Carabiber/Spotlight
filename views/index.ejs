@@ -58,7 +58,8 @@
         </section>
 
         <!-- Upload Data -->
-        <section class="upload-section">
+         <% if (user) { %>
+          <section class="upload-section">
             <form action="/analyze" method="POST" enctype="multipart/form-data">
                 <div class="upload-box">
                     <img class="upload-icon" src="/icons/upload-icon.png" alt="Upload icon">
@@ -73,6 +74,12 @@
             </form>
             <p>Don't have your Spotify data? <a class="request-data" href="https://www.spotify.com/it/account/privacy/">Request it from Spotify</a></p>
         </section>
+         <% } else {%>
+            
+            LOGIN TO PROCEED
+
+        <% }%>
+        
     </main>
 
     <!-- Footer -->

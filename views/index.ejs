@@ -16,14 +16,10 @@
         </div>
         <div class="user-controls">
             <% if (user) { %>
-<<<<<<< HEAD
                 <span>Welcome, <%= user.name %></span>
                 <form action="/logout?_method=DELETE" method="POST">
                     <button type="submit">Logout</button>
                 </form>
-=======
-                <a class="right" href="/logout">Log Out</a>
->>>>>>> d29cece9eba3450f51c378a83383b8f1dae75be9
             <% } else { %>
                 <a class="right" href="/login">Login</a>
                 <a class="right" href="/register">Register</a>

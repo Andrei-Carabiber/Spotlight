@@ -59,13 +59,18 @@
 
         <!-- Upload Data -->
         <section class="upload-section">
-            <div class="upload-box">
-                <img class="upload-icon" src="/icons/upload-icon.png" alt="Upload icon">
-                <h5>Upload Your Spotify Data</h5>
-                <p class="instructions">Drag and drop your Spotify data export file here, or click to browse</p>
-                <label for="file-upload" class="custom-file-upload">Choose File</label>
-                <input id="file-upload" type="file" accept=".zip,application/zip"/>
-            </div>
+            <form action="/analyze" method="POST" enctype="multipart/form-data">
+                <div class="upload-box">
+                    <img class="upload-icon" src="/icons/upload-icon.png" alt="Upload icon">
+                    <h5>Upload Your Spotify Data</h5>
+                    <p class="instructions">Drag and drop your Spotify data export file here, or click to browse</p>
+                    <label for="file-upload" class="custom-file-upload">Choose File</label>
+                    <input id="file-upload" name="spotifyData" type="file" accept=".zip,application/zip" required/>
+                    <div>
+                        <button type="submit" class="upload-button">Upload and Analyze</button>
+                    </div>
+                </div>
+            </form>
             <p>Don't have your Spotify data? <a class="request-data" href="https://www.spotify.com/it/account/privacy/">Request it from Spotify</a></p>
         </section>
     </main>

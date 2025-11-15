@@ -2,28 +2,34 @@
 
 const fs = require('fs-extra');
 const path = require('path');
+const JSZip = require("jszip");
 
 // Main factory function — returns a model object with all analysis methods
-let analyzer = function (folder = path.resolve("./Spotify Extended Streaming History")) {
+let analyzer = function () {
 
     /**
      * Reads and merges all .json files in the given folder.
      * Returns a single combined array of all Spotify listening events.
      */
-    function getData() {
+    async function getData(zipBuffer) {
         let merged = [];
         try {
-            const files = fs.readdirSync(folder); // read all file names
+            const zip = await JSZip.loadAsync(zipBuffer);
+            const files = Object.keys(zip.files); // similar to readdirSync
+    
             for (const file of files) {
-                if (file.endsWith(".json")) { // only process JSON files
-                    const filepath = path.join(folder, file);
-                    const data = fs.readJSONSync(filepath);
-                    if (Array.isArray(data)) merged.push(...data); // append array content
+                if (file.endsWith(".json")) {
+                    const content = await zip.files[file].async("string");
+                    const data = JSON.parse(content);
+    
+                    if (Array.isArray(data)) merged.push(...data);
                 }
             }
+    
         } catch (err) {
-            console.error("Error reading folder:", err);
+            console.error("Error reading zip:", err);
         }
+    
         return merged;
     }
 

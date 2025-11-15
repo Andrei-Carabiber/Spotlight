@@ -6,7 +6,7 @@ html, body {
   padding: 0;
   text-align: center;
   /* color: #2D283E; */
-  color: #D1D7E0;
+  color: #EAEFFE;
   font-family: Helvetica, Arial, sans-serif;
 }
 
@@ -22,6 +22,15 @@ body {
   margin-top: 60px;
   margin-bottom: 40px;
   font-size: 30px;
+}
+
+.alert, .success {
+  margin-bottom: 20px;
+}
+
+.alert {
+  color: #ff6b6b;
+  font-size: 0.9rem;
 }
 
 .container {
@@ -52,6 +61,11 @@ h6 {
   margin-bottom: 60px;
 }
 
+h7 {
+  font-size: 24px;
+  margin-bottom: 40px;
+}
+
 label {
   color: rgba(209, 215, 224, .8);
   letter-spacing: 2px;
@@ -60,6 +74,7 @@ label {
   padding-left: 10px;
   display: flex;
   justify-content: flex-start;
+  margin-bottom: 5px;
 }
 
 input[type="email"], input[type="password"], input[type="text"] {
@@ -73,7 +88,7 @@ input[type="email"], input[type="password"], input[type="text"] {
   margin-bottom: 20px;
   width: 100%;
   box-sizing: border-box;
-  color: #D1D7E0;
+  color: #EAEFFE;
 }
 
 .show {
@@ -82,27 +97,33 @@ input[type="email"], input[type="password"], input[type="text"] {
 }
 
 input::placeholder {
-  color: #D1D7E0;
+  color: #EAEFFE;
 }
 
 button {
-  background-color: #D1D7E0;
+  background-color: #EAEFFE;
   opacity: .8;
   height: 40px;
   line-height: 40px;
   border-radius: 40px;
   border: none;
   margin: 10px 0;
+  color: #2D274B;
 }
 
 button:hover {
   background-color: #a0a4ab;
+  transition: all 250ms; 
 }
 
 .register, .login {
   margin-top: 40px;
   margin-bottom: 80px;
   font-size: 15px;
+}
+
+a {
+  color: #9787F3;
 }
 
 /* MOBILE VERSION */

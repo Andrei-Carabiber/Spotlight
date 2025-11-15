@@ -3,48 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spotilyzer</title>
+    <title>Spotilyzer - Spotify Data Analyzer</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body onload="init()">
 
     <header>
-        <!-- logo -->
-        <!-- title -->
+        <div class="left">
+            <!-- logo -->
+            <!-- title -->
+            <h1>Spotify Data Analyzer</h1>
+        </div>
         <div class="user-controls">
             <% if (user) { %>
+<<<<<<< HEAD
                 <span>Welcome, <%= user.name %></span>
                 <form action="/logout?_method=DELETE" method="POST">
                     <button type="submit">Logout</button>
                 </form>
+=======
+                <a class="right" href="/logout">Log Out</a>
+>>>>>>> d29cece9eba3450f51c378a83383b8f1dae75be9
             <% } else { %>
-                <a href="/login">Login</a>
-                <a href="/register">Register</a>
+                <a class="right" href="/login">Login</a>
+                <a class="right" href="/register">Register</a>
             <% } %>
         </div>
-        <h1>Spotify Data Analyzer</h1>
     </header>
 
     <main>
+        <!-- Welcome message -->
+        <% if (user) { %>
+            <span>Welcome, <%= user.name %></span>
+        <% } %>
+
         <!-- Description -->
         <p class="description">Drop your Spotify data and watch your music story come to life — your top artists, favorite songs, and listening trends, all in one vibe-filled dashboard.</p>
 
         <!-- Features -->
         <section class="features">
             <div class="feature1">
-                <!-- ADDED --> <img class="feature1-icon" src="/icons/feature1-icon.png" alt="Feature 1 icon">
+                <img class="feature1-icon" src="/icons/feature1-icon.png" alt="Feature 1 icon">
                 <h2>Top Artists & Songs</h2>
                 <p>Discover your most played artists, songs, and albums with detailed statistics.</p>
             </div>
 
             <div class="feature2">
-                <!-- ADDED --> <img class="feature2-icon" src="/icons/feature2-icon.png" alt="Feature 2 icon">
+                <img class="feature2-icon" src="/icons/feature2-icon.png" alt="Feature 2 icon">
                 <h3>Music Evolution</h3>
                 <p>See how your music taste has changed and evolved over the years.</p>
             </div>
 
             <div class="feature3">
-                <!-- ADDED --> <img class="feature3-icon" src="/icons/feature3-icon.png" alt="Feature 3 icon">
+                <img class="feature3-icon" src="/icons/feature3-icon.png" alt="Feature 3 icon">
                 <h4>Listening Patterns</h4>
                 <p>Track your listening habits and uncover the story behind your musical journey.</p>
             </div>

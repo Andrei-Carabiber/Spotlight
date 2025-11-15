@@ -10,7 +10,6 @@ const flash = require('express-flash');
 const session = require('express-session')
 
 const initializePassport = require("./modules/passport-config");
-const { route } = require('./routes/logout');
 initializePassport(passport)
 
 dotenv.config();

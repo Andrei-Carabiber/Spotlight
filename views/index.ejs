@@ -16,9 +16,8 @@
         </div>
         <div class="user-controls">
             <% if (user) { %>
-                <span>Welcome, <%= user.name %></span>
                 <form action="/logout?_method=DELETE" method="POST">
-                    <button type="submit">Logout</button>
+                    <button class="logout-btn" type="submit">Logout</button>
                 </form>
             <% } else { %>
                 <a class="right" href="/login">Login</a>

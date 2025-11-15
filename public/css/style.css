@@ -48,9 +48,17 @@ header {
   text-decoration: none;
 }
 
-.right:hover {
+.right:hover, .logout-btn:hover {
   background-color: #2D274B;
   transition: all 250ms; 
+}
+
+.logout-btn {
+  background-color: #433D6D;
+  padding: 15px;
+  border-radius: 30px;
+  color: #EAEFFE;
+  border: none;
 }
 
 h1 {

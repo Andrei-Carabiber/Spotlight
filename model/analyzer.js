@@ -201,15 +201,16 @@ let analyzer = function () {
      *  - Loads and merges Spotify JSON files
      *  - Returns top 5 songs, albums, and artists
      */
-    function analyze(amount) {
-        const data = getData();
-
+    async function analyze(zipBuffer, amount) {
+        const data = await getData(zipBuffer);
+    
         return {
             topSongs: mostStreamedSongs(data).slice(0, amount),
             topAlbums: mostStreamedAlbums(data).slice(0, amount),
             topAuthors: mostStreamedAuthors(data).slice(0, amount)
         };
     }
+    
 
     return {
         analyze,

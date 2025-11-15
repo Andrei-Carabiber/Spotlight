@@ -9,7 +9,8 @@ const passport = require('passport');
 const flash = require('express-flash');
 const session = require('express-session')
 
-const initializePassport = require("./modules/passport-config")
+const initializePassport = require("./modules/passport-config");
+const { route } = require('./routes/logout');
 initializePassport(passport)
 
 dotenv.config();
@@ -87,6 +88,8 @@ function initControllers(app) {
 
     //For register page
     app.use("/register", routers["register"]);
+
+    app.use("/logout", routers["logout"]);
 
     //For index/home page
     app.use("/", routers["home"]);

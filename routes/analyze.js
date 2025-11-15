@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const analyzer = require(".,/models/analyzer")();
+const analyzer = require("../model/analyzer")();
 const multer = require("multer");
 const upload = multer({ storage: multer.memoryStorage() });
 

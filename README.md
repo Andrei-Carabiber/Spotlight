@@ -2,9 +2,9 @@
 
 ## Group people:
 
- - Carabiber Luca Andrei
  - Boccella Lidia
+ - Carabiber Luca Andrei
  - Mamone Sofia
- - Matthias Tugcu
- - Matias Scoglio
- - Xiaoyang Sara Sharon
+ - Scoglio Matias
+ - Sharon Xiaoyang Sara
+ - Tugcu Matthias

@@ -1,24 +1,48 @@
 <%# Implement around this form, to not break the form only add CLASSES for css %>
-<% if (error) { %>
-    <div class="alert alert-danger">
-        <%= error %>
-    </div>
-<% } %>
-<form action="/register" method="POST">
-    <div>
-        <label for="name">Name</label>
-        <input type="text" id="name" name="name" value="<%= name %>" required>
-    </div>
-    <div>
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" value="<%= email %>" required>
-    </div>
-    <div>
-        <label for="password">Password</label>
-        <input type="password" id="password" name="password" required>
-    </div>
-    <button type="submit">Register</button>
-</form>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotilyzer | Sign up</title>
+    <link rel="stylesheet" href="css/account.css">
+</head>
 
+<body>
+    <header>
+        <!-- logo -->
+    </header>
 
-<a href="/login">Login</a>
+    <main>
+        <div class="welcome">
+            <!-- logo -->
+            <p>Welcome to Spotilyzer</p>
+        </div>
+
+        <% if (error) { %>
+            <div class="alert alert-danger">
+                <%= error %>
+            </div>
+        <% } %>
+
+        <div class="container">
+            <form action="/register" method="POST">
+                <div>
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" value="<%= name %>" required>
+                </div>
+                <div>
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" value="<%= email %>" placeholder="example@mail.com" required>
+                </div>
+                <div>
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="password" required>
+                    <div class="show"><input type="checkbox" onclick="password.type = this.checked ? 'text' : 'password'">Show password</div>
+                </div>
+                <button type="submit">Register</button>
+            </form>
+        </div>
+
+        <div class="login">Already have an account? <a href="/login">Login</a></div>
+    </main>
+</body>

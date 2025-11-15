@@ -1,4 +1,10 @@
 <%# Implement around this form, to not break the form only add CLASSES for css %>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotilyzer | Log in</title>
+    <link rel="stylesheet" href="css/account.css">
+</head>
 
 <% if (messages.error) { %>
     <div>
@@ -12,17 +18,29 @@
     </div>
 <% } %>
 
-<form action="/login" method="POST">
-    <div>
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" required>
-    </div>
-    <div>
-        <label for="password">Password</label>
-        <input type="password" id="password" name="password" required>
-    </div>
-    <button type="submit">Login</button>
-</form>
+<body>
+    <header>
+        <!-- logo -->
+    </header>
 
+    <main>
+        <div class="welcome">Welcome back</div>
 
-<a href="/register">Register</a>
+        <div class="container">
+            <form action="/login" method="POST">
+                <div>
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+                </div>
+                <div>
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="password" required>
+                    <div class="show"><input type="checkbox" onclick="password.type = this.checked ? 'text' : 'password'">Show password</div>
+                </div>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+
+        <div class="register">New to Spotilyzer? <a href="/register">Register</a></div>
+    </main>
+</body>

@@ -8,6 +8,8 @@ const mongoose = require('mongoose');
 const passport = require('passport');
 const flash = require('express-flash');
 const session = require('express-session')
+const multer = require("multer");
+const upload = multer({ storage: multer.memoryStorage() });
 
 const initializePassport = require("./modules/passport-config");
 initializePassport(passport)

@@ -38,22 +38,23 @@ let analyzer = function () {
      * Returns an array of [Song names], sorted by count.
      */ 
 
-    function mostStreamedSongs(data) { // Not tested
-        let counts = [];
+    function mostStreamedSongs(data) {
+        let counts = {};
+    
         data.forEach(e => {
-            if(e.ms_played > 29999) {
+            if (e.ms_played > 29999) {
                 const name = e.master_metadata_track_name;
-                if(counts.some(v => v.name == name)){
-                    const index = counts.findIndex(i => i.name == name)
-                    counts[index].count++;
-                }
-                else counts.push({name: name, count: 1})
+                if (!name) return;
+    
+                counts[name] = (counts[name] || 0) + 1;
             }
-        })
-        const sorted = counts.sort((a, b) => b.count - a.count);
-        const sortedNames = counts.map(e => e.name);
-        return sortedNames;
+        });
+    
+        return Object.entries(counts)
+            .map(([name, count]) => ({ name, count }))
+            .sort((a, b) => b.count - a.count);
     }
+    
 
     /* function mostStreamedSongs(data) {
         const counts = {};

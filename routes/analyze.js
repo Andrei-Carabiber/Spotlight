@@ -13,12 +13,15 @@ router.post('/', upload.single("spotifyData"), async (req, res) => {
         const zipBuffer = req.file.buffer;
         const data = await analyzer.getData(zipBuffer);
 
-        const topSongs = await analyzer.mostStreamedSongs(data);
+
+
+
+const topSongs = analyzer.mostStreamedSongs(data);
         const topAlbums = await analyzer.mostStreamedAlbums(data);
         const topAuthors = await analyzer.mostStreamedAuthors(data);
         const totalHoursListened = await analyzer.totalHoursListened(data);
 
-        const songDetails = await Promise.all(topSongs.map(name => analyzer.songDetail(name, data)));
+        const songDetails = await Promise.all(topSongs.map(s => analyzer.songDetail(s.name, data)));
         const albumDetails = await Promise.all(topAlbums.map(name => analyzer.albumDetail(name, data)));
         const authorDetails = await Promise.all(topAuthors.map(name => analyzer.authorDetail(name, data)));
 

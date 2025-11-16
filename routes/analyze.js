@@ -21,7 +21,7 @@ router.post('/', upload.single("spotifyData"), async (req, res) => {
         const topAuthors = analyzer.mostStreamedAuthors(data);
         const totalHoursListened = analyzer.totalHoursListened(data);
 
-        const songDetails = topSongs.map(s => analyzer.songDetail(s.name, data));
+        const songDetails = topSongs.map(name => analyzer.songDetail(name, data));
         const albumDetails = topAlbums.map(name => analyzer.albumDetail(name, data));
         const authorDetails = topAuthors.map(name => analyzer.authorDetail(name, data));
 

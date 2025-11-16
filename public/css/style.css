@@ -22,13 +22,6 @@ a {
 }
 
 /* Main */
-/* header {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 10px;
-} */
-
 /* Sliding images */
 .slider-container {
   overflow: hidden;
@@ -360,11 +353,21 @@ input[type="file"] {
 }
 
 .logout-btn {
-  background-color: #433D6D;
-  padding: 15px;
+  background-color: #9787F3;
+  padding: 15px 22px;
   border-radius: 30px;
   color: #EAEFFE;
   border: none;
+  position: absolute;
+  top: 20px;     
+  right: 20px;   
+  z-index: 6;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background-color: #7e71c9;
+  transition: all 250ms;
 }
 
 /* MOBILE VERSION */

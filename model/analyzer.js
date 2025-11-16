@@ -210,6 +210,19 @@ let analyzer = function () {
             topAuthors: mostStreamedAuthors(data).slice(0, amount)
         };
     }
+
+    /**
+    * Returns total listening time in hours.
+    * Counts EVERY playback event (ms_played of all items).
+    */
+    function totalHoursListened(data) {
+        let totalMs = 0;
+        data.forEach(e => {
+            totalMs += e.ms_played || 0;
+        });
+        const hours = totalMs / 1000 / 60 / 60;
+        return Math.round(hours);
+    }
     
 
     return {
@@ -220,7 +233,8 @@ let analyzer = function () {
         mostStreamedAuthors,
         songDetail,
         albumDetail,
-        authorDetail
+        authorDetail,
+        totalHoursListened
     };
 };
 

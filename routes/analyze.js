@@ -16,6 +16,7 @@ router.post('/', upload.single("spotifyData"), async (req, res) => {
         const topSongs = analyzer.mostStreamedSongs(data);
         const topAlbums = analyzer.mostStreamedAlbums(data);
         const topAuthors = analyzer.mostStreamedAuthors(data);
+        const totalHoursListened = analyzer.totalHoursListened(data);
 
         const songDetails = topSongs.map(name => analyzer.songDetail(name, data));
         const albumDetails = topAlbums.map(name => analyzer.albumDetail(name, data));
@@ -35,7 +36,7 @@ router.post('/', upload.single("spotifyData"), async (req, res) => {
 
         res.format({
             'text/html': function () {
-                res.render('overview', { user: req.user });
+                res.render('overview', { user: req.user , hours: totalHoursListened});
             },
             'application/json': function () {
                 res.status(200).end();

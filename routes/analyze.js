@@ -10,17 +10,17 @@ router.post('/', upload.single("spotifyData"), async (req, res) => {
         if (!req.user) return res.status(401).send("You must be logged in.");
         if (!req.file) return res.status(400).send("No file uploaded.");
 
-        const zipBuffer = req.file.buffer;
+        const zipBuffer = await req.file.buffer;
         const data = await analyzer.getData(zipBuffer);
 
-        const topSongs = analyzer.mostStreamedSongs(data);
-        const topAlbums = analyzer.mostStreamedAlbums(data);
-        const topAuthors = analyzer.mostStreamedAuthors(data);
-        const totalHoursListened = analyzer.totalHoursListened(data);
+        const topSongs = await analyzer.mostStreamedSongs(data);
+        const topAlbums = await analyzer.mostStreamedAlbums(data);
+        const topAuthors = await analyzer.mostStreamedAuthors(data);
+        const totalHoursListened = await analyzer.totalHoursListened(data);
 
-        const songDetails = topSongs.map(name => analyzer.songDetail(name, data));
-        const albumDetails = topAlbums.map(name => analyzer.albumDetail(name, data));
-        const authorDetails = topAuthors.map(name => analyzer.authorDetail(name, data));
+        const songDetails = await topSongs.map(name => analyzer.songDetail(name, data));
+        const albumDetails = await topAlbums.map(name => analyzer.albumDetail(name, data));
+        const authorDetails = await topAuthors.map(name => analyzer.authorDetail(name, data));
 
         await User.findByIdAndUpdate(
             req.user._id,

@@ -14,7 +14,7 @@
             <% } else { %>
                 <h1>Your Spotify Analysis</h1>
             <% } %>
-            <p class="about">Insights from your [number] tracks</p>
+            <p class="about">Insights from your <%= user.data.songs.length %> tracks</p>
         </div>
 
         <div class="right-section">
@@ -33,7 +33,7 @@
             <div class="block">
                 <div class="left">
                     Total Tracks
-                    <p class="num"><!-- ejs -->0</p>
+                    <p class="num"><%= user.data.songs.length %></p>
                 </div>
                 <!-- img -->
             </div>
@@ -41,7 +41,7 @@
             <div class="block">
                 <div class="left">
                     Unique Artists
-                    <p class="num"><!-- ejs -->0</p>
+                    <p class="num"><%= user.data.authors.length %></p>
                 </div>
                 <!-- img -->
             </div>
@@ -49,7 +49,7 @@
             <div class="block">
                 <div class="left">
                     Albums Played
-                    <p class="num"><!-- ejs -->0</p>
+                    <p class="num"><%= user.data.albums.length %></p>
                 </div>
                 <!-- img -->
             </div>

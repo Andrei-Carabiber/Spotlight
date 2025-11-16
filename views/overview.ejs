@@ -10,12 +10,16 @@
 <body>
     <header>
         <div class="left-section">
-            <!-- logo -->
-            <% if (user) { %>
-                <h1><%= user.name %>'s Spotify Analysis</h1>
-            <% } else { %>
-                <h1>Your Spotify Analysis</h1>
-            <% } %>
+            <div class="title-logo">
+                <div class="circle">
+                    <img class="logo" src="/icons/logo.png" alt="Logo">
+                </div>
+                <% if (user) { %>
+                    <h1><%= user.name %>'s Spotify Analysis</h1>
+                <% } else { %>
+                    <h1>Your Spotify Analysis</h1>
+                <% } %>
+            </div>
             <p class="about">Insights from your <%= user.data.songs.length %> tracks</p>
         </div>
 

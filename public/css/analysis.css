@@ -1,5 +1,6 @@
 /* General */
-html, body {
+html,
+body {
   display: block;
   height: 100vh;
   margin: 0;
@@ -46,7 +47,7 @@ header {
 
 .share-button:hover {
   background-color: #2D274B;
-  transition: all 250ms; 
+  transition: all 250ms;
 }
 
 .share-icon {
@@ -57,7 +58,7 @@ header {
 
 .logout-btn:hover {
   background-color: #2D274B;
-  transition: all 250ms; 
+  transition: all 250ms;
 }
 
 .logout-btn {
@@ -89,7 +90,7 @@ h1 {
   margin-top: 30px;
   margin-bottom: 30px;
   margin-left: 0;
-  margin-right: 0;  
+  margin-right: 0;
 }
 
 .block {
@@ -140,11 +141,13 @@ nav ul {
 
 .option {
   display: inline-block;
-  padding-left: 40px; 
+  padding-left: 40px;
   padding-right: 40px;
 }
 
-.option:hover, .option:focus { /* to be fixed */
+.option:hover,
+.option:focus {
+  /* to be fixed */
   background: rgba(209, 215, 224, .1);
   backdrop-filter: blur(10px);
   padding: 5px;
@@ -158,3 +161,93 @@ a {
 
 /* MOBILE VERSION */
 /* to be implemented */
+
+/* Analysis - Top List */
+.analysis {
+  margin-top: 20px;
+}
+
+.top-list-container {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+}
+
+.card {
+  background-color: #2D274B;
+  border-radius: 12px;
+  padding: 20px;
+  flex: 1;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  border: 1px solid #433D6D;
+}
+
+.card h2 {
+  font-size: 20px;
+  color: #9787F3;
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.list-data {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.list-data .list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(151, 135, 243, 0.2);
+}
+
+.list-data .list-item:last-child {
+  border-bottom: none;
+}
+
+.list-data .list-item {
+  counter-increment: list-counter;
+}
+
+.list-data .list-item::before {
+  content: counter(list-counter);
+  font-size: 16px;
+  font-weight: bold;
+  color: #9787F3;
+  margin-right: 15px;
+  min-width: 15px;
+  text-align: right;
+}
+
+.list-item .plays {
+  font-size: 14px;
+  color: #C3BBEB;
+  white-space: nowrap;
+  padding-left: 15px;
+}
+
+.top-artists .artist-name {
+  flex-grow: 1;
+  font-weight: 600;
+  color: #EAEFFE;
+}
+
+.top-songs .song-info {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.top-songs .song-name {
+  font-weight: 600;
+  font-size: 16px;
+  color: #EAEFFE;
+}
+
+.top-songs .song-artist {
+  font-size: 12px;
+  color: #C3BBEB;
+}

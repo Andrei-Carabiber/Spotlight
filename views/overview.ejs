@@ -1,0 +1,83 @@
+<%# This is the file that should open after clicking the "Analyze" button in the homepage (index.ejs) %>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotilyzer | Your Spotify Analysis</title>
+    <link rel="stylesheet" href="css/analysis.css">
+</head>
+<body>
+    <header>
+        <div class="left-section">
+            <!-- logo -->
+            <% if (user) { %>
+                <h1><%= user.name %>'s Spotify Analysis</h1>
+            <% } else { %>
+                <h1>Your Spotify Analysis</h1>
+            <% } %>
+            <p class="about">Insights from your [number] tracks</p>
+        </div>
+
+        <div class="right-section">
+            <!-- share button not yet functional -->
+            <button id="share" class="share-button"><img class="share-icon" src="/icons/share-icon.png" alt="Share icon">Share</button>
+            <form action="/logout?_method=DELETE" method="POST">
+                <button class="logout-btn" type="submit">Logout</button>
+            </form>
+        </div>
+    </header>
+
+    <main>
+        <!-- Main information -->
+        <section class="info">
+
+            <div class="block">
+                <div class="left">
+                    Total Tracks
+                    <p class="num"><!-- ejs -->0</p>
+                </div>
+                <!-- img -->
+            </div>
+
+            <div class="block">
+                <div class="left">
+                    Unique Artists
+                    <p class="num"><!-- ejs -->0</p>
+                </div>
+                <!-- img -->
+            </div>
+
+            <div class="block">
+                <div class="left">
+                    Albums Played
+                    <p class="num"><!-- ejs -->0</p>
+                </div>
+                <!-- img -->
+            </div>
+
+            <div class="block">
+                <div class="left">
+                    Hours Listened
+                    <p class="num"><!-- ejs -->0</p>
+                </div>
+                <!-- img -->
+            </div>
+
+        </section>
+
+        <!-- Navigation bar -->
+        <nav>
+            <ul>
+                <li class="option"><a href="/overview">Overview</a></li>
+                <!-- Note: evolution.ejs, patterns.ejs, and trivia.ejs are to be added -->
+                <li class="option"><a href="/evolution">Evolution</a></li>
+                <li class="option"><a href="/patterns">Patterns</a></li>
+                <li class="option"><a href="/trivia">Trivia</a></li>
+            </ul>
+        </nav>
+
+        <!-- Analysis -->
+        <section class="analysis">
+            <!-- ejs -->
+        </section>
+    </main>
+</body>

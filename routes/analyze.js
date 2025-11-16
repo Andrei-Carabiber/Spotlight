@@ -16,14 +16,14 @@ router.post('/', upload.single("spotifyData"), async (req, res) => {
 
 
 
-const topSongs = analyzer.mostStreamedSongs(data);
-        const topAlbums = await analyzer.mostStreamedAlbums(data);
-        const topAuthors = await analyzer.mostStreamedAuthors(data);
-        const totalHoursListened = await analyzer.totalHoursListened(data);
+        const topSongs = analyzer.mostStreamedSongs(data);
+        const topAlbums = analyzer.mostStreamedAlbums(data);
+        const topAuthors = analyzer.mostStreamedAuthors(data);
+        const totalHoursListened = analyzer.totalHoursListened(data);
 
-        const songDetails = await Promise.all(topSongs.map(s => analyzer.songDetail(s.name, data)));
-        const albumDetails = await Promise.all(topAlbums.map(name => analyzer.albumDetail(name, data)));
-        const authorDetails = await Promise.all(topAuthors.map(name => analyzer.authorDetail(name, data)));
+        const songDetails = topSongs.map(s => analyzer.songDetail(s.name, data));
+        const albumDetails = topAlbums.map(name => analyzer.albumDetail(name, data));
+        const authorDetails = topAuthors.map(name => analyzer.authorDetail(name, data));
 
         const updatedUser = await User.findByIdAndUpdate(
             req.user._id,

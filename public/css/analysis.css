@@ -24,8 +24,8 @@ body {
 }
 
 .circle {
-    width: 40px;
-    height: 40px;
+    width: 60px;
+    height: 60px;
     border-radius: 50px;
     overflow: hidden;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
@@ -295,4 +295,59 @@ a {
 }
 
 /* MOBILE VERSION */
-/* to be implemented */
+@media screen and (max-width: 768px) {
+    /* Header */
+    header {
+        margin-top: 20px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .about {
+        font-size: 22px;
+    }
+
+    .logout-btn {
+        padding: 20px;
+        font-size: 17px;
+    }
+
+    .share-button {
+        padding: 20px;
+        font-size: 17px;
+    }
+
+    .share-icon {
+        width: 17px;
+    }
+
+    /* Main */
+    /* Main information */
+    .info {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .block {
+        width: 97%;
+    }
+
+    .left {
+        font-size: 17px;
+    }
+
+    .num {
+        font-size: 23px;
+    }
+
+    /* Analysis - Top List */
+    .top-list-container {
+        display: flex;
+        flex-direction: column;
+    }
+}

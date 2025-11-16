@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spotilyzer - Spotify Data Analyzer</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/footer.css">
 </head>
 <body onload="init()">
 
@@ -27,15 +28,19 @@
             </div>
 
             <div class="slider-text">
-                <!-- logo -->
                 <img class="logo" src="/icons/logo.png" alt="Logo">
-                <!-- title -->
                 <h1>Spotify Data Analyzer</h1>
                 <!-- Welcome message -->
                 <% if (user) { %>
                     <span>Welcome, <%= user.name %></span>
                 <% } %>
             </div>
+
+            <% if (user) { %>
+                <form action="/logout?_method=DELETE" method="POST">
+                    <button class="logout-btn" type="submit">Logout</button>
+                </form>
+            <% } %>
         </section>
 
         <!-- Description -->
@@ -89,27 +94,27 @@
          <% } else {%>
             
             <div class="user-controls">
-                <% if (user) { %>
+                <!-- <% if (user) { %>
                     <form action="/logout?_method=DELETE" method="POST">
                         <button class="logout-btn" type="submit">Logout</button>
                     </form>
-                <% } else { %>
+                <% } else { %> -->
                     <a class="link" href="/login">Login</a>
                     <a class="link" href="/register">Register</a>
-                <% } %>
+                <!-- <% } %> -->
             </div>
 
         <% }%>
         
     </main>
 
-    <!-- Footer -->
+    <!-- Footer Start -->
     <footer>
         <div class="grid-3">
             <!-- website -->
             <div class="footer-box">
                 <div class="footer-title">
-                    <img class="footer-logo" src="/icons/logo.png">
+                    <img class="footer-logo" src="/icons/logo.png" alt="Logo">
                     <h2>Spotify Data Analyzer</h2>
                 </div>
             <p>Discover your listening patterns and how your music taste has evolved over the years.</p>
@@ -136,6 +141,7 @@
         </div>
  
     </footer>
+    <!-- Footer End -->
     
     <script src="js/index.js"></script>
     <script src="js/ejs.min.js"></script>

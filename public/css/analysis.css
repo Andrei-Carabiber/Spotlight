@@ -13,8 +13,6 @@ body {
   background: radial-gradient(125% 125% at 50% 90%, #2D274B 40%, #9787F3 100%);
   background-attachment: fixed;
   background-size: cover;
-  padding-left: 20px;
-  padding-right: 20px;
 }
 
 /* Header */
@@ -194,7 +192,7 @@ a {
 .top-list-container {
   display: flex;
   gap: 20px;
-  width: 100%;
+  padding:0px 3%;
 }
 
 .card {

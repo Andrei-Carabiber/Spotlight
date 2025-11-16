@@ -22,13 +22,6 @@ a {
 }
 
 /* Main */
-/* header {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 10px;
-} */
-
 /* Sliding images */
 .slider-container {
   overflow: hidden;
@@ -360,68 +353,21 @@ input[type="file"] {
 }
 
 .logout-btn {
-  background-color: #433D6D;
-  padding: 15px;
+  background-color: #9787F3;
+  padding: 15px 22px;
   border-radius: 30px;
   color: #EAEFFE;
   border: none;
+  position: absolute;
+  top: 20px;     
+  right: 20px;   
+  z-index: 6;
+  cursor: pointer;
 }
 
-/* Footer */
-footer {
-  margin-top: 30px;
-  text-align: left;
-  padding: 50px 0;
-  width: 100%;
-  background: linear-gradient(to top, #131020,#00000000)
-  /* background-color: #2D283E; */
-  /* border-top: 2px solid #EAEFFE; */
-}
-
-footer p {
-  color: #eaeffeae;
-}
-
-footer a {
-   color: #eaeffeae;
-}
-
-.grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.footer-box {
-  padding: 3%;
-  text-align: left;
-  margin: 0px 15%;
-}
-
-.footer-title {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.footer-title h2 {
-  margin: 0;
-}
-
-.footer-logo {
-  width: 35px;
-  display: block;
-}
-
-.divider {
-  border: none;               
-  height: 2px;         
-  background: linear-gradient(
-    to right,
-    #00000000,    
-    #eaeffe1e,
-    #00000000      
-  );
-  margin: 20px 0;             
+.logout-btn:hover {
+  background-color: #7e71c9;
+  transition: all 250ms;
 }
 
 /* MOBILE VERSION */

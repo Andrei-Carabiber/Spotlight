@@ -197,21 +197,6 @@ let analyzer = function () {
     }
 
     /**
-     * Runs the full analysis pipeline:
-     *  - Loads and merges Spotify JSON files
-     *  - Returns top 5 songs, albums, and artists
-     */
-    async function analyze(zipBuffer, amount) {
-        const data = await getData(zipBuffer);
-    
-        return {
-            topSongs: mostStreamedSongs(data).slice(0, amount),
-            topAlbums: mostStreamedAlbums(data).slice(0, amount),
-            topAuthors: mostStreamedAuthors(data).slice(0, amount)
-        };
-    }
-
-    /**
     * Returns total listening time in hours.
     * Counts EVERY playback event (ms_played of all items).
     */
@@ -226,7 +211,6 @@ let analyzer = function () {
     
 
     return {
-        analyze,
         getData,
         mostStreamedSongs,
         mostStreamedAlbums,

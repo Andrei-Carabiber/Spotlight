@@ -107,6 +107,7 @@ h1 {
   align-items: center;
   justify-content: space-between;
   margin: 30px 3%;
+  gap: 10px;
 }
 
 .block {
@@ -114,6 +115,9 @@ h1 {
   background-color: #EAEFFE;
   border-radius: 12px;
   padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .left {
@@ -128,6 +132,19 @@ h1 {
   font-size: 20px;
   margin: 0;
   margin-top: 10px;
+}
+
+.right {
+    border-radius: 100px;
+    border: 2px solid #2D274B;
+    justify-content: flex-end;
+    display: flex;
+    align-items: center;
+}
+
+.info-icon {
+    width: 40px;
+    padding: 2px;
 }
 
 /* Navigation bar */
@@ -157,12 +174,23 @@ nav ul {
 }
 
 .option {
-  display: inline-block;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
   padding: 4px 40px;
 }
 
+.option1 {
+    margin-left: 4px;
+}
+
+.option4 {
+    margin-right: 4px;
+}
+
 .option:hover,
-.option:active {
+.option.active {
   /* to be fixed */
   background: rgba(209, 215, 224, .1);
   backdrop-filter: blur(10px);

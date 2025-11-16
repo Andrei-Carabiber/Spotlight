@@ -43,7 +43,9 @@
                     Total Tracks
                     <p class="num"><%= user.data.songs.length %></p>
                 </div>
-                <!-- img -->
+                <div class="right">
+                    <img class="info-icon" src="/icons/tracks-icon.png" alt="Total Tracks Icon">
+                </div>
             </div>
 
             <div class="block">
@@ -51,7 +53,9 @@
                     Unique Artists
                     <p class="num"><%= user.data.authors.length %></p>
                 </div>
-                <!-- img -->
+                <div class="right">
+                    <img class="info-icon" src="/icons/artists-icon.png" alt="Unique Artists Icon">
+                </div>
             </div>
 
             <div class="block">
@@ -59,7 +63,9 @@
                     Albums Played
                     <p class="num"><%= user.data.albums.length %></p>
                 </div>
-                <!-- img -->
+                <div class="right">
+                    <img class="info-icon" src="/icons/albums-icon.png" alt="Albums Played Icon">
+                 </div>
             </div>
 
             <div class="block">
@@ -67,7 +73,9 @@
                     Hours Listened
                     <p class="num"><%= hours %></p>
                 </div>
-                <!-- img -->
+                <div class="right">
+                    <img class="info-icon" src="/icons/hours-icon.png" alt="Hours Listened Icon">
+                </div>
             </div>
 
         </section>
@@ -76,11 +84,11 @@
         <nav>
             <ul> 
                 <!-- TODO: All of this will be done on single page, with view rendering done on client's side! -->
-                <li class="option"><a href="/overview">Overview</a></li>
+                <li class="option option1"><a href="/overview">Overview</a></li>
                 <!-- Note: evolution.ejs, patterns.ejs, and trivia.ejs are to be added -->
                 <li class="option"><a href="/evolution">Evolution</a></li>
                 <li class="option"><a href="/patterns">Patterns</a></li>
-                <li class="option"><a href="/trivia">Trivia</a></li>
+                <li class="option option4"><a href="/trivia">Trivia</a></li>
             </ul>
         </nav>
 

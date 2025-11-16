@@ -33,14 +33,17 @@ router.post('/', upload.single("spotifyData"), async (req, res) => {
             { new: true }
         );
 
-        res.json({
-            message: "Analysis complete",
-            data: {
-                songs: songDetails,
-                albums: albumDetails,
-                authors: authorDetails
+        res.format({
+            'text/html': function () {
+                res.render('overview', { user: req.user });
+            },
+            'application/json': function () {
+                res.status(200).end();
+            },
+            'default': function () {
+                res.status(406).send('Not Acceptable');
             }
-        });
+        });        
 
     } catch (err) {
         console.error("Analyze error:", err);

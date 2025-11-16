@@ -180,9 +180,6 @@ a {
   color: #EAEFFE;
 }
 
-/* MOBILE VERSION */
-/* to be implemented */
-
 /* Analysis - Top List */
 .analysis {
   margin-top: 20px;
@@ -191,16 +188,16 @@ a {
 .top-list-container {
   display: flex;
   gap: 20px;
-  padding:0px 3%;
+  padding: 0px 3%;
 }
 
 .card {
-  background-color: #2D274B;
+  background-color: #675ca4d5;
   border-radius: 12px;
   padding: 20px;
   flex: 1;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-  border: 1px solid #433D6D;
+  border: 1px solid #2D274B;
 }
 
 .card h2 {
@@ -236,6 +233,7 @@ a {
 .list-data .list-item::before {
   content: counter(list-counter);
   font-size: 16px;
+  line-height: 1.5;
   font-weight: bold;
   color: #9787F3;
   margin-right: 15px;
@@ -265,6 +263,7 @@ a {
 .top-songs .song-name {
   font-weight: 600;
   font-size: 16px;
+  line-height: 1.5;
   color: #EAEFFE;
 }
 
@@ -272,3 +271,6 @@ a {
   font-size: 12px;
   color: #C3BBEB;
 }
+
+/* MOBILE VERSION */
+/* to be implemented */

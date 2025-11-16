@@ -97,6 +97,10 @@ a {
   }
 }
 
+.logo {
+  width: 100px;
+}
+
 h1 {
   /* color: #802BB1; */
   color: #9787F3;
@@ -110,7 +114,8 @@ span {
 .description {
   line-height: 2;
   width: 600px;
-  margin: 20px auto;
+  margin: 0 auto;
+  margin-top: 5%;
 }
 
 /* Features section */
@@ -387,6 +392,7 @@ footer {
   .description {
     width: 600px;
     font-size: 23px;
+    margin-top: 8%;
   }
 
   /* Features section */

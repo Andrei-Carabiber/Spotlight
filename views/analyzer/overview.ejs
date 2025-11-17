@@ -76,7 +76,7 @@
                         .slice(0, 10)
                         .map(album => ({
                             name: album.name || 'Unknown',
-                            <!-- artist: album.artist || 'Unknown Artist', -->
+                            artist: album.author || 'Unknown Artist',
                             plays: album.count || 0
                         }))
                     : [];

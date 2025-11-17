@@ -31,14 +31,3 @@ router.post("/", passport.authenticate('local', {
     failureRedirect : "/login",
     failureFlash : true
 }));
-
-router.get("/collections", async (req,res) => {
-    try {
-        const collections = await mongoose.connection.db.listCollections().toArray();
-        const names = collections.map(c => c.name);
-        const docs = await mongoose.connection.db.collection("users").findOne({email: "john@example.com"});
-        res.json({ collections: names, docs:docs });
-    } catch (err) {
-        res.status(500).json({ error: err.message });
-    }
-})

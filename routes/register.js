@@ -44,7 +44,7 @@ router.post("/", async function(req,res) {
         }
 
         // 2. Check if user already exists
-        const existingUser = await db_model.getUser(email);
+        const existingUser = await db_model.getUserByEmail(email);
         if (existingUser) {
             error = "An account with this email already exists.";
         }

@@ -34,8 +34,11 @@ footer a {
   gap: 12px;
 }
 
-.footer-title h2 {
+h8 {
   margin: 0;
+  color: #EAEFFE;
+  font-size: 20px;
+  font-weight: bold;
 }
 
 .footer-logo {

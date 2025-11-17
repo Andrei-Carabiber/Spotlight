@@ -20,19 +20,39 @@ let db = function () {
         console.log(user);
     }
 
-    async function getUser(email) {
+    async function getUserByEmail(email) {
         try {
             const user = await User.findOne({ email: email });
             return user;
         } catch (error) {
-            console.error(`Error getting user ${email} : `, error);
+            console.error(`Error getting user with email : ${email} : `, error);
             throw error;
         }
     }
 
-    async function deleteUser(email) {
+    async function getUserByID(id) {
+        try {
+            const user = await User.findOne({ id: id });
+            return user;
+        } catch (error) {
+            console.error(`Error getting user with id : ${id} : `, error);
+            throw error;
+        }
+    }
+
+    async function deleteUserByEmail(email) {
         try {
             const result = await User.deleteOne({ email: email });
+            return result;  
+        } catch (error) {
+            console.error("Error deleting user:", error);
+            throw error;
+        }
+    }
+
+    async function deleteUserByID(id) {
+        try {
+            const result = await User.deleteOne({ id: id });
             return result;  
         } catch (error) {
             console.error("Error deleting user:", error);
@@ -44,8 +64,10 @@ let db = function () {
     return {
         createUser,
         addUser,
-        getUser,
-        deleteUser
+        getUserByEmail,
+        deleteUserByEmail,
+        getUserByID,
+        deleteUserByID
     };
 };
 

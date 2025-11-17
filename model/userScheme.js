@@ -14,6 +14,7 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: true
   },
+  //Processed data
   data: {
     songs: [Object],
     authors: [Object],

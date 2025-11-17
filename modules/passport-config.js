@@ -9,7 +9,7 @@ function initialize(passport) {
 
     let authenticate = async (email, password, done) => {
         try {
-            const user = await db_model.getUser(email);
+            const user = await db_model.getUserByEmail(email);
             if (user == null) {
                 return done(null, false, { message: "No user found with that email" });
             }

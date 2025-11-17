@@ -1,0 +1,79 @@
+const express = require('express');
+const router = express.Router();
+
+module.exports = router;
+
+const analyzer = require("../model/analyzer")();
+
+
+
+/**
+     * get the data object of the user
+     * @returns a promise which resolves to the data object
+     */
+router.get('/', (req, res) => {
+    res.format({
+        'application/json': () => {
+            res.status(200).json(req.user.data);
+        },
+        'default': () => {
+            res.status(406).send('Not Acceptable');
+        }
+    });
+});
+
+/**
+     * get the array of mostStreamedAuthors
+     * @returns a promise which resolves to the data object
+     */
+router.get('/authors', (req, res) => {
+
+    let mostStreamedAuthors = analyzer.mostStreamedAuthors(req.user.data);
+
+    res.format({
+        'application/json': () => {
+            res.status(200).json(mostStreamedAuthors);
+        },
+        'default': () => {
+            res.status(406).send('Not Acceptable');
+        }
+    });
+})
+
+
+/**
+     * get the array of mostStreamedSongs
+     * @returns a promise which resolves to the data object
+     */
+router.get('/songs', (req, res) => {
+    let mostStreamedSongs = analyzer.mostStreamedSongs(req.user.data);
+
+    res.format({
+        'application/json': () => {
+            res.status(200).json(mostStreamedSongs);
+        },
+        'default': () => {
+            res.status(406).send('Not Acceptable');
+        }
+    });
+
+});
+
+
+/**
+     * get the array of mostStreamedAlbums
+     * @returns a promise which resolves to the data object
+     */
+router.get('/albums', (req, res) => {
+    let mostStreamedAlbums = analyzer.mostStreamedAlbums(req.user.data);
+
+    res.format({
+        'application/json': () => {
+            res.status(200).json(mostStreamedAlbums);
+        },
+        'default': () => {
+            res.status(406).send('Not Acceptable');
+        }
+    });
+
+});

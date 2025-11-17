@@ -1,0 +1,48 @@
+//For client-side rendering of pages
+
+api = function() {
+    function validateResponse(res) {
+        if (res.status == 200 || res.status == 201) {
+            const contentType = res.headers.get("Content-Type") || "";
+
+            if (contentType.includes("application/json")) {
+                return res.json();
+            } else {
+                return res.text();
+            }
+        } else {
+            throw res.status;
+        }
+    }
+
+    async function fetchJSON(method, url, body, headers) {
+
+// configure the accept and if necessary the content-type headers to use JSON
+        function addHeaders(headers) {
+            let newHeaders = { ...headers };
+            newHeaders['Accept'] = 'application/json';
+            if (method == 'POST' || method == 'PUT' || method == 'PATCH')
+                newHeaders['Content-Type'] = 'application/json';
+            return newHeaders;
+        }
+
+// transform the body object into a JSON string
+        if (method === 'POST' || method == 'PUT' || method == 'PATCH') {
+            body = JSON.stringify(body);
+        }
+
+        // console.log("_fetchJSON", method, url, body, headers);
+
+// send the HTTP request and wait until the response has started to arrive
+        const res = await fetch(url, { method, headers: addHeaders(headers), body });
+        return validateResponse(res);
+
+    }
+
+
+    function getAllData(id) {
+        return fetchJSON('GET', '/overview')
+    }
+
+
+}

@@ -85,7 +85,6 @@ let db = function () {
     return {
         createUser,
         addUser,
-        createData,
         getUserByEmail,
         deleteUserByEmail,
         getUserByID,

@@ -16,12 +16,34 @@ dotenv.config();
 
 //connect to mongodb
 mongoose.connect(process.env.MONGODB_URI)
-  .then(() => {
-    console.log('Connected to MongoDB');
-})
-  .catch(err => console.error('MongoDB connection error:', err));
+    .then(() => {
+        console.log('Connected to MongoDB');
+    })
+    .catch(err => console.error('MongoDB connection error:', err));
 
-  
+/**
+ * Middleware to check if a user is authenticated.
+ * Passport.js adds the `isAuthenticated()` method to the request object.
+ */
+function isAuthenticated(req, res, next) {
+    if (req.isAuthenticated()) {
+        return next(); // User is logged in, proceed to the next middleware/route handler.
+    }
+    // User is not logged in, redirect to the login page.
+    res.redirect('/login');
+}
+
+/**
+ * Middleware to check if a user is not authenticated.
+ * Passport.js adds the `isAuthenticated()` method to the request object.
+ */
+function isNotAuthenticated(req, res, next) {
+    if (!req.isAuthenticated()) {
+        return next(); // User is logged in, proceed to the next middleware/route handler.
+    }
+    // User is logged in, redirect to the home page.
+    res.redirect('/');
+}
 
 
 
@@ -70,7 +92,7 @@ function initMiddleware(app) {
 
     app.use(passport.session())
 
-    
+
 
     return app;
 
@@ -83,16 +105,16 @@ function initControllers(app) {
     const routers = require("./routes");
 
     //For login page
-    app.use("/login", routers["login"]);
+    app.use("/login", isNotAuthenticated, routers["login"]);
 
     //For register page
-    app.use("/register", routers["register"]);
+    app.use("/register", isNotAuthenticated, routers["register"]);
 
-    app.use("/logout", routers["logout"]);
+    app.use("/logout", isAuthenticated, routers["logout"]);
 
-    app.use("/analyzer", routers["analyzer"]);
+    app.use("/analyzer", isAuthenticated, routers["analyzer"]);
 
-    app.use("/overview", routers["overview"])
+    app.use("/overview", isAuthenticated, routers["overview"])
 
     //For index/home page
     app.use("/", routers["home"]);

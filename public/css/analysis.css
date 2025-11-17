@@ -240,7 +240,7 @@ a {
   counter-increment: list-counter;
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   padding: 10px 0;
   border-bottom: 1px solid rgba(151, 135, 243, 0.2);
   flex-wrap: wrap;
@@ -266,18 +266,13 @@ a {
   color: #C3BBEB;
   white-space: nowrap;
   padding-left: 15px;
+  padding-top: 3%;
 }
 
 .artist-name {
   flex-grow: 1;
   font-weight: 600;
   color: #EAEFFE;
-}
-
-.song-info {
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
 }
 
 .song-name {
@@ -292,11 +287,11 @@ a {
   color: #C3BBEB;
 }
 
-.album-info {
-  flex-grow: 1;
+.album-info, .song-info {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  min-width: 0;
 }
 
 .album-name {

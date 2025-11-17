@@ -15,13 +15,12 @@ const userSchema = new mongoose.Schema({
     required: true
   },
   //Processed data
-  data: {
-    songs: [Object],
-    authors: [Object],
-    albums: [Object],
-    hours: Number,
-  },
-  
+  data: { // This will store the ObjectId of a document in the 'Data' collection
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Data", // Tells Mongoose this ID refers to a 'Data' model
+    required: false // Or true, depending on if a user must have data upon creation
+  }
+
 });
 
 module.exports = mongoose.model("User", userSchema);

@@ -294,6 +294,25 @@ a {
   color: #C3BBEB;
 }
 
+.top-albums .album-info {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.top-albums .album-name {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #EAEFFE;
+}
+
+/* .top-albums .album-artist {
+  font-size: 12px;
+  color: #C3BBEB;
+} */
+
 /* MOBILE VERSION */
 @media screen and (max-width: 768px) {
     /* Header */

@@ -68,6 +68,19 @@
                         }))
                     : [];
 
+                // Top 10 albums
+                const topAlbums = (data && data.albums)
+                    ? data.albums
+                        .slice()
+                        .sort((a, b) => (b.count || 0) - (a.count || 0))
+                        .slice(0, 10)
+                        .map(album => ({
+                            name: album.name || 'Unknown',
+                            <!-- artist: album.artist || 'Unknown Artist', -->
+                            plays: album.count || 0
+                        }))
+                    : [];
+
                 // Top 10 songs
                 const topSongs = (data && data.songs)
                     ? data.songs
@@ -98,6 +111,25 @@
                     <% } %>
                 </div>
     
+                <div class="top-albums card">
+                    <h2>Your Top Albums</h2>
+                    <% if (topAlbums.length > 0) { %>
+                        <ol class="list-data">
+                            <% topAlbums.forEach((album, index) => { %>
+                                <li class="list-item">
+                                    <div class="album-info">
+                                        <span class="album-name"><%= album.name %></span>
+                                        <span class="album-artist"><%= album.artist %></span>
+                                    </div>
+                                    <span class="plays"><%= album.plays %> plays</span>
+                                </li>
+                            <% }); %>
+                        </ol>
+                    <% } else { %>
+                        <p>No album data available.</p>
+                    <% } %>
+                </div>
+
                 <div class="top-songs card">
                     <h2>Your Top Songs</h2>
                     <% if (topSongs.length > 0) { %>

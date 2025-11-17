@@ -18,8 +18,10 @@ const userSchema = new mongoose.Schema({
   data: {
     songs: [Object],
     authors: [Object],
-    albums: [Object]
-  }
+    albums: [Object],
+    hours: Number,
+  },
+  
 });
 
 module.exports = mongoose.model("User", userSchema);

@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/footer.css">
 </head>
-<body onload="init()">
+<body>
 
     <header></header>
 
@@ -71,7 +71,7 @@
         <!-- Upload Data -->
          <% if (user) { %>
             <section class="upload-section">
-                <form action="/analyze" method="POST" enctype="multipart/form-data">
+                <form action="/analyzer" method="POST" enctype="multipart/form-data">
                     <div id="dropZone" class="upload-box">
                         <img class="upload-icon" src="/icons/upload-icon.png" alt="Upload icon">
                         <h5>Upload Your Spotify Data</h5>
@@ -144,9 +144,6 @@
     </footer>
     <!-- Footer End -->
     
-    <script src="js/index.js"></script>
-    <script src="js/ejs.min.js"></script>
-    <script src="js/views.js"></script>
     <script>
         const fileInput = document.getElementById("file-upload");
         const fileNameText = document.getElementById("file-name");
@@ -226,6 +223,8 @@
             fileInput.click(); // lets user select a file
         });
     </script>
+    <script src="js/ejs.min.js"></script>
+    <script src="js/views.js"></script>
 
 </body>
 </html>

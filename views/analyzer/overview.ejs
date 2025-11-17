@@ -1,47 +1,10 @@
-<%# This is the file that should open after clicking the "Analyze" button in the homepage (index.ejs) %>
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="/icons/logo.png">
-    <title>Spotlight | Your Spotify Analysis</title>
-    <link rel="stylesheet" href="css/analysis.css">
-    <link rel="stylesheet" href="css/footer.css">
-</head>
-<body>
-    <header>
-        <div class="left-section">
-            <div class="title-logo">
-                <div class="circle">
-                    <img class="logo" src="/icons/logo.png" alt="Logo">
-                </div>
-                <% if (user) { %>
-                    <h1><%= user.name %>'s Spotify Analysis</h1>
-                <% } else { %>
-                    <h1>Your Spotify Analysis</h1>
-                <% } %>
-            </div>
-            <p class="about">Insights from your <%= user.data.songs.length %> tracks</p>
-        </div>
-
-        <div class="right-section">
-            <!-- share button not yet functional -->
-            <button id="share" class="share-button"><img class="share-icon" src="/icons/share-icon.png" alt="Share icon">Share</button>
-            <form action="/logout?_method=DELETE" method="POST">
-                <button class="logout-btn" type="submit">Logout</button>
-            </form>
-        </div>
-    </header>
-
-    <main>
         <!-- Main information -->
         <section class="info">
 
             <div class="block">
                 <div class="left">
                     Total Tracks
-                    <p class="num"><%= user.data.songs.length %></p>
+                    <p class="num"><%= data.songs.length %></p>
                 </div>
                 <div class="right">
                     <img class="info-icon" src="/icons/tracks-icon.png" alt="Total Tracks Icon">
@@ -51,7 +14,7 @@
             <div class="block">
                 <div class="left">
                     Unique Artists
-                    <p class="num"><%= user.data.authors.length %></p>
+                    <p class="num"><%= data.authors.length %></p>
                 </div>
                 <div class="right">
                     <img class="info-icon" src="/icons/artists-icon.png" alt="Unique Artists Icon">
@@ -61,7 +24,7 @@
             <div class="block">
                 <div class="left">
                     Albums Played
-                    <p class="num"><%= user.data.albums.length %></p>
+                    <p class="num"><%= data.albums.length %></p>
                 </div>
                 <div class="right">
                     <img class="info-icon" src="/icons/albums-icon.png" alt="Albums Played Icon">
@@ -96,8 +59,8 @@
         <section class="analysis overview-content">
             <% 
                 // Top 10 artist
-                const topArtists = (user.data && user.data.authors) 
-                    ? user.data.authors
+                const topArtists = (data && data.authors) 
+                    ? data.authors
                         .slice(0, 10)
                         .map(artist => ({
                             name: artist.name || 'Unknown',
@@ -106,8 +69,8 @@
                     : [];
 
                 // Top 10 songs
-                const topSongs = (user.data && user.data.songs)
-                    ? user.data.songs
+                const topSongs = (data && data.songs)
+                    ? data.songs
                         .sort((a, b) => (b.count || 0) - (a.count || 0))
                         .slice(0, 10)
                         .map(song => ({
@@ -156,40 +119,3 @@
             </div>
 
         </section>
-    </main>
-    <!-- Footer Start -->
-    <footer>
-        <div class="grid-3">
-            <!-- website -->
-            <div class="footer-box">
-                <div class="footer-title">
-                    <img class="footer-logo" src="/icons/logo.png">
-                    <h2>Spotlight</h2>
-                </div>
-            <p>Discover your listening patterns and how your music taste has evolved over the years.</p>
-            </div>
-
-            <!-- about -->
-            <div class="footer-box">
-            <h2>About</h2>
-            <p><a href="credits.html">Credits & Attributions</a></p>
-            <p><a href="">Privacy policy</a></p>
-            <p><a href="">How it works</a></p>
-            </div>
-
-            <!-- note -->
-            <div class="footer-box">
-            <h2>Note</h2>
-            <p>This is an unofficial tool and is not affiliated with Spotify. All data processing happens locally in your browser.</p>
-            </div>
-         </div>
-         <!-- copyright -->
-          <hr class="divider">
-        <div style="margin: 0px 6%;">
-            <p>&copy; 2025 Spotlight — Last updated Nov 16, 2025</p>
-        </div>
- 
-    </footer>
-    <!-- Footer End -->
-</body>
-</html>

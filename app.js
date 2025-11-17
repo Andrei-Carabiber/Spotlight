@@ -90,7 +90,9 @@ function initControllers(app) {
 
     app.use("/logout", routers["logout"]);
 
-    app.use("/analyze", routers["analyze"]);
+    app.use("/analyzer", routers["analyzer"]);
+
+    app.use("/overview", routers["overview"])
 
     //For index/home page
     app.use("/", routers["home"]);

@@ -31,18 +31,24 @@ router.post('/', upload.single("spotifyData"), async (req, res) => {
                 data: {
                     songs: songDetails,
                     albums: albumDetails,
-                    authors: authorDetails
-                }
+                    authors: authorDetails,
+                    hours: totalHoursListened
+                },
             },
             { new: true }
         );
 
-        res.format({
-            'text/html': () => res.render('overview', { user: updatedUser, hours: totalHoursListened }),
-            'application/json': () => res.status(200).end(),
-            'default': () => res.status(406).send('Not Acceptable')
+        // Re-login the user to update the session with the new data
+        req.login(updatedUser, (err) => {
+            if (err) {
+                console.error("Error updating session:", err);
+                return res.status(500).send("Error updating your session.");
+            }
+            res.format({
+                'text/html': () => res.render('analyzer', { user: updatedUser }),
+                'default': () => res.status(406).send('Not Acceptable')
+            });
         });
-
     } catch (err) {
         console.error("Analyze error:", err);
         res.status(500).send("Error analyzing your Spotify data.");

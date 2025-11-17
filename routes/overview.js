@@ -77,3 +77,21 @@ router.get('/albums', (req, res) => {
     });
 
 });
+
+/**
+     * get total hours
+     * @returns a promise which resolves to the data object
+     */
+router.get('/hours', (req, res) => {
+    const totalHoursListened = req.user.data?.hours || 0; // Default to 0 if undefined
+
+    res.format({
+        'application/json': () => {
+            res.status(200).json({ hours: totalHoursListened });
+        },
+        'default': () => {
+            res.status(406).send('Not Acceptable');
+        }
+    });
+
+});

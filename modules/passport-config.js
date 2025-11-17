@@ -27,7 +27,7 @@ function initialize(passport) {
 
     passport.use(new LocalStrategy({usernameField: 'email'}, authenticate))
     passport.serializeUser((user, done) => done(null, user.email));
-    passport.deserializeUser(async (email, done) => done(null, await db_model.getUser(email)));
+    passport.deserializeUser(async (email, done) => done(null, await db_model.getUserByEmail(email)));
 }
 
 module.exports = initialize

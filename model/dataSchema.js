@@ -1,17 +1,64 @@
 const mongoose = require("mongoose");
 
-const dataSchema = new mongoose.Schema({
-  ownerId: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "User",
-    required: true
-  },
+// Sub-schema for song details
+const songDetailSchema = new mongoose.Schema({
+    name: String,
+    author: String,
+    album: String,
+    minsPlayed: Number,
+    count: Number,
+    skipped: Number,
+    shuffle: Number,
+}, { _id: false }); // No separate _id for subdocuments
 
-  //TODO: MODIFY HOW YOU WANT TO STORE DATA
-  processedData: {
-    type: mongoose.Schema.Types.Mixed,
-    required: false,
-  },
+// Sub-schema for author details
+const authorDetailSchema = new mongoose.Schema({
+    name: String,
+    minsPlayed: Number,
+    count: Number,
+    skipped: Number,
+    shuffle: Number,
+}, { _id: false });
+
+// Sub-schema for album details
+const albumDetailSchema = new mongoose.Schema({
+    name: String,
+    author: String,
+    minsPlayed: Number,
+    count: Number,
+    skipped: Number,
+    shuffle: Number,
+}, { _id: false });
+
+
+
+const dataSchema = new mongoose.Schema({
+    ownerId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true
+    },
+    processed: {
+        type: Boolean,
+        required: true,
+        default: false
+    },
+    last_processed: {
+        type: Date,
+        required: false
+    },
+    songs: { type: [songDetailSchema], required: false },
+    authors: { type: [authorDetailSchema], required: false },
+    albums: { type: [albumDetailSchema], required: false },
+    totalHours: {
+        type: Number,
+        required: false
+    },
+    totalSkips: {
+        type: Number,
+        required: false
+    },
+    //OTHER
 });
 
-module.exports = mongoose.model("Data", dataSchema);
+module.exports = mongoose.model("Data", dataSchema, "data"); // Explicitly set collection name

@@ -5,6 +5,7 @@ module.exports = router;
 
 const analyzer = require("../model/analyzer")();
 
+const db = require("../model/userAccount")();
 
 
 /**
@@ -12,15 +13,25 @@ const analyzer = require("../model/analyzer")();
      * @returns a promise which resolves to the data object
      */
 router.get('/', (req, res) => {
-    res.format({
-        'application/json': () => {
-            res.status(200).json(req.user.data);
-        },
-        'default': () => {
-            res.status(406).send('Not Acceptable');
-        }
+    if (!req.user) return res.status(401).send("You must be logged in.");
+
+    db.getUserDataById(req.user._id).then((data) => {
+        if (!data) return res.status(404).send("No data found for this user.");
+
+        res.format({
+            'application/json': () => {
+                res.status(200).json(data);
+            },
+            'default': () => {
+                res.status(406).send('Not Acceptable');
+            }
+        });
+    }).catch((err) => {
+        console.error("Error getting user data:", err);
+        res.status(500).send("Error getting user data.");
     });
 });
+
 
 /**
      * get the array of mostStreamedAuthors

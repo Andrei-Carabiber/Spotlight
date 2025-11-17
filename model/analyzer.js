@@ -13,18 +13,18 @@ let analyzer = function () {
      */
     async function getData(zipBuffer) {
         let merged = [];
-    
+
         try {
             const zip = await JSZip.loadAsync(zipBuffer);
-    
+
             // FIX #1 — sort files deterministically
             const files = Object.keys(zip.files).sort();
-    
+
             for (const file of files) {
                 if (file.endsWith(".json")) {
                     const content = await zip.files[file].async("string");
                     let data = JSON.parse(content);
-    
+
                     // FIX #2 — sort entries inside each JSON file
                     if (Array.isArray(data)) {
                         data.sort((a, b) => {
@@ -32,42 +32,42 @@ let analyzer = function () {
                             const t2 = new Date(b.ts || 0);
                             return t1 - t2;
                         });
-    
+
                         merged.push(...data);
                     }
                 }
             }
-    
+
             // FIX #3 — sort merged array
             merged.sort((a, b) => {
                 const t1 = new Date(a.ts || 0);
                 const t2 = new Date(b.ts || 0);
                 return t1 - t2;
             });
-    
+
         } catch (err) {
             console.error("Error reading zip:", err);
         }
-    
+
         return merged;
     }
-    
+
 
     /**
      * Finds the most streamed songs (played for at least 30 seconds).
      * Returns an array of [Song names], sorted by count.
-     */ 
+     */
 
     function mostStreamedSongs(data) { // Not tested
         let counts = [];
         data.forEach(e => {
-            if(e.ms_played > 29999) {
+            if (e.ms_played > 29999) {
                 const name = e.master_metadata_track_name;
-                if(counts.some(v => v.name == name)){
+                if (counts.some(v => v.name == name)) {
                     const index = counts.findIndex(i => i.name == name)
                     counts[index].count++;
                 }
-                else counts.push({name: name, count: 1})
+                else counts.push({ name: name, count: 1 })
             }
         })
         const sorted = counts.sort((a, b) => b.count - a.count);
@@ -117,13 +117,13 @@ let analyzer = function () {
     function mostStreamedAlbums(data) { // Not tested
         let counts = [];
         data.forEach(e => {
-            if(e.ms_played > 29999) {
+            if (e.ms_played > 29999) {
                 const album = e.master_metadata_album_album_name;
-                if(counts.some(v => v.album == album)){
+                if (counts.some(v => v.album == album)) {
                     const index = counts.findIndex(i => i.album == album)
                     counts[index].count++;
                 }
-                else counts.push({album: album, count: 1})
+                else counts.push({ album: album, count: 1 })
             }
         })
         const sorted = counts.sort((a, b) => b.count - a.count);
@@ -171,13 +171,13 @@ let analyzer = function () {
     function mostStreamedAuthors(data) { // Not tested
         let counts = [];
         data.forEach(e => {
-            if(e.ms_played > 29999) {
+            if (e.ms_played > 29999) {
                 const author = e.master_metadata_album_artist_name;
-                if(counts.some(v => v.author == author)){
+                if (counts.some(v => v.author == author)) {
                     const index = counts.findIndex(i => i.author == author)
                     counts[index].count++;
                 }
-                else counts.push({author: author, count: 1})
+                else counts.push({ author: author, count: 1 })
             }
         })
         const sorted = counts.sort((a, b) => b.count - a.count);
@@ -228,7 +228,7 @@ let analyzer = function () {
         const hours = totalMs / 1000 / 60 / 60;
         return Math.round(hours);
     }
-    
+
 
     return {
         getData,

@@ -7,35 +7,27 @@ let db = function () {
      * Creates a new user and saves it to the 'users' collection.
      * The 'data' field is initially null and can be linked later.
      */
-    async function createUser(name, email, password){
-        const user = await User.create({
+    async function createUser(name, email, password) {
+        // new User
+        const user = new User({
             name: name,
             email: email,
             password: password
-            // data is omitted, it will be null by default
-        })
-        const data = createEmptyData(user._id);
-
-        user.data = data._id;
-        await user.save();
-        
-        
-        return user;
-    }
-
-    async function addUser(user){
-        await user.save();
-        console.log(user);
-    }
-
-    /**
-     * Creates a new data document in the 'data' collection.
-     */
-    async function createEmptyData(ownerId) {
-        const newData = await Data.create({
-            ownerId: ownerId
         });
-        return newData;
+
+        // new Data
+        const data = new Data({
+            ownerId: user._id, // Mongoose automatically generates the _id here
+            processed: false,
+        });
+
+        // Ling data to user
+        user.data = data._id;
+
+        //save both to database
+        await Promise.all([user.save(), data.save()]);
+
+        return user;
     }
 
 
@@ -63,7 +55,7 @@ let db = function () {
     async function deleteUserByEmail(email) {
         try {
             const result = await User.deleteOne({ email: email });
-            return result;  
+            return result;
         } catch (error) {
             console.error("Error deleting user:", error);
             throw error;
@@ -74,24 +66,44 @@ let db = function () {
         try {
             // Use findByIdAndDelete for consistency
             const result = await User.findByIdAndDelete(id);
-            return result;  
+            return result;
         } catch (error) {
             console.error("Error deleting user:", error);
             throw error;
         }
     }
 
+    async function getUserDataById(id) {
+        try {
+            const user = await User.findById(id).populate('data');
+            if (!user) return null;
+            return user.data;
+        } catch (error) {
+            console.error("Error getting user data:", error);
+            throw error;
+        }
+    }
+
+    async function getUserDataByEmail(email) {
+        try {
+            const user = await User.findOne({ email: email }).populate('data');
+            if (!user) return null;
+            return user.data;
+        } catch (error) {
+            console.error("Error getting user data:", error);
+            throw error;
+        }
+    }
 
     return {
         createUser,
-        addUser,
         getUserByEmail,
         deleteUserByEmail,
         getUserByID,
-        deleteUserByID
+        deleteUserByID,
+        getUserDataById,
+        getUserDataByEmail
     };
 };
-
-
 
 module.exports = db;

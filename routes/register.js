@@ -58,11 +58,7 @@ router.post("/", async function(req,res) {
         const hashedPassword = await bcrypt.hash(password, 10);
 
         // 4. Create the new user in the database
-        await db_model.createUser(name, email, hashedPassword, {
-            songs: [],
-            authors: [],
-            albums: []
-        });
+        await db_model.createUser(name, email, hashedPassword)
 
         // 5. Add flash message and redirect to the login page on success
         req.flash('success_msg', 'Registration successful! You can now log in.');

@@ -3,7 +3,21 @@ const multer = require("multer");
 const router = express.Router();
 const analyzer = require("../model/analyzer")();
 const upload = multer({ storage: multer.memoryStorage() });
-const User = require("../model/userScheme");
+const Data = require("../model/dataSchema");
+
+const db = require("../model/userAccount")();
+
+router.get("/", async (req, res) => {
+
+    let data = await Data.findById(req.user.data);
+
+    res.format({
+                'text/html': () => res.render('analyzer', { user: req.user, data: data }),
+                'default': () => res.status(406).send('Not Acceptable')
+            });
+
+})
+
 
 router.post('/', upload.single("spotifyData"), async (req, res) => {
     try {
@@ -21,34 +35,43 @@ router.post('/', upload.single("spotifyData"), async (req, res) => {
         const topAuthors = analyzer.mostStreamedAuthors(data);
         const totalHoursListened = analyzer.totalHoursListened(data);
 
+        //TODO: Add these funcs
+        //const totalSkipsCount = analyzer.totalSkips(data);
+        //others
+
         const songDetails = topSongs.map(name => analyzer.songDetail(name, data));
         const albumDetails = topAlbums.map(name => analyzer.albumDetail(name, data));
         const authorDetails = topAuthors.map(name => analyzer.authorDetail(name, data));
 
-        const updatedUser = await User.findByIdAndUpdate(
-            req.user._id,
+
+        //Update data object
+        Data.findByIdAndUpdate(
+            req.user.data, //The id of the user's data obj
             {
-                data: {
-                    songs: songDetails,
-                    albums: albumDetails,
-                    authors: authorDetails,
-                    hours: totalHoursListened
-                },
+                processed: true,
+                last_processed: new Date(),
+                songs: songDetails,
+                albums: albumDetails,
+                authors: authorDetails,
+                totalHours: totalHoursListened,
+                //TODO: Add these
+                //totalSkips: totalSkipsCount,
+                //others
             },
             { new: true }
-        );
+        ).then((updatedData) => {
 
-        // Re-login the user to update the session with the new data
-        req.login(updatedUser, (err) => {
-            if (err) {
-                console.error("Error updating session:", err);
-                return res.status(500).send("Error updating your session.");
-            }
+            console.log(updatedData)
+
             res.format({
-                'text/html': () => res.render('analyzer', { user: updatedUser }),
+                'text/html': () => res.render('analyzer', { user: req.user, data: updatedData }),
                 'default': () => res.status(406).send('Not Acceptable')
             });
+        }).catch((err) => {
+            console.error("Error updating user data:", err);
+            res.status(500).send("Error updating user data.");
         });
+
     } catch (err) {
         console.error("Analyze error:", err);
         res.status(500).send("Error analyzing your Spotify data.");

@@ -70,6 +70,13 @@
 
         <!-- Upload Data -->
          <% if (user) { %>
+            <% if (processed) { %>
+                <form action="/analyzer" method="GET">
+                    <button  type="submit">Go to Overview</button>
+                </form>
+             
+            <% } else {%>
+
             <section class="upload-section">
                 <form action="/analyzer" method="POST" enctype="multipart/form-data">
                     <div id="dropZone" class="upload-box">
@@ -92,6 +99,9 @@
                 </form>
                 <p>Don't have your Spotify data? <a class="request-data" href="https://www.spotify.com/it/account/privacy/" target="_blank">Request it from Spotify</a></p>
             </section>
+
+            <% } %>
+
          <% } else {%>
             
             <div class="user-controls">
@@ -105,7 +115,7 @@
                 <!-- <% } %> -->
             </div>
 
-        <% }%>
+        <% } %>
         
     </main>
 

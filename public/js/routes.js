@@ -15,15 +15,7 @@ async function refresh_overview_page() {
         console.log("Couldnt load data, ", err)
     }
 
-    try {
-        hours = await api.getTotalHours();
-    }
-    catch (err){
-        console.log("Couldnt load hours, ", err)
-        hours = null;
-    }
-
-    document.querySelector("main").innerHTML = ejs.analyzer_overview({ data, hours });
+    document.querySelector("main").innerHTML = ejs.analyzer_overview({ data });
 
     intercept_links(document.querySelector("main"))
 

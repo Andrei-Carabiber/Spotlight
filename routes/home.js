@@ -1,11 +1,27 @@
 const express = require('express');
 const router = express.Router();
 
-router.get('/', (req, res) => {
-    // Passport attaches the logged-in user to req.user.
-    // If req.user is undefined, it means no one is logged in.
-    // We pass req.user to the template, which will be `undefined` if not logged in.
-    res.render('index', { user: req.user });
+const Data = require("../model/dataSchema");
+
+
+router.get('/', async(req, res) => {
+
+    try {
+        const dataID = req.user.data;
+        const data = await Data.findById(dataID);
+        const processed = data.processed;
+
+        console.log("Processed:", processed)
+
+        res.render('index', { user: req.user , processed: processed});
+    }
+
+    //User not logged in
+    catch (err) {
+        console.log(err);
+        res.render('index', { user: req.user , processed: false});
+    }
+    
 });
 
 

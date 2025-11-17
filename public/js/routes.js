@@ -23,8 +23,6 @@ async function refresh_overview_page() {
         hours = null;
     }
 
-    console.log(data)
-
     document.querySelector("main").innerHTML = ejs.analyzer_overview({ data, hours });
 
     intercept_links(document.querySelector("main"))

@@ -276,6 +276,10 @@ a {
   color: #EAEFFE;
 }
 
+.list-item {
+  flex-wrap: wrap;
+}
+
 .top-songs .song-info {
   flex-grow: 1;
   display: flex;
@@ -312,6 +316,24 @@ a {
   font-size: 12px;
   color: #C3BBEB;
 }
+
+/* Progress bar */
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 6px;
+  display: block;
+}
+
+.progress-bar .fill {
+  height: 100%;
+  background-color: #9787F3;
+  border-radius: 10px;
+}
+
 
 /* MOBILE VERSION */
 @media screen and (max-width: 768px) {

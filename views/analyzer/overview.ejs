@@ -67,6 +67,8 @@
                             plays: artist.count || 0
                         }))
                     : [];
+                    
+                const totalArtistPlays = topArtists.reduce((sum, a) => sum + a.plays, 0);
 
                 // Top 10 albums
                 const topAlbums = (data && data.albums)
@@ -102,7 +104,11 @@
                             <% topArtists.forEach((artist, index) => { %>
                                 <li class="list-item">
                                     <span class="artist-name"><%= artist.name %></span>
-                                    <span class="plays"><%= artist.plays %> plays</span>
+                                    <% const percent = (artist.plays / totalArtistPlays * 100).toFixed(1); %>
+                                    <span class="plays"><%= artist.plays %> plays - <%= percent%>%</span>
+                                    <div class="progress-bar">
+                                        <div class="fill" style="width: <%= percent %>%"></div>
+                                    </div>
                                 </li>
                             <% }); %>
                         </ol>

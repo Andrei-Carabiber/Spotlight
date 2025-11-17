@@ -20,7 +20,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
+    gap: 10px;
 }
 
 .circle {
@@ -135,7 +135,7 @@ h1 {
 }
 
 .right {
-    border-radius: 100px;
+    border-radius: 50%;
     border: 2px solid #2D274B;
     justify-content: flex-end;
     display: flex;
@@ -248,7 +248,7 @@ a {
   border-bottom: none;
 }
 
-.list-data .list-item {
+.list-item {
   counter-increment: list-counter;
 }
 

@@ -338,36 +338,36 @@ input[type="file"] {
 .user-controls {
   display: flex;
   justify-content: center;
-  gap: 5px;
+  gap: 10px;
   padding: 30px;
 }
 
-.link {
-  background-color: #433D6D;
-  padding: 15px;
-  border-radius: 30px;
-  text-decoration: none;
-}
-
-.link:hover, .logout-btn:hover {
-  background-color: #2D274B;
-  transition: all 250ms; 
-}
-
-.logout-btn {
+.link, .logout-btn, .profile-btn {
   background-color: #9787F3;
   padding: 15px 22px;
   border-radius: 30px;
+  text-decoration: none;
   color: #EAEFFE;
   border: none;
-  position: absolute;
-  top: 20px;     
-  right: 20px;   
-  z-index: 6;
   cursor: pointer;
 }
 
-.logout-btn:hover {
+.logout-btn, .profile-btn {
+  position: absolute;
+  top: 5%;      
+  z-index: 6;
+}
+
+.logout-btn {
+  right: 20px;
+}
+
+.profile-btn {
+  right: 120px;
+  font-size: 14px;
+}
+
+.link:hover, .logout-btn:hover, .profile-btn:hover {
   background-color: #7e71c9;
   transition: all 250ms;
 }

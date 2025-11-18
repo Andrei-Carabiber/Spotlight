@@ -33,7 +33,13 @@ router.delete('/', async (req, res) => {
 
         await User.findByIdAndDelete(userId);
 
-        res.redirect('/')
+        req.logout(function (err) {
+            if (err) {
+                console.error(err);
+                return res.status(500).send("Logout failed");
+            }
+            return res.redirect("/");
+        });
 
     } catch (err) {
         console.error(err);

@@ -1,4 +1,228 @@
-<!-- use this for the delete account button -->
-<form action="/profile?_method=DELETE" method="POST">
-    <button>Delete Account</button>
-</form>
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/png" href="/icons/logo.png">
+        <title>Spotlight | Your Profile</title>
+        <link rel="stylesheet" href="css/profile.css">
+        <link rel="stylesheet" href="css/footer.css">
+    </head>
+    <body>
+        <header>
+            <div class="circle">
+                <a href="/index"><img class="logo" src="/icons/logo.png" alt="Logo"></a>
+            </div>
+        </header>
+
+        <main>
+            <section class="user-info">
+                <div class="main-features">
+                    <div class="user">
+                        <img src="/icons/profile-icon.png" alt="Profile Icon">
+                        <span class="user-name">Your Name</span>
+                    </div>
+                    <div class="buttons">
+                        <form action="/profile?_method=DELETE" method="POST">
+                            <button class="delete-btn">Delete Account</button>
+                        </form>
+                        <form action="/logout?_method=DELETE" method="POST">
+                            <button class="logout-btn" type="submit">Logout</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <section class="user-history">
+                <div class="top-bar">
+                    <span class="left-text">Your History</span>
+                    <div class="right-side">
+                        <!-- can be fixed later  -->
+                        <span class="right-text">Sort by: </span>
+                        <div class="dropdown">
+                            <div class="dropdown-selected">
+                                <span>Most recent upload</span>
+                                <span class="arrow">▼</span>
+                            </div>
+
+                            <ul class="dropdown-menu">
+                                <li class="option">Most recent upload</li>
+                                <li class="option">Latest upload</li>
+
+                                <li class="option has-submenu">
+                                    Streaming history years ▼
+                                    <ul class="sub-menu">
+                                        <!-- placeholders (delete them for ejs later) -->
+                                        <li class="option">2018 - 2023</li>
+                                        <li class="option">2019 - 2025</li>
+                                        <li class="option">2012 - 2022</li>
+                                        <li class="option">2015 - 2025</li>
+                                        <li class="option">2018 - 2025</li>
+                                        <li class="option">2017 - 2020</li>
+                                        <li class="option">2022 - 2023</li>
+                                        <li class="option">2013 - 2019</li>
+                                        <li class="option">2016 - 2017</li>
+                                        <li class="option">2020 - 2024</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="file-list">
+                    <div class="element">
+                        <div class="left-side">
+                            <!-- clicking on the file name should take you to the corresponding analysis page -->
+                            <span class="file-name">Streaming_History_Audio_2018-2023</span> <!-- file name without the .zip -->
+                            <span class="years">2018 - 2023</span> <!-- streaming history years -->
+                        </div>
+                        <div class="right-side">
+                            <span class="upload-date">18/11/2025</span>
+                        </div>
+                    </div>
+
+                    <!-- placeholders (delete them for ejs later) -->
+                    <div class="element">
+                        <div class="left-side">
+                            <span class="file-name">Streaming_History_Audio_2019-2025</span>
+                            <span class="years">2019 - 2025</span>
+                        </div>
+                        <div class="right-side">
+                            <span class="upload-date">16/11/2025</span>
+                        </div>
+                    </div>
+                    <div class="element">
+                        <div class="left-side">
+                            <span class="file-name">Streaming_History_Audio_2012-2022</span>
+                            <span class="years">2012 - 2022</span>
+                        </div>
+                        <div class="right-side">
+                            <span class="upload-date">09/09/2025</span>
+                        </div>
+                    </div>
+                    <div class="element">
+                        <div class="left-side">
+                            <span class="file-name">Streaming_History_Audio_2015-2025</span>
+                            <span class="years">2015 - 2025</span>
+                        </div>
+                        <div class="right-side">
+                            <span class="upload-date">03/07/2025</span>
+                        </div>
+                    </div>
+                    <div class="element">
+                        <div class="left-side">
+                            <span class="file-name">Streaming_History_Audio_2018-2025</span>
+                            <span class="years">2018 - 2025</span>
+                        </div>
+                        <div class="right-side">
+                            <span class="upload-date">04/06/2025</span>
+                        </div>
+                    </div>
+                    <div class="element">
+                        <div class="left-side">
+                            <span class="file-name">Streaming_History_Audio_2017-2020</span>
+                            <span class="years">2017 - 2020</span>
+                        </div>
+                        <div class="right-side">
+                            <span class="upload-date">11/05/2025</span>
+                        </div>
+                    </div>
+                    <div class="element">
+                        <div class="left-side">
+                            <span class="file-name">Streaming_History_Audio_2022-2023</span>
+                            <span class="years">2022 - 2023</span>
+                        </div>
+                        <div class="right-side">
+                            <span class="upload-date">10/05/2025</span>
+                        </div>
+                    </div>
+                    <div class="element">
+                        <div class="left-side">
+                            <span class="file-name">Streaming_History_Audio_2013-2019</span>
+                            <span class="years">2013 - 2019</span>
+                        </div>
+                        <div class="right-side">
+                            <span class="upload-date">25/04/2025</span>
+                        </div>
+                    </div>
+                    <div class="element">
+                        <div class="left-side">
+                            <span class="file-name">Streaming_History_Audio_2016-2017</span>
+                            <span class="years">2016 - 2017</span>
+                        </div>
+                        <div class="right-side">
+                            <span class="upload-date">18/02/2025</span>
+                        </div>
+                    </div>
+                    <div class="element">
+                        <div class="left-side">
+                            <span class="file-name">Streaming_History_Audio_2020-2024</span>
+                            <span class="years">2020 - 2024</span>
+                        </div>
+                        <div class="right-side">
+                            <span class="upload-date">01/01/2025</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+
+        <!-- Footer Start -->
+        <footer>
+            <div class="grid-3">
+                <!-- website -->
+                <div class="footer-box">
+                    <div class="footer-title">
+                        <img class="footer-logo" src="/icons/logo.png" alt="Logo">
+                        <h8>Spotlight</h8>
+                    </div>
+                <p>Discover your listening patterns and how your music taste has evolved over the years.</p>
+                </div>
+
+                <!-- about -->
+                <div class="footer-box">
+                <h8>About</h8>
+                <p><a href="credits.html">Credits & Attributions</a></p>
+                <p><a href="">Privacy policy</a></p>
+                <p><a href="">How it works</a></p>
+                </div>
+
+                <!-- note -->
+                <div class="footer-box">
+                <h8>Note</h8>
+                <p>This is an unofficial tool and is not affiliated with Spotify. All data processing happens locally in your browser.</p>
+                </div>
+            </div>
+            <!-- copyright -->
+            <hr class="divider">
+            <div style="margin: 0px 6%;">
+                <p>&copy; 2025 Spotlight — Last updated Nov 16, 2025</p>
+            </div>
+    
+        </footer>
+        <!-- Footer End -->
+
+    <script src="js/ejs.min.js"></script>
+    <script src="js/views.js"></script>
+    <script src="js/routes.js"></script>
+    <script src="js/api-client.js"></script>
+    <script>
+        const dropdown = document.querySelector('.dropdown');
+        const selected = document.querySelector('.dropdown-selected');
+
+        // Open/close when clicking the selected area
+        selected.addEventListener('click', (e) => {
+            e.stopPropagation(); 
+            dropdown.classList.toggle('open');
+        });
+
+        // Close dropdown when clicking anywhere else
+        document.addEventListener('click', () => {
+            dropdown.classList.remove('open');
+        });
+    </script>
+
+    </body>
+</html>

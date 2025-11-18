@@ -3,16 +3,16 @@ const router = express.Router();
 const User = require("../model/userScheme");
 const Data = require("../model/dataSchema");
 
-router.get("/", (req,res) => {
+router.get("/", (req, res) => {
 
     res.format({
-        'text/html' : function() {
+        'text/html': function () {
             res.render('profile')
         },
-        'application/json' : function () {
+        'application/json': function () {
             res.status(200).end();
         },
-        'default' : function() {
+        'default': function () {
             res.status(406).send(
                 'Not Acceptable')
 
@@ -33,7 +33,7 @@ router.delete('/', async (req, res) => {
 
         await User.findByIdAndDelete(userId);
 
-        req.redirect('/logout')
+        res.redirect('/')
 
     } catch (err) {
         console.error(err);

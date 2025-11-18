@@ -33,9 +33,11 @@ router.delete('/', async (req, res) => {
 
         await User.findByIdAndDelete(userId);
 
-        // destroy session, then redirect
-        req.session.destroy(() => {
-            res.clearCookie("connect.sid");
+        req.logout(function (err) {
+            if (err) {
+                console.error(err);
+                return res.status(500).send("Logout failed");
+            }
             return res.redirect("/");
         });
 

@@ -3,6 +3,23 @@ const router = express.Router();
 const User = require("../model/userScheme");
 const Data = require("../model/dataSchema");
 
+router.get("/", (req,res) => {
+
+    res.format({
+        'text/html' : function() {
+            res.render('profile')
+        },
+        'application/json' : function () {
+            res.status(200).end();
+        },
+        'default' : function() {
+            res.status(406).send(
+                'Not Acceptable')
+
+        }
+    })
+});
+
 router.delete('/', async (req, res) => {
     try {
         const userId = req.user._id;

@@ -86,7 +86,7 @@ let analyzer = function () {
      * Includes total minutes played, artist, album, count, skips, and shuffle count.
      */
     function songDetail(song, data) { 
-        let id = song.id, name = "", ms = 0, author = "", album = "", count = 0, skipped = 0, shuffle = 0;
+        let id = song, name = "", ms = 0, author = "", album = "", count = 0, skipped = 0, shuffle = 0;
 
         data.forEach(e => {
             if (e.spotify_track_uri === id) {
@@ -224,55 +224,105 @@ let analyzer = function () {
     }
 
     /**
+     * Returns a sorted list of detailed songs between two dates
+     * Input songs is a song list, like in data.songs
+     * Both dates are an int in this format: yyyymmdd000000
+     */
+
+    function songsBetweenDates(songs, dateStart, dateEnd) {
+        songs.forEach(s => {
+            let filteredTsStats = s.tsStats.filter(t => {t.ts < dateEnd && t.ts > dateStart});
+            s.count = filteredTsStats.length;
+            s.minsPlayed = filteredTsStats.reduce((a, b) => a + b.ms, 0)/60000;
+            s.skipped = filteredTsStats.reduce((a, b) => a + b.skipped ? 1 : 0, 0);
+            s.shuffle = filteredTsStats.reduce((a, b) => a + b.shuffle ? 1 : 0, 0);
+            s.tsStats = filteredTsStats;
+        })
+    }
+
+    /**
      * Takes an array of song objects (from user data)
      * Returns a sorted array of detailed albums
-     * Uses a song list 
+     * Can be called without dates for standard analisis
      */
-    function reanalizeAlbum(songs) {
+    function reanalizeAlbum(songs, dateStart = 0, dateEnd = 0) {
         let albums = [];
         songs.map(s => {
             if(!albums.some(x => x.name == s.album)) {
-                albums.push({name: s.album, author: "", minsPlayed, count:0, skipped:0, shuffle:0});
+                albums.push({name: s.album, author: "", minsPlayed:0 , count:0, skipped:0, shuffle:0});
             }
         })
-        albums.forEach(a => {
-            songs.forEach(s => {
-                if(a.name == s.album) {
-                    const index = albums.findIndex(i => i.name == s.album);
-                    albums[index].author == s.author;
-                    albums[index].count += s.count;
-                    albums[index].minsPlayed += s.minsPlayed;
-                    albums[index].skipped += s.skipped;
-                    albums[index].shuffle += s.shuffle;
-                }
+        if(dateStart == 0 && dateEnd == 0) {
+            albums.forEach(a => {
+                songs.forEach(s => {
+                    if(a.name == s.album) {
+                        const index = albums.findIndex(i => i.name == s.album);
+                        albums[index].author == s.author;
+                        albums[index].count += s.count;
+                        albums[index].minsPlayed += s.minsPlayed;
+                        albums[index].skipped += s.skipped;
+                        albums[index].shuffle += s.shuffle;
+                    }
+                })
             })
-        })
+        }
+        else {
+            albums.forEach(a => {
+                songs.forEach(s => {
+                    if(a.name == s.album) {
+                        const index = albums.findIndex(i => i.name == s.album);
+                        albums[index].author == s.author;
+                        albums[index].count += s.tsStats.reduce((a, b) => a + (b.ts < dateEnd && b.ts > dateStart) ? 1 : 0, 0);
+                        albums[index].minsPlayed += s.tsStats.reduce((a, b) => a + (b.ts < dateEnd && b.ts > dateStart) ? b.ms : 0, 0);
+                        albums[index].skipped += s.tsStats.reduce((a, b) => a + (b.ts < dateEnd && b.ts > dateStart && b.skipped) ? 1 : 0, 0);
+                        albums[index].shuffle += s.tsStats.reduce((a, b) => a + (b.ts < dateEnd && b.ts > dateStart && b.shuffle) ? 1 : 0, 0);
+                    }
+                })
+                a.minsPlayed = a.minsPlayed / 60000
+            })
+        }
         return albums;
     }
 
     /**
      * Takes an array of song objects (from user data)
      * Returns a sorted array of detailed authors
-     * Uses a song list 
+     * Can be called without dates for standard analisis
      */
-    function reanalizeAuthor(songs) {
+    function reanalizeAuthor(songs, dateStart = 0, dateEnd = 0) {
         let authors = [];
         songs.map(s => {
             if(!authors.some(x => x.name == s.author)) {
                 albums.push({name: s.author, minsPlayed, count:0, skipped:0, shuffle:0});
             }
         })
-        authors.forEach(a => {
-            songs.forEach(s => {
-                if(a.name == s.author) {
-                    const index = authors.findIndex(i => i.name == s.author);
-                    authors[index].count += s.count;
-                    authors[index].minsPlayed += s.minsPlayed;
-                    authors[index].skipped += s.skipped;
-                    authors[index].shuffle += s.shuffle;
-                }
+        if(dateStart == 0 && dateEnd == 0) {
+            authors.forEach(a => {
+                songs.forEach(s => {
+                    if(a.name == s.author) {
+                        const index = authors.findIndex(i => i.name == s.author);
+                        authors[index].count += s.count;
+                        authors[index].minsPlayed += s.minsPlayed;
+                        authors[index].skipped += s.skipped;
+                        authors[index].shuffle += s.shuffle;
+                    }
+                })
             })
-        })
+        }
+        else {
+            authors.forEach(a => {
+                songs.forEach(s => {
+                    if(a.name == s.author) {
+                        const index = authors.findIndex(i => i.name == s.author);
+                        authors[index].count += s.tsStats.filter((a, b) => a + (b.ts < dateEnd && b.ts > dateStart) ? 1 : 0);
+                        authors[index].minsPlayed += s.tsStats.filter((a, b) => a + (b.ts < dateEnd && b.ts > dateStart) ? b.ms : 0);
+                        authors[index].skipped += s.tsStats.filter((a, b) => a + (b.ts < dateEnd && b.ts > dateStart && b.skipped) ? 1 : 0);
+                        authors[index].shuffle += s.tsStats.filter((a, b) => a + (b.ts < dateEnd && b.ts > dateStart && b.shuffle) ? 1 : 0);
+                    }
+                })
+                a.minsPlayed = a.minsPlayed / 60000
+            })
+        }
         return authors;
     }
 

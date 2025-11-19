@@ -14,7 +14,7 @@
         <div class="left-section">
             <div class="title-logo">
                 <div class="circle">
-                    <img class="logo" src="/icons/logo.png" alt="Logo">
+                    <a href="/"><img class="logo" src="/icons/logo.png" alt="Logo"></a>
                 </div>
                 <% if (user) { %>
                     <h1><%= user.name %>'s Spotify Analysis</h1>
@@ -28,6 +28,7 @@
         <div class="right-section">
             <!-- share button not yet functional -->
             <button id="share" class="share-button"><img class="share-icon" src="/icons/share-icon.png" alt="Share icon">Share</button>
+            <a class="profile-btn" href="/profile">My Profile</a>
             <form action="/logout?_method=DELETE" method="POST">
                 <button class="logout-btn" type="submit">Logout</button>
             </form>

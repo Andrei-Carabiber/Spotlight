@@ -62,7 +62,7 @@ a {
 .slide-track {
   display: flex;
   width: calc(8 * 100rem); 
-  animation: scroll 60s linear infinite;
+  animation: scroll 90s linear infinite;
   animation-timing-function: linear;
 }
 

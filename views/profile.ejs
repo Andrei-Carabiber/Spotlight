@@ -23,7 +23,10 @@
                         <span class="user-name">Your Name</span>
                     </div>
                     <div class="buttons">
-                        <form action="/profile?_method=DELETE" method="POST">
+                        <form action="/profile/delData?_method=DELETE" method="POST">
+                            <button class="delete-btn">Delete Your Data</button>
+                        </form>
+                        <form action="/profile/delAccount?_method=DELETE" method="POST">
                             <button class="delete-btn">Delete Account</button>
                         </form>
                         <form action="/logout?_method=DELETE" method="POST">

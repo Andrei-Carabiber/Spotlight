@@ -229,7 +229,7 @@ let analyzer = function () {
      * Both dates are an int in this format: yyyymmdd000000
      */
 
-    function songsBetweenDates(songs, dateStart, dateEnd) {
+    function songsBetweenDates(songs, dateStart, dateEnd) { // Not tested
         songs.forEach(s => {
             let filteredTsStats = s.tsStats.filter(t => {t.ts < dateEnd && t.ts > dateStart});
             s.count = filteredTsStats.length;
@@ -238,6 +238,8 @@ let analyzer = function () {
             s.shuffle = filteredTsStats.reduce((a, b) => a + b.shuffle ? 1 : 0, 0);
             s.tsStats = filteredTsStats;
         })
+        songs = songs.filter(s => s.count >= 0);
+        return songs;
     }
 
     /**
@@ -245,42 +247,29 @@ let analyzer = function () {
      * Returns a sorted array of detailed albums
      * Can be called without dates for standard analisis
      */
-    function reanalizeAlbum(songs, dateStart = 0, dateEnd = 0) {
+    function reanalizeAlbum(songs, dateStart = 0, dateEnd = 0) { // Not tested
         let albums = [];
-        songs.map(s => {
+        let songList = songs;
+        if(dateStart != 0 && dateEnd != 0) {
+            songList = songsBetweenDates(songList, dateStart, dateEnd)
+        }
+        songList.map(s => {
             if(!albums.some(x => x.name == s.album)) {
                 albums.push({name: s.album, author: "", minsPlayed:0 , count:0, skipped:0, shuffle:0});
             }
         })
-        if(dateStart == 0 && dateEnd == 0) {
-            albums.forEach(a => {
-                songs.forEach(s => {
-                    if(a.name == s.album) {
-                        const index = albums.findIndex(i => i.name == s.album);
-                        albums[index].author == s.author;
-                        albums[index].count += s.count;
-                        albums[index].minsPlayed += s.minsPlayed;
-                        albums[index].skipped += s.skipped;
-                        albums[index].shuffle += s.shuffle;
-                    }
-                })
+        albums.forEach(a => {
+            songList.forEach(s => {
+                if(a.name == s.album) {
+                    const index = albums.findIndex(i => i.name == s.album);
+                    albums[index].author == s.author;
+                    albums[index].count += s.count;
+                    albums[index].minsPlayed += s.minsPlayed;
+                    albums[index].skipped += s.skipped;
+                    albums[index].shuffle += s.shuffle;
+                }
             })
-        }
-        else {
-            albums.forEach(a => {
-                songs.forEach(s => {
-                    if(a.name == s.album) {
-                        const index = albums.findIndex(i => i.name == s.album);
-                        albums[index].author == s.author;
-                        albums[index].count += s.tsStats.reduce((a, b) => a + (b.ts < dateEnd && b.ts > dateStart) ? 1 : 0, 0);
-                        albums[index].minsPlayed += s.tsStats.reduce((a, b) => a + (b.ts < dateEnd && b.ts > dateStart) ? b.ms : 0, 0);
-                        albums[index].skipped += s.tsStats.reduce((a, b) => a + (b.ts < dateEnd && b.ts > dateStart && b.skipped) ? 1 : 0, 0);
-                        albums[index].shuffle += s.tsStats.reduce((a, b) => a + (b.ts < dateEnd && b.ts > dateStart && b.shuffle) ? 1 : 0, 0);
-                    }
-                })
-                a.minsPlayed = a.minsPlayed / 60000
-            })
-        }
+        })
         return albums;
     }
 
@@ -289,40 +278,28 @@ let analyzer = function () {
      * Returns a sorted array of detailed authors
      * Can be called without dates for standard analisis
      */
-    function reanalizeAuthor(songs, dateStart = 0, dateEnd = 0) {
+    function reanalizeAuthor(songs, dateStart = 0, dateEnd = 0) { // Not tested
         let authors = [];
-        songs.map(s => {
+        let songList = songs;
+        if(dateStart != 0 && dateEnd != 0) {
+            songList = songsBetweenDates(songList, dateStart, dateEnd)
+        }
+        songList.map(s => {
             if(!authors.some(x => x.name == s.author)) {
                 albums.push({name: s.author, minsPlayed, count:0, skipped:0, shuffle:0});
             }
         })
-        if(dateStart == 0 && dateEnd == 0) {
-            authors.forEach(a => {
-                songs.forEach(s => {
-                    if(a.name == s.author) {
-                        const index = authors.findIndex(i => i.name == s.author);
-                        authors[index].count += s.count;
-                        authors[index].minsPlayed += s.minsPlayed;
-                        authors[index].skipped += s.skipped;
-                        authors[index].shuffle += s.shuffle;
-                    }
-                })
+        authors.forEach(a => {
+            songList.forEach(s => {
+                if(a.name == s.author) {
+                    const index = authors.findIndex(i => i.name == s.author);
+                    authors[index].count += s.count;
+                    authors[index].minsPlayed += s.minsPlayed;
+                    authors[index].skipped += s.skipped;
+                    authors[index].shuffle += s.shuffle;
+                }
             })
-        }
-        else {
-            authors.forEach(a => {
-                songs.forEach(s => {
-                    if(a.name == s.author) {
-                        const index = authors.findIndex(i => i.name == s.author);
-                        authors[index].count += s.tsStats.filter((a, b) => a + (b.ts < dateEnd && b.ts > dateStart) ? 1 : 0);
-                        authors[index].minsPlayed += s.tsStats.filter((a, b) => a + (b.ts < dateEnd && b.ts > dateStart) ? b.ms : 0);
-                        authors[index].skipped += s.tsStats.filter((a, b) => a + (b.ts < dateEnd && b.ts > dateStart && b.skipped) ? 1 : 0);
-                        authors[index].shuffle += s.tsStats.filter((a, b) => a + (b.ts < dateEnd && b.ts > dateStart && b.shuffle) ? 1 : 0);
-                    }
-                })
-                a.minsPlayed = a.minsPlayed / 60000
-            })
-        }
+        })
         return authors;
     }
 
@@ -336,11 +313,16 @@ let analyzer = function () {
         authorDetail,
         totalHoursListened,
         genreDetails,
+        songsBetweenDates,
         reanalizeAlbum,
         reanalizeAuthor
     };
 };
 
+/**
+ * Returns an int representing the date and time
+ * Transforms a spotify timestamp from string to an int with the format: YYYYMMDDHHMMSS
+ */
 function timestampToInt(ts) {
         return Number(ts.slice(0, 4) + ts.slice(5, 7) + ts.slice(8, 10) + ts.slice(11, 12) + ts.slice(13, 15) + ts.slice(16, 18));
 }

@@ -86,7 +86,7 @@ let analyzer = function () {
      * Includes total minutes played, artist, album, count, skips, and shuffle count.
      */
     function songDetail(song, data) { 
-        let id = song, name = "", ms = 0, author = "", album = "", count = 0, skipped = 0, shuffle = 0;
+        let id = song.id, name = "", ms = 0, author = "", album = "", count = 0, skipped = 0, shuffle = 0;
 
         data.forEach(e => {
             if (e.spotify_track_uri === id) {

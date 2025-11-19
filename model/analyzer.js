@@ -64,28 +64,33 @@ let analyzer = function () {
         let counts = [];
         data.forEach(e => {
             if (e.ms_played > 29999) {
-                const name = e.master_metadata_track_name;
-                if (counts.some(v => v.name == name)) {
-                    const index = counts.findIndex(i => i.name == name)
+                const id = e.spotify_track_uri;
+                if (counts.some(v => v.id == id)) {
+                    const index = counts.findIndex(i => i.id == id)
                     counts[index].count++;
+                    counts[index].tsStats.push({ts: e.ts, skipped: e.skipped, shuffle: e.shuffle, ms: e.ms_played});
                 }
-                else counts.push({ name: name, count: 1 })
+                else {
+                    let tsArray = [];
+                    tsArray.push({ts: timestampToInt(e.ts), skipped: e.skipped, shuffle: e.shuffle, ms: e.ms_played})
+                    counts.push({ id: id, count: 1, tsStats: tsArray});
+                }
             }
         })
         const sorted = counts.sort((a, b) => b.count - a.count);
-        const sortedNames = counts.map(e => e.name);
-        return sortedNames;
+        return sorted;
     }
 
     /**
      * Returns detailed statistics about one specific song.
      * Includes total minutes played, artist, album, count, skips, and shuffle count.
      */
-    function songDetail(name, data) { 
-        let ms = 0, author = "", album = "", count = 0, skipped = 0, shuffle = 0;
+    function songDetail(song, data) { 
+        let id = song.id, name = "", ms = 0, author = "", album = "", count = 0, skipped = 0, shuffle = 0;
 
         data.forEach(e => {
-            if (e.master_metadata_track_name === name) {
+            if (e.spotify_track_uri === id) {
+                name = e.master_metadata_track_name;
                 author = e.master_metadata_album_artist_name;
                 album = e.master_metadata_album_album_name;
                 ms += e.ms_played;
@@ -95,8 +100,9 @@ let analyzer = function () {
             }
         });
 
+        let stats = song.tsStats
         const mins = Math.floor(ms / 1000 / 60);
-        return { name, author, album, minsPlayed: mins, count, skipped, shuffle };
+        return {id, name, author, album, minsPlayed: mins, count, skipped, shuffle, tsStats: stats};
     }
 
 
@@ -244,6 +250,31 @@ let analyzer = function () {
         return albums;
     }
 
+    /**
+     * Takes an array of song objects (from user data)
+     * Returns a sorted array of detailed authors
+     * Uses a song list 
+     */
+    function reanalizeAuthor(songs) {
+        let authors = [];
+        songs.map(s => {
+            if(!authors.some(x => x.name == s.author)) {
+                albums.push({name: s.author, minsPlayed, count:0, skipped:0, shuffle:0});
+            }
+        })
+        authors.forEach(a => {
+            songs.forEach(s => {
+                if(a.name == s.author) {
+                    const index = authors.findIndex(i => i.name == s.author);
+                    authors[index].count += s.count;
+                    authors[index].minsPlayed += s.minsPlayed;
+                    authors[index].skipped += s.skipped;
+                    authors[index].shuffle += s.shuffle;
+                }
+            })
+        })
+        return authors;
+    }
 
     return {
         getData,
@@ -255,8 +286,15 @@ let analyzer = function () {
         authorDetail,
         totalHoursListened,
         genreDetails,
-        reanalizeAlbum
+        reanalizeAlbum,
+        reanalizeAuthor
     };
 };
+
+function timestampToInt(ts) {
+        return Number(ts.slice(0, 4) + ts.slice(5, 7) + ts.slice(8, 10) + ts.slice(11, 12) + ts.slice(13, 15) + ts.slice(16, 18));
+}
+
+
 
 module.exports = analyzer;

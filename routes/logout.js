@@ -1,16 +1,12 @@
 const express = require('express');
 const router = express.Router();
+const User = require('../model/userScheme')
 
 module.exports = router;
 
 router.delete('/', async (req, res, next) => {
     try {
-        const userId = req.user._id;
 
-
-        await User.findByIdAndDelete(userId);
-
-        req.redirect('/logout')
         req.logout(function(err) {
             if (err) {
                 return next(err);

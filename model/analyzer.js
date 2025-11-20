@@ -3,8 +3,6 @@
 const fs = require('fs-extra');
 const path = require('path');
 const JSZip = require("jszip");
-const { sign } = require('crypto');
-const { execFile } = require('child_process');
 
 // Main factory function — returns a model object with all analysis methods
 let analyzer = function () {
@@ -233,7 +231,7 @@ let analyzer = function () {
 
     function songsFilters(songs, dateStart = 0, dateEnd = 0, removedSongs = []) { // Not tested
         let songList = songs.filter(s => {!removedSongs.some(x => x == s.id)});
-        songs.forEach(s => {
+        songList.forEach(s => {
             let filteredTsStats = s.tsStats
             if(dateStart != 0 && dateEnd != 0) {
                 filteredTsStats = s.tsStats.filter(t => {t.ts <= dateEnd && t.ts >= dateStart});
@@ -244,9 +242,10 @@ let analyzer = function () {
             s.shuffle = filteredTsStats.reduce((a, b) => a + b.shuffle ? 1 : 0, 0);
             s.tsStats = filteredTsStats;
         })
-        songs = songs.filter(s => s.count >= 0);
-        return songs;
+        songList = songList.filter(s => s.count >= 0);
+        return songList;
     }
+
 
     /**
      * Takes an array of song objects (from user data)

@@ -1,6 +1,6 @@
 function init() {
     //Test console
-    console.log("Test");
+    console.log("EJS Loaded");
 
     //render index.ejs
     document.querySelector("html").innerHTML = ejs.index()

@@ -61,8 +61,6 @@ router.post('/', upload.single("spotifyData"), async (req, res) => {
             { new: true }
         ).then((updatedData) => {
 
-            console.log(updatedData)
-
             res.format({
                 'text/html': () => res.render('analyzer', { user: req.user, data: updatedData }),
                 'default': () => res.status(406).send('Not Acceptable')

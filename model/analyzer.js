@@ -251,9 +251,9 @@ let analyzer = function () {
     /**
      * Takes an array of song objects (from user data)
      * Returns a sorted array of detailed albums
-     * Can be called without dates for standard analisis
+     * Can be called without dates for standard analysis
      */
-    function reanalizeAlbum(songs, dateStart = 0, dateEnd = 0) { // Not tested
+    function reanalyzeAlbum(songs, dateStart = 0, dateEnd = 0) { // Not tested
         let albums = [];
         let songList = songs;
         if(dateStart != 0 && dateEnd != 0) {
@@ -282,9 +282,9 @@ let analyzer = function () {
     /**
      * Takes an array of song objects (from user data)
      * Returns a sorted array of detailed authors
-     * Can be called without dates for standard analisis
+     * Can be called without dates for standard analysis
      */
-    function reanalizeAuthor(songs, dateStart = 0, dateEnd = 0) { // Not tested
+    function reanalyzeAuthor(songs, dateStart = 0, dateEnd = 0) { // Not tested
         let authors = [];
         let songList = songs;
         if(dateStart != 0 && dateEnd != 0) {
@@ -320,8 +320,8 @@ let analyzer = function () {
         totalHoursListened,
         genreDetails,
         songsFilters,
-        reanalizeAlbum,
-        reanalizeAuthor
+        reanalyzeAlbum,
+        reanalyzeAuthor
     };
 };
 

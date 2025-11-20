@@ -21,6 +21,7 @@ async function refresh_overview_page() {
         let totalHours = spotifyData?.totalHours
         let topAuthors = (spotifyData?.authors)
             ? spotifyData.authors
+                .filter(artist => artist.name)
                 .slice(0, 10)
                 .map(artist => ({
                     name: artist.name || 'Unknown',
@@ -39,6 +40,7 @@ async function refresh_overview_page() {
     function refresh_top_albums() {
         let topAlbums = (spotifyData?.albums)
             ? spotifyData.albums.sort((a, b) => (b.count || 0) - (a.count || 0))
+                .filter(album => album.name)
                 .slice(0, 10)
                 .map(album => ({
                     name: album.name || 'Unknown',
@@ -57,6 +59,7 @@ async function refresh_overview_page() {
     function refresh_top_songs() {
         let topSongs = (spotifyData?.albums)
             ? spotifyData.songs.sort((a, b) => (b.count || 0) - (a.count || 0))
+                .filter(song => song.name)
                 .slice(0, 10)
                 .map(album => ({
                     name: album.name || 'Unknown',

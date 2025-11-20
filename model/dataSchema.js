@@ -1,5 +1,12 @@
 const mongoose = require("mongoose");
 
+const tsStatsSchema = new mongoose.Schema({
+    ts: Number,
+    skipped: Boolean,
+    shuffle: Boolean,
+    ms: Number
+}, { _id: false });
+
 // Sub-schema for song details
 const songDetailSchema = new mongoose.Schema({
     id: String,
@@ -12,13 +19,6 @@ const songDetailSchema = new mongoose.Schema({
     shuffle: Number,
     tsStats: {type: [tsStatsSchema]}
 }, { _id: false }); // No separate _id for subdocuments
-
-const tsStatsSchema = new mongoose.Schema({
-    ts: Number,
-    skipped: Boolean,
-    shuffle: Boolean,
-    ms: Number
-}, { _id: false });
 
 // Sub-schema for author details
 const authorDetailSchema = new mongoose.Schema({

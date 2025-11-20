@@ -7,7 +7,6 @@ async function refresh_overview_page() {
 
     //wait for data to be fetched
     let data;
-    let hours;
     try {
         data = await api.getAllData();
     }

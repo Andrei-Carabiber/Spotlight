@@ -308,6 +308,42 @@ let analyzer = function () {
         return authors;
     }
 
+    function setTokenProvider(fn) {
+        getToken = fn;
+    }
+
+    async function getGenreFromURI(uri) {
+        try {
+            if (!uri) return null;
+            if (!getToken) throw new Error("Token provider not set.");
+    
+            const token = await getToken();
+            const trackId = uri.split(":").pop();
+    
+            const tRes = await fetch(`https://api.spotify.com/v1/tracks/${trackId}`, {
+                headers: { Authorization: `Bearer ${token}` }
+            });
+            const track = await tRes.json();
+    
+            if (!track.artists || track.artists.length === 0) return null;
+    
+            const artistId = track.artists[0].id;
+    
+            // fetch artist info
+            const aRes = await fetch(`https://api.spotify.com/v1/artists/${artistId}`, {
+                headers: { Authorization: `Bearer ${token}` }
+            });
+            const artist = await aRes.json();
+    
+            return artist.genres?.[0] ?? null;
+    
+        } catch (err) {
+            console.error("Spotify genre error:", err);
+            return null;
+        }
+    }
+    
+
     return {
         getData,
         mostStreamedSongs,
@@ -320,7 +356,9 @@ let analyzer = function () {
         genreDetails,
         songsFilters,
         reanalyzeAlbum,
-        reanalyzeAuthor
+        reanalyzeAuthor,
+        setTokenProvider,
+        getGenreFromURI
     };
 };
 

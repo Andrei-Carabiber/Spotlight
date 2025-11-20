@@ -1,158 +1,83 @@
-        <!-- Main information -->
-        <section class="info">
+<!-- Main information -->
+<section class="info">
 
-            <div class="block">
-                <div class="left">
-                    Total Tracks
-                    <p class="num"><%= data.songs.length %></p>
-                </div>
-                <div class="right">
-                    <img class="info-icon" src="/icons/tracks-icon.png" alt="Total Tracks Icon">
-                </div>
-            </div>
+    <div class="block">
+        <div class="left">
+            Total Tracks
+            <p class="num">
+                <%= data.songs.length %>
+            </p>
+        </div>
+        <div class="right">
+            <img class="info-icon" src="/icons/tracks-icon.png" alt="Total Tracks Icon">
+        </div>
+    </div>
 
-            <div class="block">
-                <div class="left">
-                    Unique Artists
-                    <p class="num"><%= data.authors.length %></p>
-                </div>
-                <div class="right">
-                    <img class="info-icon" src="/icons/artists-icon.png" alt="Unique Artists Icon">
-                </div>
-            </div>
+    <div class="block">
+        <div class="left">
+            Unique Artists
+            <p class="num">
+                <%= data.authors.length %>
+            </p>
+        </div>
+        <div class="right">
+            <img class="info-icon" src="/icons/artists-icon.png" alt="Unique Artists Icon">
+        </div>
+    </div>
 
-            <div class="block">
-                <div class="left">
-                    Albums Played
-                    <p class="num"><%= data.albums.length %></p>
-                </div>
-                <div class="right">
-                    <img class="info-icon" src="/icons/albums-icon.png" alt="Albums Played Icon">
-                 </div>
-            </div>
+    <div class="block">
+        <div class="left">
+            Albums Played
+            <p class="num">
+                <%= data.albums.length %>
+            </p>
+        </div>
+        <div class="right">
+            <img class="info-icon" src="/icons/albums-icon.png" alt="Albums Played Icon">
+        </div>
+    </div>
 
-            <div class="block">
-                <div class="left">
-                    Hours Listened
-                    <p class="num"><%= data.totalHours %></p>
-                </div>
-                <div class="right">
-                    <img class="info-icon" src="/icons/hours-icon.png" alt="Hours Listened Icon">
-                </div>
-            </div>
+    <div class="block">
+        <div class="left">
+            Hours Listened
+            <p class="num">
+                <%= data.totalHours %>
+            </p>
+        </div>
+        <div class="right">
+            <img class="info-icon" src="/icons/hours-icon.png" alt="Hours Listened Icon">
+        </div>
+    </div>
 
-        </section>
+</section>
 
-        <!-- Navigation bar -->
-        <nav>
-            <ul> 
-                <!-- TODO: All of this will be done on single page, with view rendering done on client's side! -->
-                <li class="option option1 active"><a href="/overview">Overview</a></li>
-                <!-- Note: evolution.ejs, patterns.ejs, and trivia.ejs are to be added -->
-                <li class="option"><a href="/evolution">Evolution</a></li>
-                <li class="option"><a href="/patterns">Patterns</a></li>
-                <li class="option option4"><a href="/trivia">Trivia</a></li>
-            </ul>
-        </nav>
+<!-- Navigation bar -->
+<nav>
+    <ul>
+        <!-- TODO: All of this will be done on single page, with view rendering done on client's side! -->
+        <li class="option option1 active"><a href="/overview">Overview</a></li>
+        <!-- Note: evolution.ejs, patterns.ejs, and trivia.ejs are to be added -->
+        <li class="option"><a href="/evolution">Evolution</a></li>
+        <li class="option"><a href="/patterns">Patterns</a></li>
+        <li class="option option4"><a href="/trivia">Trivia</a></li>
+    </ul>
+</nav>
 
-        <!-- Analysis -->
-        <section class="analysis overview-content">
-            <% 
-                // Top 10 artist
-                const topArtists = (data && data.authors) 
-                    ? data.authors
-                        .slice(0, 10)
-                        .map(artist => ({
-                            name: artist.name || 'Unknown',
-                            plays: artist.count || 0,
-                            hours: (artist.minsPlayed/60) || 0
-                        }))
-                    : [];
-                    
-                // Top 10 albums
-                const topAlbums = (data && data.albums)
-                    ? data.albums
-                        .slice()
-                        .sort((a, b) => (b.count || 0) - (a.count || 0))
-                        .slice(0, 10)
-                        .map(album => ({
-                            name: album.name || 'Unknown',
-                            artist: album.author || 'Unknown Artist',
-                            plays: album.count || 0
-                        }))
-                    : [];
 
-                // Top 10 songs
-                const topSongs = (data && data.songs)
-                    ? data.songs
-                        .sort((a, b) => (b.count || 0) - (a.count || 0))
-                        .slice(0, 10)
-                        .map(song => ({
-                            name: song.name || 'Unknown',
-                            artist: song.author || 'Unknown Artist',
-                            plays: song.count || 0
-                        }))
-                    : [];
-            %>
+<!-- Analysis -->
+<section class="analysis overview-content">
+    <div class="top-list-container">
+        <div class="top-artists card">
+            <!-- render from routes refresh top-artist -->
+        </div>
 
-            <div class="top-list-container">
-                <div class="top-artists card">
-                    <h2>Your Top Artists</h2>
-                    <% if (topArtists.length > 0) { %>
-                        <ol class="list-data">
-                            <% topArtists.forEach((artist, index) => { %>
-                                <li class="list-item">
-                                    <span class="artist-name"><%= artist.name %></span>
-                                    <% const percent = (artist.hours / data.totalHours * 100).toFixed(1); %>                                    
-                                    <span class="plays"><%= artist.plays %> plays - <%= percent%>%</span>
-                                    <div class="progress-bar">
-                                        <div class="fill" style="width: <%= percent %>%"></div>
-                                    </div>
-                                </li>
-                            <% }); %>
-                        </ol>
-                    <% } else { %>
-                        <p>No artist data available.</p>
-                    <% } %>
-                </div>
-    
-                <div class="top-albums card">
-                    <h2>Your Top Albums</h2>
-                    <% if (topAlbums.length > 0) { %>
-                        <ol class="list-data">
-                            <% topAlbums.forEach((album, index) => { %>
-                                <li class="list-item">
-                                    <div class="album-info">
-                                        <span class="album-name"><%= album.name %></span>
-                                        <span class="album-artist"><%= album.artist %></span>
-                                    </div>
-                                    <span class="plays"><%= album.plays %> plays</span>
-                                </li>
-                            <% }); %>
-                        </ol>
-                    <% } else { %>
-                        <p>No album data available.</p>
-                    <% } %>
-                </div>
+        <div class="top-albums card">
+            <!-- render from routes refresh top-album -->
+        </div>
 
-                <div class="top-songs card">
-                    <h2>Your Top Songs</h2>
-                    <% if (topSongs.length > 0) { %>
-                        <ol class="list-data">
-                            <% topSongs.forEach((song, index) => { %>
-                                <li class="list-item">
-                                    <div class="song-info">
-                                        <span class="song-name"><%= song.name %></span>
-                                        <span class="song-artist"><%= song.artist %></span>
-                                    </div>
-                                    <span class="plays"><%= song.plays %> plays</span>
-                                </li>
-                            <% }); %>
-                        </ol>
-                    <% } else { %>
-                        <p>No song data available.</p>
-                    <% } %>
-                </div>
-            </div>
+        <div class="top-songs card">
+            <!-- render from routes refresh top-songs -->
+        </div>
+    </div>
 
-        </section>
+</section>

@@ -1,0 +1,22 @@
+<h2>Your Top Songs</h2>
+<% if (topSongs.length> 0) { %>
+    <ol class="list-data">
+        <% topSongs.forEach((song, index)=> { %>
+            <li class="list-item">
+                <div class="song-info">
+                    <span class="song-name">
+                        <%= song.name %>
+                    </span>
+                    <span class="song-artist">
+                        <%= song.artist %>
+                    </span>
+                </div>
+                <span class="plays">
+                    <%= song.plays %> plays
+                </span>
+            </li>
+            <% }); %>
+    </ol>
+    <% } else { %>
+        <p>No song data available.</p>
+        <% } %>

@@ -1,0 +1,22 @@
+<h2>Your Top Albums</h2>
+<% if (topAlbums.length> 0) { %>
+    <ol class="list-data">
+        <% topAlbums.forEach((album, index)=> { %>
+            <li class="list-item">
+                <div class="album-info">
+                    <span class="album-name">
+                        <%= album.name %>
+                    </span>
+                    <span class="album-artist">
+                        <%= album.artist %>
+                    </span>
+                </div>
+                <span class="plays">
+                    <%= album.plays %> plays
+                </span>
+            </li>
+            <% }); %>
+    </ol>
+    <% } else { %>
+        <p>No album data available.</p>
+        <% } %>

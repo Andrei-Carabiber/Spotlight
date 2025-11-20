@@ -1,25 +1,82 @@
 //For client-side rendering of pages
+let spotifyData = null;
 
 async function refresh_overview_page() {
     console.log("overview")
 
     document.title = "Spotlight | Songs overview"
 
-    //wait for data to be fetched
-    let data;
-    try {
-        data = await api.getAllData();
+    //wait for data to be fetched if not already there
+    if (!spotifyData) {
+        try {
+            spotifyData = await api.getAllData();
+        } catch (err) {
+            console.log("Couldnt load data, ", err)
+        }
     }
-    catch (err){
-        console.log("Couldnt load data, ", err)
+
+    document.querySelector("main").innerHTML = ejs.analyzer_overview({ data: spotifyData });
+
+    function refresh_top_authors() {
+        let totalHours = spotifyData?.totalHours
+        let topAuthors = (spotifyData?.authors)
+            ? spotifyData.authors
+                .slice(0, 10)
+                .map(artist => ({
+                    name: artist.name || 'Unknown',
+                    plays: artist.count || 0,
+                    hours: (artist.minsPlayed / 60) || 0
+                }))
+            : [];
+
+        const container = document.querySelector("main .top-artists.card");
+        if (container) {
+
+            container.innerHTML = ejs.analyzer_overview_topAuthors({ topAuthors, totalHours });
+        }
     }
 
-    document.querySelector("main").innerHTML = ejs.analyzer_overview({ data });
+    function refresh_top_albums() {
+        let topAlbums = (spotifyData?.albums)
+            ? spotifyData.albums.sort((a, b) => (b.count || 0) - (a.count || 0))
+                .slice(0, 10)
+                .map(album => ({
+                    name: album.name || 'Unknown',
+                    artist: album.author || 'Unknown Artist',
+                    plays: album.count || 0
+                }))
+            : [];
 
-    intercept_links(document.querySelector("main"))
+        const container = document.querySelector("main .top-albums.card");
+        if (container) {
 
+            container.innerHTML = ejs.analyzer_overview_topAlbums({ topAlbums });
+        }
+    }
 
+    function refresh_top_songs() {
+        let topSongs = (spotifyData?.albums)
+            ? spotifyData.songs.sort((a, b) => (b.count || 0) - (a.count || 0))
+                .slice(0, 10)
+                .map(album => ({
+                    name: album.name || 'Unknown',
+                    artist: album.author || 'Unknown Artist',
+                    plays: album.count || 0
+                }))
+            : [];
 
+        const container = document.querySelector("main .top-songs.card");
+        if (container) {
+
+            container.innerHTML = ejs.analyzer_overview_topSongs({ topSongs });
+        }
+    }
+
+    refresh_top_albums();
+    refresh_top_authors();
+    refresh_top_songs();
+
+    intercept_links(document.querySelector('main'))
 }
 
 async function refresh_evolution_page() {

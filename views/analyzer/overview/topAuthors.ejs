@@ -1,0 +1,21 @@
+<h2>Your Top Artists</h2>
+<% if (topAuthors.length > 0) { %>
+    <ol class="list-data">
+        <% topAuthors.forEach((author, index)=> { %>
+            <li class="list-item">
+                <span class="artist-name">
+                    <%= author.name %>
+                </span>
+                <% const percent=(author.hours / totalHours * 100).toFixed(1); %>
+                    <span class="plays">
+                        <%= author.plays %> plays - <%= percent%>%
+                    </span>
+                    <div class="progress-bar">
+                        <div class="fill" style="width: <%= percent %>%"></div>
+                    </div>
+            </li>
+            <% }); %>
+    </ol>
+    <% } else { %>
+        <p>No artist data available.</p>
+        <% } %>

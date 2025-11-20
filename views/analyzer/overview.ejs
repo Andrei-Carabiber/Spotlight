@@ -64,12 +64,11 @@
                         .slice(0, 10)
                         .map(artist => ({
                             name: artist.name || 'Unknown',
-                            plays: artist.count || 0
+                            plays: artist.count || 0,
+                            hours: (artist.minsPlayed/60) || 0
                         }))
                     : [];
                     
-                const totalArtistPlays = topArtists.reduce((sum, a) => sum + a.plays, 0);
-
                 // Top 10 albums
                 const topAlbums = (data && data.albums)
                     ? data.albums
@@ -104,7 +103,7 @@
                             <% topArtists.forEach((artist, index) => { %>
                                 <li class="list-item">
                                     <span class="artist-name"><%= artist.name %></span>
-                                    <% const percent = (artist.plays / totalArtistPlays * 100).toFixed(1); %>
+                                    <% const percent = (artist.hours / data.totalHours * 100).toFixed(1); %>                                    
                                     <span class="plays"><%= artist.plays %> plays - <%= percent%>%</span>
                                     <div class="progress-bar">
                                         <div class="fill" style="width: <%= percent %>%"></div>

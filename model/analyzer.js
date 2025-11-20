@@ -224,14 +224,20 @@ let analyzer = function () {
     }
 
     /**
-     * Returns a sorted list of detailed songs between two dates
+     * Returns a sorted list of detailed songs between two dates and without songs in the removed list
      * Input songs is a song list, like in data.songs
      * Both dates are an int in this format: yyyymmdd000000
+     * RemovedSongs is a list of IDs of songs to remove
+     * Can be called without dates to ignore time filters, or without remove list to use all songs 
      */
 
-    function songsBetweenDates(songs, dateStart, dateEnd) { // Not tested
+    function songsFilters(songs, dateStart = 0, dateEnd = 0, removedSongs = []) { // Not tested
+        let songList = songs.filter(s => {!removedSongs.some(x => x == s.id)});
         songs.forEach(s => {
-            let filteredTsStats = s.tsStats.filter(t => {t.ts < dateEnd && t.ts > dateStart});
+            let filteredTsStats = s.tsStats
+            if(dateStart != 0 && dateEnd != 0) {
+                filteredTsStats = s.tsStats.filter(t => {t.ts <= dateEnd && t.ts >= dateStart});
+            }
             s.count = filteredTsStats.length;
             s.minsPlayed = filteredTsStats.reduce((a, b) => a + b.ms, 0)/60000;
             s.skipped = filteredTsStats.reduce((a, b) => a + b.skipped ? 1 : 0, 0);
@@ -251,7 +257,7 @@ let analyzer = function () {
         let albums = [];
         let songList = songs;
         if(dateStart != 0 && dateEnd != 0) {
-            songList = songsBetweenDates(songList, dateStart, dateEnd)
+            songList = songsFilters(songList, dateStart, dateEnd)
         }
         songList.map(s => {
             if(!albums.some(x => x.name == s.album)) {
@@ -282,7 +288,7 @@ let analyzer = function () {
         let authors = [];
         let songList = songs;
         if(dateStart != 0 && dateEnd != 0) {
-            songList = songsBetweenDates(songList, dateStart, dateEnd)
+            songList = songsFilters(songList, dateStart, dateEnd)
         }
         songList.map(s => {
             if(!authors.some(x => x.name == s.author)) {
@@ -313,7 +319,7 @@ let analyzer = function () {
         authorDetail,
         totalHoursListened,
         genreDetails,
-        songsBetweenDates,
+        songsFilters,
         reanalizeAlbum,
         reanalizeAuthor
     };

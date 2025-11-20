@@ -2,6 +2,7 @@ const mongoose = require("mongoose");
 
 // Sub-schema for song details
 const songDetailSchema = new mongoose.Schema({
+    id: String,
     name: String,
     author: String,
     album: String,
@@ -9,6 +10,7 @@ const songDetailSchema = new mongoose.Schema({
     count: Number,
     skipped: Number,
     shuffle: Number,
+    tsStats: [Object]
 }, { _id: false }); // No separate _id for subdocuments
 
 // Sub-schema for author details

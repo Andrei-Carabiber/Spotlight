@@ -71,7 +71,9 @@
                     </form>
                     <!-- change pfp -->
                     <form action="" method="">
-                        <button class="btn" type="submit">Update Profile Picture</button>
+                        <div id="changePfpContainer">
+                            <button class="btn" id="chngPfpBtn" type="button">Update Profile Picture</button>
+                        </div>
                     </form>
                     <!-- delete data -->
                     <form action="/profile/delData?_method=DELETE" method="POST">
@@ -352,6 +354,11 @@
         function addModalEventListeners() {
             const closeBtn = document.getElementById("close");
             const chngUsernameBtn = document.getElementById('chngUsernameBtn');
+            const chngPfpBtn = document.getElementById("chngPfpBtn");
+
+            if (chngPfpBtn) {
+                chngPfpBtn.addEventListener("click", showChangePfpForm);
+            }
 
             if (closeBtn) {
                 closeBtn.addEventListener('click', hideModal);
@@ -387,7 +394,34 @@
                 contentArea.innerHTML = html;
             }
         }
+
+        // Show profile picture upload form
+        function showChangePfpForm() {
+            let html = `
+                <h1 style="margin-top: 0px;"> Update Profile Picture </h1>
+                <form action="/profile/changePfp" method="POST" enctype="multipart/form-data">
+
+                    <input 
+                        type="file" 
+                        name="newPfp" 
+                        accept="image/*" 
+                        required 
+                        style="margin-bottom: 15px;"
+                    >
+
+                    <br>
+                    <button class="btn" type="submit">Upload Image</button>
+                </form>
+            `;
+
+            const contentArea = modal.querySelector('.modal-content');
+            if (contentArea) {
+                contentArea.innerHTML = html;
+            }
+        }
     </script>
+
+    
 
 </body>
 

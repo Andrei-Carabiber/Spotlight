@@ -2,6 +2,10 @@ const express = require("express");
 const router = express.Router();
 const User = require("../model/userScheme");
 const Data = require("../model/dataSchema");
+const multer = require("multer");
+
+const storage = multer.memoryStorage();
+const upload = multer({ storage });
 
 router.get("/", (req, res) => {
 

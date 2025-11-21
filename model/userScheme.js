@@ -14,6 +14,10 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: true
   },
+  profilepicture: {
+    name: { type: String, default: null },
+    url: { type: String, default: null }
+  },
   //Processed data
   data: { // This will store the ObjectId of a document in the 'Data' collection
     type: mongoose.Schema.Types.ObjectId,

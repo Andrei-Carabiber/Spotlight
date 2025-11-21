@@ -1,0 +1,75 @@
+<!-- Main information -->
+
+<section class="info">
+
+    <div class="block">
+        <div class="left">
+            Total Tracks
+            <p class="num">
+                <%= data.songs.length %>
+            </p>
+        </div>
+        <div class="right">
+            <img class="info-icon" src="/icons/tracks-icon.png" alt="Total Tracks Icon">
+        </div>
+    </div>
+
+    <div class="block">
+        <div class="left">
+            Unique Artists
+            <p class="num">
+                <%= data.authors.length %>
+            </p>
+        </div>
+        <div class="right">
+            <img class="info-icon" src="/icons/artists-icon.png" alt="Unique Artists Icon">
+        </div>
+    </div>
+
+    <div class="block">
+        <div class="left">
+            Albums Played
+            <p class="num">
+                <%= data.albums.length %>
+            </p>
+        </div>
+        <div class="right">
+            <img class="info-icon" src="/icons/albums-icon.png" alt="Albums Played Icon">
+        </div>
+    </div>
+
+    <div class="block">
+        <div class="left">
+            Hours Listened
+            <p class="num">
+                <%= data.totalHours %>
+            </p>
+        </div>
+        <div class="right">
+            <img class="info-icon" src="/icons/hours-icon.png" alt="Hours Listened Icon">
+        </div>
+    </div>
+
+</section>
+
+<!-- Navigation bar -->
+<nav>
+    <ul>
+        <!-- TODO: All of this will be done on single page, with view rendering done on client's side! -->
+        <li class="option option1"><a href="/overview">Overview</a></li>
+        <!-- Note: evolution.ejs, patterns.ejs, and trivia.ejs are to be added -->
+        <li class="option"><a href="/evolution">Evolution</a></li>
+        <li class="option active"><a href="/patterns">Patterns</a></li>
+        <li class="option option4"><a href="/trivia">Trivia</a></li>
+    </ul>
+</nav>
+
+
+<section class="analysis patters-content">
+    <div class="chart-container">
+        <div id="genreChart" style="width: 50%; height: 550px; margin: 20px auto;">
+        </div>
+    </div>
+</section>
+
+</section>

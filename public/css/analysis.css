@@ -420,6 +420,15 @@ a {
   padding: 1.5% 1.5%;
 }
 
+/*patterns*/
+.chart-container {
+  background: #675ca4d5;
+  /* border: 1px solid rgba(255,255,255,0.15); */
+  border-radius: 16px;
+  padding: 20px;
+  margin: 20px 3%;
+}
+
 
 /* MOBILE VERSION */
 @media screen and (max-width: 768px) {

@@ -131,8 +131,22 @@ img {
     cursor: pointer;
 }
 
+.btn-delete {
+    background-color: #8f8aa4;
+    padding: 15px 22px;
+    border-radius: 30px;
+    color: #EAEFFE;
+    border: none;
+    cursor: pointer;
+}
+
 .btn:hover {
   background-color: #7e71c9;
+  transition: all 250ms;
+}
+
+.btn-delete:hover {
+  background-color: #636072;
   transition: all 250ms;
 }
 
@@ -381,24 +395,6 @@ input[type="file"] {
     display: block;
 }
 
-
-/* MOBILE VERSION */
-@media screen and (max-width: 768px) {
-    main {
-        flex-direction: column;
-    }
-
-    .user-info {
-        width: 95%;
-        margin-bottom: 20px;
-    }
-
-    .user-history {
-        width: 92%;
-        max-height: 600px;
-    }
-}
-
 /* Popup */
 .modal-container {
     z-index: 1;
@@ -427,7 +423,6 @@ input[type="file"] {
     width: 400px;
 }
 .modal-content {
-    padding: 20px; 
     text-align: center;
 }
 .modal form {
@@ -452,22 +447,65 @@ input[type="file"] {
     display: block;
 }
 
-
-/* Change username settings */
-input[name="newUsername"]{
-  border: none;
-  border-radius: 20px;
-  background-color: rgba(209, 215, 224, .5);
-  backdrop-filter: blur(10px);
-  height: 40px;
-  line-height: 40px;
-  padding: 0 20px;
-  margin-bottom: 20px;
-  width: 100%;
-  box-sizing: border-box;
-  color: #EAEFFE;
+.username-form {
+    display: flex;
+    gap: 12px;          /* space between input and button */
+    justify-content: center;
+    align-items: center;
 }
 
-input::placeholder {
-  color: #EAEFFE;
+.text-input {
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    width: 150px;
 }
+
+.pfp-form {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+}
+
+.file-input {
+    display: none;
+}
+
+.file-label {
+    padding: 12px 15px;
+    background-color: rgba(209, 215, 224, 0.1);
+    border-radius: 8px;
+    border: 1px solid rgba(209, 215, 224, .3);
+    cursor: pointer;
+    font-size: 13px;
+    color: #EAEFFE;
+    backdrop-filter: blur(6px);
+    width: 150px;
+}
+
+.file-label:hover {
+    background-color: rgba(209, 215, 224, 0.2);
+    transition: 200ms;
+}
+
+
+/* MOBILE VERSION */
+@media screen and (max-width: 768px) {
+    main {
+        flex-direction: column;
+    }
+
+    .user-info {
+        width: 95%;
+        margin-bottom: 20px;
+    }
+
+    .user-history {
+        width: 92%;
+        max-height: 600px;
+    }
+}
+
+

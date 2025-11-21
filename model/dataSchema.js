@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 
 const tsStatsSchema = new mongoose.Schema({
-    ts: Number,
+    ts: String,
     skipped: Boolean,
     shuffle: Boolean,
     ms: Number

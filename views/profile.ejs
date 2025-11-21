@@ -26,15 +26,13 @@
                 <div class="main-features">
                     <div class="user">
                         <img src="/icons/profile-icon.png" alt="Profile Icon">
-                        <span class="user-name">Your Name</span>
+                        <span class="user-name"><% %>Name</span>
                     </div>
 
                     <!-- BUTTONS -->
                      <div class="buttons">
                         <!-- settings -->
-                        <form action="" method="">
                             <button class="btn" id="open" type="button">Settings</button>
-                        </form>
                     </div>
 
                     <div class="buttons">
@@ -47,21 +45,10 @@
                     <div class="buttons">
                         <!-- analysis -->
                          <form action="/analyzer" method="GET">
-                            <button class="btn" id="open">Go to Analysis</button>
+                            <button class="btn">Go to Analysis</button>
                         </form>
                     </div>
 
-                    <!-- <div class="buttons">
-                        <form action="/profile/delData?_method=DELETE" method="POST">
-                            <button class="delete-btn">Delete Your Data</button>
-                        </form>
-                        <form action="/profile/delAccount?_method=DELETE" method="POST">
-                            <button class="delete-btn">Delete Account</button>
-                        </form>
-                        <form action="/logout?_method=DELETE" method="POST">
-                            <button class="logout-btn" type="submit">Logout</button>
-                        </form>
-                    </div> -->
                 </div>
             </section>
 
@@ -71,6 +58,7 @@
                     <button class="close-btn" id="close">X</button>
                     <div class="modal-content">
                         <h1 style="margin-top: 0px;"> Settings </h1>
+
                         <!-- change username -->
                         <form action="" method="">
                             <button class="btn">Change Username</button>
@@ -92,12 +80,13 @@
                 </section>
             </section>
             <!-- Settings popup end -->
-
+        <div class="right-column">
             <section class="user-history">
                 <div class="top-bar">
                     <span class="left-text">Your History</span>
                     <div class="right-side">
-                        <!-- can be fixed later  -->
+                    <!--
+                        //dropdown
                         <span class="right-text">Sort by: </span>
                         <div class="dropdown">
                             <div class="dropdown-selected">
@@ -113,7 +102,7 @@
                                     Streaming history years ▼
                                     <ul class="sub-menu">
                                         
-                                        <!-- placeholders (delete them for ejs later) -->
+                                        //placeholders (delete them for ejs later)
                                         <li class="option">2018 - 2023</li>
                                         <li class="option">2019 - 2025</li>
                                         <li class="option">2012 - 2022</li>
@@ -128,23 +117,26 @@
                                 </li>
                             </ul>
                         </div>
-                        <!-- end -->
+                        //end 
+                    -->
                     </div>
                 </div>
 
                 <div class="file-list">
+
+                    <!-- latest upload -->
                     <div class="element">
                         <div class="left-side">
                             <!-- clicking on the file name should take you to the corresponding analysis page -->
                             <span class="file-name">Streaming_History_Audio_2018-2023</span> <!-- file name without the .zip -->
-                            <span class="years">2018 - 2023</span> <!-- streaming history years -->
+                            <span class="years">Updated: 3 days ago</span> <!-- streaming history years -->
                         </div>
                         <div class="right-side">
-                            <span class="upload-date">18/11/2025</span>
+                            <span class="upload-date">Uploaded on: 18/11/2025</span>
                         </div>
                     </div>
 
-                    <!-- placeholders (delete them for ejs later) -->
+                    <!-- placeholders (delete them for ejs later) 
                      
                     <div class="element">
                         <div class="left-side">
@@ -155,80 +147,38 @@
                             <span class="upload-date">16/11/2025</span>
                         </div>
                     </div>
-                    <div class="element">
-                        <div class="left-side">
-                            <span class="file-name">Streaming_History_Audio_2012-2022</span>
-                            <span class="years">2012 - 2022</span>
-                        </div>
-                        <div class="right-side">
-                            <span class="upload-date">09/09/2025</span>
-                        </div>
-                    </div>
-                    <div class="element">
-                        <div class="left-side">
-                            <span class="file-name">Streaming_History_Audio_2015-2025</span>
-                            <span class="years">2015 - 2025</span>
-                        </div>
-                        <div class="right-side">
-                            <span class="upload-date">03/07/2025</span>
-                        </div>
-                    </div>
-                    <div class="element">
-                        <div class="left-side">
-                            <span class="file-name">Streaming_History_Audio_2018-2025</span>
-                            <span class="years">2018 - 2025</span>
-                        </div>
-                        <div class="right-side">
-                            <span class="upload-date">04/06/2025</span>
-                        </div>
-                    </div>
-                    <div class="element">
-                        <div class="left-side">
-                            <span class="file-name">Streaming_History_Audio_2017-2020</span>
-                            <span class="years">2017 - 2020</span>
-                        </div>
-                        <div class="right-side">
-                            <span class="upload-date">11/05/2025</span>
-                        </div>
-                    </div>
-                    <div class="element">
-                        <div class="left-side">
-                            <span class="file-name">Streaming_History_Audio_2022-2023</span>
-                            <span class="years">2022 - 2023</span>
-                        </div>
-                        <div class="right-side">
-                            <span class="upload-date">10/05/2025</span>
-                        </div>
-                    </div>
-                    <div class="element">
-                        <div class="left-side">
-                            <span class="file-name">Streaming_History_Audio_2013-2019</span>
-                            <span class="years">2013 - 2019</span>
-                        </div>
-                        <div class="right-side">
-                            <span class="upload-date">25/04/2025</span>
-                        </div>
-                    </div>
-                    <div class="element">
-                        <div class="left-side">
-                            <span class="file-name">Streaming_History_Audio_2016-2017</span>
-                            <span class="years">2016 - 2017</span>
-                        </div>
-                        <div class="right-side">
-                            <span class="upload-date">18/02/2025</span>
-                        </div>
-                    </div>
-                    <div class="element">
-                        <div class="left-side">
-                            <span class="file-name">Streaming_History_Audio_2020-2024</span>
-                            <span class="years">2020 - 2024</span>
-                        </div>
-                        <div class="right-side">
-                            <span class="upload-date">01/01/2025</span>
-                        </div>
-                    </div>
+                    
+                    -->
+                    
                 </div>
             </section>
+
+            <!-- upload Data box -->
+                        <section class="upload-section">
+                            <h2> Want to update your data?</h2>
+                            <form action="/analyzer" method="POST" enctype="multipart/form-data">
+                                <div id="dropZone" class="upload-box">
+                                    <img class="upload-icon" src="/icons/upload-icon.png" alt="Upload icon">
+                                    <h5>Upload Your Spotify Data</h5>
+
+                                    <!-- Show only before uploading a valid zip file -->
+                                    <p id="instructions" class="instructions">Drag and drop your Spotify data export file here, or click to browse</p>
+                                    <label for="file-upload" id="chooseFileLabel" class="custom-file-upload">Choose ZIP File</label>
+                                    <input id="file-upload" name="spotifyData" type="file" accept=".zip,application/zip" required/>
+
+                                    <!-- Show only before uploading a valid zip file -->
+                                    <p id="file-name" class="file-name">No file selected</p>
+
+                                    <!-- Show only after having uploaded a valid zip file -->
+                                    <div>
+                                        <button id="upload-button" type="submit" class="upload-button" style="display: none;">Analyze</button>
+                                    </div>
+                                </div>
+                            </form>
+                            <p>Don't remember how to get your Spotify data? <a class="request-data" href="https://www.spotify.com/it/account/privacy/" target="_blank">Request it here</a></p>
+                        </section>
+            
+            </div>
         </main>
 
 

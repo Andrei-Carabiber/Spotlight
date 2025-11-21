@@ -406,6 +406,26 @@ input[type="file"] {
     right: 0;
     bottom: 0;
 }
+
+/* Change username settings */
+input[name="newUsername"]{
+  border: none;
+  border-radius: 20px;
+  background-color: rgba(209, 215, 224, .5);
+  backdrop-filter: blur(10px);
+  height: 40px;
+  line-height: 40px;
+  padding: 0 20px;
+  margin-bottom: 20px;
+  width: 100%;
+  box-sizing: border-box;
+  color: #EAEFFE;
+}
+
+input::placeholder {
+  color: #EAEFFE;
+}
+
 .modal{
     border: 1px solid rgba(209, 215, 224, .5);
     border-right: 1px solid rgba(209, 215, 224, .2);

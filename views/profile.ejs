@@ -64,20 +64,22 @@
                     <h1 style="margin-top: 0px;"> Settings </h1>
 
                     <!-- change username -->
+                    <form action="" method="">
                     <div id="changeUsernameContainer">
                         <button class="btn" id="chngUsernameBtn">Change Username</button>
                     </div>
+                    </form>
                     <!-- change pfp -->
                     <form action="" method="">
-                        <button class="btn" type="submit">Change Profile Picture</button>
-                    </form>
-                    <!-- delete account -->
-                    <form action="/profile/delAccount?_method=DELETE" method="POST">
-                        <button class="btn" type="submit">Delete Account</button>
+                        <button class="btn" type="submit">Update Profile Picture</button>
                     </form>
                     <!-- delete data -->
                     <form action="/profile/delData?_method=DELETE" method="POST">
-                        <button class="btn" type="submit">Delete Your Data</button>
+                        <button class="btn-delete" type="submit">Delete Your Data</button>
+                    </form>
+                    <!-- delete account -->
+                    <form action="/profile/delAccount?_method=DELETE" method="POST">
+                        <button class="btn-delete" type="submit">Delete Account</button>
                     </form>
 
                 </div>
@@ -247,7 +249,88 @@
         });
     </script>
 
-    <!-- Settings popup javascript -->
+    <!-- upload box scripts -->
+     <script>
+        const fileInput = document.getElementById("file-upload");
+        const fileNameText = document.getElementById("file-name");
+        const uploadBtn = document.getElementById("upload-button");
+        const chooseFileLabel = document.querySelector(".custom-file-upload");
+        const dropZone = document.getElementById("dropZone");
+        const instructions = document.getElementById("instructions");
+
+        function handleFile(file) {
+            // No file chosen
+            if (!file) {
+                fileNameText.textContent = "No file selected";
+                fileNameText.style.display = "block";
+                uploadBtn.style.display = "none";
+                chooseFileLabel.style.display = "inline-block";
+                instructions.style.display = "block";
+                return;
+            }
+
+            // Invalid ZIP
+            if (!file.name.endsWith(".zip")) {
+                fileNameText.textContent = "Only ZIP files are allowed";
+                fileNameText.style.color = "#ff6b6b";
+                fileInput.value = "";
+                uploadBtn.style.display = "none";
+                chooseFileLabel.style.display = "inline-block";
+                instructions.style.display = "block";
+                return;
+            }
+
+            // Valid ZIP >> update UI
+            fileNameText.textContent = "📁 " + file.name;
+            fileNameText.style.color = "";
+            uploadBtn.style.display = "";
+            chooseFileLabel.style.display = "none";
+            instructions.style.display = "none";
+
+            // Set the file into the hidden input (needed for form submission)
+            const dataTransfer = new DataTransfer();
+            dataTransfer.items.add(file);
+            fileInput.files = dataTransfer.files;
+        }
+
+        // File selected through the file input
+        function attachFileInputListener() {
+            fileInput.addEventListener("change", () => { // "change" is used every time the user selects a file to upload
+                const file = fileInput.files[0]; // a file list containing all files the user selected, but we take only the first one
+                handleFile(file); // checks if it's a valid zip file and handles it accordingly
+            });
+        }
+        attachFileInputListener();
+
+        // Drag & drop events
+        dropZone.addEventListener("dragover", (e) => {
+            e.preventDefault(); // file is dropped in the upload-box, not opened in the browser
+            dropZone.classList.add("dragover"); // for css 
+        });
+
+        dropZone.addEventListener("dragleave", () => {
+            dropZone.classList.remove("dragover"); // recognizes when the user moves the cursor outside the upload box
+        });
+
+        dropZone.addEventListener("drop", (e) => {
+            e.preventDefault();
+            dropZone.classList.remove("dragover");
+
+            const droppedFile = e.dataTransfer.files[0]; // list of files that were dropped, but we consider only the first one
+            if (droppedFile) {
+                handleFile(droppedFile);
+            }
+        });
+
+        // Clicking the whole box opens file picker
+        dropZone.addEventListener("click", (e) => {
+            if (e.target === uploadBtn || e.target === chooseFileLabel) return;
+
+            fileInput.click(); // lets user select a file
+        });
+    </script>
+
+    <!-- Settings popup script -->
     <script>
         const open = document.getElementById("open");
         const modal = document.getElementById("modal");

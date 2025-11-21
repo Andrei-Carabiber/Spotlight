@@ -8,11 +8,14 @@ const mongoose = require('mongoose');
 const passport = require('passport');
 const flash = require('express-flash');
 const session = require('express-session')
+const fetch = require("node-fetch");
+const analyzer = require("./model/analyzer");
 
 const initializePassport = require("./modules/passport-config");
 initializePassport(passport)
 
 dotenv.config();
+
 
 //connect to mongodb
 mongoose.connect(process.env.MONGODB_URI)
@@ -100,6 +103,45 @@ function initMiddleware(app) {
 
 
 function initControllers(app) {
+
+
+    let spotifyToken = null;
+    let spotifyExpiration = 0;
+
+    async function getSpotifyToken() {
+        const expired = Date.now() > spotifyExpiration;
+
+        if (spotifyToken && !expired)
+            return spotifyToken;
+
+        const clientId = process.env.SPOTIFY_CLIENT_ID;
+        const clientSecret = process.env.SPOTIFY_CLIENT_SECRET;
+
+        const auth = Buffer.from(`${clientId}:${clientSecret}`).toString("base64");
+
+        const res = await fetch("https://accounts.spotify.com/api/token", {
+            method: "POST",
+            headers: {
+                Authorization: `Basic ${auth}`,
+                "Content-Type": "application/x-www-form-urlencoded",
+            },
+            body: "grant_type=client_credentials",
+        });
+
+        const data = await res.json();
+
+        spotifyToken = data.access_token;
+        spotifyExpiration = Date.now() + data.expires_in * 1000 - 5000;
+
+        return spotifyToken;
+    }
+
+    analyzer.setTokenProvider(getSpotifyToken);
+
+    (async () => {
+        const token = await getSpotifyToken();
+        console.log("Spotify token test:", token ? "OK" : "FAILED");
+    })();
 
     //This loads index.js router, no need to setup router.get for index here!
     const routers = require("./routes");

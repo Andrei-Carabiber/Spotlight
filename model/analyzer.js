@@ -7,6 +7,8 @@ const JSZip = require("jszip");
 // Main factory function — returns a model object with all analysis methods
 let analyzer = function () {
 
+    let getToken = null;
+
     /**
      * Reads and merges all .json files in the given folder.
      * Returns a single combined array of all Spotify listening events.
@@ -310,7 +312,7 @@ let analyzer = function () {
 
     function setTokenProvider(fn) {
         getToken = fn;
-    }
+    }    
 
     async function getGenreFromURI(uri) {
         try {
@@ -329,7 +331,6 @@ let analyzer = function () {
     
             const artistId = track.artists[0].id;
     
-            // fetch artist info
             const aRes = await fetch(`https://api.spotify.com/v1/artists/${artistId}`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
@@ -341,7 +342,7 @@ let analyzer = function () {
             console.error("Spotify genre error:", err);
             return null;
         }
-    }
+    }    
     
 
     return {
@@ -372,4 +373,4 @@ function timestampToInt(ts) {
 
 
 
-module.exports = analyzer;
+module.exports = analyzer();

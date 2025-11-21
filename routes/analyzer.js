@@ -1,7 +1,7 @@
 const express = require('express');
 const multer = require("multer");
 const router = express.Router();
-const analyzer = require("../model/analyzer")();
+const analyzer = require("../model/analyzer");
 const upload = multer({ storage: multer.memoryStorage() });
 const Data = require("../model/dataSchema");
 
@@ -34,6 +34,7 @@ router.post('/', upload.single("spotifyData"), async (req, res) => {
         const topAlbums = analyzer.mostStreamedAlbums(data);
         const topAuthors = analyzer.mostStreamedAuthors(data);
         const totalHoursListened = analyzer.totalHoursListened(data);
+
 
         //TODO: Add these funcs
         //const totalSkipsCount = analyzer.totalSkips(data);

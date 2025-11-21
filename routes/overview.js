@@ -3,7 +3,7 @@ const router = express.Router();
 
 module.exports = router;
 
-const analyzer = require("../model/analyzer")();
+const analyzer = require("../model/analyzer");
 
 const db = require("../model/userAccount")();
 

@@ -87,6 +87,18 @@ async function refresh_evolution_page() {
 
     document.title = "Spotlight | Songs evolution"
 
+    if (!spotifyData) {
+        try {
+            spotifyData = await api.getAllData();
+        } catch (err) {
+            console.log("Couldnt load data, ", err)
+        }
+    }
+
+    document.querySelector("main").innerHTML = ejs.analyzer_evolution({ data: spotifyData });
+
+    intercept_links(document.querySelector('main'));
+
 }
 
 

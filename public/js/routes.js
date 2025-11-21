@@ -117,51 +117,53 @@ async function refresh_patterns_page() {
 
     document.querySelector("main").innerHTML = ejs.analyzer_patterns({ data: spotifyData });
 
-    intercept_links(document.querySelector('main'));
+    function refresh_hours_chart() {
 
-    const chartDom = document.getElementById('genreChart');
-    if (chartDom) {
-        const echartsScript = document.createElement('script');
-        echartsScript.src = 'https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js';
-        echartsScript.onload = () => {
-            const myChart = echarts.init(chartDom);
+        const chartDom = document.getElementById('hoursChart');
+        if (chartDom) {
+            const echartsScript = document.createElement('script');
+            echartsScript.src = 'https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js';
+            echartsScript.onload = () => {
+                const myChart = echarts.init(chartDom);
 
-            // Ex
-            const option = {
-                color: ['#8e7bed'],
-                xAxis: {
-                    type: 'category',
-                    data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-                    axisLine: { lineStyle: { color: '#ffffff' } },
-                    axisLabel: { color: '#ffffff' }
-                },
-                yAxis: {
-                    type: 'value',
-                    axisLabel: { color: '#ffffff' },
-                    splitLine: {
-                        show: true,
-                        lineStyle: {
-                            color: '#ffffff',
-                            width: 1,
-                            type: 'solid'
+                // Ex
+                const option = {
+                    color: ['#8e7bed'],
+                    xAxis: {
+                        type: 'category',
+                        data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                        axisLine: { lineStyle: { color: '#ffffff' } },
+                        axisLabel: { color: '#ffffff' }
+                    },
+                    yAxis: {
+                        type: 'value',
+                        axisLabel: { color: '#ffffff' },
+                        splitLine: {
+                            show: true,
+                            lineStyle: {
+                                color: '#ffffff',
+                                width: 1,
+                                type: 'solid'
+                            }
                         }
-                    }
 
-                },
-                series: [
-                    {
-                        data: [120, 200, 150, 80, 70, 110, 130],
-                        type: 'bar'
-                    }
-                ]
+                    },
+                    series: [
+                        {
+                            data: [120, 200, 150, 80, 70, 110, 130],
+                            type: 'bar'
+                        }
+                    ]
+                };
+
+                myChart.setOption(option);
             };
-
-            myChart.setOption(option);
-        };
-        document.body.appendChild(echartsScript);
+            document.body.appendChild(echartsScript);
+        }
     }
 
-
+    refresh_hours_chart();
+    intercept_links(document.querySelector('main'));
 }
 
 async function refresh_trivia_page() {

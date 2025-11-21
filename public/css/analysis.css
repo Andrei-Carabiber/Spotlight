@@ -429,6 +429,88 @@ a {
   margin: 20px 3%;
 }
 
+/* Dropdown */
+.dropdown {
+    position: relative;
+    width: 220px;
+    color: white;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.dropdown-selected {
+    background: #2D274B;
+    padding: 5px 10px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.dropdown-selected:hover {
+    background: #3C3565;
+}
+
+.arrow {
+    margin-left: 8px;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 110%;
+    left: 0;
+    width: 100%;
+    background: #2D274B;
+    border-radius: 8px;
+    padding: 6px 0;
+    margin: 0;
+    list-style: none;
+    z-index: 50;
+}
+
+.dropdown-menu .option {
+    padding: 5px 10px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.dropdown-menu .option:hover {
+    background: #3C3565;
+}
+
+/* Sub-menu */
+.has-submenu {
+    position: relative;
+}
+
+.sub-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 26%;
+    background: #2D274B;
+    border-radius: 8px;
+    padding: 6px 0;
+    list-style: none;
+    width: 160px;
+}
+
+.has-submenu:hover .sub-menu {
+    display: block;
+}
+
+.sub-menu .option:hover {
+    background: #3C3565;
+}
+
+/* show menu when dropdown is active */
+.dropdown.open .dropdown-menu {
+    display: block;
+}
+
 
 /* MOBILE VERSION */
 @media screen and (max-width: 768px) {

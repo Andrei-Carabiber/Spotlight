@@ -1,0 +1,124 @@
+<!-- Main information -->
+<section class="info">
+
+    <div class="block">
+        <div class="left">
+            Total Tracks
+            <p class="num">
+                <%= data.songs.length %>
+            </p>
+        </div>
+        <div class="right">
+            <img class="info-icon" src="/icons/tracks-icon.png" alt="Total Tracks Icon">
+        </div>
+    </div>
+
+    <div class="block">
+        <div class="left">
+            Unique Artists
+            <p class="num">
+                <%= data.authors.length %>
+            </p>
+        </div>
+        <div class="right">
+            <img class="info-icon" src="/icons/artists-icon.png" alt="Unique Artists Icon">
+        </div>
+    </div>
+
+    <div class="block">
+        <div class="left">
+            Albums Played
+            <p class="num">
+                <%= data.albums.length %>
+            </p>
+        </div>
+        <div class="right">
+            <img class="info-icon" src="/icons/albums-icon.png" alt="Albums Played Icon">
+        </div>
+    </div>
+
+    <div class="block">
+        <div class="left">
+            Hours Listened
+            <p class="num">
+                <%= data.totalHours %>
+            </p>
+        </div>
+        <div class="right">
+            <img class="info-icon" src="/icons/hours-icon.png" alt="Hours Listened Icon">
+        </div>
+    </div>
+
+</section>
+
+<!-- Navigation bar -->
+<nav>
+    <ul>
+        <!-- TODO: All of this will be done on single page, with view rendering done on client's side! -->
+        <li class="option option1"><a href="/overview">Overview</a></li>
+        <!-- Note: evolution.ejs, patterns.ejs, and trivia.ejs are to be added -->
+        <li class="option option2 active"><a href="/evolution">Evolution</a></li>
+        <li class="option"><a href="/patterns">Patterns</a></li>
+        <li class="option option4"><a href="/trivia">Trivia</a></li>
+    </ul>
+</nav>
+
+
+<!-- Analysis -->
+<section class="analysis overview-content">
+            <div class="graph">
+                <span class="description">Genre Evolution Over Time</span>
+                <!-- image as a placeholder -->
+                <img class="genre-graph" src="/icons/genre-graph.png" alt="Genre Graph">
+            </div>
+
+            <div class="graph-info">
+                <div class="genre-trends">
+                    <span class="description">Genre Trends</span>
+                    <div class="genre-info">
+                        <div class="genre">
+                            <div class="genre-color c1"></div>
+                            <span class="genre-name">Pop</span>
+                        </div>
+                        <div class="statistics">
+                            <span class="inc">&nearr; +5%</span>
+                        </div>
+                    </div>
+                    <div class="genre-info">
+                        <div class="genre">
+                            <div class="genre-color c2"></div>
+                            <span class="genre-name">Rock</span>
+                        </div>
+                        <div class="statistics">
+                            <span class="dec">&searr; -15%</span>
+                        </div>
+                    </div>
+                    <div class="genre-info">
+                        <div class="genre">
+                            <div class="genre-color c3"></div>
+                            <span class="genre-name">Hip-Hop</span>
+                        </div>
+                        <div class="statistics">
+                            <span class="inc">&nearr; +3%</span>
+                        </div>
+                    </div>
+                    <div class="genre-info">
+                        <div class="genre">
+                            <div class="genre-color c4"></div>
+                            <span class="genre-name">Electronic</span>
+                        </div>
+                        <div class="statistics">
+                            <span class="inc">&nearr; +7%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="key-insights">
+                    <span class="description">Key Insights</span>
+                    <div class="key-info ki1">Your pop music listening increased by 8% from 2019 to 2024</div>
+                    <div class="key-info ki2">Rock music peaked in 2019 and has been declining since</div>
+                    <div class="key-info ki3">Hip-hop listening peaked in 2021 and has slightly decreased</div>
+                    <div class="key-info ki4">Electronic music shows steady growth, especially since 2020</div>
+                </div>
+            </div>
+</section>

@@ -65,8 +65,15 @@ h1 {
 main {
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
+    justify-content: space-evenly;
     margin: 30px 3%;
+}
+
+.right-column {
+    display: flex;
+    flex-direction: column;
+    width: 60%;
+    gap: 30px;   /* space between history and upload */
 }
 
 /* User Info */
@@ -140,9 +147,8 @@ img {
     border-radius: 12px;
     background: rgba(209, 215, 224, .1);
     backdrop-filter: blur(10px);
-    padding: 25px; 
-    width: 60%;
-    max-height: 450px;
+    padding: 2%; 
+    height: fit-content;
     overflow-y: auto;
 }
 
@@ -198,6 +204,99 @@ img {
 .years, .upload-date {
     font-size: 14px;
     color: #2D274B;
+}
+
+/* Upload file section */
+.upload-section {
+  border: 1px solid rgba(209, 215, 224, .5);
+  border-right: 1px solid rgba(209, 215, 224, .2);
+  border-bottom: 1px solid rgba(209, 215, 224, .2);
+  border-radius: 12px;
+  background: rgba(209, 215, 224, .1);
+  backdrop-filter: blur(10px);
+  text-align: center;
+  padding: 30px;
+}
+
+.upload-box {
+  /* border: 2px dashed #4C495D; */
+  border: 1px solid rgba(209, 215, 224, .5);
+  border-right: 1px solid rgba(209, 215, 224, .2);
+  border-bottom: 1px solid rgba(209, 215, 224, .2);
+  border-radius: 12px;
+  /* background-color: #4C495D; */
+  background: rgba(209, 215, 224, .1);
+  backdrop-filter: blur(10px);
+  padding: 40px;
+  width: 500px;
+  justify-self: center;
+}
+
+.upload-box.dragover {
+  background: rgba(151, 135, 243, .1);
+  backdrop-filter: blur(10px);
+}
+
+.upload-icon {
+  width: 80px; 
+  margin-bottom: 10px;
+}
+
+h5 {
+  margin-bottom: 8px;
+  font-size: 20px;
+  /* color: #802BB1; */
+  color: #9787F3;
+}
+
+.instructions {
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.custom-file-upload {
+  display: inline-block;
+  padding: 10px 20px;
+  /* background-color: #802BB1; */
+  color: #9787F3;
+  cursor: pointer;
+}
+
+.custom-file-upload:hover {
+  /* background-color: #622188; */
+  color: #7e71c9;
+  transition: all 250ms; 
+}
+
+.upload-button {
+  display: inline-block;
+  padding: 10px 20px;
+  /* background-color: #802BB1; */
+  background-color: #9787F3;
+  color: #EAEFFE;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+}
+
+.upload-button:hover {
+  /* background-color: #622188; */
+  background-color: #7e71c9;
+  transition: all 250ms; 
+}
+
+input[type="file"] {
+  display: none;
+}
+
+.request-data {
+  /* color: #802BB1; */
+  color: #9787F3;
+}
+
+.request-data:hover {
+  /* color: #622188; */
+  color: #7e71c9;
 }
 
 /* Main menu */
@@ -348,6 +447,7 @@ img {
     font-size: 16px;
     line-height: 1;        
 }
+
 .modal-container.show-modal {
     display: block;
 }

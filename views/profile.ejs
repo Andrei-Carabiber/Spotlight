@@ -1,16 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="icon" type="image/png" href="/icons/logo.png">
-        <title>Spotlight | Your Profile</title>
-        <link rel="stylesheet" href="css/profile.css">
-        <link rel="stylesheet" href="css/footer.css">
-    </head>
-    <body>
-        <header>
-            <div class="left-section">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="/icons/logo.png">
+    <title>Spotlight | Your Profile</title>
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/footer.css">
+</head>
+
+<body>
+    <header>
+        <div class="left-section">
             <div class="title-logo">
                 <div class="circle">
                     <a href="/"><img class="logo" src="/icons/logo.png" alt="Logo"></a>
@@ -19,73 +21,75 @@
             </div>
             <p class="about">Your account details and upload history</p>
         </div>
-        </header>
+    </header>
 
-        <main>
-            <section class="user-info">
-                <div class="main-features">
-                    <div class="user">
-                        <img src="/icons/profile-icon.png" alt="Profile Icon">
-                        <span class="user-name"><% %>Name</span>
-                    </div>
+    <main>
+        <section class="user-info">
+            <div class="main-features">
+                <div class="user">
+                    <img src="/icons/profile-icon.png" alt="Profile Icon">
+                    <span class="user-name">
+                        <%= user.name %>
+                    </span>
+                </div>
 
-                    <!-- BUTTONS -->
-                     <div class="buttons">
-                        <!-- settings -->
-                            <button class="btn" id="open" type="button">Settings</button>
-                    </div>
+                <!-- BUTTONS -->
+                <div class="buttons">
+                    <!-- settings -->
+                    <button class="btn" id="open" type="button">Settings</button>
+                </div>
 
-                    <div class="buttons">
-                        <!-- logout -->
-                        <form action="/logout?_method=DELETE" method="POST">
-                            <button class="btn" type="submit">Logout</button>
-                        </form>
-                    </div>
+                <div class="buttons">
+                    <!-- logout -->
+                    <form action="/logout?_method=DELETE" method="POST">
+                        <button class="btn" type="submit">Logout</button>
+                    </form>
+                </div>
 
-                    <div class="buttons">
-                        <!-- analysis -->
-                         <form action="/analyzer" method="GET">
-                            <button class="btn">Go to Analysis</button>
-                        </form>
+                <div class="buttons">
+                    <!-- analysis -->
+                    <form action="/analyzer" method="GET">
+                        <button class="btn">Go to Analysis</button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Settings popup start -->
+        <section class="modal-container" id="modal">
+            <section class="modal">
+                <button class="close-btn" id="close">X</button>
+                <div class="modal-content">
+                    <h1 style="margin-top: 0px;"> Settings </h1>
+
+                    <!-- change username -->
+                    <div id="changeUsernameContainer">
+                        <button class="btn" id="chngUsernameBtn">Change Username</button>
                     </div>
+                    <!-- change pfp -->
+                    <form action="" method="">
+                        <button class="btn" type="submit">Change Profile Picture</button>
+                    </form>
+                    <!-- delete account -->
+                    <form action="/profile/delAccount?_method=DELETE" method="POST">
+                        <button class="btn" type="submit">Delete Account</button>
+                    </form>
+                    <!-- delete data -->
+                    <form action="/profile/delData?_method=DELETE" method="POST">
+                        <button class="btn" type="submit">Delete Your Data</button>
+                    </form>
 
                 </div>
             </section>
-
-            <!-- Settings popup start -->
-            <section class="modal-container" id="modal">
-                <section class="modal">
-                    <button class="close-btn" id="close">X</button>
-                    <div class="modal-content">
-                        <h1 style="margin-top: 0px;"> Settings </h1>
-
-                        <!-- change username -->
-                        <form action="" method="">
-                            <button class="btn">Change Username</button>
-                        </form>
-                        <!-- change pfp -->
-                        <form action="" method="">
-                            <button class="btn">Change Profile Picture</button>
-                        </form>
-                        <!-- delete account -->
-                        <form action="/profile/delAccount?_method=DELETE" method="POST">
-                            <button class="btn">Delete Account</button>
-                        </form>
-                        <!-- delete data -->
-                        <form action="/profile/delData?_method=DELETE" method="POST">
-                            <button class="btn">Delete Your Data</button>
-                        </form>
-
-                    </div>
-                </section>
-            </section>
-            <!-- Settings popup end -->
+        </section>
+        <!-- Settings popup end -->
         <div class="right-column">
             <section class="user-history">
                 <div class="top-bar">
                     <span class="left-text">Your History</span>
                     <div class="right-side">
-                    <!--
+                        <!--
                         //dropdown
                         <span class="right-text">Sort by: </span>
                         <div class="dropdown">
@@ -128,7 +132,8 @@
                     <div class="element">
                         <div class="left-side">
                             <!-- clicking on the file name should take you to the corresponding analysis page -->
-                            <span class="file-name">Streaming_History_Audio_2018-2023</span> <!-- file name without the .zip -->
+                            <span class="file-name">Streaming_History_Audio_2018-2023</span>
+                            <!-- file name without the .zip -->
                             <span class="years">Updated: 3 days ago</span> <!-- streaming history years -->
                         </div>
                         <div class="right-side">
@@ -149,85 +154,90 @@
                     </div>
                     
                     -->
-                    
+
                 </div>
             </section>
 
             <!-- upload Data box -->
-                        <section class="upload-section">
-                            <h2> Want to update your data?</h2>
-                            <form action="/analyzer" method="POST" enctype="multipart/form-data">
-                                <div id="dropZone" class="upload-box">
-                                    <img class="upload-icon" src="/icons/upload-icon.png" alt="Upload icon">
-                                    <h5>Upload Your Spotify Data</h5>
+            <section class="upload-section">
+                <h2> Want to update your data?</h2>
+                <form action="/analyzer" method="POST" enctype="multipart/form-data">
+                    <div id="dropZone" class="upload-box">
+                        <img class="upload-icon" src="/icons/upload-icon.png" alt="Upload icon">
+                        <h5>Upload Your Spotify Data</h5>
 
-                                    <!-- Show only before uploading a valid zip file -->
-                                    <p id="instructions" class="instructions">Drag and drop your Spotify data export file here, or click to browse</p>
-                                    <label for="file-upload" id="chooseFileLabel" class="custom-file-upload">Choose ZIP File</label>
-                                    <input id="file-upload" name="spotifyData" type="file" accept=".zip,application/zip" required/>
+                        <!-- Show only before uploading a valid zip file -->
+                        <p id="instructions" class="instructions">Drag and drop your Spotify data export file here, or
+                            click to browse</p>
+                        <label for="file-upload" id="chooseFileLabel" class="custom-file-upload">Choose ZIP File</label>
+                        <input id="file-upload" name="spotifyData" type="file" accept=".zip,application/zip" required />
 
-                                    <!-- Show only before uploading a valid zip file -->
-                                    <p id="file-name" class="file-name">No file selected</p>
+                        <!-- Show only before uploading a valid zip file -->
+                        <p id="file-name" class="file-name">No file selected</p>
 
-                                    <!-- Show only after having uploaded a valid zip file -->
-                                    <div>
-                                        <button id="upload-button" type="submit" class="upload-button" style="display: none;">Analyze</button>
-                                    </div>
-                                </div>
-                            </form>
-                            <p>Don't remember how to get your Spotify data? <a class="request-data" href="https://www.spotify.com/it/account/privacy/" target="_blank">Request it here</a></p>
-                        </section>
-            
-            </div>
-        </main>
-
-
-        <!-- Footer Start -->
-        <footer>
-            <div class="grid-3">
-                <!-- website -->
-                <div class="footer-box">
-                    <div class="footer-title">
-                        <img class="footer-logo" src="/icons/logo.png" alt="Logo">
-                        <h8>Spotlight</h8>
+                        <!-- Show only after having uploaded a valid zip file -->
+                        <div>
+                            <button id="upload-button" type="submit" class="upload-button"
+                                style="display: none;">Analyze</button>
+                        </div>
                     </div>
-                <p>Discover your listening patterns and how your music taste has evolved over the years.</p>
-                </div>
+                </form>
+                <p>Don't remember how to get your Spotify data? <a class="request-data"
+                        href="https://www.spotify.com/it/account/privacy/" target="_blank">Request it here</a></p>
+            </section>
 
-                <!-- about -->
-                <div class="footer-box">
+        </div>
+    </main>
+
+
+    <!-- Footer Start -->
+    <footer>
+        <div class="grid-3">
+            <!-- website -->
+            <div class="footer-box">
+                <div class="footer-title">
+                    <img class="footer-logo" src="/icons/logo.png" alt="Logo">
+                    <h8>Spotlight</h8>
+                </div>
+                <p>Discover your listening patterns and how your music taste has evolved over the years.</p>
+            </div>
+
+            <!-- about -->
+            <div class="footer-box">
                 <h8>About</h8>
                 <p><a href="credits.html">Credits & Attributions</a></p>
                 <p><a href="">Privacy policy</a></p>
                 <p><a href="">How it works</a></p>
-                </div>
+            </div>
 
-                <!-- note -->
-                <div class="footer-box">
+            <!-- note -->
+            <div class="footer-box">
                 <h8>Note</h8>
-                <p>This is an unofficial tool and is not affiliated with Spotify. All data processing happens locally in your browser.</p>
-                </div>
+                <p>This is an unofficial tool and is not affiliated with Spotify. All data processing happens locally in
+                    your browser.</p>
             </div>
-            <!-- copyright -->
-            <hr class="divider">
-            <div style="margin: 0px 6%;">
-                <p>&copy; 2025 Spotlight — Last updated Nov 16, 2025</p>
-            </div>
-    
-        </footer>
-        <!-- Footer End -->
+        </div>
+        <!-- copyright -->
+        <hr class="divider">
+        <div style="margin: 0px 6%;">
+            <p>&copy; 2025 Spotlight — Last updated Nov 16, 2025</p>
+        </div>
+
+    </footer>
+    <!-- Footer End -->
 
     <script src="js/ejs.min.js"></script>
     <script src="js/views.js"></script>
     <script src="js/routes.js"></script>
     <script src="js/api-client.js"></script>
+
     <script>
         const dropdown = document.querySelector('.dropdown');
         const selected = document.querySelector('.dropdown-selected');
 
         // Open/close when clicking the selected area
         selected.addEventListener('click', (e) => {
-            e.stopPropagation(); 
+            e.stopPropagation();
             dropdown.classList.toggle('open');
         });
 
@@ -238,17 +248,63 @@
     </script>
 
     <!-- Settings popup javascript -->
-     <script>
-        const close = document.getElementById("close");
+    <script>
         const open = document.getElementById("open");
         const modal = document.getElementById("modal");
+        const modalContent = document.querySelector("main .modal-content");
+        const originalModalHTML = modal.innerHTML; // Save the initial state
 
-        open.addEventListener('click', () => modal.classList.add('show-modal'));
-        close.addEventListener('click', () => modal.classList.remove('show-modal'));
-        window.addEventListener('click', e => {
-            e.target === modal ? modal.classList.remove('show-modal') : false ;
-        })
-     </script>
+        function showModal() {
+            modal.classList.add('show-modal');
+            //Readd modal event listeners
+            addModalEventListeners();
+        }
 
-    </body>
+        function hideModal() {
+            modal.classList.remove('show-modal');
+            // Reset modal to its original state when closing
+            modal.innerHTML = originalModalHTML;
+        }
+
+        function addModalEventListeners() {
+            const closeBtn = document.getElementById("close");
+            const chngUsernameBtn = document.getElementById('chngUsernameBtn');
+
+            if (closeBtn) {
+                closeBtn.addEventListener('click', hideModal);
+            }
+
+            if (chngUsernameBtn) {
+                chngUsernameBtn.addEventListener('click', showChangeUsernameForm);
+            }
+        }
+
+        // Open modal
+        open.addEventListener('click', showModal);
+
+        // Close modal if background is clicked
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                hideModal();
+            }
+        });
+
+        // Change username form logic
+        function showChangeUsernameForm() {
+            let html = `<h1 style="margin-top: 0px;"> Change Username </h1>
+                        <form action="/profile/changeUsername" method="POST">
+                            <input type="text" name="newUsername" placeholder="Enter new Username" required><br><br>
+                            <button class="btn" type="submit">Confirm Username</button>
+                        </form>`
+
+            // Replace the original button with the new form
+            const contentArea = modal.querySelector('.modal-content');
+            if (contentArea) {
+                contentArea.innerHTML = html;
+            }
+        }
+    </script>
+
+</body>
+
 </html>

@@ -95,6 +95,61 @@ async function refresh_patterns_page() {
 
     document.title = "Spotlight | Songs patterns"
 
+    if (!spotifyData) {
+        try {
+            spotifyData = await api.getAllData();
+        } catch (err) {
+            console.log("Couldnt load data, ", err)
+        }
+    }
+
+    document.querySelector("main").innerHTML = ejs.analyzer_patterns({ data: spotifyData });
+
+    intercept_links(document.querySelector('main'));
+
+    const chartDom = document.getElementById('genreChart');
+    if (chartDom) {
+        const echartsScript = document.createElement('script');
+        echartsScript.src = 'https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js';
+        echartsScript.onload = () => {
+            const myChart = echarts.init(chartDom);
+
+            // Ex
+            const option = {
+                color: ['#8e7bed'],
+                xAxis: {
+                    type: 'category',
+                    data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    axisLine: { lineStyle: { color: '#ffffff' } },
+                    axisLabel: { color: '#ffffff' }
+                },
+                yAxis: {
+                    type: 'value',
+                    axisLabel: { color: '#ffffff' },
+                    splitLine: {
+                        show: true,
+                        lineStyle: {
+                            color: '#ffffff',
+                            width: 1,
+                            type: 'solid'
+                        }
+                    }
+
+                },
+                series: [
+                    {
+                        data: [120, 200, 150, 80, 70, 110, 130],
+                        type: 'bar'
+                    }
+                ]
+            };
+
+            myChart.setOption(option);
+        };
+        document.body.appendChild(echartsScript);
+    }
+
+
 }
 
 async function refresh_trivia_page() {

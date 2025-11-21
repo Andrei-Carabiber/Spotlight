@@ -34,6 +34,32 @@ router.post("/changeUsername", async (req, res) => {
     }
 });
 
+router.post("/changePfp", upload.single("newPfp"), async (req, res) => {
+    try {
+        const userId = req.user._id; // however you get logged-in user
+
+        if (!req.file) {
+            return res.status(400).send("No file uploaded");
+        }
+
+        const { originalname, mimetype, buffer } = req.file;
+
+        await User.findByIdAndUpdate(userId, {
+            profilepicture: {
+                name: originalname,
+                data: buffer,
+                contentType: mimetype
+            }
+        });
+
+        res.redirect("/profile");
+
+    } catch (err) {
+        console.error("Error updating profile picture:", err);
+        res.status(500).send("Internal server error");
+    }
+});
+
 router.delete('/delAccount', async (req, res) => {
     try {
         const userId = req.user._id;

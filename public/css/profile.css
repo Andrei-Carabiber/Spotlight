@@ -451,3 +451,23 @@ input[type="file"] {
 .modal-container.show-modal {
     display: block;
 }
+
+
+/* Change username settings */
+input[name="newUsername"]{
+  border: none;
+  border-radius: 20px;
+  background-color: rgba(209, 215, 224, .5);
+  backdrop-filter: blur(10px);
+  height: 40px;
+  line-height: 40px;
+  padding: 0 20px;
+  margin-bottom: 20px;
+  width: 100%;
+  box-sizing: border-box;
+  color: #EAEFFE;
+}
+
+input::placeholder {
+  color: #EAEFFE;
+}

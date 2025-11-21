@@ -7,7 +7,7 @@ router.get("/", (req, res) => {
 
     res.format({
         'text/html': function () {
-            res.render('profile', {user: req.user} );
+            res.render('profile', {user : req.user})
         },
         'application/json': function () {
             res.status(200).end();
@@ -18,6 +18,20 @@ router.get("/", (req, res) => {
 
         }
     })
+});
+
+router.post("/changeUsername", async (req, res) => {
+    try {
+        const { newUsername } = req.body;
+        const userId = req.user._id;
+
+        await User.findByIdAndUpdate(userId, { name: newUsername });
+
+        res.redirect('/profile');
+    } catch (err) {
+        console.error("Error changing username:", err);
+        res.status(500).send("Internal server error");
+    }
 });
 
 router.delete('/delAccount', async (req, res) => {

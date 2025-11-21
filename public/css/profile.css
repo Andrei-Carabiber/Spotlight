@@ -129,15 +129,17 @@ img {
     color: #EAEFFE;
     border: none;
     cursor: pointer;
+    width: 180px;
 }
 
 .btn-delete {
-    background-color: #8f8aa4;
+    background-color: #8f8d9c;
     padding: 15px 22px;
     border-radius: 30px;
     color: #EAEFFE;
     border: none;
     cursor: pointer;
+    width: 180px;
 }
 
 .btn:hover {
@@ -146,7 +148,7 @@ img {
 }
 
 .btn-delete:hover {
-  background-color: #636072;
+  background-color: #696774;
   transition: all 250ms;
 }
 

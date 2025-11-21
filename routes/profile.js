@@ -7,7 +7,7 @@ router.get("/", (req, res) => {
 
     res.format({
         'text/html': function () {
-            res.render('profile')
+            res.render('profile', {user: req.user} );
         },
         'application/json': function () {
             res.status(200).end();

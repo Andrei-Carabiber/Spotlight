@@ -7,11 +7,18 @@ const Data = require("../model/dataSchema");
 router.get('/', async(req, res) => {
 
     try {
+        if (req.user) {
         const dataID = req.user.data;
         const data = await Data.findById(dataID);
         const processed = data.processed;
 
         res.render('index', { user: req.user , processed: processed});
+        }
+        //not logged in
+        else {
+            res.render('index', { user: req.user , processed: false});
+        }
+
     }
 
     //User not logged in

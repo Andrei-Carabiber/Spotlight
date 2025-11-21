@@ -72,7 +72,7 @@
                     <!-- change pfp -->
                     <form action="" method="">
                         <div id="changePfpContainer">
-                            <button class="btn" id="chngPfpBtn" type="button">Update Profile Picture</button>
+                            <button class="btn" id="chngPfpBtn" type="button">Upload Profile Picture</button>
                         </div>
                     </form>
                     <!-- delete data -->
@@ -398,19 +398,20 @@
         // Show profile picture upload form
         function showChangePfpForm() {
             let html = `
-                <h1 style="margin-top: 0px;"> Update Profile Picture </h1>
+                <h1 style="margin-top: 0px;"> Upload Profile Picture </h1>
                 <form action="/profile/changePfp" method="POST" enctype="multipart/form-data">
 
                     <input 
                         type="file" 
                         name="newPfp" 
                         accept="image/*" 
-                        required 
-                        style="margin-bottom: 15px;"
+                        class="file-input" 
+                        id="pfp-input" 
+                        required
                     >
 
-                    <br>
-                    <button class="btn" type="submit">Upload Image</button>
+                    <label for="pfp-input" class="file-label">Choose Image</label>
+                    <button class="btn" type="submit">Upload</button>
                 </form>
             `;
 

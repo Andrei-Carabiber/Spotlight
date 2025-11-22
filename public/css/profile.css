@@ -21,7 +21,7 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 3%;
+  padding: 20px 3%;
 }
 
 h1 {
@@ -73,7 +73,7 @@ main {
     display: flex;
     flex-direction: column;
     width: 60%;
-    gap: 30px;   /* space between history and upload */
+    gap: 30px;   
 }
 
 /* User Info */
@@ -223,6 +223,10 @@ img {
 }
 
 /* Upload file section */
+.form {
+    width: 80%;
+}
+
 .upload-section {
   border: 1px solid rgba(209, 215, 224, .5);
   border-right: 1px solid rgba(209, 215, 224, .2);
@@ -231,7 +235,9 @@ img {
   background: rgba(209, 215, 224, .1);
   backdrop-filter: blur(10px);
   text-align: center;
-  padding: 30px;
+  padding: 7% 2%;
+  display: flex;
+  flex-direction: column;
 }
 
 .upload-box {
@@ -243,8 +249,8 @@ img {
   /* background-color: #4C495D; */
   background: rgba(209, 215, 224, .1);
   backdrop-filter: blur(10px);
-  padding: 40px;
-  width: 500px;
+  padding: 7% 2%;
+  width: 80%;
   justify-self: center;
 }
 
@@ -574,18 +580,56 @@ input::placeholder {
 
 /* MOBILE VERSION */
 @media screen and (max-width: 768px) {
-    main {
-        flex-direction: column;
+    /* Header */
+    .title-logo {
+        display: flex;
+        align-items: center;
     }
 
+    h1 {
+        font-size: 30px;
+    }
+
+    .about {
+        font-size: 18px;
+    }
+
+    /* Main */
+    main {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* User information */
     .user-info {
         width: 95%;
         margin-bottom: 20px;
     }
 
     .user-history {
-        width: 92%;
+        width: 162%;
         max-height: 600px;
+    }
+
+    /* Upload file section */
+    .right-column {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex: 1;
+    }
+
+    .upload-section {
+        width: 162%;
+    }
+
+    .upload-box {
+        width: 85%;
+    }
+
+    h5 {
+        font-size: 28px;
     }
 }
 

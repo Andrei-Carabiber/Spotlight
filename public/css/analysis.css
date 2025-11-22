@@ -41,7 +41,7 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 3%;
+  padding: 20px 3%;
 }
 
 .left-section {
@@ -637,10 +637,6 @@ a {
 /* MOBILE VERSION */
 @media screen and (max-width: 768px) {
     /* Header */
-    header {
-        margin-top: 20px;
-    }
-
     h1 {
         font-size: 30px;
     }

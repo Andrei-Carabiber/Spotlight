@@ -78,24 +78,30 @@
                     </form>
                     <!-- delete data -->
                     <form action="/profile/delData?_method=DELETE" method="POST">
-                        <button class="btn-delete" type="submit">Delete Your Data</button>
+                        <button class="btn-delete" id="deleteDataBtn" type="submit">Delete Your Data</button>
                     </form>
                     <!-- delete account -->
                     <form action="/profile/delAccount?_method=DELETE" method="POST">
-                        <button class="btn-delete" type="submit">Delete Account</button>
+                        <button class="btn-delete" id="deleteAccountBtn" type="submit">Delete Account</button>
                     </form>
 
                 </div>
             </section>
         </section>
         <!-- Settings popup end -->
-        <div class="right-column">
-            <section class="user-history">
-                <div class="top-bar">
-                    <span class="left-text">Latest Upload</span>
-                    <div class="right-side">
-                        <!--
-                        //dropdown
+
+        <!-- DELETE CONFIRM POPUP -->
+        <section class="modal-container" id="deleteConfirmModal">
+            <section class="modal">
+                <button class="close-btn" id="closeDeleteConfirm">X</button>
+                <div class="modal-content" id="deleteConfirmContent">
+                    <!-- Filled dynamically -->
+                </div>
+            </section>
+        </section>
+
+
+        <!--//dropdown
                         <span class="right-text">Sort by: </span>
                         <div class="dropdown">
                             <div class="dropdown-selected">
@@ -128,6 +134,12 @@
                         </div>
                         //end 
                     -->
+
+        <div class="right-column">
+            <section class="user-history">
+                <div class="top-bar">
+                    <span class="left-text">Latest Upload</span>
+                    <div class="right-side">
                     </div>
                 </div>
 
@@ -136,29 +148,18 @@
                     <!-- latest upload -->
                     <div class="element">
                         <div class="left-side">
-                            <!-- clicking on the file name should take you to the corresponding analysis page -->
+                            <!-- file name -->
                             <span class="file-name">Streaming_History_Audio_2018-2023</span>
-                            <!-- file name without the .zip -->
+                            <!-- How many days ago it was updated -->
                             <span class="years">Updated: 3 days ago</span> <!-- streaming history years -->
                         </div>
                         <div class="right-side">
+                            <!-- When it was uploaded -->
                             <span class="upload-date">Uploaded on: 18/11/2025</span>
                         </div>
                     </div>
 
-                    <!-- placeholders (delete them for ejs later) 
-                     
-                    <div class="element">
-                        <div class="left-side">
-                            <span class="file-name">Streaming_History_Audio_2019-2025</span>
-                            <span class="years">2019 - 2025</span>
-                        </div>
-                        <div class="right-side">
-                            <span class="upload-date">16/11/2025</span>
-                        </div>
-                    </div>
                     
-                    -->
 
                 </div>
             </section>
@@ -236,6 +237,7 @@
     <script src="js/routes.js"></script>
     <script src="js/api-client.js"></script>
 
+    <!-- dropdown script -->
     <script>
         const dropdown = document.querySelector('.dropdown');
         const selected = document.querySelector('.dropdown-selected');
@@ -421,6 +423,63 @@
                 contentArea.innerHTML = html;
             }
         }
+    </script>
+
+    <!-- delete confirmation script -->
+    <script>
+        const deleteConfirmModal = document.getElementById("deleteConfirmModal");
+        const deleteConfirmContent = document.getElementById("deleteConfirmContent");
+        const closeDeleteConfirm = () => deleteConfirmModal.classList.remove("show-modal");
+
+        // Close button
+        document.addEventListener("click", (e) => {
+            if (e.target.id === "closeDeleteConfirm") closeDeleteConfirm();
+            if (e.target === deleteConfirmModal) closeDeleteConfirm(); // click outside
+        });
+
+        function openDeleteModal(message, form) {
+            deleteConfirmContent.innerHTML = `
+                <h1 style="margin-top: 0;">Warning</h1>
+                <p>${message}</p>
+
+                <div class="confirm-buttons">
+                    <button class="cancel-btn" id="cancelDelete">Cancel</button>
+                    <button class="confirm-btn" id="confirmDelete">Confirm</button>
+                </div>
+            `;
+
+            deleteConfirmModal.classList.add("show-modal");
+
+            // Cancel button
+            document.getElementById("cancelDelete").onclick = () => closeDeleteConfirm();
+
+            // Confirm button submits the form
+            document.getElementById("confirmDelete").onclick = () => form.submit();
+        }
+
+        // Attach delete button handlers
+        const deleteDataBtn = document.getElementById("deleteDataBtn");
+        const deleteAccountBtn = document.getElementById("deleteAccountBtn");
+
+        deleteDataBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            const form = this.closest("form");
+
+            openDeleteModal(
+                "Are you sure you want to delete ALL your uploaded Spotify data?<br><br>This action cannot be undone.",
+                form
+            );
+        });
+
+        deleteAccountBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            const form = this.closest("form");
+
+            openDeleteModal(
+                "Are you absolutely sure?<br><br>Your ENTIRE ACCOUNT will be permanently deleted.",
+                form
+            );
+        });
     </script>
 
     

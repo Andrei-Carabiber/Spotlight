@@ -487,14 +487,14 @@ a {
   gap: 10px;
 }
 
-.genre-info {
+.genre-info, .trends-info {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
 }
 
-.genre {
+.genre, .info-name {
   display: flex;
   justify-content: flex-start;
   align-items: center;
@@ -534,7 +534,7 @@ a {
   border: 1px solid #E5AA88;
 }
 
-.statistics {
+.statistics, .season, .month, .days {
   display: flex;
   justify-content: flex-end;
 }

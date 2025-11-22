@@ -84,6 +84,7 @@ async function refresh_overview_page() {
     
     initDropdowns();
     initDeleteMode();
+    initDeleteItemSelection();
 
     intercept_links(document.querySelector('main'))
 }
@@ -486,6 +487,26 @@ function initDeleteMode() {
         deleteMode = false;
     });
 }
+
+function initDeleteItemSelection() {
+    document.addEventListener("click", (e) => {
+
+        // Only allow selecting items in delete mode
+        if (!document.body.classList.contains("delete-mode")) return;
+
+        const item = e.target.closest(".list-item");
+        if (!item) return;
+
+        const checkbox = item.querySelector(".delete-checkbox");
+        if (!checkbox) return;
+
+        // Toggle internal checkbox
+        checkbox.checked = !checkbox.checked;
+
+        // Toggle highlight class
+        item.classList.toggle("selected", checkbox.checked);
+    });
+}//delete item
 
 
 

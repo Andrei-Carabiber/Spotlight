@@ -42,8 +42,10 @@
 <% if (topAuthors.length > 0) { %>
     <ol class="list-data">
         <% topAuthors.forEach((author, index)=> { %>
+            
             <li class="list-item" data-type="artist" data-name="<%= author.name %>">
                 <input type="checkbox" class="delete-checkbox">
+                
                 <span class="artist-name">
                     <%= author.name %>
                 </span>

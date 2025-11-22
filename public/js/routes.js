@@ -32,8 +32,9 @@ async function refresh_overview_page() {
 
         const container = document.querySelector("main .top-artists.card");
         if (container) {
-
+            
             container.innerHTML = ejs.analyzer_overview_topAuthors({ topAuthors, totalHours });
+            initTopAuthorsDropdown();
         }
     }
 
@@ -387,6 +388,28 @@ function intercept_links(dom) {
     });
 
 } //intercept_links
+
+//function to open dropdowns
+function initTopAuthorsDropdown() {
+    const dropdown = document.querySelector(".dropdown");
+    const selected = document.querySelector(".dropdown-selected");
+
+    if (!dropdown || !selected) {
+        console.warn("Dropdown not found yet");
+        return;
+    }
+
+    // Toggle menu
+    selected.addEventListener("click", (e) => {
+        e.stopPropagation();
+        dropdown.classList.toggle("open");
+    });
+
+    // Close when clicking outside
+    document.addEventListener("click", () => {
+        dropdown.classList.remove("open");
+    });
+} //authors dropdown
 
 
 // Lookup the function corresponding to the url and call it. If needed extract parameter values from the URL pathname

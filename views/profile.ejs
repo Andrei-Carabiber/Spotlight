@@ -27,7 +27,7 @@
         <section class="user-info">
             <div class="main-features">
                 <div class="user">
-                    <img src="<%= user.profilepicture && user.profilepicture.data ? 'data:' + user.profilepicture.contentType + ';base64,' + user.profilepicture.data.toString('base64') : '/icons/profile-icon.png' %>" alt="Profile Icon" id="profile-img"/>
+                    <img class="user-image" src="<%= user.profilepicture && user.profilepicture.data ? 'data:' + user.profilepicture.contentType + ';base64,' + user.profilepicture.data.toString('base64') : '/icons/profile-icon.png' %>" alt="Profile Icon" id="profile-img"/>
 
                     <span class="user-name">
                         <%= user.name %>

@@ -34,7 +34,7 @@ async function refresh_overview_page() {
         if (container) {
             
             container.innerHTML = ejs.analyzer_overview_topAuthors({ topAuthors, totalHours });
-            initTopAuthorsDropdown();
+        
         }
     }
 
@@ -54,6 +54,7 @@ async function refresh_overview_page() {
         if (container) {
 
             container.innerHTML = ejs.analyzer_overview_topAlbums({ topAlbums });
+            
         }
     }
 
@@ -73,13 +74,16 @@ async function refresh_overview_page() {
         if (container) {
 
             container.innerHTML = ejs.analyzer_overview_topSongs({ topSongs });
+            
         }
     }
 
     refresh_top_albums();
     refresh_top_authors();
     refresh_top_songs();
-
+    
+    initDropdowns();
+    
     intercept_links(document.querySelector('main'))
 }
 
@@ -394,24 +398,35 @@ function intercept_links(dom) {
 } //intercept_links
 
 //function to open dropdowns
-function initTopAuthorsDropdown() {
-    const dropdown = document.querySelector(".dropdown");
-    const selected = document.querySelector(".dropdown-selected");
+function initDropdowns() {
+    const dropdowns = document.querySelectorAll(".dropdown");
 
-    if (!dropdown || !selected) {
-        console.warn("Dropdown not found yet");
-        return;
-    }
+    dropdowns.forEach(dropdown => {
+        const selected = dropdown.querySelector(".dropdown-selected");
+        const options = dropdown.querySelectorAll(".dropdown-menu .option");
 
-    // Toggle menu
-    selected.addEventListener("click", (e) => {
-        e.stopPropagation();
-        dropdown.classList.toggle("open");
+        if (!selected) return;
+
+        // Toggle menu
+        selected.addEventListener("click", (e) => {
+            e.stopPropagation();
+            dropdowns.forEach(d => d !== dropdown && d.classList.remove("open"));
+            dropdown.classList.toggle("open");
+        });
+
+        // Set selected option text
+        options.forEach(option => {
+            option.addEventListener("click", (e) => {
+                e.stopPropagation();
+                selected.querySelector("span").textContent = option.textContent;
+                dropdown.classList.remove("open");
+                // Optionally, refresh your data here based on selection
+            });
+        });
     });
 
-    // Close when clicking outside
     document.addEventListener("click", () => {
-        dropdown.classList.remove("open");
+        dropdowns.forEach(dropdown => dropdown.classList.remove("open"));
     });
 } //authors dropdown
 

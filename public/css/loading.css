@@ -1,0 +1,245 @@
+/* General */
+html, body {
+  display: flex;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  /* color: #2D283E; */
+  color: #EAEFFE;
+  font-family: Helvetica, Arial, sans-serif;
+}
+
+body {
+  background: radial-gradient(125% 125% at 50% 90%, #2D274B 40%, #9787F3 100%);
+  /* background: radial-gradient(125% 125% at 50% 100%, #100118 40%, #2D283E 100%); */
+  background-attachment: fixed;
+  background-size: cover;
+}
+
+
+/* Main */
+main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 1px solid rgba(209, 215, 224, .5);
+    border-right: 1px solid rgba(209, 215, 224, .2);
+    border-bottom: 1px solid rgba(209, 215, 224, .2);
+    border-radius: 12px;
+    background: rgba(209, 215, 224, .1);
+    backdrop-filter: blur(10px);
+    padding: 5% 2%;
+    width: 50%;
+    height: 60%;
+}
+
+.first-half {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.loading-icon {
+    animation: spin 3s infinite linear;
+    width: 10%;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.description {
+    line-height: 2;
+    width: 200px;
+    margin: 0 auto;
+    margin-top: 5%;
+}
+
+.waiting-msg, .progress-msg {
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+}
+
+.fill {
+  height: 100%;
+  background-color: #9787F3;
+  border-radius: 10px;
+  animation: loading 8s ease-out;
+}
+
+@keyframes loading {
+  0% {
+    width: 0;
+  }
+  80% {
+    width: 100%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+
+.second-half {
+    display: flex;
+    flex-direction: column;
+    margin-top: 15px;
+}
+
+.step {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.372);
+    border-radius: 12px;
+    padding: 10px 10px;
+    margin-top: 2%;
+    font-size: 14px;
+    transition: all .3 ease;
+}
+
+.step.not-started {
+    opacity: 0.5;
+}
+
+.step.in-progress {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(209, 215, 224, .5);
+    opacity: 1;
+}
+
+.step.completed {
+    background: #9787f3c0;
+    opacity: 1;
+}
+
+.wrapper {
+    position: relative;
+    width: 28px;
+    height: 28px;
+}
+
+.circle {
+    border-radius: 50%;
+    border: 2px solid #2D274B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin-left: 1%;
+    overflow: hidden;
+}
+
+.default {
+    width: 70%;
+    height: 70%;
+    object-fit: contain;
+    transition: all .3 ease;
+}
+
+.checked {
+    position: absolute;
+    inset: 0;
+    width: 170%;
+    height: 170%;
+    object-fit: contain;
+    opacity: 0;
+    transform-origin: center;
+    top: -8px;
+    left: -7px;
+    transition: all .3 ease;
+}
+
+.step.completed .default {
+    opacity: 0;
+}
+
+.step.completed .checked {
+    opacity: 1;
+}
+
+.wrapper.show-new .checked {
+    opacity: 1;
+    animation: spiral-in 0.2s ease-out forwards;
+}
+
+@keyframes spiral-in {
+  0% {
+    transform: rotate(0deg) scale(0);
+  }
+  50% {
+    transform: rotate(180deg) scale(0.6);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+
+
+/* MOBILE VERSION */
+@media screen and (max-width: 768px) {
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    main {
+        width: 70%;
+    }
+
+    .loading-icon {
+        width: 15%;
+    }
+
+    .description {
+        font-size: 24px;
+        width: 300px;
+    }
+
+    .waiting-msg, .progress-msg {
+        font-size: 17px;
+    }
+
+
+    .step {
+        font-size: 18px;
+    }
+
+    .wrapper, .circle {
+        width: 35px;
+        height: 35px;
+    }
+
+    .default  {
+        width: 30px;
+    }
+
+    .checked {
+        top: -10px;
+        left: -9px;
+    }
+}

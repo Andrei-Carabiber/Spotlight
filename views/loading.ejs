@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/png" href="/icons/logo.png">
+        <title>Spotlight | Loading Your Data</title>
+        <link rel="stylesheet" href="css/loading.css">
+    </head>
+    <body>
+        <main>
+            <section class="first-half">
+                <img class="loading-icon" src="/icons/loading-icon.png" alt="Loading Icon">
+                <span class="description">Analyzing your music</span>
+                <p class="waiting-msg">Please wait while we process your Spotify data and generate insights.</p>
+                <div class="progress-bar">
+                    <div class="fill"></div>
+                </div>
+                <span class="progress-msg">0% Complete</span>
+            </section>
+
+            <section class="second-half">
+                <div class="step" data-step="0">
+                    <div class="wrapper">
+                        <div class="circle">
+                            <img class="default" src="/icons/feature1-icon-dark.png" alt="First Feature Not Completed">
+                        </div>
+                        <img class="checked" src="/icons/check-icon.png" alt="First Feature Completed">
+                    </div>
+                    <span class="step-msg">Reading your music data...</span>
+                </div>
+
+                <div class="step" data-step="1">
+                    <div class="wrapper">
+                        <div class="circle">
+                            <img class="default" src="/icons/feature2-icon-dark.png" alt="Second Feature Not Completed">
+                        </div>
+                        <img class="checked" src="/icons/check-icon.png" alt="Second Feature Completed">
+                    </div>
+                    <span class="step-msg">Tracking music evolution...</span>
+                </div>
+
+                <div class="step" data-step="2">
+                    <div class="wrapper">
+                        <div class="circle">
+                            <img class="default" src="/icons/feature3-icon-dark.png" alt="Third Feature Not Completed">
+                        </div>
+                        <img class="checked" src="/icons/check-icon.png" alt="Third Feature Completed">
+                    </div>
+                    <span class="step-msg">Analyzing listening patterns...</span>
+                </div>
+            </section>
+        </main>
+
+        <script>
+            // 0% Complete >> 100% Complete
+            const progressMsg = document.querySelector(".progress-msg");
+            let percent = 0;
+
+            const percentInterval = setInterval(() => {
+                percent++;
+                progressMsg.textContent = `${percent}% Complete`;
+
+                if (percent >= 100) {
+                    clearInterval(percentInterval);
+                }
+            }, 60); 
+
+            // Step-completed animation
+            const steps = document.querySelectorAll(".step");
+            const wrappers = document.querySelectorAll(".wrapper");
+
+            let current = 0;
+
+            function updateSteps() {
+                steps.forEach((step, index) => {
+
+                    const isCompleted = index < current;
+                    const isInProgress = index === current;
+
+                    if (isCompleted) {
+                        step.classList.add("completed");
+                        step.classList.remove("in-progress", "not-started");
+                        wrappers[index].classList.add("show-new");
+
+                    } else if (isInProgress) {
+                        step.classList.add("in-progress");
+                        step.classList.remove("completed", "not-started");
+
+                    } else {
+                        step.classList.add("not-started");
+                        step.classList.remove("completed", "in-progress");
+                    }
+                });
+            }
+
+            updateSteps();
+
+            setInterval(() => {
+                if (current < steps.length) {
+                    current++;
+                    updateSteps();
+                }
+            }, 2000);
+        </script>
+    </body>
+</html>

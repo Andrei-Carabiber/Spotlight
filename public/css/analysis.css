@@ -385,7 +385,7 @@ a {
 
 /* EVOLUTION */
 /* Genre Graph */
-.graph {
+/* .graph {
   background-color: #EAEFFE;
   border-radius: 20px;
   margin: 0 3%;
@@ -401,23 +401,50 @@ a {
   font-size: 15px;
   color: #2D274B;
   margin-bottom: 15px;
-}
+} */
 
 /* Graph info */
-.graph-info {
+/* .graph-info {
   display: flex;
   flex-direction: row;
   gap: 10px;
   margin: 3% 3%;
+} */
+
+/* EVOLUTION and PATTERNS */
+
+.chart-container {
+  margin: 20px 3%;
+  background-color: #675ca4d5;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  border: 1px solid #2D274B;
 }
 
-.genre-trends, .key-insights {
+.chart-container h2,
+.trend-insights h2 {
+  font-size: 20px;
+  color: #9787F3;
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.trend-insights {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  margin: 20px 3% 40px;
+}
+
+.trend-insights .card {
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
   border: 1px solid #2D274B;
   display: flex;
   flex-direction: column;
-  background-color: #EAEFFE;
-  color: #2D274B;
+  background-color: #675ca4d5;
+  color: #ffffff;
   line-height: 1.5;
   flex: 1;
   border-radius: 12px;
@@ -489,25 +516,6 @@ a {
   border-radius: 12px;
   font-size: 12px;
   padding: 1.5% 1.5%;
-}
-
-/* EVOLUTION and PATTERNS */
-
-.chart-container {
-  margin: 20px 3%;
-  background-color: #675ca4d5;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-  border: 1px solid #2D274B;
-}
-
-.chart-container h2 {
-  font-size: 20px;
-  color: #9787F3;
-  margin-top: 0;
-  margin-bottom: 20px;
-  font-weight: bold;
 }
 
 /* top header */

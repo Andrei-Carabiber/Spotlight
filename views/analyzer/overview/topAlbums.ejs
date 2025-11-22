@@ -42,7 +42,10 @@
 <% if (topAlbums.length> 0) { %>
     <ol class="list-data">
         <% topAlbums.forEach((album, index)=> { %>
+            
             <li class="list-item">
+                <input type="checkbox" class="delete-checkbox">
+
                 <div class="album-info">
                     <span class="album-name">
                         <%= album.name %>

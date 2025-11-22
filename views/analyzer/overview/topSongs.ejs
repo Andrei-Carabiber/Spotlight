@@ -38,7 +38,10 @@
 <% if (topSongs.length> 0) { %>
     <ol class="list-data">
         <% topSongs.forEach((song, index)=> { %>
+
             <li class="list-item">
+                <input type="checkbox" class="delete-checkbox">
+                
                 <div class="song-info">
                     <span class="song-name">
                         <%= song.name %>

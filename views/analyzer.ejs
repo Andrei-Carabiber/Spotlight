@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="css/footer.css">
 </head>
 <body init="refresh_overview_page()">
+    <section class="top-part">
     <header>
         <div class="left-section">
             <div class="title-logo">
@@ -22,7 +23,7 @@
                     <h1>Your Spotify Analysis</h1>
                 <% } %>
             </div>
-            <p class="about">Insights from your <%= data.songs.length %> tracks</p>
+            <!-- <p class="about">Insights from your <%= data.songs.length %> tracks</p> -->
         </div>
 
         <div class="right-section">
@@ -34,6 +35,9 @@
             </form>
         </div>
     </header>
+
+    <div class="about">Insights from your <%= data.songs.length %> tracks</div>
+    </section>
 
     <main>
         <%# Render in routes with inner.html the pages from /analyzer_page %>

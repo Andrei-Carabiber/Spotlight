@@ -120,7 +120,8 @@ async function refresh_evolution_page() {
                         }
                     },
                     legend: {
-                        data: ['Line 1', 'Line 2', 'Line 3', 'Line 4', 'Line 5']
+                        data: ['Line 1', 'Line 2', 'Line 3', 'Line 4', 'Line 5'],
+                        color: '#ffffff'
                     },
                     toolbox: {
                         feature: {
@@ -131,12 +132,15 @@ async function refresh_evolution_page() {
                         {
                             type: 'category',
                             boundaryGap: false,
-                            data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+                            data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                            axisLine: { lineStyle: { color: '#ffffff' } },
+                            axisLabel: { color: '#ffffff' }
                         }
                     ],
                     yAxis: [
                         {
-                            type: 'value'
+                            type: 'value',
+                            axisLabel: { color: '#ffffff' }
                         }
                     ],
                     series: [

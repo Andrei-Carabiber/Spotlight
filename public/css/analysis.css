@@ -429,12 +429,44 @@ a {
   margin: 20px 3%;
 }
 
+/* top header */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 3%;
+    flex-wrap: wrap; /* ensures responsiveness on small screens */
+}
+
+.top-header h2 {
+    margin: 0;
+}
+
+.dropdown-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.right-text {
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.right-header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap; /* ensures responsiveness on small screens */
+}
+
 /* Dropdown */
 .dropdown {
     position: relative;
-    width: 220px;
+    width: 100px;
     color: white;
-    font-size: 12px;
+    font-size: 11px;
     margin-bottom: 5px;
 }
 
@@ -475,6 +507,7 @@ a {
     padding: 5px 10px;
     cursor: pointer;
     white-space: nowrap;
+    justify-content: left;
 }
 
 .dropdown-menu .option:hover {

@@ -83,7 +83,8 @@ async function refresh_overview_page() {
     refresh_top_songs();
     
     initDropdowns();
-    
+    initDeleteMode();
+
     intercept_links(document.querySelector('main'))
 }
 
@@ -429,6 +430,63 @@ function initDropdowns() {
         dropdowns.forEach(dropdown => dropdown.classList.remove("open"));
     });
 } //authors dropdown
+
+//function to delete songs, artists, albums
+function initDeleteMode() {
+    const toggleBtn = document.getElementById("delete-toggle-btn");
+    const confirmBar = document.querySelector(".confirm-delete-bar");
+    const confirmBtn = document.querySelector(".confirm-delete-btn");
+    const cancelBtn = document.querySelector(".cancel-delete-btn");
+
+    let deleteMode = false;
+
+    toggleBtn.addEventListener("click", () => {
+        deleteMode = !deleteMode;
+        document.body.classList.toggle("delete-mode", deleteMode);
+    });
+
+    cancelBtn.addEventListener("click", () => {
+        document.body.classList.remove("delete-mode");
+        deleteMode = false;
+
+        // deselect everything
+        document.querySelectorAll(".delete-checkbox").forEach(cb => cb.checked = false);
+    });
+
+    confirmBtn.addEventListener("click", () => {
+        const selected = [...document.querySelectorAll(".delete-checkbox:checked")];
+
+        if (selected.length === 0) return;
+
+        const itemsToDelete = selected.map(cb => {
+            const li = cb.closest(".list-item");
+            return {
+                type: li.dataset.type,
+                name: li.dataset.name,
+                artist: li.dataset.artist || null
+            };
+        });
+
+        console.log("Deleting:", itemsToDelete);
+
+        // send delete request to server
+        fetch("/analysis/delete-items", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ items: itemsToDelete })
+        })
+        .then(res => res.json())
+        .then(data => {
+            // Refresh your three sections
+            refresh_overview_page();
+        });
+
+        // exit delete mode
+        document.body.classList.remove("delete-mode");
+        deleteMode = false;
+    });
+}
+
 
 
 // Lookup the function corresponding to the url and call it. If needed extract parameter values from the URL pathname

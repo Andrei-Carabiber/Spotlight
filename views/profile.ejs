@@ -353,8 +353,10 @@
 
         function showModal() {
             modal.classList.add('show-modal');
-            //Readd modal event listeners
+            // Read modal event listeners
             addModalEventListeners();
+            // Attach delete buttons every time
+            attachDeleteListeners();
         }
 
         function hideModal() {
@@ -394,6 +396,33 @@
                 modal.innerHTML = originalModalHTML;
                 showModal(); // reopen with listeners
             });
+        }
+
+        function attachDeleteListeners() {
+            const deleteDataBtn = document.getElementById("deleteDataBtn");
+            const deleteAccountBtn = document.getElementById("deleteAccountBtn");
+
+            if (deleteDataBtn) {
+                deleteDataBtn.addEventListener("click", function(e) {
+                    e.preventDefault();
+                    const form = this.closest("form");
+                    openDeleteModal(
+                        "Are you sure you want to delete ALL your uploaded Spotify data?<br><br>This action cannot be undone.",
+                        form
+                    );
+                });
+            }
+
+            if (deleteAccountBtn) {
+                deleteAccountBtn.addEventListener("click", function(e) {
+                    e.preventDefault();
+                    const form = this.closest("form");
+                    openDeleteModal(
+                        "Are you absolutely sure?<br><br>Your ENTIRE ACCOUNT will be permanently deleted.",
+                        form
+                    );
+                });
+            }
         }
 
         // Open modal

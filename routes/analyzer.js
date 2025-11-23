@@ -26,7 +26,7 @@ router.post('/', upload.single("spotifyData"), async (req, res) => {
 
         const zipBuffer = req.file.buffer;
         const data = await analyzer.getData(zipBuffer);
-
+        const fileName = req.file.originalname;
 
 
 
@@ -50,6 +50,7 @@ router.post('/', upload.single("spotifyData"), async (req, res) => {
             req.user.data, //The id of the user's data obj
             {
                 processed: true,
+                dataName: fileName,
                 last_processed: new Date(),
                 songs: songDetails,
                 albums: albumDetails,

@@ -47,6 +47,10 @@ const dataSchema = new mongoose.Schema({
         ref: "User",
         required: true
     },
+    dataName: {
+        type: String,
+        required: false
+    },
     processed: {
         type: Boolean,
         required: true,

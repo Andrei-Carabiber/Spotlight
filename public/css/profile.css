@@ -460,13 +460,20 @@ input::placeholder {
     max-width: 100%;
     width: 400px;
 }
+
 .modal-content {
     text-align: center;
 }
+
 .modal form {
     padding: 8px;
 }
-.close-btn{
+
+.back-btn-container {
+    margin-bottom: 15px;
+}
+
+.close-btn, .back-btn {
     background-color: #9787F3;
     width: 35px;
     height: 35px;

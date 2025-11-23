@@ -146,19 +146,24 @@
                 <div class="file-list">
 
                     <!-- latest upload -->
-                    <div class="element">
-                        <div class="left-side">
-                            <!-- file name -->
-                            <span class="file-name">Streaming_History_Audio_2018-2023</span>
-                            <!-- How many days ago it was updated -->
-                            <span class="years">Updated: 3 days ago</span> <!-- streaming history years -->
+                    <% if (data && data.processed) { %>
+                        <div class="element">
+                            <div class="left-side">
+                                <!-- file name -->
+                                <span class="file-name"><%= user.data.dataName %></span>
+                                <!-- How many days ago it was updated -->
+                                <span class="years">
+                                    Updated: <%= Math.floor((new Date() - new Date(data.last_processed)) / (1000 * 60 * 60 * 24)) %> days ago
+                                </span>
+                            </div>
+                            <div class="right-side">
+                                <!-- When it was uploaded -->
+                                <span class="upload-date">
+                                    Uploaded on: <%= new Date(data.last_processed).toLocaleDateString() %>
+                                </span>
+                            </div>
                         </div>
-                        <div class="right-side">
-                            <!-- When it was uploaded -->
-                            <span class="upload-date">Uploaded on: 18/11/2025</span>
-                        </div>
-                    </div>
-
+                    <% } %>                                           
                     
 
                 </div>

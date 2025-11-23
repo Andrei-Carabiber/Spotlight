@@ -7,21 +7,25 @@ const multer = require("multer");
 const storage = multer.memoryStorage();
 const upload = multer({ storage });
 
-router.get("/", (req, res) => {
+router.get("/", async (req, res) => {
+    try {
+        const user = await User.findById(req.user._id);
+        let latestData = null;
 
-    res.format({
-        'text/html': function () {
-            res.render('profile', {user : req.user})
-        },
-        'application/json': function () {
-            res.status(200).end();
-        },
-        'default': function () {
-            res.status(406).send(
-                'Not Acceptable')
-
+        if (user.data) {
+            latestData = await Data.findById(user.data).select("dataName last_processed processed");
         }
-    })
+        res.format({
+            'text/html': () => {
+                res.render('profile', { user: user, data : latestData });
+            },
+            'application/json': () => res.status(200).end(),
+            'default': () => res.status(406).send('Not Acceptable')
+        });
+    } catch (err) {
+        console.error("Error loading profile:", err);
+        res.status(500).send("Internal server error");
+    }
 });
 
 router.post("/changeUsername", async (req, res) => {

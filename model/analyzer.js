@@ -62,6 +62,7 @@ let analyzer = function () {
 
     function mostStreamedSongs(data) {
         let counts = [];
+        data = data.filter(x => x.audiobook_title == null && x.episode_name == null);
         data.forEach(e => {
             if (e.ms_played > 29999) {
                 const id = e.spotify_track_uri;
@@ -112,6 +113,7 @@ let analyzer = function () {
 
     function mostStreamedAlbums(data) { 
         let counts = [];
+        data = data.filter(x => x.audiobook_title == null && x.episode_name == null);
         data.forEach(e => {
             if (e.ms_played > 29999) {
                 const album = e.master_metadata_album_album_name;
@@ -155,6 +157,7 @@ let analyzer = function () {
 
     function mostStreamedAuthors(data) { 
         let counts = [];
+        data = data.filter(x => x.audiobook_title == null && x.episode_name == null);
         data.forEach(e => {
             if (e.ms_played > 29999) {
                 const author = e.master_metadata_album_artist_name;

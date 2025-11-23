@@ -68,12 +68,13 @@ let analyzer = function () {
                 if (counts.some(v => v.id == id)) {
                     const index = counts.findIndex(i => i.id == id)
                     counts[index].count++;
+                    counts[index].ms += e.ms_played;
                     counts[index].tsStats.push({ts: e.ts, skipped: e.skipped, shuffle: e.shuffle, ms: e.ms_played});
                 }
                 else {
                     let tsArray = [];
                     tsArray.push({ts: timestampToInt(e.ts), skipped: e.skipped, shuffle: e.shuffle, ms: e.ms_played})
-                    counts.push({ id: id, count: 1, tsStats: tsArray});
+                    counts.push({ id: id, count: 1, ms:e.ms_played, tsStats: tsArray});
                 }
             }
         })
@@ -86,20 +87,18 @@ let analyzer = function () {
      * Includes total minutes played, artist, album, count, skips, and shuffle count.
      */
     function songDetail(song, data) { 
-        let id = song.id, name = "", ms = 0, author = "", album = "", count = 0, skipped = 0, shuffle = 0;
+        let id = song.id, name = "", ms = song.ms, author = "", album = "", count = song.count, skipped = 0, shuffle = 0;
 
         data.forEach(e => {
             if (e.spotify_track_uri === id) {
                 name = e.master_metadata_track_name;
                 author = e.master_metadata_album_artist_name;
                 album = e.master_metadata_album_album_name;
-                ms += e.ms_played;
-                count++;
-                if (e.skipped) skipped++;
-                if (e.shuffle) shuffle++;
             }
         });
 
+        skipped = song.tsStats.filter(x => x.skipped).length;
+        shuffle = song.tsStats.filter(x => x.shuffle).length;
         let stats = song.tsStats
         const mins = Math.floor(ms / 1000 / 60);
         return {id, name, author, album, minsPlayed: mins, count, skipped, shuffle, tsStats: stats};
@@ -162,11 +161,12 @@ let analyzer = function () {
                 if (counts.some(v => v.author == author)) {
                     const index = counts.findIndex(i => i.author == author)
                     counts[index].count++;
+                    counts[index].ms += e.ms_played;
                 }
-                else counts.push({ author: author, count: 1 })
+                else counts.push({ author: author, count: 1, ms: e.ms_played})
             }
         })
-        const sorted = counts.sort((a, b) => b.count - a.count);
+        const sorted = counts.sort((a, b) => b.ms - a.ms);
         const sortedAuthors = counts.map(e => e.author);
         return sortedAuthors;
     }

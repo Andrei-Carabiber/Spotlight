@@ -219,6 +219,12 @@ img.user-image {
 
 .file-name {
     font-size: 16px;
+    text-decoration: none;
+    color: #EAEFFE;
+}
+
+.file-name:hover {
+    text-decoration: underline;
 }
 
 .years, .upload-date {

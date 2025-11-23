@@ -150,7 +150,7 @@
                         <div class="element">
                             <div class="left-side">
                                 <!-- file name -->
-                                <span class="file-name"><%= data.dataName %></span>
+                                <a class="file-name" href="/analyzer"><%= data.dataName %></a>
                                 <!-- How many days ago it was updated -->
                                 <span class="years">
                                     Updated: <%= Math.floor((new Date() - new Date(data.last_processed)) / (1000 * 60 * 60 * 24)) %> days ago

@@ -261,7 +261,7 @@ img.user-image {
   backdrop-filter: blur(10px);
   padding: 7% 2%;
   width: 80%;
-  justify-self: center;
+  margin: auto;
 }
 
 .upload-box.dragover {

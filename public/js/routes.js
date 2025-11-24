@@ -21,6 +21,7 @@ async function refresh_overview_page() {
         let totalHours = spotifyData?.totalHours
         let topAuthors = (spotifyData?.authors)
             ? spotifyData.authors
+                // .sort((a, b) => (b.minsPlayed || 0) - (a.minsPlayed || 0))
                 .filter(artist => artist.name)
                 // .slice(0, 10)
                 .map(artist => ({
@@ -366,7 +367,52 @@ async function refresh_patterns_page() {
         }
     }
 
+    function refresh_location_map(){
+
+        const chartDom = document.getElementById('locationMap');
+
+        const data = [
+            { conn_country: "IT",
+                plays: 1190
+            },
+            { conn_country: "GR",
+                plays: 1000
+            },
+            { conn_country: "CH",
+                plays: 1
+             }
+        ];
+
+        const countryCoords = {
+            "IT": [41.8719, 12.5674],
+            "GR": [39.0742, 21.8243],
+            "CH": [46.8182, 8.2275]
+        };
+
+        const map = L.map('locationMap').setView([46.8182, 8.2275], 5);
+
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png', {
+            attribution: '&copy; Carto',
+        }).addTo(map);
+
+        data.forEach(item => {
+            const coords = countryCoords[item.conn_country];
+            if (coords) {
+                L.circleMarker(coords, {
+                    radius: 8,
+                    color: "#9787F3",
+                    fillColor: "#9787F3",
+                    fillOpacity: 1
+                })
+                    .addTo(map)
+                    .bindPopup(item.plays + " plays from " + item.conn_country);
+            }
+        });
+    }
+
     refresh_hours_chart();
+    refresh_location_map();
+
     intercept_links(document.querySelector('main'));
 }
 

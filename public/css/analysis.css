@@ -470,7 +470,8 @@ a {
 
 /* EVOLUTION and PATTERNS */
 
-.chart-container {
+.chart-container,
+.map-container {
   margin: 20px 3%;
   background-color: #675ca4d5;
   border-radius: 12px;
@@ -480,7 +481,8 @@ a {
 }
 
 .chart-container h2,
-.trend-insights h2 {
+.trend-insights h2,
+.map-container h2 {
   font-size: 20px;
   color: #9787F3;
   margin-top: 0;
@@ -488,11 +490,12 @@ a {
   font-weight: bold;
 }
 
-.trend-insights {
+.trend-insights,
+.map-container {
   display: flex;
   flex-direction: row;
   gap: 20px;
-  margin: 20px 3% 40px;
+  margin: 20px 3% 20px;
 }
 
 .trend-insights .card {

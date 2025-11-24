@@ -140,7 +140,7 @@ async function refresh_evolution_page() {
                         {
                             type: 'category',
                             boundaryGap: false,
-                            data: ['2019', '2020', '2021', '2022', '2023', '2024', '2025'],
+                            data: ['2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'],
                             axisLine: { lineStyle: { color: '#ffffff' } },
                             axisLabel: { color: '#ffffff' }
                         }
@@ -177,7 +177,7 @@ async function refresh_evolution_page() {
                             emphasis: {
                                 focus: 'series'
                             },
-                            data: [140, 232, 101, 264, 90, 340, 250]
+                            data: [100, 140, 232, 101, 264, 90, 340, 250]
                         },
                         {
                             name: 'Rock',
@@ -204,7 +204,7 @@ async function refresh_evolution_page() {
                             emphasis: {
                                 focus: 'series'
                             },
-                            data: [120, 282, 111, 234, 220, 340, 310]
+                            data: [200, 120, 282, 111, 234, 220, 340, 310]
                         },
                         {
                             name: 'Hip-Hop',
@@ -231,7 +231,7 @@ async function refresh_evolution_page() {
                             emphasis: {
                                 focus: 'series'
                             },
-                            data: [320, 132, 201, 334, 190, 130, 220]
+                            data: [150, 320, 132, 201, 334, 190, 130, 220]
                         },
                         {
                             name: 'Electronic',
@@ -258,7 +258,7 @@ async function refresh_evolution_page() {
                             emphasis: {
                                 focus: 'series'
                             },
-                            data: [220, 402, 231, 134, 190, 230, 120]
+                            data: [200, 220, 402, 231, 134, 190, 230, 120]
                         },
                     ]
                 };
@@ -305,7 +305,7 @@ async function refresh_patterns_page() {
                     color: ['#8e7bed'],
                     xAxis: {
                         type: 'category',
-                        data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                        data: ['2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'],
                         axisLine: { lineStyle: { color: '#ffffff' } },
                         axisLabel: { color: '#ffffff' }
                     },
@@ -324,7 +324,7 @@ async function refresh_patterns_page() {
                     },
                     series: [
                         {
-                            data: [120, 200, 150, 80, 70, 110, 130, 80, 70, 110, 130, 50],
+                            data: [120, 200, 150, 80, 70, 110, 130, 80],
                             type: 'bar'
                         }
                     ]

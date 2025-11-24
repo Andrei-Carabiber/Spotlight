@@ -196,7 +196,6 @@ nav ul {
 
 .option:hover,
 .option.active {
-  /* to be fixed */
   background: rgba(209, 215, 224, .1);
   backdrop-filter: blur(10px);
   border-radius: 50px;

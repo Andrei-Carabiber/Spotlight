@@ -127,10 +127,10 @@ async function refresh_evolution_page() {
                             }
                         }
                     },
-                    legend: {
-                        data: ['Line 1', 'Line 2', 'Line 3', 'Line 4', 'Line 5'],
-                        color: '#ffffff'
-                    },
+                    // legend: {
+                    //     data: ['Line 1', 'Line 2', 'Line 3', 'Line 4', 'Line 5'],
+                    //     color: '#ffffff'
+                    // },
                     toolbox: {
                         feature: {
                             saveAsImage: {}
@@ -140,7 +140,7 @@ async function refresh_evolution_page() {
                         {
                             type: 'category',
                             boundaryGap: false,
-                            data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                            data: ['2019', '2020', '2021', '2022', '2023', '2024', '2025'],
                             axisLine: { lineStyle: { color: '#ffffff' } },
                             axisLabel: { color: '#ffffff' }
                         }
@@ -153,7 +153,7 @@ async function refresh_evolution_page() {
                     ],
                     series: [
                         {
-                            name: 'Line 1',
+                            name: 'Pop',
                             type: 'line',
                             stack: 'Total',
                             smooth: true,
@@ -180,7 +180,7 @@ async function refresh_evolution_page() {
                             data: [140, 232, 101, 264, 90, 340, 250]
                         },
                         {
-                            name: 'Line 2',
+                            name: 'Rock',
                             type: 'line',
                             stack: 'Total',
                             smooth: true,
@@ -207,7 +207,7 @@ async function refresh_evolution_page() {
                             data: [120, 282, 111, 234, 220, 340, 310]
                         },
                         {
-                            name: 'Line 3',
+                            name: 'Hip-Hop',
                             type: 'line',
                             stack: 'Total',
                             smooth: true,
@@ -234,7 +234,7 @@ async function refresh_evolution_page() {
                             data: [320, 132, 201, 334, 190, 130, 220]
                         },
                         {
-                            name: 'Line 4',
+                            name: 'Electronic',
                             type: 'line',
                             stack: 'Total',
                             smooth: true,
@@ -260,37 +260,6 @@ async function refresh_evolution_page() {
                             },
                             data: [220, 402, 231, 134, 190, 230, 120]
                         },
-                        {
-                            name: 'Line 5',
-                            type: 'line',
-                            stack: 'Total',
-                            smooth: true,
-                            lineStyle: {
-                                width: 0
-                            },
-                            showSymbol: false,
-                            label: {
-                                show: true,
-                                position: 'top'
-                            },
-                            areaStyle: {
-                                opacity: 0.8,
-                                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                                    {
-                                        offset: 0,
-                                        color: 'rgb(255, 191, 0)'
-                                    },
-                                    {
-                                        offset: 1,
-                                        color: 'rgb(224, 62, 76)'
-                                    }
-                                ])
-                            },
-                            emphasis: {
-                                focus: 'series'
-                            },
-                            data: [220, 302, 181, 234, 210, 290, 150]
-                        }
                     ]
                 };
 
@@ -336,7 +305,7 @@ async function refresh_patterns_page() {
                     color: ['#8e7bed'],
                     xAxis: {
                         type: 'category',
-                        data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                        data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
                         axisLine: { lineStyle: { color: '#ffffff' } },
                         axisLabel: { color: '#ffffff' }
                     },
@@ -355,7 +324,7 @@ async function refresh_patterns_page() {
                     },
                     series: [
                         {
-                            data: [120, 200, 150, 80, 70, 110, 130],
+                            data: [120, 200, 150, 80, 70, 110, 130, 80, 70, 110, 130, 50],
                             type: 'bar'
                         }
                     ]

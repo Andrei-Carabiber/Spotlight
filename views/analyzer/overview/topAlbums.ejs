@@ -40,7 +40,7 @@
 </div>
 
 <% if (topAlbums.length> 0) { %>
-    <ol class="list-data">
+    <ol class="list-data" id="albums-list">
         <% topAlbums.forEach((album, index)=> { %>
             
             <li class="list-item">
@@ -60,6 +60,10 @@
             </li>
             <% }); %>
     </ol>
+    <div class="pagination">
+        <button class="page-btn prev-page" data-type="albums">«</button>
+        <button class="page-btn next-page" data-type="albums">»</button>
+    </div>
     <% } else { %>
         <p>No album data available.</p>
         <% } %>

@@ -22,7 +22,7 @@ async function refresh_overview_page() {
         let topAuthors = (spotifyData?.authors)
             ? spotifyData.authors
                 .filter(artist => artist.name)
-                .slice(0, 10)
+                // .slice(0, 10)
                 .map(artist => ({
                     name: artist.name || 'Unknown',
                     plays: artist.count || 0,
@@ -32,9 +32,9 @@ async function refresh_overview_page() {
 
         const container = document.querySelector("main .top-artists.card");
         if (container) {
-            
+
             container.innerHTML = ejs.analyzer_overview_topAuthors({ topAuthors, totalHours });
-        
+
         }
     }
 
@@ -42,7 +42,7 @@ async function refresh_overview_page() {
         let topAlbums = (spotifyData?.albums)
             ? spotifyData.albums.sort((a, b) => (b.count || 0) - (a.count || 0))
                 .filter(album => album.name)
-                .slice(0, 10)
+                // .slice(0, 10)
                 .map(album => ({
                     name: album.name || 'Unknown',
                     artist: album.author || 'Unknown Artist',
@@ -54,7 +54,7 @@ async function refresh_overview_page() {
         if (container) {
 
             container.innerHTML = ejs.analyzer_overview_topAlbums({ topAlbums });
-            
+
         }
     }
 
@@ -62,7 +62,7 @@ async function refresh_overview_page() {
         let topSongs = (spotifyData?.albums)
             ? spotifyData.songs.sort((a, b) => (b.count || 0) - (a.count || 0))
                 .filter(song => song.name)
-                .slice(0, 10)
+                // .slice(0, 10)
                 .map(album => ({
                     name: album.name || 'Unknown',
                     artist: album.author || 'Unknown Artist',
@@ -74,17 +74,18 @@ async function refresh_overview_page() {
         if (container) {
 
             container.innerHTML = ejs.analyzer_overview_topSongs({ topSongs });
-            
+
         }
     }
 
     refresh_top_albums();
     refresh_top_authors();
     refresh_top_songs();
-    
+
     initDropdowns();
     initDeleteMode();
     initDeleteItemSelection();
+    initPagination();
 
     intercept_links(document.querySelector('main'))
 }
@@ -476,11 +477,11 @@ function initDeleteMode() {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ items: itemsToDelete })
         })
-        .then(res => res.json())
-        .then(data => {
-            // Refresh your three sections
-            refresh_overview_page();
-        });
+            .then(res => res.json())
+            .then(data => {
+                // Refresh your three sections
+                refresh_overview_page();
+            });
 
         // exit delete mode
         document.body.classList.remove("delete-mode");
@@ -507,6 +508,67 @@ function initDeleteItemSelection() {
         item.classList.toggle("selected", checkbox.checked);
     });
 }//delete item
+
+// PAGINATION FOR SONGS / ARTISTS / ALBUMS
+function initPagination() {
+
+    const PAGE_SIZE = 10;
+
+    function paginate(listSelector) {
+
+        const items = document.querySelectorAll(`${listSelector} .list-item`);
+        if (!items.length) return;
+
+        let page = 0;
+
+        function render() {
+            items.forEach((item, i) => {
+                item.style.display =
+                    (i >= page * PAGE_SIZE && i < (page + 1) * PAGE_SIZE)
+                        ? "flex"
+                        : "none";
+            });
+        }
+
+        render();
+
+        return {
+            next() {
+                if ((page + 1) * PAGE_SIZE < items.length) {
+                    page++;
+                    render();
+                }
+            },
+            prev() {
+                if (page > 0) {
+                    page--;
+                    render();
+                }
+            }
+        };
+    }
+
+    // init pagers
+    const pagers = {
+        songs: paginate("#songs-list"),
+        artists: paginate("#artists-list"),
+        albums: paginate("#albums-list")
+    };
+
+    // next buttons
+    document.querySelectorAll(".next-page").forEach(btn => {
+        btn.addEventListener("click", () => {
+            pagers[btn.dataset.type]?.next();
+        });
+    });
+
+    // prev buttons
+    document.querySelectorAll(".prev-page").forEach(btn => {
+        btn.addEventListener("click", () => {
+            pagers[btn.dataset.type]?.prev();
+        });
+    });
+}
 
 
 

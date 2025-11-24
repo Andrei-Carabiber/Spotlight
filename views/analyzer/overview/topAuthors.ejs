@@ -40,7 +40,7 @@
 </div>
 
 <% if (topAuthors.length > 0) { %>
-    <ol class="list-data">
+    <ol class="list-data" id="artists-list">
         <% topAuthors.forEach((author, index)=> { %>
             
             <li class="list-item">
@@ -59,6 +59,10 @@
             </li>
             <% }); %>
     </ol>
+    <div class="pagination">
+        <button class="page-btn prev-page" data-type="artists">«</button>
+        <button class="page-btn next-page" data-type="artists">»</button>
+    </div>
     <% } else { %>
         <p>No artist data available.</p>
         <% } %>

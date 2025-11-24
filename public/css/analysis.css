@@ -417,6 +417,28 @@ a {
   border-radius: 10px;
 }
 
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  padding: 20px 0;
+}
+
+.page-btn {
+  background: none;
+  border: 1px solid rgba(255,255,255,0.3);
+  color: white;
+  font-size: 22px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.page-btn:hover {
+  background: rgba(255,255,255,0.2);
+}
+
 
 /* EVOLUTION */
 /* Genre Graph */

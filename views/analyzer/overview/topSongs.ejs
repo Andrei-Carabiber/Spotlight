@@ -36,7 +36,7 @@
     <!-- dropdown end  -->
 </div>
 <% if (topSongs.length> 0) { %>
-    <ol class="list-data">
+    <ol class="list-data" id="songs-list">
         <% topSongs.forEach((song, index)=> { %>
 
             <li class="list-item">
@@ -56,6 +56,10 @@
             </li>
             <% }); %>
     </ol>
+    <div class="pagination">
+        <button class="page-btn prev-page" data-type="songs">«</button>
+        <button class="page-btn next-page" data-type="songs">»</button>
+    </div>
     <% } else { %>
         <p>No song data available.</p>
         <% } %>

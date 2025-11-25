@@ -160,6 +160,8 @@ function initControllers(app) {
 
     app.use("/profile", isAuthenticated, routers["profile"])
 
+    app.use("/status", isAuthenticated, routers["status"])
+
     //For index/home page
     app.use("/", routers["home"]);
 

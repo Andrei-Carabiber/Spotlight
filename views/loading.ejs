@@ -1,107 +1,129 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="icon" type="image/png" href="/icons/logo.png">
-        <title>Spotlight | Loading Your Data</title>
-        <link rel="stylesheet" href="css/loading.css">
-    </head>
-    <body>
-        <main>
-            <section class="first-half">
-                <img class="loading-icon" src="/icons/loading-icon.png" alt="Loading Icon">
-                <span class="description">Analyzing your music</span>
-                <p class="waiting-msg">Please wait while we process your Spotify data and generate insights.</p>
-                <div class="progress-bar">
-                    <div class="fill"></div>
-                </div>
-                <span class="progress-msg">0% Complete</span>
-            </section>
 
-            <section class="second-half">
-                <div class="step" data-step="0">
-                    <div class="wrapper">
-                        <div class="circle">
-                            <img class="default" src="/icons/feature1-icon-dark.png" alt="First Feature Not Completed">
-                        </div>
-                        <img class="checked" src="/icons/check-icon.png" alt="First Feature Completed">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="/icons/logo.png">
+    <title>Spotlight | Loading Your Data</title>
+    <link rel="stylesheet" href="css/loading.css">
+</head>
+
+<body>
+    <main>
+        <section class="first-half">
+            <img class="loading-icon" src="/icons/loading-icon.png" alt="Loading Icon">
+            <span class="description">Analyzing your music</span>
+            <p class="waiting-msg">Please wait while we process your Spotify data and generate insights.</p>
+            <div class="progress-bar">
+                <div class="fill"></div>
+            </div>
+            <span class="progress-msg">0% Complete</span>
+        </section>
+
+        <section class="second-half">
+            <div class="step" data-step="0">
+                <div class="wrapper">
+                    <div class="circle">
+                        <img class="default" src="/icons/feature1-icon-dark.png" alt="First Feature Not Completed">
                     </div>
-                    <span class="step-msg">Reading your music data...</span>
+                    <img class="checked" src="/icons/check-icon.png" alt="First Feature Completed">
                 </div>
+                <span class="step-msg">Reading your music data...</span>
+            </div>
 
-                <div class="step" data-step="1">
-                    <div class="wrapper">
-                        <div class="circle">
-                            <img class="default" src="/icons/feature2-icon-dark.png" alt="Second Feature Not Completed">
-                        </div>
-                        <img class="checked" src="/icons/check-icon.png" alt="Second Feature Completed">
+            <div class="step" data-step="1">
+                <div class="wrapper">
+                    <div class="circle">
+                        <img class="default" src="/icons/feature2-icon-dark.png" alt="Second Feature Not Completed">
                     </div>
-                    <span class="step-msg">Tracking music evolution...</span>
+                    <img class="checked" src="/icons/check-icon.png" alt="Second Feature Completed">
                 </div>
+                <span class="step-msg">Tracking music evolution...</span>
+            </div>
 
-                <div class="step" data-step="2">
-                    <div class="wrapper">
-                        <div class="circle">
-                            <img class="default" src="/icons/feature3-icon-dark.png" alt="Third Feature Not Completed">
-                        </div>
-                        <img class="checked" src="/icons/check-icon.png" alt="Third Feature Completed">
+            <div class="step" data-step="2">
+                <div class="wrapper">
+                    <div class="circle">
+                        <img class="default" src="/icons/feature3-icon-dark.png" alt="Third Feature Not Completed">
                     </div>
-                    <span class="step-msg">Analyzing listening patterns...</span>
+                    <img class="checked" src="/icons/check-icon.png" alt="Third Feature Completed">
                 </div>
-            </section>
-        </main>
+                <span class="step-msg">Analyzing listening patterns...</span>
+            </div>
+        </section>
+    </main>
 
-        <script>
-            // 0% Complete >> 100% Complete
-            const progressMsg = document.querySelector(".progress-msg");
-            let percent = 0;
+    <script src="js/api-client.js"></script>
+    <script>
+        const progressMsg = document.querySelector(".progress-msg");
+        const progressBarFill = document.querySelector(".progress-bar .fill");
+        const steps = document.querySelectorAll(".step");
+        const wrappers = document.querySelectorAll(".wrapper");
 
-            const percentInterval = setInterval(() => {
-                percent++;
-                progressMsg.textContent = `${percent}% Complete`;
+        // Function to update the step-completed animation based on percentage
+        function updateSteps(percent) {
+            // Determine how many steps should be marked as "completed"
+            // For 3 steps, we can divide the progress: 33% per step.
+            let completedSteps = 0;
+            if (percent >= 33) completedSteps = 1;
+            if (percent >= 66) completedSteps = 2;
+            if (percent >= 100) completedSteps = 3;
 
-                if (percent >= 100) {
-                    clearInterval(percentInterval);
+            steps.forEach((step, index) => {
+                const isCompleted = index < completedSteps;
+
+                if (isCompleted) {
+                    step.classList.add("completed");
+                    step.classList.remove("in-progress", "not-started");
+                    wrappers[index].classList.add("show-new");
                 }
-            }, 60); 
+                // You can add more classes like "in-progress" if desired
+            });
+        }
 
-            // Step-completed animation
-            const steps = document.querySelectorAll(".step");
-            const wrappers = document.querySelectorAll(".wrapper");
+        // This function will be called repeatedly to check the status
+        let isPolling = false;
+        let statusInterval = null;
 
-            let current = 0;
+        async function checkAnalysisStatus() {
+            // Prevent concurrent requests
+            if (isPolling) return;
+            
+            isPolling = true;
+            try {
+                //console.log("Before fetching")
+                const status = await api.getLoadingStatus();
+                //console.log("After fetching")
 
-            function updateSteps() {
-                steps.forEach((step, index) => {
+                progressBarFill.style.width = `${status.percent}%`;
+                progressMsg.textContent = `${status.percent}% Complete - ${status.message || ''}`;
+                updateSteps(status.percent);
 
-                    const isCompleted = index < current;
-                    const isInProgress = index === current;
-
-                    if (isCompleted) {
-                        step.classList.add("completed");
-                        step.classList.remove("in-progress", "not-started");
-                        wrappers[index].classList.add("show-new");
-
-                    } else if (isInProgress) {
-                        step.classList.add("in-progress");
-                        step.classList.remove("completed", "not-started");
-
-                    } else {
-                        step.classList.add("not-started");
-                        step.classList.remove("completed", "in-progress");
-                    }
-                });
+                if (status.finished) {
+                    clearInterval(statusInterval);
+                    progressMsg.textContent = "Analysis complete! Redirecting...";
+                    setTimeout(() => {
+                        window.location.href = '/analyzer';
+                    }, 1000);
+                }
+            } catch (error) {
+                console.error('Polling error:', error);
+                clearInterval(statusInterval);
+                progressMsg.textContent = "Failed to get status updates.";
+            } finally {
+                isPolling = false;
             }
+        }
 
-            updateSteps();
+        // Initial check
+        checkAnalysisStatus();
 
-            setInterval(() => {
-                if (current < steps.length) {
-                    current++;
-                    updateSteps();
-                }
-            }, 2000);
-        </script>
-    </body>
+        // Start polling after 1 second
+        setTimeout(() => {
+            statusInterval = setInterval(checkAnalysisStatus, 2500);
+        }, 1000);
+    </script>
+</body>
+
 </html>

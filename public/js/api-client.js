@@ -60,6 +60,10 @@ api = function () {
         return fetchJSON('GET', '/overview/hours').then(data => data.hours);
     }
 
+    function getLoadingStatus() {
+        return fetchJSON('GET', '/status')
+    }
+
 
 
     return {
@@ -67,7 +71,8 @@ api = function () {
         getSongs,
         getAuthors,
         getAlbums,
-        getTotalHours
+        getTotalHours,
+        getLoadingStatus
 
     }
 }();

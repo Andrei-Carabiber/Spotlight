@@ -41,7 +41,13 @@
                 <form action="/logout?_method=DELETE" method="POST">
                     <button class="logout-btn" type="submit">Logout</button>
                 </form>
-                <a class="profile-btn" href="/profile">My Profile</a>
+                <a href="/profile">
+                    <img class="user-image" 
+                    src="<%= user.profilepicture && user.profilepicture.data ? 'data:' + user.profilepicture.contentType + ';base64,' + user.profilepicture.data.toString('base64') : '/icons/profile-icon.png' %>" 
+                    alt="Profile Icon" 
+                    id="profile-img"
+                    data-has-custom="<%= !!(user.profilepicture && user.profilepicture.data) %>"/>
+                </a>
             <% } %>
         </section>
 

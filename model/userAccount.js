@@ -17,8 +17,12 @@ let db = function () {
 
         // new Data
         const data = new Data({
-            ownerId: user._id, // Mongoose automatically generates the _id here
-            processed: false,
+            ownerId: user._id,
+            processed: { 
+                finished: false, 
+                percent: 0, 
+                message: 'Analyzing not initialized' 
+            },
         });
 
         // Ling data to user

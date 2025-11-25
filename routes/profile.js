@@ -120,7 +120,10 @@ router.delete('/delData', async (req, res) => {
         //Generate new empty data and link
         const newData = new Data({
                     ownerId: user._id, // Mongoose automatically generates the _id here
-                    processed: false,
+                    processed: {
+                        finished: false, 
+                        percent: 0, 
+                        message: 'Analyzing not initialized'},
                 });
         
         // Ling data to user

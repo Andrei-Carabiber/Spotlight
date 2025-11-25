@@ -41,6 +41,25 @@ const albumDetailSchema = new mongoose.Schema({
 }, { _id: false });
 
 
+// Sub-schema for processing status details
+const processingStatusSchema = new mongoose.Schema({
+    //True or false depending on if the data is done analyzing
+    finished: {
+        type: Boolean,
+        required: true,
+        default: false
+    },
+    //Percentage of loading done
+    percent: {
+        type: Number,
+        required: true,
+        default: 0
+    },
+    message: {
+        type: String,
+        required: false
+    }
+}, { _id: false });
 
 const dataSchema = new mongoose.Schema({
     ownerId: {
@@ -53,9 +72,8 @@ const dataSchema = new mongoose.Schema({
         required: false
     },
     processed: {
-        type: Boolean,
-        required: true,
-        default: false
+        type: processingStatusSchema,
+        required: true, // The processing status object itself is required
     },
     last_processed: {
         type: Date,

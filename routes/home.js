@@ -10,7 +10,7 @@ router.get('/', async(req, res) => {
         if (req.user) {
         const dataID = req.user.data;
         const data = await Data.findById(dataID);
-        const processed = data.processed;
+        const processed = data.processed.finished;
 
         res.render('index', { user: req.user , processed: processed});
         }

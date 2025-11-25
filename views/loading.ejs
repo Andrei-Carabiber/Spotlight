@@ -61,6 +61,8 @@
         const steps = document.querySelectorAll(".step");
         const wrappers = document.querySelectorAll(".wrapper");
 
+        progressBarFill.style.width = '0%'
+
         // Function to update the step-completed animation based on percentage
         function updateSteps(percent) {
             // Determine how many steps should be marked as "completed"

@@ -61,6 +61,20 @@ router.post("/changePfp", upload.single("newPfp"), async (req, res) => {
     }
 });
 
+router.delete("/deletePfp", async (req, res) => {
+    try {
+        if (!req.user) return res.status(401).send("Unauthorized");
+
+        req.user.profilepicture = null; 
+        await req.user.save();
+
+        res.redirect("/profile");
+
+    } catch (err) {
+        console.error(err);
+        res.status(500).send("Error deleting profile picture");
+    }
+});
 
 router.delete('/delAccount', async (req, res) => {
     try {

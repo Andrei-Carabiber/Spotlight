@@ -474,6 +474,11 @@
                         required
                     >
 
+                    <div class="pfp-preview-container">
+                        <img id="pfp-preview" class="pfp-preview hidden" alt="Preview">
+                        <p id="pfp-filename" class="pfp-filename"></p>
+                    </div>
+
                     <label for="pfp-input" class="file-label">Choose Image</label>
                     <button class="btn" type="submit">Upload</button>
                 </form>
@@ -493,6 +498,28 @@
                 contentArea.innerHTML = html;
                 insertBackButton(); // only go-back button shown in sub popup
             }
+
+            // Profile picture preview
+            const pfpInput = document.getElementById("pfp-input");
+            const pfpPreview = document.getElementById("pfp-preview");
+            const pfpFilename = document.getElementById("pfp-filename");
+
+            pfpInput.addEventListener("change", () => {
+                const file = pfpInput.files[0];
+                if (!file) return;
+
+                // Show filename
+                pfpFilename.textContent = file.name;
+
+                // Show image preview
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    pfpPreview.src = e.target.result;
+                    pfpPreview.classList.remove("hidden");
+                };
+                reader.readAsDataURL(file);
+            });
+
         }
     </script>
 

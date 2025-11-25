@@ -4,7 +4,8 @@ const tsStatsSchema = new mongoose.Schema({
     ts: String,
     skipped: Boolean,
     shuffle: Boolean,
-    ms: Number
+    ms: Number,
+    country: String
 }, { _id: false });
 
 // Sub-schema for song details

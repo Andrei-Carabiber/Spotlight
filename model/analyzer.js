@@ -70,11 +70,11 @@ let analyzer = function () {
                     const index = counts.findIndex(i => i.id == id)
                     counts[index].count++;
                     counts[index].ms += e.ms_played;
-                    counts[index].tsStats.push({ts: e.ts, skipped: e.skipped, shuffle: e.shuffle, ms: e.ms_played});
+                    counts[index].tsStats.push({ts: e.ts, skipped: e.skipped, shuffle: e.shuffle, ms: e.ms_played, country:e.conn_country});
                 }
                 else {
                     let tsArray = [];
-                    tsArray.push({ts: timestampToInt(e.ts), skipped: e.skipped, shuffle: e.shuffle, ms: e.ms_played})
+                    tsArray.push({ts: timestampToInt(e.ts), skipped: e.skipped, shuffle: e.shuffle, ms: e.ms_played, country:e.conn_country})
                     counts.push({ id: id, count: 1, ms:e.ms_played, tsStats: tsArray});
                 }
             }
@@ -313,6 +313,22 @@ let analyzer = function () {
         return authors;
     }
 
+    function countriesCount(songs) { //Not tested
+        let countries = []
+        songs.forEach(s => {
+            s.tsStats.forEach(x => {
+                if(!countries.some(c => c.country == x.country)) {
+                    countries.push({country: x.country, count: 1})
+                }
+                else {
+                    const index = countries.findIndex(c => c.country == x.country);
+                    countries[index].count++;
+                }
+            })
+        })
+        return countries;
+    }
+
     function setTokenProvider(fn) {
         getToken = fn;
     }    
@@ -347,6 +363,7 @@ let analyzer = function () {
         }
     }    
     
+    
 
     return {
         getData,
@@ -361,6 +378,7 @@ let analyzer = function () {
         songsFilters,
         reanalyzeAlbum,
         reanalyzeAuthor,
+        countriesCount,
         setTokenProvider,
         getGenreFromURI
     };

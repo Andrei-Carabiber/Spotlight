@@ -27,7 +27,10 @@
         <section class="user-info">
             <div class="main-features">
                 <div class="user">
-                    <img class="user-image" src="<%= user.profilepicture && user.profilepicture.data ? 'data:' + user.profilepicture.contentType + ';base64,' + user.profilepicture.data.toString('base64') : '/icons/profile-icon.png' %>" alt="Profile Icon" id="profile-img"/>
+                    <img class="user-image" 
+                    src="<%= user.profilepicture && user.profilepicture.data ? 'data:' + user.profilepicture.contentType + ';base64,' + user.profilepicture.data.toString('base64') : '/icons/profile-icon.png' %>" 
+                    alt="Profile Icon" id="profile-img"
+                    data-has-custom="<%= !!(user.profilepicture && user.profilepicture.data) %>"/>
 
                     <span class="user-name">
                         <%= user.name %>
@@ -350,6 +353,8 @@
         const modal = document.getElementById("modal");
         const modalContent = document.querySelector("main .modal-content");
         const originalModalHTML = modal.innerHTML; // Save the initial state
+        const profileImg = document.getElementById("profile-img");
+        const hasCustomPfp = profileImg && profileImg.dataset.hasCustom === "true";
 
         function showModal() {
             modal.classList.add('show-modal');
@@ -473,6 +478,15 @@
                     <button class="btn" type="submit">Upload</button>
                 </form>
             `;
+
+            // If the user has an uploaded profile picture, then display delete profile picture button
+            if (hasCustomPfp) {
+                html += `
+                    <form action="/profile/deletePfp?_method=DELETE" method="POST">
+                        <button class="btn-delete" type="submit">Delete Profile Picture</button>
+                    </form>
+                `;
+            }
 
             const contentArea = modal.querySelector('.modal-content');
             if (contentArea) {

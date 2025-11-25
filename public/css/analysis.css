@@ -265,6 +265,10 @@ a {
   text-align: right;
 }
 
+#songs-list, #artists-list, #albums-list {
+  counter-reset: list-counter;
+}
+
 .plays {
   font-size: 14px;
   color: #C3BBEB;

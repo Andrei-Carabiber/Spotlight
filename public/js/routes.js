@@ -336,20 +336,23 @@ async function refresh_patterns_page() {
         }
     }
 
-    function refresh_location_map(){
+    function refresh_location_map() {
 
         const chartDom = document.getElementById('locationMap');
 
         const data = [
-            { conn_country: "IT",
+            {
+                conn_country: "IT",
                 plays: 1190
             },
-            { conn_country: "GR",
+            {
+                conn_country: "GR",
                 plays: 1000
             },
-            { conn_country: "CH",
+            {
+                conn_country: "CH",
                 plays: 1
-             }
+            }
         ];
 
         const countryCoords = {
@@ -537,6 +540,13 @@ function initPagination() {
         let page = 0;
 
         function render() {
+            const start = page * PAGE_SIZE;
+
+            const list = document.querySelector(listSelector);
+            if (list) {
+                list.style.counterReset = `list-counter ${start}`;
+            }
+
             items.forEach((item, i) => {
                 item.style.display =
                     (i >= page * PAGE_SIZE && i < (page + 1) * PAGE_SIZE)

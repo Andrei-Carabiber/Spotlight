@@ -62,7 +62,7 @@ header {
   gap: 10px;
 }
 
-.share-button, .profile-btn, .logout-btn {
+.share-button, /* .profile-btn */ .logout-btn {
   background-color: #433D6D;
   border-radius: 30px;
   color: #EAEFFE;
@@ -81,7 +81,7 @@ header {
   flex-shrink: 0;
 }
 
-.share-button:hover, .profile-btn:hover, .logout-btn:hover {
+.share-button:hover, /* .profile-btn:hover */ .logout-btn:hover {
   background-color: #2D274B;
   transition: all 250ms;
 }
@@ -90,6 +90,17 @@ header {
   width: 15px;
   margin-right: 4px;
   transform: translateY(2px);
+}
+
+.user-image {
+  width: 40px;
+  height: auto;
+  top: 4%;   
+  right: 10.3%;   
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
 h1 {
@@ -727,6 +738,11 @@ a {
 
     .share-icon {
         width: 17px;
+    }
+
+    .user-image {
+        width: 35px;
+        height: 35px;
     }
 
     /* Main */

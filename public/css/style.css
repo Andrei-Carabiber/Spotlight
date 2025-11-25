@@ -111,6 +111,18 @@ span {
   margin-top: 5%;
 }
 
+.user-image {
+  width: 50px;
+  height: auto;
+  position: absolute;
+  top: 4.8%;      
+  z-index: 6;
+  right: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+}
+
 
 /* Features section */
 .features {
@@ -357,7 +369,7 @@ input[type="file"] {
   padding: 30px;
 }
 
-.link, .logout-btn, .profile-btn {
+.link, .logout-btn /* .profile-btn */ {
   background-color: #9787F3;
   padding: 15px 22px;
   border-radius: 30px;
@@ -367,7 +379,7 @@ input[type="file"] {
   cursor: pointer;
 }
 
-.logout-btn, .profile-btn {
+.logout-btn /* .profile-btn */ {
   position: absolute;
   top: 5%;      
   z-index: 6;
@@ -377,12 +389,12 @@ input[type="file"] {
   right: 20px;
 }
 
-.profile-btn {
+/* .profile-btn {
   right: 120px;
   font-size: 14px;
-}
+} */
 
-.link:hover, .logout-btn:hover, .profile-btn:hover {
+.link:hover, .logout-btn:hover /* .profile-btn:hover */ {
   background-color: #7e71c9;
   transition: all 250ms;
 }

@@ -119,23 +119,19 @@ let analyzer = function () {
         return Math.round(hours);
     }
 
-    function genreDetails(songs) {
-        let genres = {
-            rap: 0,
-            hip_hop: 0,
-            classic: 0,
-            metal: 0,
-            country: 0,
-            other: 0
-        }
-        songs.map(s => {
-            if(s.genre in genres) {
-                genres[s.genre] += s.count;
-                
+    function genreCount(songs) {
+        let genres = [];
+        songs.forEach(s => {
+            if(!genres.some(g => g.genre == s.genre)) {
+                genres.push({genre: genre, count: 1});
             }
-            else genres["other"] += s.count;
+            else {
+                const index = genres.findIndex(i => i.genre == s.genre);
+                genres[index].count++;
+            }
         })
-        return genres;
+        let sortedGenres = genres.sort((a, b) => b.count - a.count);
+        return sortedGenres;
     }
 
     /**
@@ -169,7 +165,7 @@ let analyzer = function () {
      * Returns a sorted array of detailed albums
      * Can be called without dates for standard analysis
      */
-    function reanalyzeAlbum(songs, dateStart = 0, dateEnd = 0) { // Not tested
+    function reanalyzeAlbum(songs, dateStart = 0, dateEnd = 0) {
         let albums = [];
         let songList = songs;
         if(dateStart != 0 && dateEnd != 0) {
@@ -200,7 +196,7 @@ let analyzer = function () {
      * Returns a sorted array of detailed authors
      * Can be called without dates for standard analysis
      */
-    function reanalyzeAuthor(songs, dateStart = 0, dateEnd = 0) { // Not tested
+    function reanalyzeAuthor(songs, dateStart = 0, dateEnd = 0) {
         let authors = [];
         let songList = songs;
         if(dateStart != 0 && dateEnd != 0) {
@@ -275,23 +271,39 @@ let analyzer = function () {
             return null;
         }
     }    
+
+    async function fillGenres(songs, dictionary) {
+        let newDictionary = dictionary;
+        songs.forEach(s => {
+            if(dictionary.some(d => s.URI == s.id)) {
+                const index = dictionary.findIndex(i => i.URI == s.id);
+                s.genre == dictionary[index].genre;
+            }
+            else {
+                let genre = getGenreFromURI(s.id);
+                s.genre == genre;
+                newDictionary.push({URI:s.id, genre: genre});
+            }
+        })
+        return {songs: songs, dictionary: dictionary};
+    }
+    
     
     
 
     return {
         getData,
-        mostStreamedSongs,
-        
-        songDetail,
-       
+        mostStreamedSongs,       
+        songDetail,      
         totalHoursListened,
-        genreDetails,
+        genreCount,
         songsFilters,
         reanalyzeAlbum,
         reanalyzeAuthor,
         countriesCount,
         setTokenProvider,
-        getGenreFromURI
+        getGenreFromURI,
+        fillGenres
     };
 };
 

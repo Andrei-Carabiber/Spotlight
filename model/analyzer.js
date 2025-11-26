@@ -101,109 +101,21 @@ let analyzer = function () {
         skipped = song.tsStats.filter(x => x.skipped).length;
         shuffle = song.tsStats.filter(x => x.shuffle).length;
         let stats = song.tsStats
-        const mins = Math.floor(ms / 1000 / 60);
-        return {id, name, author, album, minsPlayed: mins, count, skipped, shuffle, tsStats: stats};
+        return {id, name, author, album, msPlayed: ms, count, skipped, shuffle, tsStats: stats};
     }
 
 
-    /**
-     * Finds the most streamed albums.
-     * Each album is counted only if songs were played ≥30 seconds.
-     */
-
-    function mostStreamedAlbums(data) { 
-        let counts = [];
-        data = data.filter(x => x.audiobook_title == null && x.episode_name == null);
-        data.forEach(e => {
-            if (e.ms_played > 29999) {
-                const album = e.master_metadata_album_album_name;
-                if (counts.some(v => v.album == album)) {
-                    const index = counts.findIndex(i => i.album == album)
-                    counts[index].count++;
-                }
-                else counts.push({ album: album, count: 1 })
-            }
-        })
-        const sorted = counts.sort((a, b) => b.count - a.count);
-        const sortedAlbums = counts.map(e => e.album);
-        return sortedAlbums;
-    }
-
-    /**
-     * Returns detailed statistics about one specific album.
-     * Includes total minutes played, artist, count, skips, and shuffle count.
-     */
-    function albumDetail(name, data) {
-        let ms = 0, author = "", count = 0, skipped = 0, shuffle = 0;
-
-        data.forEach(e => {
-            if (e.master_metadata_album_album_name === name) {
-                author = e.master_metadata_album_artist_name;
-                ms += e.ms_played;
-                count++;
-                if (e.skipped) skipped++;
-                if (e.shuffle) shuffle++;
-            }
-        });
-
-        const mins = Math.floor(ms / 1000 / 60);
-        return { name, author, minsPlayed: mins, count, skipped, shuffle };
-    }
-
-    /**
-     * Finds the most streamed artists.
-     * Each artist is counted only if songs were played ≥30 seconds.
-     */
-
-    function mostStreamedAuthors(data) { 
-        let counts = [];
-        data = data.filter(x => x.audiobook_title == null && x.episode_name == null);
-        data.forEach(e => {
-            if (e.ms_played > 29999) {
-                const author = e.master_metadata_album_artist_name;
-                if (counts.some(v => v.author == author)) {
-                    const index = counts.findIndex(i => i.author == author)
-                    counts[index].count++;
-                    counts[index].ms += e.ms_played;
-                }
-                else counts.push({ author: author, count: 1, ms: e.ms_played})
-            }
-        })
-        const sorted = counts.sort((a, b) => b.ms - a.ms);
-        const sortedAuthors = counts.map(e => e.author);
-        return sortedAuthors;
-    }
-
-    /**
-     * Returns detailed statistics about one specific author.
-     * Includes total minutes played, count, skips, and shuffle count.
-     */
-    function authorDetail(name, data) { 
-        let ms = 0, count = 0, skipped = 0, shuffle = 0;
-
-        data.forEach(e => {
-            if (e.master_metadata_album_artist_name === name) {
-                ms += e.ms_played;
-                count++;
-                if (e.skipped) skipped++;
-                if (e.shuffle) shuffle++;
-            }
-        });
-
-        const mins = Math.floor(ms / 1000 / 60);
-        return { name, minsPlayed: mins, count, skipped, shuffle };
-    }
-
+    
     /**
     * Returns total listening time in hours.
     * Counts EVERY playback event (ms_played of all items).
     */
     function totalHoursListened(authors) {
-        let totalMins = 0;
+        let totalMs = 0;
         authors.forEach(a => {
-            totalMins += a.minsPlayed;
+            totalMs += a.msPlayed;
         });
-        const hours = totalMins / 60;
+        const hours = totalMs / 3600000;
         return Math.round(hours);
     }
 
@@ -242,7 +154,7 @@ let analyzer = function () {
                 filteredTsStats = s.tsStats.filter(t => {t.ts <= dateEnd && t.ts >= dateStart});
             }
             s.count = filteredTsStats.length;
-            s.minsPlayed = filteredTsStats.reduce((a, b) => a + b.ms, 0)/60000;
+            s.msPlayed = filteredTsStats.reduce((a, b) => a + b.ms, 0);
             s.skipped = filteredTsStats.reduce((a, b) => a + b.skipped ? 1 : 0, 0);
             s.shuffle = filteredTsStats.reduce((a, b) => a + b.shuffle ? 1 : 0, 0);
             s.tsStats = filteredTsStats;
@@ -265,7 +177,7 @@ let analyzer = function () {
         }
         songList.map(s => {
             if(!albums.some(x => x.name == s.album)) {
-                albums.push({name: s.album, author: s.author, minsPlayed:0 , count:0, skipped:0, shuffle:0});
+                albums.push({name: s.album, author: s.author, msPlayed:0 , count:0, skipped:0, shuffle:0});
             }
         })
         albums.forEach(a => {
@@ -274,7 +186,7 @@ let analyzer = function () {
                     const index = albums.findIndex(i => i.name == s.album);
                     albums[index].author == s.author;
                     albums[index].count += s.count;
-                    albums[index].minsPlayed += s.minsPlayed;
+                    albums[index].msPlayed += s.msPlayed;
                     albums[index].skipped += s.skipped;
                     albums[index].shuffle += s.shuffle;
                 }
@@ -296,7 +208,7 @@ let analyzer = function () {
         }
         songList.map(s => {
             if(!authors.some(x => x.name == s.author)) {
-                authors.push({name: s.author, minsPlayed: 0, count:0, skipped:0, shuffle:0});
+                authors.push({name: s.author, msPlayed: 0, count:0, skipped:0, shuffle:0});
             }
         })
         authors.forEach(a => {
@@ -304,13 +216,14 @@ let analyzer = function () {
                 if(a.name == s.author) {
                     const index = authors.findIndex(i => i.name == s.author);
                     authors[index].count += s.count;
-                    authors[index].minsPlayed += s.minsPlayed;
+                    authors[index].msPlayed += s.msPlayed;
                     authors[index].skipped += s.skipped;
                     authors[index].shuffle += s.shuffle;
                 }
             })
         })
-        return authors;
+        const sorted = authors.sort((a, b) => b.msPlayed - a.msPlayed);
+        return sorted;
     }
 
     function countriesCount(songs) { //Not tested
@@ -368,11 +281,9 @@ let analyzer = function () {
     return {
         getData,
         mostStreamedSongs,
-        mostStreamedAlbums,
-        mostStreamedAuthors,
+        
         songDetail,
-        albumDetail,
-        authorDetail,
+       
         totalHoursListened,
         genreDetails,
         songsFilters,

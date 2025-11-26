@@ -14,7 +14,7 @@ const songDetailSchema = new mongoose.Schema({
     name: String,
     author: String,
     album: String,
-    minsPlayed: Number,
+    msPlayed: Number,
     count: Number,
     skipped: Number,
     shuffle: Number,
@@ -24,7 +24,7 @@ const songDetailSchema = new mongoose.Schema({
 // Sub-schema for author details
 const authorDetailSchema = new mongoose.Schema({
     name: String,
-    minsPlayed: Number,
+    msPlayed: Number,
     count: Number,
     skipped: Number,
     shuffle: Number,
@@ -34,7 +34,7 @@ const authorDetailSchema = new mongoose.Schema({
 const albumDetailSchema = new mongoose.Schema({
     name: String,
     author: String,
-    minsPlayed: Number,
+    msPlayed: Number,
     count: Number,
     skipped: Number,
     shuffle: Number,

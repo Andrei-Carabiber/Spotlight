@@ -21,13 +21,13 @@ async function refresh_overview_page() {
         let totalHours = spotifyData?.totalHours
         let topAuthors = (spotifyData?.authors)
             ? spotifyData.authors
-                .sort((a, b) => (b.minsPlayed || 0) - (a.minsPlayed || 0))
+                .sort((a, b) => (b.msPlayed || 0) - (a.mssPlayed || 0))
                 .filter(artist => artist.name)
                 // .slice(0, 10)
                 .map(artist => ({
                     name: artist.name || 'Unknown',
                     plays: artist.count || 0,
-                    hours: (artist.minsPlayed / 60) || 0
+                    hours: (artist.msPlayed / 3600000) || 0
                 }))
             : [];
 

@@ -198,9 +198,9 @@ let analyzer = function () {
     * Returns total listening time in hours.
     * Counts EVERY playback event (ms_played of all items).
     */
-    function totalHoursListened(data) {
+    function totalHoursListened(authors) {
         let totalMs = 0;
-        data.forEach(e => {
+        authors.forEach(e => {
             totalMs += e.ms_played || 0;
         });
         const hours = totalMs / 1000 / 60 / 60;
@@ -265,7 +265,7 @@ let analyzer = function () {
         }
         songList.map(s => {
             if(!albums.some(x => x.name == s.album)) {
-                albums.push({name: s.album, author: "", minsPlayed:0 , count:0, skipped:0, shuffle:0});
+                albums.push({name: s.album, author: s.author, minsPlayed:0 , count:0, skipped:0, shuffle:0});
             }
         })
         albums.forEach(a => {
@@ -296,7 +296,7 @@ let analyzer = function () {
         }
         songList.map(s => {
             if(!authors.some(x => x.name == s.author)) {
-                albums.push({name: s.author, minsPlayed, count:0, skipped:0, shuffle:0});
+                authors.push({name: s.author, minsPlayed: 0, count:0, skipped:0, shuffle:0});
             }
         })
         authors.forEach(a => {

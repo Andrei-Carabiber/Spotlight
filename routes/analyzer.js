@@ -30,22 +30,22 @@ async function runAnalysis(dataId, zipBuffer, fileName) {
     try {
         await updateData(5, "Reading zip file...");
         const data = await analyzer.getData(zipBuffer);
-        await updateData(10, "Loaded zip file. Analyzing...");
+        await updateData(25, "Loaded zip file. Analyzing...");
 
         const topSongs = analyzer.mostStreamedSongs(data);
-        await updateData(45, "Analyzed top songs.");
-
-        const totalHoursListened = analyzer.totalHoursListened(data);
-        await updateData(50, "Analyzed total listening time.");
+        await updateData(50, "Analyzed top songs.");
 
         const songDetails = topSongs.map(name => analyzer.songDetail(name, data));
-        await updateData(70, "Analyzed song details.");
+        await updateData(60, "Analyzed song details.");
 
         const albumDetails = analyzer.reanalyzeAlbum(songDetails);
-        await updateData(80, "Analyzed album details.");
+        await updateData(70, "Analyzed album details.");
 
         const authorDetails = analyzer.reanalyzeAuthor(songDetails);
-        await updateData(90, "Analyzed author details. Finishing up...");
+        await updateData(80, "Analyzed author details.");
+
+        const totalHoursListened = analyzer.totalHoursListened(authorDetails);
+        await updateData(90, "Analyzed total listening time. Finishing up...");
 
         // Final update to mark as complete
         await Data.findByIdAndUpdate(dataId, 

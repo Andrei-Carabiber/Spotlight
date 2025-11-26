@@ -199,11 +199,11 @@ let analyzer = function () {
     * Counts EVERY playback event (ms_played of all items).
     */
     function totalHoursListened(authors) {
-        let totalMs = 0;
-        authors.forEach(e => {
-            totalMs += e.ms_played || 0;
+        let totalMins = 0;
+        authors.forEach(a => {
+            totalMins += a.minsPlayed;
         });
-        const hours = totalMs / 1000 / 60 / 60;
+        const hours = totalMins / 60;
         return Math.round(hours);
     }
 

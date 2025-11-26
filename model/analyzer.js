@@ -275,17 +275,17 @@ let analyzer = function () {
     async function fillGenres(songs, dictionary) {
         let newDictionary = dictionary;
         songs.forEach(s => {
-            if(dictionary.some(d => s.URI == s.id)) {
-                const index = dictionary.findIndex(i => i.URI == s.id);
-                s.genre == dictionary[index].genre;
+            if(newDictionary.some(d => d.id == s.id)) {
+                const index = newDictionary.findIndex(i => i.URI == s.id);
+                s.genre = newDictionary[index].genre;
             }
             else {
                 let genre = getGenreFromURI(s.id);
-                s.genre == genre;
+                s.genre = genre;
                 newDictionary.push({URI:s.id, genre: genre});
             }
         })
-        return {songs: songs, dictionary: dictionary};
+        return {songs: songs, dictionary: newDictionary};
     }
     
     

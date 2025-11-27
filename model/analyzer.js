@@ -244,7 +244,7 @@ let analyzer = function () {
         }
         songs.forEach(s => {
             s.tsStats.forEach(t => {
-                let hour = Math.floor((t.ts + timezone) / 10000);
+                let hour = Math.floor(((t.ts % 1000000) + timezone) / 10000);
                 const index = counts.findIndex(i => i.time == hour);
                 counts[index].count++;
             })

@@ -11,9 +11,9 @@ router.get("/", async (req, res) => {
     }
 
     try {
-        console.log("Trying to fetch data from database")
+        //console.log("Trying to fetch data from database")
         const data = await Data.findById(req.user.data, 'processed');
-        console.log("Fetched data from database");
+        //console.log("Fetched data from database");
         if (!data) {
             return res.status(404).json({ message: "Data not found." });
         }

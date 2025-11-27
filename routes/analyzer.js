@@ -7,12 +7,27 @@ const Data = require("../model/dataSchema");
 
 router.get("/", async (req, res) => {
 
-    let data = await Data.findById(req.user.data);
+    try {
+        let data = await Data.findById(req.user.data);
 
-    res.format({
-        'text/html': () => res.render('analyzer', { user: req.user, data: data }),
-        'default': () => res.status(406).send('Not Acceptable')
-    });
+        // The analyzer already has an app-wide token provider set in app.js.
+        // We can just call the function directly.
+        //TODO : Check after delay
+        /* 
+        const GenreCount = await analyzer.getSongsGenresCount(data.songs);
+        console.log("Fetched and counted genres:", GenreCount);
+        */
+
+        res.format({
+            'text/html': () => res.render('analyzer', { user: req.user, data: data }),
+            'default': () => res.status(406).send('Not Acceptable')
+        });
+
+    } catch (err) {
+        console.error("Error loading analyzer:", err);
+        res.redirect("/") //Send to upload file if no data found
+    }
+
 
 })
 
@@ -33,35 +48,42 @@ async function runAnalysis(dataId, zipBuffer, fileName) {
         await updateData(25, "Loaded zip file. Analyzing...");
 
         const topSongs = analyzer.mostStreamedSongs(data);
-        await updateData(50, "Analyzed top songs.");
+        await updateData(30, "Analyzed top songs.");
 
         const songDetails = topSongs.map(name => analyzer.songDetail(name, data));
-        await updateData(60, "Analyzed song details.");
+        await updateData(40, "Analyzed song details.");
+
+        // TODO: Also update artist genres during the main analysis, if a token is available.
+        /* 
+        if (analyzer.hasTokenProvider()) {
+            await analyzer.getSongsGenresCount(songDetails);
+        }
+        */
 
         const albumDetails = analyzer.reanalyzeAlbum(songDetails);
-        await updateData(70, "Analyzed album details.");
+        await updateData(50, "Analyzed album details.");
 
         const authorDetails = analyzer.reanalyzeAuthor(songDetails);
-        await updateData(80, "Analyzed author details.");
+        await updateData(60, "Analyzed author details.");
 
         const totalHoursListened = analyzer.totalHoursListened(authorDetails);
         await updateData(90, "Analyzed total listening time. Finishing up...");
 
         // Final update to mark as complete
-        await Data.findByIdAndUpdate(dataId, 
+        await Data.findByIdAndUpdate(dataId,
             {
                 processed: {
-                finished: true, 
-                percent: 100, 
-                message: 'Done' 
-                }, 
-            dataName: fileName, 
-            last_processed: new Date(), 
-            songs: songDetails, 
-            albums: albumDetails, 
-            authors: authorDetails, 
-            totalHours: totalHoursListened, 
-        });
+                    finished: true,
+                    percent: 100,
+                    message: 'Done'
+                },
+                dataName: fileName,
+                last_processed: new Date(),
+                songs: songDetails,
+                albums: albumDetails,
+                authors: authorDetails,
+                totalHours: totalHoursListened,
+            });
     } catch (err) {
         console.error("Background analysis error:", err);
         await updateData(100, `Error during analysis: ${err.message}`, true);

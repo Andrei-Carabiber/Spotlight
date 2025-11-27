@@ -1,12 +1,12 @@
 // Streaming Analyzer Model
 
-const fs = require('fs-extra');
-const path = require('path');
 const JSZip = require("jszip");
+const genreFinder = require('./genres')
 
 // Main factory function — returns a model object with all analysis methods
 let analyzer = function () {
 
+    const Genre = require('./genreSchema');
     let getToken = null;
 
     /**
@@ -70,12 +70,12 @@ let analyzer = function () {
                     const index = counts.findIndex(i => i.id == id)
                     counts[index].count++;
                     counts[index].ms += e.ms_played;
-                    counts[index].tsStats.push({ts: e.ts, skipped: e.skipped, shuffle: e.shuffle, ms: e.ms_played, country:e.conn_country});
+                    counts[index].tsStats.push({ ts: e.ts, skipped: e.skipped, shuffle: e.shuffle, ms: e.ms_played, country: e.conn_country });
                 }
                 else {
                     let tsArray = [];
-                    tsArray.push({ts: timestampToInt(e.ts), skipped: e.skipped, shuffle: e.shuffle, ms: e.ms_played, country:e.conn_country})
-                    counts.push({ id: id, count: 1, ms:e.ms_played, tsStats: tsArray});
+                    tsArray.push({ ts: timestampToInt(e.ts), skipped: e.skipped, shuffle: e.shuffle, ms: e.ms_played, country: e.conn_country })
+                    counts.push({ id: id, count: 1, ms: e.ms_played, tsStats: tsArray });
                 }
             }
         })
@@ -87,7 +87,7 @@ let analyzer = function () {
      * Returns detailed statistics about one specific song.
      * Includes total minutes played, artist, album, count, skips, and shuffle count.
      */
-    function songDetail(song, data) { 
+    function songDetail(song, data) {
         let id = song.id, name = "", ms = song.ms, author = "", album = "", count = song.count, skipped = 0, shuffle = 0;
 
         data.forEach(e => {
@@ -101,11 +101,11 @@ let analyzer = function () {
         skipped = song.tsStats.filter(x => x.skipped).length;
         shuffle = song.tsStats.filter(x => x.shuffle).length;
         let stats = song.tsStats
-        return {id, name, author, album, msPlayed: ms, count, skipped, shuffle, tsStats: stats};
+        return { id, name, author, album, msPlayed: ms, count, skipped, shuffle, tsStats: stats };
     }
 
 
-    
+
     /**
     * Returns total listening time in hours.
     * Counts EVERY playback event (ms_played of all items).
@@ -122,8 +122,8 @@ let analyzer = function () {
     function genreCount(songs) {
         let genres = [];
         songs.forEach(s => {
-            if(!genres.some(g => g.genre == s.genre)) {
-                genres.push({genre: genre, count: 1});
+            if (!genres.some(g => g.genre == s.genre)) {
+                genres.push({ genre: genre, count: 1 });
             }
             else {
                 const index = genres.findIndex(i => i.genre == s.genre);
@@ -142,15 +142,15 @@ let analyzer = function () {
      * Can be called without dates to ignore time filters, or without remove list to use all songs 
      */
 
-    function songsFilters(songs, dateStart = 0, dateEnd = 0, removedElements = {songs: [], albums: [], authors: []}) { // Not tested
+    function songsFilters(songs, dateStart = 0, dateEnd = 0, removedElements = { songs: [], albums: [], authors: [] }) { // Not tested
         let songList = songs;
-        if(removedElements != {songs: [], albums: [], authors: []}) {
-            songList = songs.filter(s => {!removedElements.songs.some(x => x == s.id ) && !removedElements.albums.some(x => x == x.album) && !removedElements.authors.some(x => x == x.author)});
+        if (removedElements != { songs: [], albums: [], authors: [] }) {
+            songList = songs.filter(s => { !removedElements.songs.some(x => x == s.id) && !removedElements.albums.some(x => x == x.album) && !removedElements.authors.some(x => x == x.author) });
         }
         songList.forEach(s => {
             let filteredTsStats = s.tsStats
-            if(dateStart != 0 && dateEnd != 0) {
-                filteredTsStats = s.tsStats.filter(t => {t.ts <= dateEnd && t.ts >= dateStart});
+            if (dateStart != 0 && dateEnd != 0) {
+                filteredTsStats = s.tsStats.filter(t => { t.ts <= dateEnd && t.ts >= dateStart });
             }
             s.count = filteredTsStats.length;
             s.msPlayed = filteredTsStats.reduce((a, b) => a + b.ms, 0);
@@ -171,13 +171,13 @@ let analyzer = function () {
     function reanalyzeAlbum(songs) {
         let albums = [];
         songs.map(s => {
-            if(!albums.some(x => x.name == s.album)) {
-                albums.push({name: s.album, author: s.author, msPlayed:0 , count:0, skipped:0, shuffle:0});
+            if (!albums.some(x => x.name == s.album)) {
+                albums.push({ name: s.album, author: s.author, msPlayed: 0, count: 0, skipped: 0, shuffle: 0 });
             }
         })
         albums.forEach(a => {
             songs.forEach(s => {
-                if(a.name == s.album) {
+                if (a.name == s.album) {
                     const index = albums.findIndex(i => i.name == s.album);
                     albums[index].author == s.author;
                     albums[index].count += s.count;
@@ -198,13 +198,13 @@ let analyzer = function () {
     function reanalyzeAuthor(songs) {
         let authors = [];
         songs.map(s => {
-            if(!authors.some(x => x.name == s.author)) {
-                authors.push({name: s.author, msPlayed: 0, count:0, skipped:0, shuffle:0});
+            if (!authors.some(x => x.name == s.author)) {
+                authors.push({ name: s.author, msPlayed: 0, count: 0, skipped: 0, shuffle: 0 });
             }
         })
         authors.forEach(a => {
             songs.forEach(s => {
-                if(a.name == s.author) {
+                if (a.name == s.author) {
                     const index = authors.findIndex(i => i.name == s.author);
                     authors[index].count += s.count;
                     authors[index].msPlayed += s.msPlayed;
@@ -221,8 +221,8 @@ let analyzer = function () {
         let countries = []
         songs.forEach(s => {
             s.tsStats.forEach(x => {
-                if(!countries.some(c => c.country == x.country)) {
-                    countries.push({country: x.country, count: 1})
+                if (!countries.some(c => c.country == x.country)) {
+                    countries.push({ country: x.country, count: 1 })
                 }
                 else {
                     const index = countries.findIndex(c => c.country == x.country);
@@ -239,8 +239,8 @@ let analyzer = function () {
      */
     function hourCount(songs, timezone) { // Not Tested
         let counts = [];
-        for(let t = 0; t < 24; t += 1) {
-            counts.push({time: t, count: 0})
+        for (let t = 0; t < 24; t += 1) {
+            counts.push({ time: t, count: 0 })
         }
         songs.forEach(s => {
             s.tsStats.forEach(t => {
@@ -254,61 +254,116 @@ let analyzer = function () {
 
     function setTokenProvider(fn) {
         getToken = fn;
-    }    
+    }
 
-    async function getGenreFromURI(uri) {
+    async function getGenreFromURI(uris) {
         try {
-            if (!uri) return null;
+            if (!uris) return null;
             if (!getToken) throw new Error("Token provider not set.");
-    
+
             const token = await getToken();
-            const trackId = uri.split(":").pop();
-    
-            const tRes = await fetch(`https://api.spotify.com/v1/tracks/${trackId}`, {
+            //Array of trackIDs
+            const trackIds = uris.forEach(uri => uri.split(":").pop())
+            assert(trackIds.length <= 50);
+
+            const reqUrl = `https://api.spotify.com/v1/tracks?ids=${trackIds.join(",")}`;
+
+
+            const trackResponse = await fetch(reqUrl, {
                 headers: { Authorization: `Bearer ${token}` }
             });
-            const track = await tRes.json();
-    
+            const track = await trackResponse.json();
+
             if (!track.artists || track.artists.length === 0) return null;
-    
+
             const artistId = track.artists[0].id;
-    
+
             const aRes = await fetch(`https://api.spotify.com/v1/artists/${artistId}`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             const artist = await aRes.json();
-    
+
             return artist.genres?.[0] ?? null;
-    
+
         } catch (err) {
             console.error("Spotify genre error:", err);
             return null;
         }
-    }    
+    }
 
     async function fillGenres(songs, dictionary) {
         let newDictionary = dictionary;
         songs.forEach(s => {
-            if(newDictionary.some(d => d.id == s.id)) {
+            if (newDictionary.some(d => d.id == s.id)) {
                 const index = newDictionary.findIndex(i => i.URI == s.id);
                 s.genre = newDictionary[index].genre;
             }
             else {
                 let genre = getGenreFromURI(s.id);
                 s.genre = genre;
-                newDictionary.push({URI:s.id, genre: genre});
+                newDictionary.push({ URI: s.id, genre: genre });
             }
         })
-        return {songs: songs, dictionary: newDictionary};
+        return { songs: songs, dictionary: newDictionary };
     }
-    
-    
-    
+
+
+
+    async function getSongsGenresCount(songs) {
+        try {
+            console.log("Starting getSongsGenresCount...");
+            //First we search genres and add them to the database
+            if (!getToken) {
+                throw new Error("Token provider not set.");
+            }
+            const token = await getToken();
+            console.log("Token obtained, fetching artist genres from Spotify...");
+            // genreFinder is the getArtistGenres function itself.
+            await genreFinder(songs, token);
+
+            //Now that the genres are in the database, we have to get a count of the genres
+            const artistNamesInSongs = songs.map(s => s.author);
+            const genreDocs = await Genre.find({ artistName: { $in: artistNamesInSongs } }).lean();
+
+            if (!genreDocs || genreDocs.length === 0) {
+                console.log("Genre dictionary is empty. Cannot count genres.");
+                return {};
+            }
+            console.log("Genre dictionary found. Mapping genres to authors.");
+
+            // Create an efficient lookup map: { artistName: genre }
+            const authorToGenreMap = genreDocs.reduce((map, doc) => {
+                map[doc.artistName] = doc.genre;
+                return map;
+            }, {});
+
+            let genreCount = {};
+            songs.forEach(s => {
+                const songGenre = authorToGenreMap[s.author];
+                if (songGenre) {
+                    if (!genreCount[songGenre]) {
+                        genreCount[songGenre] = 1;
+                    } else {
+                        genreCount[songGenre]++;
+                    }
+                }
+            });
+            console.log("Finished counting genres:", genreCount);
+            return genreCount;
+
+
+        } catch (error) {
+            console.error("Error in getSongsGenresCount:", error.message);
+            return {}; // Return an empty object on error to avoid 'undefined'
+        }
+    }
+
+
 
     return {
         getData,
-        mostStreamedSongs,       
-        songDetail,      
+        mostStreamedSongs,
+        songDetail,
         totalHoursListened,
         genreCount,
         songsFilters,
@@ -318,7 +373,8 @@ let analyzer = function () {
         hourCount,
         setTokenProvider,
         getGenreFromURI,
-        fillGenres
+        fillGenres,
+        getSongsGenresCount
     };
 };
 
@@ -327,7 +383,7 @@ let analyzer = function () {
  * Transforms a spotify timestamp from string to an int with the format: YYYYMMDDHHMMSS
  */
 function timestampToInt(ts) {
-        return Number(ts.slice(0, 4) + ts.slice(5, 7) + ts.slice(8, 10) + ts.slice(11, 12) + ts.slice(13, 15) + ts.slice(16, 18));
+    return Number(ts.slice(0, 4) + ts.slice(5, 7) + ts.slice(8, 10) + ts.slice(11, 12) + ts.slice(13, 15) + ts.slice(16, 18));
 }
 
 

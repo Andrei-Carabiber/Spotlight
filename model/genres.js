@@ -102,7 +102,9 @@ async function getArtistGenres(songs, spotify_Token) {
                 if (track && track.artists.length > 0) {
                     const primaryArtist = track.artists[0];
                     // Ensure we only map artists we were looking for
-                    if (newArtistsWithSongId[primaryArtist.name] === track.id) {
+                    // We must compare the ID from the URI ('spotify:track:ID' -> 'ID') with the track.id from the API response.
+                    const expectedTrackUri = newArtistsWithSongId[primaryArtist.name];
+                    if (expectedTrackUri && expectedTrackUri.split(':').pop() === track.id) {
                         artistNameToId[primaryArtist.name] = primaryArtist.id;
                     }
                 }

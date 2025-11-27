@@ -13,10 +13,10 @@ router.get("/", async (req, res) => {
         // The analyzer already has an app-wide token provider set in app.js.
         // We can just call the function directly.
         //TODO : Check after delay
-        /* 
+        
         const GenreCount = await analyzer.getSongsGenresCount(data.songs);
         console.log("Fetched and counted genres:", GenreCount);
-        */
+        
 
         res.format({
             'text/html': () => res.render('analyzer', { user: req.user, data: data }),

@@ -168,19 +168,15 @@ let analyzer = function () {
      * Returns a sorted array of detailed albums
      * Can be called without dates for standard analysis
      */
-    function reanalyzeAlbum(songs, dateStart = 0, dateEnd = 0) {
+    function reanalyzeAlbum(songs) {
         let albums = [];
-        let songList = songs;
-        if(dateStart != 0 && dateEnd != 0) {
-            songList = songsFilters(songList, dateStart, dateEnd)
-        }
-        songList.map(s => {
+        songs.map(s => {
             if(!albums.some(x => x.name == s.album)) {
                 albums.push({name: s.album, author: s.author, msPlayed:0 , count:0, skipped:0, shuffle:0});
             }
         })
         albums.forEach(a => {
-            songList.forEach(s => {
+            songs.forEach(s => {
                 if(a.name == s.album) {
                     const index = albums.findIndex(i => i.name == s.album);
                     albums[index].author == s.author;
@@ -199,19 +195,15 @@ let analyzer = function () {
      * Returns a sorted array of detailed authors
      * Can be called without dates for standard analysis
      */
-    function reanalyzeAuthor(songs, dateStart = 0, dateEnd = 0) {
+    function reanalyzeAuthor(songs) {
         let authors = [];
-        let songList = songs;
-        if(dateStart != 0 && dateEnd != 0) {
-            songList = songsFilters(songList, dateStart, dateEnd)
-        }
-        songList.map(s => {
+        songs.map(s => {
             if(!authors.some(x => x.name == s.author)) {
                 authors.push({name: s.author, msPlayed: 0, count:0, skipped:0, shuffle:0});
             }
         })
         authors.forEach(a => {
-            songList.forEach(s => {
+            songs.forEach(s => {
                 if(a.name == s.author) {
                     const index = authors.findIndex(i => i.name == s.author);
                     authors[index].count += s.count;
@@ -239,6 +231,25 @@ let analyzer = function () {
             })
         })
         return countries;
+    }
+
+    /**
+     * Takes an array of songs and a timezone(HH0000)
+     * Returns an array containing count per hour
+     */
+    function hourCount(songs, timezone) { // Not Tested
+        let counts = [];
+        for(let t = 0; t < 24; t += 1) {
+            counts.push({time: t, count: 0})
+        }
+        songs.forEach(s => {
+            s.tsStats.forEach(t => {
+                let hour = Math.floor((t.ts + timezone) / 10000);
+                const index = counts.findIndex(i => i.time == hour);
+                counts[index].count++;
+            })
+        })
+        return counts
     }
 
     function setTokenProvider(fn) {
@@ -304,6 +315,7 @@ let analyzer = function () {
         reanalyzeAlbum,
         reanalyzeAuthor,
         countriesCount,
+        hourCount,
         setTokenProvider,
         getGenreFromURI,
         fillGenres

@@ -64,8 +64,8 @@ api = function () {
         return fetchJSON('GET', '/status')
     }
 
-    function getGenreCount(startDate, endDate){
-        return fetchJSON('GET', '/overview/genre')
+    function getGenreCount(startDate=null, endDate=null) {
+        return fetchJSON('POST', '/evolution/genre', { startDate, endDate })
     }
 
 
@@ -76,7 +76,8 @@ api = function () {
         getAuthors,
         getAlbums,
         getTotalHours,
-        getLoadingStatus
+        getLoadingStatus,
+        getGenreCount
 
     }
 }();

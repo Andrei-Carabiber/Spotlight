@@ -1,18 +1,26 @@
 const express = require('express');
 const router = express.Router();
-const User = require('../model/userScheme')
+const analyzer = require("../model/analyzer")
+const Data = require('../model/dataSchema')
 
 module.exports = router;
 
-router.get('/genre', async (req, res, next) => {
+router.post('/genre', async (req, res) => {
     try {
+        let startDate = req.body.startDate;
+        let endDate = req.body.endDate;
 
-        req.logout(function(err) {
-            if (err) {
-                return next(err);
-            }
-            res.redirect('/');
-        });
+        if (!req.user || !req.user.data) {
+            return res.status(401).json({ message: "Not authenticated or no data available." });
+        }
+
+        //Filter songs by date
+        const data = await Data.findById(req.user.data);
+
+        const songs = data ? data.songs : [];
+        let genres = await analyzer.getSongsGenresCount(songs);
+
+        res.json(genres);
 
     } catch (err) {
         console.error(err);

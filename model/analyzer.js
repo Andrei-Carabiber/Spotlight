@@ -307,8 +307,14 @@ let analyzer = function () {
         return { songs: songs, dictionary: newDictionary };
     }
 
-    async function getGenres(songs){
-        await genreFinder(songs, token);
+    async function getGenres(songs) {
+        try {
+            let token = await getToken();
+            console.log("Got token")
+            await genreFinder(songs, token);
+        } catch (error) {
+            console.log(error)
+        }
     }
 
 
@@ -319,10 +325,6 @@ let analyzer = function () {
             if (!getToken) {
                 throw new Error("Token provider not set.");
             }
-            const token = await getToken();
-            console.log("Token obtained, fetching artist genres from Spotify...");
-            // genreFinder is the getArtistGenres function itself.
-            
 
             //Now that the genres are in the database, we have to get a count of the genres
             const artistNamesInSongs = songs.map(s => s.author);
@@ -376,7 +378,6 @@ let analyzer = function () {
         hourCount,
         setTokenProvider,
         getGenres,
-        getGenreFromURI,
         fillGenres,
         getSongsGenresCount
     };

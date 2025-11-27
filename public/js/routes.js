@@ -105,9 +105,14 @@ async function refresh_evolution_page() {
         }
     }
     
+    //Passed with years!
     if (!genreCount) {
         try {
+            //TODO: Placeholders
+            let startDate = null;
+            let endDate = null;
             genreCount = await api.getGenreCount(startDate, endDate)
+            console.log(genreCount)
         } catch (err) {
             console.log("Couldnt load genreCount, ", err)
         }

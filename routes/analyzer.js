@@ -8,15 +8,9 @@ const Data = require("../model/dataSchema");
 router.get("/", async (req, res) => {
 
     try {
-        let data = await Data.findById(req.user.data);
+        // Fetch only the data needed for rendering. The genre stats are now pre-calculated.
+        const data = await Data.findById(req.user.data);
 
-        // The analyzer already has an app-wide token provider set in app.js.
-        // We can just call the function directly.
-        //TODO : Check after delay
-        
-        const GenreCount = await analyzer.getSongsGenresCount(data.songs);
-        console.log("Fetched and counted genres:", GenreCount);
-        
 
         res.format({
             'text/html': () => res.render('analyzer', { user: req.user, data: data }),
@@ -70,7 +64,7 @@ async function runAnalysis(dataId, zipBuffer, fileName) {
         await updateData(90, "Analyzed total listening time. Finishing up...");
 
         await analyzer.getGenres(songDetails);
-        
+
 
         // Final update to mark as complete
         await Data.findByIdAndUpdate(dataId,

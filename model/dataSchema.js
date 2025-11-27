@@ -18,7 +18,7 @@ const songDetailSchema = new mongoose.Schema({
     count: Number,
     skipped: Number,
     shuffle: Number,
-    tsStats: {type: [tsStatsSchema]}
+    tsStats: { type: [tsStatsSchema] }
 }, { _id: false }); // No separate _id for subdocuments
 
 // Sub-schema for author details

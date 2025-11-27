@@ -1,5 +1,6 @@
 //For client-side rendering of pages
 let spotifyData = null;
+let genreCount = null;
 
 async function refresh_overview_page() {
     console.log("overview")
@@ -101,6 +102,14 @@ async function refresh_evolution_page() {
             spotifyData = await api.getAllData();
         } catch (err) {
             console.log("Couldnt load data, ", err)
+        }
+    }
+    
+    if (!genreCount) {
+        try {
+            genreCount = await api.getGenreCount(startDate, endDate)
+        } catch (err) {
+            console.log("Couldnt load genreCount, ", err)
         }
     }
 

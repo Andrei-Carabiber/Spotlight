@@ -256,40 +256,40 @@ let analyzer = function () {
         getToken = fn;
     }
 
-    async function getGenreFromURI(uris) {
-        try {
-            if (!uris) return null;
-            if (!getToken) throw new Error("Token provider not set.");
+    // async function getGenreFromURI(uris) {
+    //     try {
+    //         if (!uris) return null;
+    //         if (!getToken) throw new Error("Token provider not set.");
 
-            const token = await getToken();
-            //Array of trackIDs
-            const trackIds = uris.forEach(uri => uri.split(":").pop())
-            assert(trackIds.length <= 50);
+    //         const token = await getToken();
+    //         //Array of trackIDs
+    //         const trackIds = uris.forEach(uri => uri.split(":").pop())
+    //         assert(trackIds.length <= 50);
 
-            const reqUrl = `https://api.spotify.com/v1/tracks?ids=${trackIds.join(",")}`;
+    //         const reqUrl = `https://api.spotify.com/v1/tracks?ids=${trackIds.join(",")}`;
 
 
-            const trackResponse = await fetch(reqUrl, {
-                headers: { Authorization: `Bearer ${token}` }
-            });
-            const track = await trackResponse.json();
+    //         const trackResponse = await fetch(reqUrl, {
+    //             headers: { Authorization: `Bearer ${token}` }
+    //         });
+    //         const track = await trackResponse.json();
 
-            if (!track.artists || track.artists.length === 0) return null;
+    //         if (!track.artists || track.artists.length === 0) return null;
 
-            const artistId = track.artists[0].id;
+    //         const artistId = track.artists[0].id;
 
-            const aRes = await fetch(`https://api.spotify.com/v1/artists/${artistId}`, {
-                headers: { Authorization: `Bearer ${token}` }
-            });
-            const artist = await aRes.json();
+    //         const aRes = await fetch(`https://api.spotify.com/v1/artists/${artistId}`, {
+    //             headers: { Authorization: `Bearer ${token}` }
+    //         });
+    //         const artist = await aRes.json();
 
-            return artist.genres?.[0] ?? null;
+    //         return artist.genres?.[0] ?? null;
 
-        } catch (err) {
-            console.error("Spotify genre error:", err);
-            return null;
-        }
-    }
+    //     } catch (err) {
+    //         console.error("Spotify genre error:", err);
+    //         return null;
+    //     }
+    // }
 
     async function fillGenres(songs, dictionary) {
         let newDictionary = dictionary;
@@ -307,6 +307,10 @@ let analyzer = function () {
         return { songs: songs, dictionary: newDictionary };
     }
 
+    async function getGenres(songs){
+        await genreFinder(songs, token);
+    }
+
 
     async function getSongsGenresCount(songs) {
         try {
@@ -318,7 +322,7 @@ let analyzer = function () {
             const token = await getToken();
             console.log("Token obtained, fetching artist genres from Spotify...");
             // genreFinder is the getArtistGenres function itself.
-            await genreFinder(songs, token);
+            
 
             //Now that the genres are in the database, we have to get a count of the genres
             const artistNamesInSongs = songs.map(s => s.author);
@@ -371,6 +375,7 @@ let analyzer = function () {
         countriesCount,
         hourCount,
         setTokenProvider,
+        getGenres,
         getGenreFromURI,
         fillGenres,
         getSongsGenresCount

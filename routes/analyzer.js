@@ -69,6 +69,9 @@ async function runAnalysis(dataId, zipBuffer, fileName) {
         const totalHoursListened = analyzer.totalHoursListened(authorDetails);
         await updateData(90, "Analyzed total listening time. Finishing up...");
 
+        await analyzer.getGenres(songDetails);
+        
+
         // Final update to mark as complete
         await Data.findByIdAndUpdate(dataId,
             {

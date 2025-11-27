@@ -64,6 +64,10 @@ api = function () {
         return fetchJSON('GET', '/status')
     }
 
+    function getGenreCount(startDate, endDate){
+        return fetchJSON('GET', '/overview/genre')
+    }
+
 
 
     return {

@@ -340,8 +340,9 @@ let analyzer = function () {
         }
     }
 
-
+    // TODO: consider each song is played more than once, so when counting genre add song count instead of 1 (verify it works correctly)
     async function getSongsGenresCount(songs) {
+    
         try {
             console.log("Starting getSongsGenresCount...");
             //First we search genres and add them to the database
@@ -372,7 +373,7 @@ let analyzer = function () {
                     if (!genreCount[songGenre]) {
                         genreCount[songGenre] = 1;
                     } else {
-                        genreCount[songGenre]++;
+                        genreCount[songGenre] = genreCount[songGenre] + s.count;
                     }
                 }
             });
@@ -385,7 +386,6 @@ let analyzer = function () {
             return {}; // Return an empty object on error to avoid 'undefined'
         }
     }
-
 
 
     return {

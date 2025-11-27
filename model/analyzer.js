@@ -252,6 +252,29 @@ let analyzer = function () {
         return counts
     }
 
+    function yearArray(songs) {
+        let firstYear = 3000;
+        let lastYear = 0
+        songs.forEach(s => {
+            s.tsStats.forEach(x => {
+                year = x.ts % 10000000000;
+                if(year < firstYear) {
+                    firstYear = year
+                }
+                if(year > lastYear) {
+                    lastYear = year;
+                }
+            })
+        }) 
+        let yearList = [];
+        if(firstYear != 3000 && lastYear != 0) {
+            for(let x = firstYear; x <= lastYear; x++) {
+                yearList.push(x);
+            }
+        }
+        return yearList;
+    }
+
     function setTokenProvider(fn) {
         getToken = fn;
     }
@@ -378,6 +401,7 @@ let analyzer = function () {
         hourCount,
         setTokenProvider,
         getGenres,
+        yearArray,
         fillGenres,
         getSongsGenresCount
     };

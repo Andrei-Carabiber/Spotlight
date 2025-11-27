@@ -138,12 +138,15 @@ let analyzer = function () {
      * Returns a sorted list of detailed songs between two dates and without songs in the removed list
      * Input songs is a song list, like in data.songs
      * Both dates are an int in this format: yyyymmdd000000
-     * RemovedSongs is a list of IDs of songs to remove
+     * RemovedElements contains 3 arrays; one of song IDs, one of album names, and one of author names
      * Can be called without dates to ignore time filters, or without remove list to use all songs 
      */
 
-    function songsFilters(songs, dateStart = 0, dateEnd = 0, removedSongs = []) { // Not tested
-        let songList = songs.filter(s => {!removedSongs.some(x => x == s.id)});
+    function songsFilters(songs, dateStart = 0, dateEnd = 0, removedElements = {songs: [], albums: [], authors: []}) { // Not tested
+        let songList = songs;
+        if(removedElements != {songs: [], albums: [], authors: []}) {
+            songList = songs.filter(s => {!removedElements.songs.some(x => x == s.id ) && !removedElements.albums.some(x => x == x.album) && !removedElements.authors.some(x => x == x.author)});
+        }
         songList.forEach(s => {
             let filteredTsStats = s.tsStats
             if(dateStart != 0 && dateEnd != 0) {

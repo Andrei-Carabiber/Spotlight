@@ -12,6 +12,7 @@
     <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 </head>
 <body init="refresh_overview_page()">
+    <div class="content">
     <section class="top-part">
         <header>
             <div class="left-section">
@@ -37,9 +38,9 @@
                     id="profile-img"
                     data-has-custom="<%= !!(user.profilepicture && user.profilepicture.data) %>"/>
                 </a>
-                <form action="/logout?_method=DELETE" method="POST">
+                <!-- <form action="/logout?_method=DELETE" method="POST">
                     <button class="logout-btn" type="submit">Logout</button>
-                </form>
+                </form> -->
             </div>
         </header>
 
@@ -49,6 +50,7 @@
     <main>
         <%# Render in routes with inner.html the pages from /analyzer_page %>
     </main>
+    </div>
     
     <!-- Footer Start -->
     <footer>

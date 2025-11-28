@@ -2,7 +2,7 @@
 html,
 body {
   display: block;
-  height: 100vh;
+  height: 100%;
   margin: 0;
   color: #EAEFFE;
   font-family: Helvetica, Arial, sans-serif;
@@ -13,6 +13,12 @@ body {
   background: radial-gradient(125% 125% at 50% 90%, #2D274B 40%, #9787F3 100%);
   background-attachment: fixed;
   background-size: cover;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  flex: 1;
 }
 
 /* Header */

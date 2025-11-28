@@ -69,6 +69,11 @@ async function getArtistGenres(songs, spotify_Token) {
         const batchSize = 50;
         console.log(`[genres.js] Step 1: Fetching artist IDs from ${trackIds.length} track IDs...`);
 
+        // Create a reverse map from track ID to the original author name from your data.
+        const trackIdToArtistName = Object.fromEntries(
+            Object.entries(newArtistsWithSongId).map(([artistName, trackUri]) => [trackUri.split(':').pop(), artistName])
+        );
+
         for (let i = 0; i < trackIds.length; i += batchSize) {
             const trackIdBatch = trackIds.slice(i, i + batchSize);
 
@@ -101,11 +106,10 @@ async function getArtistGenres(songs, spotify_Token) {
             data.tracks.forEach(track => {
                 if (track && track.artists.length > 0) {
                     const primaryArtist = track.artists[0];
-                    // Ensure we only map artists we were looking for
-                    // We must compare the ID from the URI ('spotify:track:ID' -> 'ID') with the track.id from the API response.
-                    const expectedTrackUri = newArtistsWithSongId[primaryArtist.name];
-                    if (expectedTrackUri && expectedTrackUri.split(':').pop() === track.id) {
-                        artistNameToId[primaryArtist.name] = primaryArtist.id;
+                    // Use the track ID to find the original author name.
+                    const originalArtistName = trackIdToArtistName[track.id];
+                    if (originalArtistName) {
+                        artistNameToId[originalArtistName] = primaryArtist.id;
                     }
                 }
             });
@@ -146,10 +150,12 @@ async function getArtistGenres(songs, spotify_Token) {
             const data = await response.json();
 
             data.artists.forEach(artist => {
+                const artistName = artistIdToName[artist.id];
                 if (artist && artist.genres.length > 0) {
-                    const artistName = artistIdToName[artist.id];
                     // Using the primary genre.
                     artistGenresToSave.push({ artistName: artistName, genre: artist.genres[0] });
+                } else if (artist) {
+                    artistGenresToSave.push({ artistName: artistName, genre: 'unknown' });
                 }
             });
         }

@@ -4,6 +4,7 @@ const router = express.Router();
 const analyzer = require("../model/analyzer");
 const upload = multer({ storage: multer.memoryStorage() });
 const Data = require("../model/dataSchema");
+const Genre = require("../model/genreSchema")
 
 router.get("/", async (req, res) => {
 
@@ -39,31 +40,31 @@ async function runAnalysis(dataId, zipBuffer, fileName) {
     try {
         await updateData(5, "Reading zip file...");
         const data = await analyzer.getData(zipBuffer);
-        await updateData(25, "Loaded zip file. Analyzing...");
+        await updateData(15, "Loaded zip file. Analyzing...");
 
         const topSongs = analyzer.mostStreamedSongs(data);
         await updateData(30, "Analyzed top songs.");
 
-        const songDetails = topSongs.map(name => analyzer.songDetail(name, data));
+        let songDetails = topSongs.map(name => analyzer.songDetail(name, data));
         await updateData(40, "Analyzed song details.");
 
-        // TODO: Also update artist genres during the main analysis, if a token is available.
-        /* 
-        if (analyzer.hasTokenProvider()) {
-            await analyzer.getSongsGenresCount(songDetails);
-        }
-        */
+        await analyzer.getGenres(songDetails);
+        await updateData(50, "Analyzed author genres.");
+
+        //Add genre to each song.
+        songDetails = await analyzer.setSongsGenres(songDetails);
+        await updateData(60, "Added genre to each song");
 
         const albumDetails = analyzer.reanalyzeAlbum(songDetails);
-        await updateData(50, "Analyzed album details.");
+        await updateData(70, "Analyzed album details.");
 
         const authorDetails = analyzer.reanalyzeAuthor(songDetails);
-        await updateData(60, "Analyzed author details.");
+        await updateData(80, "Analyzed author details.");
 
         const totalHoursListened = analyzer.totalHoursListened(authorDetails);
         await updateData(90, "Analyzed total listening time. Finishing up...");
 
-        await analyzer.getGenres(songDetails);
+        
 
 
         // Final update to mark as complete

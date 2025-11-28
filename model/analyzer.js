@@ -279,57 +279,6 @@ let analyzer = function () {
         getToken = fn;
     }
 
-    // async function getGenreFromURI(uris) {
-    //     try {
-    //         if (!uris) return null;
-    //         if (!getToken) throw new Error("Token provider not set.");
-
-    //         const token = await getToken();
-    //         //Array of trackIDs
-    //         const trackIds = uris.forEach(uri => uri.split(":").pop())
-    //         assert(trackIds.length <= 50);
-
-    //         const reqUrl = `https://api.spotify.com/v1/tracks?ids=${trackIds.join(",")}`;
-
-
-    //         const trackResponse = await fetch(reqUrl, {
-    //             headers: { Authorization: `Bearer ${token}` }
-    //         });
-    //         const track = await trackResponse.json();
-
-    //         if (!track.artists || track.artists.length === 0) return null;
-
-    //         const artistId = track.artists[0].id;
-
-    //         const aRes = await fetch(`https://api.spotify.com/v1/artists/${artistId}`, {
-    //             headers: { Authorization: `Bearer ${token}` }
-    //         });
-    //         const artist = await aRes.json();
-
-    //         return artist.genres?.[0] ?? null;
-
-    //     } catch (err) {
-    //         console.error("Spotify genre error:", err);
-    //         return null;
-    //     }
-    // }
-
-    async function fillGenres(songs, dictionary) {
-        let newDictionary = dictionary;
-        songs.forEach(s => {
-            if (newDictionary.some(d => d.id == s.id)) {
-                const index = newDictionary.findIndex(i => i.URI == s.id);
-                s.genre = newDictionary[index].genre;
-            }
-            else {
-                let genre = getGenreFromURI(s.id);
-                s.genre = genre;
-                newDictionary.push({ URI: s.id, genre: genre });
-            }
-        })
-        return { songs: songs, dictionary: newDictionary };
-    }
-
     async function getGenres(songs) {
         try {
             let token = await getToken();
@@ -386,6 +335,28 @@ let analyzer = function () {
         }
     }
 
+    async function setSongsGenres(songs) {
+        try {
+            let authors = songs.map(song => song.author);
+            const uniqueAuthors = [...new Set(authors)];
+            const result = await Genre.find({ artistName: { $in: uniqueAuthors } }).lean();
+
+            //convert to one object
+            const authorMap = {};
+            for (const obj of result) {
+                authorMap[obj.artistName] = obj.genre;
+            }
+
+            songs.forEach(song => {
+                song.genre = authorMap[song.author];
+            });
+
+            return songs;
+        } catch (error) {
+            console.error("Error in setSongsGenres:", error.message)
+        }
+    }
+
 
 
     return {
@@ -402,8 +373,8 @@ let analyzer = function () {
         setTokenProvider,
         getGenres,
         yearArray,
-        fillGenres,
-        getSongsGenresCount
+        getSongsGenresCount,
+        setSongsGenres
     };
 };
 

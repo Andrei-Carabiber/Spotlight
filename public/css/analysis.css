@@ -330,6 +330,17 @@ a {
   display: block;
 }
 
+.song-name a {
+  color: #EAEFFE;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.song-name a:hover {
+  color: #9787F3;
+  text-decoration: underline;
+}
+
 .song-name:hover {
   overflow-x: auto;
   text-overflow: clip;

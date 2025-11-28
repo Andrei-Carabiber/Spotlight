@@ -2,3 +2,4 @@ node_modules
 .env
 public/js/views.js
 .DS_Store
+db/

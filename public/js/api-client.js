@@ -68,6 +68,10 @@ api = function () {
         return fetchJSON('POST', '/evolution/genre', { startDate, endDate })
     }
 
+    function getEvolutionData() {
+        return fetchJSON('GET', '/evolution/graphData')
+    }
+
 
 
     return {
@@ -77,7 +81,8 @@ api = function () {
         getAlbums,
         getTotalHours,
         getLoadingStatus,
-        getGenreCount
+        getGenreCount,
+        getEvolutionData
 
     }
 }();

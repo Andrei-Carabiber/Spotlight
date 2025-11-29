@@ -1,6 +1,7 @@
 //For client-side rendering of pages
 let spotifyData = null;
 let genreCount = null;
+let topGenresYearList = null;
 
 async function refresh_overview_page() {
     console.log("overview")
@@ -118,6 +119,20 @@ async function refresh_evolution_page() {
         }
     }
 
+     if (!topGenresYearList) {
+        try {
+            let res = await api.getEvolutionData();
+            topGenresYearList = res.topGenresYearList;
+            var years = res.years;
+            var topGenres = res.topGenres;
+            console.log(years);
+            console.log(topGenresYearList);
+            console.log(res);
+        } catch (err) {
+            console.log("Couldnt load  evolution data, ", err)
+        }
+    }
+
     document.querySelector("main").innerHTML = ejs.analyzer_evolution({ data: spotifyData });
 
     function refresh_genre_chart() {
@@ -154,7 +169,7 @@ async function refresh_evolution_page() {
                         {
                             type: 'category',
                             boundaryGap: false,
-                            data: ['2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'],
+                            data: years,
                             axisLine: { lineStyle: { color: '#ffffff' } },
                             axisLabel: { color: '#ffffff' }
                         }
@@ -167,7 +182,7 @@ async function refresh_evolution_page() {
                     ],
                     series: [
                         {
-                            name: 'Pop',
+                            name: topGenres[0],
                             type: 'line',
                             stack: 'Total',
                             smooth: true,
@@ -191,10 +206,10 @@ async function refresh_evolution_page() {
                             emphasis: {
                                 focus: 'series'
                             },
-                            data: [100, 140, 232, 101, 264, 90, 340, 250]
+                            data: topGenresYearList[0]
                         },
                         {
-                            name: 'Rock',
+                            name: topGenres[1],
                             type: 'line',
                             stack: 'Total',
                             smooth: true,
@@ -218,10 +233,10 @@ async function refresh_evolution_page() {
                             emphasis: {
                                 focus: 'series'
                             },
-                            data: [200, 120, 282, 111, 234, 220, 340, 310]
+                            data: topGenresYearList[1]
                         },
                         {
-                            name: 'Hip-Hop',
+                            name: topGenres[2],
                             type: 'line',
                             stack: 'Total',
                             smooth: true,
@@ -245,10 +260,10 @@ async function refresh_evolution_page() {
                             emphasis: {
                                 focus: 'series'
                             },
-                            data: [150, 320, 132, 201, 334, 190, 130, 220]
+                            data: topGenresYearList[2]
                         },
                         {
-                            name: 'Electronic',
+                            name: topGenres[3],
                             type: 'line',
                             stack: 'Total',
                             smooth: true,
@@ -272,7 +287,7 @@ async function refresh_evolution_page() {
                             emphasis: {
                                 focus: 'series'
                             },
-                            data: [200, 220, 402, 231, 134, 190, 230, 120]
+                            data: topGenresYearList[3]
                         },
                     ]
                 };

@@ -70,7 +70,7 @@ let analyzer = function () {
                     const index = counts.findIndex(i => i.id == id)
                     counts[index].count++;
                     counts[index].ms += e.ms_played;
-                    counts[index].tsStats.push({ ts: e.ts, skipped: e.skipped, shuffle: e.shuffle, ms: e.ms_played, country: e.conn_country });
+                    counts[index].tsStats.push({ ts: timestampToInt(e.ts), skipped: e.skipped, shuffle: e.shuffle, ms: e.ms_played, country: e.conn_country });
                 }
                 else {
                     let tsArray = [];
@@ -100,7 +100,7 @@ let analyzer = function () {
 
         skipped = song.tsStats.filter(x => x.skipped).length;
         shuffle = song.tsStats.filter(x => x.shuffle).length;
-        let stats = song.tsStats
+        let stats = song.tsStats;
         return { id, name, author, album, msPlayed: ms, count, skipped, shuffle, tsStats: stats };
     }
 
@@ -122,12 +122,14 @@ let analyzer = function () {
     function genreCount(songs) {
         let genres = [];
         songs.forEach(s => {
-            if (!genres.some(g => g.genre == s.genre)) {
-                genres.push({ genre: genre, count: 1 });
-            }
-            else {
-                const index = genres.findIndex(i => i.genre == s.genre);
-                genres[index].count++;
+            if (s.genre != 'unknown') {
+                if (!genres.some(g => g.genre == s.genre)) {
+                    genres.push({ genre: s.genre, count: 1 });
+                }
+                else {
+                    const index = genres.findIndex(i => i.genre == s.genre);
+                    genres[index].count++;
+                }
             }
         })
         let sortedGenres = genres.sort((a, b) => b.count - a.count);
@@ -142,23 +144,28 @@ let analyzer = function () {
      * Can be called without dates to ignore time filters, or without remove list to use all songs 
      */
 
-    function songsFilters(songs, dateStart = 0, dateEnd = 0, removedElements = { songs: [], albums: [], authors: [] }) { // Not tested
+    function songsFilters(songs, dateStart = 0, dateEnd = 100000000000000, removedElements) { // Not tested
+        //console.log(songs)
         let songList = songs;
-        if (removedElements != { songs: [], albums: [], authors: [] }) {
+        //console.log(songList);
+        if (removedElements != null) {
             songList = songs.filter(s => { !removedElements.songs.some(x => x == s.id) && !removedElements.albums.some(x => x == x.album) && !removedElements.authors.some(x => x == x.author) });
         }
+        let list = [];
         songList.forEach(s => {
-            let filteredTsStats = s.tsStats
-            if (dateStart != 0 && dateEnd != 0) {
-                filteredTsStats = s.tsStats.filter(t => { t.ts <= dateEnd && t.ts >= dateStart });
-            }
+            //console.log(s.tsStats);
+            //console.log("Timestamp: ", s.tsStats);
+            let filteredTsStats = s.tsStats.filter(t => {t.ts <= dateEnd && t.ts >= dateStart});
+            console.log(filteredTsStats)
             s.count = filteredTsStats.length;
-            s.msPlayed = filteredTsStats.reduce((a, b) => a + b.ms, 0);
-            s.skipped = filteredTsStats.reduce((a, b) => a + b.skipped ? 1 : 0, 0);
-            s.shuffle = filteredTsStats.reduce((a, b) => a + b.shuffle ? 1 : 0, 0);
+            s.msPlayed = filteredTsStats.reduce(((a, b) => a + b.ms) , 0);
+            s.skipped = filteredTsStats.reduce(((a, b) => a + b.skipped ? 1 : 0) , 0);
+            s.shuffle = filteredTsStats.reduce(((a, b) => a + b.shuffle ? 1 : 0), 0);
             s.tsStats = filteredTsStats;
+            //console.log(s);
+            list.push(s);
         })
-        songList = songList.filter(s => s.count >= 0);
+        songList = list.filter(s => s.count > 0);
         return songList;
     }
 
@@ -257,22 +264,25 @@ let analyzer = function () {
         let lastYear = 0
         songs.forEach(s => {
             s.tsStats.forEach(x => {
-                year = x.ts % 10000000000;
-                if(year < firstYear) {
+                year = Math.floor(x.ts / 10000000000);
+                if (year < firstYear) {
                     firstYear = year
                 }
-                if(year > lastYear) {
+                if (year > lastYear) {
                     lastYear = year;
                 }
             })
-        }) 
+        })
         let yearList = [];
-        if(firstYear != 3000 && lastYear != 0) {
-            for(let x = firstYear; x <= lastYear; x++) {
+        if (firstYear != 3000 && lastYear != 0) {
+            let x = firstYear
+            while(x <= lastYear) {
                 yearList.push(x);
+                x++;
             }
         }
-        return yearList;
+        yearStrings = yearList.map(y => String(y));
+        return yearStrings;
     }
 
     function setTokenProvider(fn) {
@@ -291,7 +301,7 @@ let analyzer = function () {
 
     // TODO: consider each song is played more than once, so when counting genre add song count instead of 1 (verify it works correctly)
     async function getSongsGenresCount(songs) {
-    
+
         try {
             console.log("Starting getSongsGenresCount...");
             //First we search genres and add them to the database
@@ -326,7 +336,7 @@ let analyzer = function () {
                     }
                 }
             });
-            console.log("Finished counting genres:", genreCount);
+
             return genreCount;
 
 
@@ -383,7 +393,7 @@ let analyzer = function () {
  * Transforms a spotify timestamp from string to an int with the format: YYYYMMDDHHMMSS
  */
 function timestampToInt(ts) {
-    return Number(ts.slice(0, 4) + ts.slice(5, 7) + ts.slice(8, 10) + ts.slice(11, 12) + ts.slice(13, 15) + ts.slice(16, 18));
+    return Number(ts.slice(0, 4) + ts.slice(5, 7) + ts.slice(8, 10) + ts.slice(11, 13) + ts.slice(14, 16) + ts.slice(17, 19));
 }
 
 

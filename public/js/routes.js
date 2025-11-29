@@ -691,3 +691,9 @@ function route(url) {
     }
 
 } //route
+
+async function refresh_page(){
+    refresh_overview_page();
+    refresh_evolution_page();
+    refresh_patterns_page();
+}

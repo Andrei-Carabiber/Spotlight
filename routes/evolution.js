@@ -44,9 +44,6 @@ router.get('/graphData', async (req, res) => {
             const year = years[index];
             let yearNumber = Number(year) * 10000000000;
             let nextYear = yearNumber + 10000000000;
-            //console.log("after :", songs);
-
-            // Use a deep copy of songs to prevent mutation in the loop
             genresYears.push(analyzer.genreCount(analyzer.songsFilters(JSON.parse(JSON.stringify(songs)), yearNumber, nextYear)));
         }
         let topGenresYearList = [];

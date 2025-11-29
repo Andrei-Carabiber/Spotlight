@@ -637,7 +637,7 @@ function initDeleteMode() {
 function initDeleteItemSelection() {
     document.addEventListener("click", (e) => {
 
-        // Only allow selecting items in delete mode
+        // Only active in delete mode
         if (!document.body.classList.contains("delete-mode")) return;
 
         const item = e.target.closest(".list-item");
@@ -645,11 +645,12 @@ function initDeleteItemSelection() {
 
         const checkbox = item.querySelector(".delete-checkbox");
         if (!checkbox) return;
+        
+        if (e.target !== checkbox) {
+            checkbox.checked = !checkbox.checked;
+        }
 
-        // Toggle internal checkbox
-        checkbox.checked = !checkbox.checked;
-
-        // Toggle highlight class
+        // Apply highlight
         item.classList.toggle("selected", checkbox.checked);
     });
 }//delete item

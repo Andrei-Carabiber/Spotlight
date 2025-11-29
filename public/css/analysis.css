@@ -292,6 +292,16 @@ a {
   counter-reset: list-counter;
 }
 
+.delete-mode .list-item::before {
+    content: "";
+    margin-right: 0;
+    min-width: 0;
+}
+
+.delete-mode .list-item {
+    position: relative;
+}
+
 .plays {
   font-size: 14px;
   color: #C3BBEB;
@@ -445,10 +455,11 @@ a {
 /* checkboxes style */
 .list-item .delete-checkbox {
   display: none;
+  margin-right: 15px;
 }
 
 .delete-mode .list-item .delete-checkbox {
-  display: none;
+  display: block;
 }
 
 /* confirm/cancel bar */

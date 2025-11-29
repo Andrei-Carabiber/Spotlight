@@ -556,36 +556,71 @@ function intercept_links(dom) {
 
 //function to open dropdowns
 function initDropdowns() {
-    const dropdowns = document.querySelectorAll(".dropdown");
+    document.querySelectorAll(".dropdown").forEach(dropdown => {
 
-    dropdowns.forEach(dropdown => {
-        const selected = dropdown.querySelector(".dropdown-selected");
-        const options = dropdown.querySelectorAll(".dropdown-menu .option");
+        const selectedBox = dropdown.querySelector(".dropdown-selected");
+        const selectedSpan = selectedBox?.querySelector("span") || null;
+        const menu = dropdown.querySelector(".dropdown-menu");
 
-        if (!selected) return;
+        // Find default option (menu item with data-default)
+        const defaultOption = dropdown.querySelector(".option[data-default]");
 
-        // Toggle menu
-        selected.addEventListener("click", (e) => {
+        // --- INIT: mark default option in the menu (but don't change the button text if keep-text) ---
+        if (defaultOption) {
+            // clear any pre-existing selected states
+            dropdown.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));
+            defaultOption.classList.add("selected");
+
+            // Update button label only if the dropdown SHOULD show the selected text
+            // Use a helper class `keep-text` on .dropdown-selected to prevent changing label (e.g. Filter Items)
+            if (selectedSpan && !selectedBox.classList.contains("keep-text")) {
+                selectedSpan.textContent = defaultOption.textContent.trim();
+            }
+        }
+
+        // --- OPEN/CLOSE TOGGLE ---
+        selectedBox?.addEventListener("click", (e) => {
             e.stopPropagation();
-            dropdowns.forEach(d => d !== dropdown && d.classList.remove("open"));
+            // close other dropdowns first (nice UX)
+            document.querySelectorAll(".dropdown").forEach(d => {
+                if (d !== dropdown) d.classList.remove("open");
+            });
             dropdown.classList.toggle("open");
         });
 
-        // Set selected option text
-        options.forEach(option => {
+        // --- OPTION CLICK HANDLING ---
+        dropdown.querySelectorAll(".option").forEach(option => {
             option.addEventListener("click", (e) => {
                 e.stopPropagation();
-                selected.querySelector("span").textContent = option.textContent;
+
+                // remove highlight from all options in this dropdown
+                dropdown.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));
+
+                // highlight clicked
+                option.classList.add("selected");
+
+                // update visible label only if not a keep-text dropdown
+                if (selectedSpan && !selectedBox.classList.contains("keep-text")) {
+                    selectedSpan.textContent = option.textContent.trim();
+                }
+
+                // close menu
                 dropdown.classList.remove("open");
-                // Optionally, refresh your data here based on selection
+
+                // OPTIONAL: call your filter logic here
+                // applyFilter(option.textContent.trim());
             });
         });
-    });
 
-    document.addEventListener("click", () => {
-        dropdowns.forEach(dropdown => dropdown.classList.remove("open"));
+        // --- CLOSE WHEN CLICKING OUTSIDE ---
+        document.addEventListener("click", (e) => {
+            if (!dropdown.contains(e.target)) {
+                dropdown.classList.remove("open");
+            }
+        });
     });
-} //authors dropdown
+}
+//Top songs, authors albums dropdown
 
 //function to delete songs, artists, albums
 function initDeleteMode() {
@@ -607,6 +642,7 @@ function initDeleteMode() {
 
         // deselect everything
         document.querySelectorAll(".delete-checkbox").forEach(cb => cb.checked = false);
+        document.querySelectorAll(".list-item.selected").forEach(item => item.classList.remove("selected"));
     });
 
     confirmBtn.addEventListener("click", () => {
@@ -646,7 +682,7 @@ function initDeleteMode() {
 function initDeleteItemSelection() {
     document.addEventListener("click", (e) => {
 
-        // Only allow selecting items in delete mode
+        // Only active in delete mode
         if (!document.body.classList.contains("delete-mode")) return;
 
         const item = e.target.closest(".list-item");
@@ -654,11 +690,12 @@ function initDeleteItemSelection() {
 
         const checkbox = item.querySelector(".delete-checkbox");
         if (!checkbox) return;
+        
+        if (e.target !== checkbox) {
+            checkbox.checked = !checkbox.checked;
+        }
 
-        // Toggle internal checkbox
-        checkbox.checked = !checkbox.checked;
-
-        // Toggle highlight class
+        // Apply highlight
         item.classList.toggle("selected", checkbox.checked);
     });
 }//delete item

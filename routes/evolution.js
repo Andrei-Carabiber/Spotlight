@@ -35,7 +35,7 @@ router.get('/graphData', async (req, res) => {
         }
         const data = await Data.findById(req.user.data);
 
-        let songs = data.songs;
+        const songs = data.songs;
         //console.log("before: ",songs)
         let topGenres = analyzer.genreCount(songs).slice(0, 4).map(g => g.genre);
         let years = analyzer.yearArray(songs);
@@ -45,11 +45,10 @@ router.get('/graphData', async (req, res) => {
             let yearNumber = Number(year) * 10000000000;
             let nextYear = yearNumber + 10000000000;
             //console.log("after :", songs);
-            
-            genresYears.push(analyzer.genreCount(analyzer.songsFilters(songs, yearNumber, nextYear)));
-            break;
+
+            // Use a deep copy of songs to prevent mutation in the loop
+            genresYears.push(analyzer.genreCount(analyzer.songsFilters(JSON.parse(JSON.stringify(songs)), yearNumber, nextYear)));
         }
-        //console.log("years :", genresYears);
         let topGenresYearList = [];
         topGenres.forEach(g => {
             let temp = [];
@@ -60,7 +59,7 @@ router.get('/graphData', async (req, res) => {
             topGenresYearList.push(temp);
         })
 
-        res.json({topGenresYearList, years, topGenres});
+        res.json({ topGenresYearList, years, topGenres });
 
     } catch (err) {
         console.error(err);

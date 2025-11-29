@@ -122,7 +122,7 @@ let analyzer = function () {
     function genreCount(songs) {
         let genres = [];
         songs.forEach(s => {
-            if (s.genre != 'unknown') {
+            if (s.genre && s.genre !== 'unknown' && s.genre !== 'undefined') {
                 if (!genres.some(g => g.genre == s.genre)) {
                     genres.push({ genre: s.genre, count: 1 });
                 }
@@ -132,6 +132,7 @@ let analyzer = function () {
                 }
             }
         })
+        //console.log("Genres are: ", genres)
         let sortedGenres = genres.sort((a, b) => b.count - a.count);
         return sortedGenres;
     }
@@ -149,25 +150,32 @@ let analyzer = function () {
         let songList = songs;
         //console.log(songList);
         if (removedElements != null) {
-            songList = songs.filter(s => { !removedElements.songs.some(x => x == s.id) && !removedElements.albums.some(x => x == x.album) && !removedElements.authors.some(x => x == x.author) });
+            songList = songs.filter(s =>
+                !removedElements.songs.some(id => id === s.id) &&
+                !removedElements.albums.some(albumName => albumName === s.album) &&
+                !removedElements.authors.some(authorName => authorName === s.author)
+            );
         }
         let list = [];
-        songList.forEach(s => {
-            //console.log(s.tsStats);
-            //console.log("Timestamp: ", s.tsStats);
-            let filteredTsStats = s.tsStats.filter(t => {t.ts <= dateEnd && t.ts >= dateStart});
-            console.log(filteredTsStats)
-            s.count = filteredTsStats.length;
-            s.msPlayed = filteredTsStats.reduce(((a, b) => a + b.ms) , 0);
-            s.skipped = filteredTsStats.reduce(((a, b) => a + b.skipped ? 1 : 0) , 0);
-            s.shuffle = filteredTsStats.reduce(((a, b) => a + b.shuffle ? 1 : 0), 0);
-            s.tsStats = filteredTsStats;
-            //console.log(s);
-            list.push(s);
-        })
+        for (let i = 0; i < songList.length; i++) {
+            const song = songList[i];
+            let filteredTsStats = song.tsStats.filter(t => t.ts <= dateEnd && t.ts >= dateStart);
+            if (filteredTsStats.length > 0) {
+                // Create a shallow copy to preserve original song properties like genre, author, etc.
+                let s = { ...song };
+                s.count = filteredTsStats.length;
+                s.msPlayed = filteredTsStats.reduce(((a, b) => a + b.ms), 0);
+                s.skipped = filteredTsStats.filter(t => t.skipped).length;
+                s.shuffle = filteredTsStats.filter(t => t.shuffle).length;
+                s.tsStats = filteredTsStats;
+                list.push(s);
+            }
+        }
         songList = list.filter(s => s.count > 0);
+        //console.log(songList)
         return songList;
     }
+
 
 
     /**
@@ -177,7 +185,7 @@ let analyzer = function () {
      */
     function reanalyzeAlbum(songs) {
         let albums = [];
-        songs.map(s => {
+        songs.forEach(s => {
             if (!albums.some(x => x.name == s.album)) {
                 albums.push({ name: s.album, author: s.author, msPlayed: 0, count: 0, skipped: 0, shuffle: 0 });
             }
@@ -204,7 +212,7 @@ let analyzer = function () {
      */
     function reanalyzeAuthor(songs) {
         let authors = [];
-        songs.map(s => {
+        songs.forEach(s => {
             if (!authors.some(x => x.name == s.author)) {
                 authors.push({ name: s.author, msPlayed: 0, count: 0, skipped: 0, shuffle: 0 });
             }
@@ -276,7 +284,7 @@ let analyzer = function () {
         let yearList = [];
         if (firstYear != 3000 && lastYear != 0) {
             let x = firstYear
-            while(x <= lastYear) {
+            while (x <= lastYear) {
                 yearList.push(x);
                 x++;
             }
@@ -398,4 +406,4 @@ function timestampToInt(ts) {
 
 
 
-module.exports = analyzer();
+module.exports = analyzer()

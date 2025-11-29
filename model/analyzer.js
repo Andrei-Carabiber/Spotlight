@@ -128,7 +128,7 @@ let analyzer = function () {
                 }
                 else {
                     const index = genres.findIndex(i => i.genre == s.genre);
-                    genres[index].count++;
+                    genres[index].count += s.count;
                 }
             }
         })

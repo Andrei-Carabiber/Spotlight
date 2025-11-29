@@ -51,7 +51,12 @@ router.get('/graphData', async (req, res) => {
             let temp = [];
             genresYears.forEach(y => {
                 const index = y.findIndex(i => i.genre == g);
+                if(index == -1) {
+                    temp.push(0);
+                }
+                else{
                 temp.push(y[index].count);
+                }
             })
             topGenresYearList.push(temp);
         })

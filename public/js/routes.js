@@ -1,7 +1,10 @@
+
 //For client-side rendering of pages
 let spotifyData = null;
 let genreCount = null;
 let topGenresYearList = null;
+let topHoursListened = null;
+let countsArray = null;
 
 async function refresh_overview_page() {
     console.log("overview")
@@ -317,6 +320,17 @@ async function refresh_patterns_page() {
         }
     }
 
+    if(!topHoursListened || !countsArray){
+        try{
+            let res = await api.getPatternData();
+            topHoursListened = res.listeningHours;
+            countsArray = topHoursListened.map(item => item.count);
+            console.log(countsArray);
+        } catch(err){
+            console.log("Couldnt load patterns data, ", err);
+        }
+    }
+
     document.querySelector("main").innerHTML = ejs.analyzer_patterns({ data: spotifyData });
 
     function refresh_hours_chart() {
@@ -333,7 +347,7 @@ async function refresh_patterns_page() {
                     color: ['#8e7bed'],
                     xAxis: {
                         type: 'category',
-                        data: ['2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'],
+                        data: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
                         axisLine: { lineStyle: { color: '#ffffff' } },
                         axisLabel: { color: '#ffffff' }
                     },
@@ -352,7 +366,7 @@ async function refresh_patterns_page() {
                     },
                     series: [
                         {
-                            data: [120, 200, 150, 80, 70, 110, 130, 80],
+                            data: countsArray,
                             type: 'bar'
                         }
                     ]

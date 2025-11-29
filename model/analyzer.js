@@ -257,13 +257,17 @@ let analyzer = function () {
         for (let t = 0; t < 24; t += 1) {
             counts.push({ time: t, count: 0 })
         }
-        songs.forEach(s => {
-            s.tsStats.forEach(t => {
-                let hour = Math.floor(((t.ts % 1000000) + timezone) / 10000);
-                const index = counts.findIndex(i => i.time == hour);
-                counts[index].count++;
-            })
-        })
+        for (let i = 0; i < songs.length; i++) {
+            const tsStats = songs[i].tsStats;
+            for (let j = 0; j < tsStats.length; j++) {
+                let t = tsStats[j];
+                let hour = Math.floor(((t.ts % 1000000) + timezone) / 10000) % 24; // normalize
+                if (hour < 0) hour += 24;
+        
+                // increment count
+                counts[hour].count++;
+            }
+        }        
         return counts
     }
 

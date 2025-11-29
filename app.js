@@ -164,6 +164,8 @@ function initControllers(app) {
 
     app.use("/evolution", isAuthenticated, routers["evolution"])
 
+    app.use("/pattern", isAuthenticated, routers["pattern"])
+
     //For index/home page
     app.use("/", routers["home"]);
 

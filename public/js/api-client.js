@@ -72,6 +72,10 @@ api = function () {
         return fetchJSON('GET', '/evolution/graphData')
     }
 
+    function getPatternData() {
+        return fetchJSON('GET', '/pattern/graphData')
+    }
+
 
 
     return {
@@ -82,7 +86,7 @@ api = function () {
         getTotalHours,
         getLoadingStatus,
         getGenreCount,
-        getEvolutionData
-
+        getEvolutionData,
+        getPatternData
     }
 }();

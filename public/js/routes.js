@@ -1,10 +1,10 @@
 
 //For client-side rendering of pages
-let spotifyData = null;
-let genreCount = null;
-let topGenresYearList = null;
-let topHoursListened = null;
-let countsArray = null;
+let spotifyData = null; //For overview
+
+let topGenresYearList = null; //For evolution
+
+let patterns = null; //For patterns
 
 async function refresh_overview_page() {
     console.log("overview")
@@ -107,19 +107,6 @@ async function refresh_evolution_page() {
             spotifyData = await api.getAllData();
         } catch (err) {
             console.log("Couldnt load data, ", err)
-        }
-    }
-
-    //Passed with years!
-    if (!genreCount) {
-        try {
-            //TODO: Placeholders
-            let startDate = null;
-            let endDate = null;
-            genreCount = await api.getGenreCount(startDate, endDate)
-            console.log(genreCount)
-        } catch (err) {
-            console.log("Couldnt load genreCount, ", err)
         }
     }
 
@@ -320,20 +307,77 @@ async function refresh_patterns_page() {
         }
     }
 
-    if(!topHoursListened || !countsArray){
+    if(!patterns){
         try{
             let res = await api.getPatternData();
-            topHoursListened = res.listeningHours;
-            countsArray = topHoursListened.map(item => item.count);
-            console.log(countsArray);
+            patterns = {};
+            let topHoursListened = res.listeningHours;
+            patterns.countsArray = topHoursListened.map(item => item.count);
+            patterns.hoursListenedPerYear = res.hoursListenedPerYear;
         } catch(err){
             console.log("Couldnt load patterns data, ", err);
         }
     }
+    console.log(patterns)
 
     document.querySelector("main").innerHTML = ejs.analyzer_patterns({ data: spotifyData });
 
-    function refresh_hours_chart() {
+    //Hours listened per year
+    function refresh_hours_per_year_chart() {
+        const chartDom = document.getElementById('yearlyHoursChart');
+        const years = [];
+        const values = []
+
+        patterns.hoursListenedPerYear.forEach(yearObj => {
+                    const year = Object.keys(yearObj)[0];  // Get the year key
+                    const hours = yearObj[year];           // Get the hours value
+                    years.push(year);
+                    values.push(hours);
+                });
+
+        if (chartDom) {
+            const echartsScript = document.createElement('script');
+            echartsScript.src = 'https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js';
+            echartsScript.onload = () => {
+                const myChart = echarts.init(chartDom);
+                // Ex
+                const option = {
+                    color: ['#8e7bed'],
+                    xAxis: {
+                        type: 'category',
+                        data: years,
+                        axisLine: { lineStyle: { color: '#ffffff' } },
+                        axisLabel: { color: '#ffffff' }
+                    },
+                    yAxis: {
+                        type: 'value',
+                        axisLabel: { color: '#ffffff' },
+                        splitLine: {
+                            show: true,
+                            lineStyle: {
+                                color: '#ffffff',
+                                width: 1,
+                                type: 'solid'
+                            }
+                        }
+
+                    },
+                    series: [
+                        {
+                            data: values,
+                            type: 'bar'
+                        }
+                    ]
+                };
+
+                myChart.setOption(option);
+            };
+            document.body.appendChild(echartsScript);
+        }
+    }
+
+    //Hours listened at each hour of the day
+    function refresh_peak_hours_chart() {
 
         const chartDom = document.getElementById('hoursChart');
         if (chartDom) {
@@ -366,7 +410,7 @@ async function refresh_patterns_page() {
                     },
                     series: [
                         {
-                            data: countsArray,
+                            data: patterns.countsArray,
                             type: 'bar'
                         }
                     ]
@@ -473,7 +517,8 @@ async function refresh_patterns_page() {
         });
     }
 
-    refresh_hours_chart();
+    refresh_peak_hours_chart();
+    refresh_hours_per_year_chart();
     refresh_location_map();
 
     intercept_links(document.querySelector('main'));

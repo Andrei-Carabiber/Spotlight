@@ -6,7 +6,7 @@ const Data = require('../model/dataSchema')
 module.exports = router;
 
 router.get('/graphData', async (req, res) => {
-    try{
+    try {
         if (!req.user || !req.user.data) {
             return res.status(401).json({ message: "Not authenticated or no data available." });
         }
@@ -19,7 +19,17 @@ router.get('/graphData', async (req, res) => {
 
         const listeningHours = analyzer.hourCount(songs, timezone);
 
-        res.json({ listeningHours })
+        //Array of objects that are like YEAR : totalHours,
+        let years = analyzer.yearArray(songs);
+        let hoursListenedPerYear = [];
+        for (let index = 0; index < years.length; index++) {
+            const year = years[index];
+            let yearNumber = Number(year) * 10000000000;
+            let nextYear = yearNumber + 10000000000;
+            hoursListenedPerYear.push({[year]: analyzer.totalHoursListened(analyzer.songsFilters(JSON.parse(JSON.stringify(songs)), yearNumber, nextYear))});
+        }
+        
+        res.json({ listeningHours, hoursListenedPerYear })
 
     }
     catch (err) {

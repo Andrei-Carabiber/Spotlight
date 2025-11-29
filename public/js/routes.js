@@ -123,12 +123,9 @@ async function refresh_evolution_page() {
      if (!topGenresYearList) {
         try {
             let res = await api.getEvolutionData();
-            topGenresYearList = res.topGenresYearList;
-            var years = res.years;
-            var topGenres = res.topGenres;
-            console.log(years);
-            console.log(topGenresYearList);
-            console.log(res);
+            topGenresYearList = {topGenresYearList:res.topGenresYearList};
+            topGenresYearList.years = res.years
+            topGenresYearList.topGenres = res.topGenres;
         } catch (err) {
             console.log("Couldnt load  evolution data, ", err)
         }
@@ -137,6 +134,7 @@ async function refresh_evolution_page() {
     document.querySelector("main").innerHTML = ejs.analyzer_evolution({ data: spotifyData });
 
     function refresh_genre_chart() {
+        console.log("Refreshing")
 
         const chartDom = document.getElementById('genreChart');
         if (chartDom) {
@@ -170,7 +168,7 @@ async function refresh_evolution_page() {
                         {
                             type: 'category',
                             boundaryGap: false,
-                            data: years,
+                            data: topGenresYearList.years,
                             axisLine: { lineStyle: { color: '#ffffff' } },
                             axisLabel: { color: '#ffffff' }
                         }
@@ -183,7 +181,7 @@ async function refresh_evolution_page() {
                     ],
                     series: [
                         {
-                            name: topGenres[0],
+                            name: topGenresYearList.topGenres[0],
                             type: 'line',
                             stack: 'Total',
                             smooth: true,
@@ -207,10 +205,10 @@ async function refresh_evolution_page() {
                             emphasis: {
                                 focus: 'series'
                             },
-                            data: topGenresYearList[0]
+                            data: topGenresYearList.topGenresYearList[0]
                         },
                         {
-                            name: topGenres[1],
+                            name: topGenresYearList.topGenres[1],
                             type: 'line',
                             stack: 'Total',
                             smooth: true,
@@ -234,10 +232,10 @@ async function refresh_evolution_page() {
                             emphasis: {
                                 focus: 'series'
                             },
-                            data: topGenresYearList[1]
+                            data: topGenresYearList.topGenresYearList[1]
                         },
                         {
-                            name: topGenres[2],
+                            name: topGenresYearList.topGenres[2],
                             type: 'line',
                             stack: 'Total',
                             smooth: true,
@@ -261,10 +259,10 @@ async function refresh_evolution_page() {
                             emphasis: {
                                 focus: 'series'
                             },
-                            data: topGenresYearList[2]
+                            data: topGenresYearList.topGenresYearList[2]
                         },
                         {
-                            name: topGenres[3],
+                            name: topGenresYearList.topGenres[3],
                             type: 'line',
                             stack: 'Total',
                             smooth: true,
@@ -288,7 +286,7 @@ async function refresh_evolution_page() {
                             emphasis: {
                                 focus: 'series'
                             },
-                            data: topGenresYearList[3]
+                            data: topGenresYearList.topGenresYearList[3]
                         },
                     ]
                 };

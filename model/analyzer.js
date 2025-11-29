@@ -119,6 +119,7 @@ let analyzer = function () {
         return Math.round(hours);
     }
 
+    //Return sorted array of most common listened genres given an array of songs
     function genreCount(songs) {
         let genres = [];
         songs.forEach(s => {
@@ -145,7 +146,7 @@ let analyzer = function () {
      * Can be called without dates to ignore time filters, or without remove list to use all songs 
      */
 
-    function songsFilters(songs, dateStart = 0, dateEnd = 100000000000000, removedElements) { // Not tested
+    function songsFilters(songs, dateStart = 0, dateEnd = 100000000000000, removedElements = null) { // Not tested
         //console.log(songs)
         let songList = songs;
         //console.log(songList);
@@ -311,52 +312,6 @@ let analyzer = function () {
         }
     }
 
-    // TODO: consider each song is played more than once, so when counting genre add song count instead of 1 (verify it works correctly)
-    async function getSongsGenresCount(songs) {
-
-        try {
-            console.log("Starting getSongsGenresCount...");
-            //First we search genres and add them to the database
-            if (!getToken) {
-                throw new Error("Token provider not set.");
-            }
-
-            //Now that the genres are in the database, we have to get a count of the genres
-            const artistNamesInSongs = songs.map(s => s.author);
-            const genreDocs = await Genre.find({ artistName: { $in: artistNamesInSongs } }).lean();
-
-            if (!genreDocs || genreDocs.length === 0) {
-                console.log("Genre dictionary is empty. Cannot count genres.");
-                return {};
-            }
-            console.log("Genre dictionary found. Mapping genres to authors.");
-
-            // Create an efficient lookup map: { artistName: genre }
-            const authorToGenreMap = genreDocs.reduce((map, doc) => {
-                map[doc.artistName] = doc.genre;
-                return map;
-            }, {});
-
-            let genreCount = {};
-            songs.forEach(s => {
-                const songGenre = authorToGenreMap[s.author];
-                if (songGenre) {
-                    if (!genreCount[songGenre]) {
-                        genreCount[songGenre] = 1;
-                    } else {
-                        genreCount[songGenre] = genreCount[songGenre] + s.count;
-                    }
-                }
-            });
-
-            return genreCount;
-
-
-        } catch (error) {
-            console.error("Error in getSongsGenresCount:", error.message);
-            return {}; // Return an empty object on error to avoid 'undefined'
-        }
-    }
 
     async function setSongsGenres(songs) {
         try {

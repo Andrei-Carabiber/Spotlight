@@ -1,38 +1,39 @@
 <div class="top-header">
     <h2>Your Top Songs</h2>
     <!-- dropdown start -->
-        <div class="right-header">
+    <div class="right-header">
         <span class="right-text">Filter: </span>
-            <div class="dropdown">
-                <div class="dropdown-selected">
-                    <span>All time</span>
-                    <span class="arrow">▼</span>
-                </div>
-
-                <ul class="dropdown-menu">
-                    <li class="option">All time</li>
-                    <li class="option">Last year</li>
-                    <li class="option">Last 6 months</li>
-                                        
-                    <li class="option has-submenu">
-                        Custom ▼
-                        <ul class="sub-menu">
-                                                
-                            <!-- placeholders (delete them for ejs later) -->
-                                <li class="option">2018 - 2023</li>
-                                <li class="option">2019 - 2025</li>
-                                <li class="option">2012 - 2022</li>
-                                <li class="option">2015 - 2025</li>
-                                <li class="option">2018 - 2025</li>
-                                <li class="option">2017 - 2020</li>
-                                <li class="option">2022 - 2023</li>
-                                <li class="option">2013 - 2019</li>
-                                <li class="option">2016 - 2017</li>                            <li class="option">2020 - 2024</li>
-                        </ul>
-                    </li>
-                </ul>
+        <div class="dropdown">
+            <div class="dropdown-selected">
+                <span>All time</span>
+                <span class="arrow">▼</span>
             </div>
+
+            <ul class="dropdown-menu">
+                <li class="option">All time</li>
+                <li class="option">Last year</li>
+                <li class="option">Last 6 months</li>
+
+                <li class="option has-submenu">
+                    Custom ▼
+                    <ul class="sub-menu">
+
+                        <!-- placeholders (delete them for ejs later) -->
+                        <li class="option">2018 - 2023</li>
+                        <li class="option">2019 - 2025</li>
+                        <li class="option">2012 - 2022</li>
+                        <li class="option">2015 - 2025</li>
+                        <li class="option">2018 - 2025</li>
+                        <li class="option">2017 - 2020</li>
+                        <li class="option">2022 - 2023</li>
+                        <li class="option">2013 - 2019</li>
+                        <li class="option">2016 - 2017</li>
+                        <li class="option">2020 - 2024</li>
+                    </ul>
+                </li>
+            </ul>
         </div>
+    </div>
     <!-- dropdown end  -->
 </div>
 <% if (topSongs.length> 0) { %>
@@ -41,10 +42,19 @@
 
             <li class="list-item">
                 <input type="checkbox" class="delete-checkbox">
-                
+
                 <div class="song-info">
                     <span class="song-name">
-                        <%= song.name %>
+                        <% if (song.trackId && song.trackId !=='null' ) { %>
+                            <% // Extract track ID from spotify URI (format: spotify:track:XXXXX) const
+                                trackId=song.trackId.includes(':') ? song.trackId.split(':').pop() : song.trackId; %>
+                                <a href="https://open.spotify.com/track/<%= song.trackId.split(':')[2] %>"
+                                    target="_blank" rel="noopener noreferrer" onClick="window.open(this.href); return false;">
+                                    <%= song.name %>
+                                </a>
+                                <% } else { %>
+                                    <%= song.name %>
+                                        <% } %>
                     </span>
                     <span class="song-artist">
                         <%= song.artist %>

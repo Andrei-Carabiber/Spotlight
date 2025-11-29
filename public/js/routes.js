@@ -62,14 +62,15 @@ async function refresh_overview_page() {
     }
 
     function refresh_top_songs() {
-        let topSongs = (spotifyData?.albums)
+        let topSongs = (spotifyData?.songs)
             ? spotifyData.songs.sort((a, b) => (b.count || 0) - (a.count || 0))
                 .filter(song => song.name)
                 // .slice(0, 10)
-                .map(album => ({
-                    name: album.name || 'Unknown',
-                    artist: album.author || 'Unknown Artist',
-                    plays: album.count || 0
+                .map(song => ({
+                    name: song.name || 'Unknown',
+                    artist: song.author || 'Unknown Artist',
+                    plays: song.count || 0,
+                    trackId: song.id || null
                 }))
             : [];
 
@@ -105,7 +106,7 @@ async function refresh_evolution_page() {
             console.log("Couldnt load data, ", err)
         }
     }
-    
+
     //Passed with years!
     if (!genreCount) {
         try {

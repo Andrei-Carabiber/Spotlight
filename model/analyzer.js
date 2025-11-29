@@ -350,7 +350,6 @@ let analyzer = function () {
         setTokenProvider,
         getGenres,
         yearArray,
-        getSongsGenresCount,
         setSongsGenres
     };
 };

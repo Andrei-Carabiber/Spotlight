@@ -80,13 +80,49 @@
 
 </section>
 
-<!-- Delete button -->
-<div class="delete-bar">
-    <button id="delete-toggle-btn">Delete Items</button>
-</div>
+<!-- Buttons -->
 
-<div class="confirm-delete-bar">
-    <button class="confirm-delete-btn">Confirm Delete</button>
-    <button class="cancel-delete-btn">Cancel</button>
-</div>
+<div class="action-bar">
+
+        <!-- Delete button -->
+        <div class="delete-bar">
+            <button id="delete-toggle-btn">Delete Items</button>
+        </div>
+
+        <div class="confirm-delete-bar">
+            <button class="confirm-delete-btn">Confirm Delete</button>
+            <button class="cancel-delete-btn">Cancel</button>
+        </div>
+
+    <!-- dropdown start -->
+        <div class="dropdown filter-button">
+            <div class="dropdown-selected">
+                <span>Filter Items</span>
+            </div>
+
+                <ul class="dropdown-menu">
+                    <li class="option">All time</li>
+                    <li class="option">Last year</li>
+                    <li class="option">Last 6 months</li>
+                                        
+                    <li class="option has-submenu">
+                        Custom ▼
+                        <ul class="sub-menu">
+                                                
+                            <!-- placeholders (delete them for ejs later) -->
+                                <li class="option">2018 - 2023</li>
+                                <li class="option">2019 - 2025</li>
+                                <li class="option">2012 - 2022</li>
+                                <li class="option">2015 - 2025</li>
+                                <li class="option">2018 - 2025</li>
+                                <li class="option">2017 - 2020</li>
+                                <li class="option">2022 - 2023</li>
+                                <li class="option">2013 - 2019</li>
+                                <li class="option">2016 - 2017</li>                            <li class="option">2020 - 2024</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        <!-- dropdown end  -->
+
 

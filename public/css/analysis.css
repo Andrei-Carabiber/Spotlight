@@ -506,6 +506,15 @@ a {
   border-bottom: 1px solid rgba(151, 135, 243, 0.2);
 }
 
+.action-bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    align-items: center;
+    padding: 0px 3%;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
 
 /* Progress bar */
 .progress-bar {
@@ -839,6 +848,23 @@ a {
 /* show menu when dropdown is active */
 .dropdown.open .dropdown-menu {
   display: block;
+}
+
+.filter-button .dropdown-selected {
+    background: #8f8d9c;
+    padding: 6px 14px;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    font-size: 13px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 80px;
+}
+
+.filter-button .dropdown-selected:hover {
+    background: #5d5b6a;
 }
 
 

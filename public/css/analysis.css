@@ -713,7 +713,7 @@ span.custom-checkbox {
   justify-content: space-between;
   align-items: center;
   padding: 10px;
-  background-color:#9787F3;
+  background-color:rgba(151, 135, 243, 0.18);
   border-radius: 12px;
 }
 
@@ -726,7 +726,10 @@ span.custom-checkbox {
 
 .genre-name {
   margin-left: 4%;
-  width: 100px;
+  white-space: nowrap;
+  flex-grow: 1;
+  width: auto;
+  min-width: 0;
 }
 
 .genre-color {

@@ -44,28 +44,8 @@ api = function () {
         return fetchJSON('GET', '/overview')
     }
 
-    function getSongs() {
-        return fetchJSON('GET', '/overview/songs')
-    }
-
-    function getAuthors() {
-        return fetchJSON('GET', '/overview/authors')
-    }
-
-    function getAlbums() {
-        return fetchJSON('GET', '/overview/albums')
-    }
-
-    function getTotalHours() {
-        return fetchJSON('GET', '/overview/hours').then(data => data.hours);
-    }
-
     function getLoadingStatus() {
         return fetchJSON('GET', '/status')
-    }
-
-    function getGenreCount(startDate=null, endDate=null) {
-        return fetchJSON('POST', '/evolution/genre', { startDate, endDate })
     }
 
     function getEvolutionData() {
@@ -76,17 +56,17 @@ api = function () {
         return fetchJSON('GET', '/pattern/graphData')
     }
 
+    function deleteElements(itemsToDelete) {
+        return fetchJSON("POST", "/overview/deleteElements", {itemsToDelete})
+    }
+
 
 
     return {
         getAllData,
-        getSongs,
-        getAuthors,
-        getAlbums,
-        getTotalHours,
         getLoadingStatus,
-        getGenreCount,
         getEvolutionData,
-        getPatternData
+        getPatternData,
+        deleteElements
     }
 }();

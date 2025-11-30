@@ -710,37 +710,51 @@ function initDeleteMode() {
         document.querySelectorAll(".list-item.selected").forEach(item => item.classList.remove("selected"));
     });
 
-    confirmBtn.addEventListener("click", () => {
-        const selected = [...document.querySelectorAll(".delete-checkbox:checked")];
+    confirmBtn.addEventListener("click", async () => {
 
-        if (selected.length === 0) return;
+        const artistsSelected = [...document.querySelectorAll(".top-artists .delete-checkbox:checked")]
 
-        const itemsToDelete = selected.map(cb => {
-            const li = cb.closest(".list-item");
-            return {
-                type: li.dataset.type,
-                name: li.dataset.name,
-                artist: li.dataset.artist || null
-            };
-        });
+        const albumsSelected = [...document.querySelectorAll(".top-albums .delete-checkbox:checked")]
+
+        const songsSelected = [...document.querySelectorAll(".top-songs .delete-checkbox:checked")]
+
+        const itemsToDelete = {
+            //All current displaying songs
+            allSongs: spotifyData.songs,
+
+            //Items to remove
+            artists: artistsSelected.map(cb => {
+                const li = cb.closest(".list-item");
+                return li?.querySelector("span.artist-name")?.textContent.trim() || ""
+            }),
+
+            albums: albumsSelected.map(cb => {
+                const li = cb.closest(".list-item");
+                return li?.querySelector("span.album-name")?.textContent.trim() || ""
+            }),
+
+            songs: songsSelected.map(cb => {
+                const li = cb.closest(".list-item");
+                return li?.querySelector("span.song-name a")?.textContent.trim() || ""
+            })
+        }
 
         console.log("Deleting:", itemsToDelete);
 
-        // send delete request to server
-        fetch("/analysis/delete-items", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ items: itemsToDelete })
-        })
-            .then(res => res.json())
-            .then(data => {
-                // Refresh your three sections
-                refresh_overview_page();
-            });
+        try {
+            let newData = await api.deleteElements(itemsToDelete)
 
-        // exit delete mode
-        document.body.classList.remove("delete-mode");
-        deleteMode = false;
+            Object.assign(spotifyData, newData);
+        } catch (error) {
+            console.log("error while deleting elements:", error)
+
+        }
+
+        finally {
+            refresh_overview_page()
+        }
+
+
     });
 }
 

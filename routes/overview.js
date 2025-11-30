@@ -33,83 +33,25 @@ router.get('/', (req, res) => {
 });
 
 
-/**
-     * get the array of mostStreamedAuthors
-     * @returns a promise which resolves to the data object
-     */
-router.get('/authors', (req, res) => {
+router.post('/deleteElements', (req, res) => {
+    try {
+        const { allSongs, albums, authors, songs } = req.body.itemsToDelete;
 
-    let mostStreamedAuthors = analyzer.mostStreamedAuthors(req.user.data);
+        const songNames = new Set(songs.map(s => s.name));
+        const artistNames = new Set(artists.map(a => a.name));
+        const albumNames = new Set(albums.map(al => al.name));
 
-    res.format({
-        'application/json': () => {
-            res.status(200).json(mostStreamedAuthors);
-        },
-        'default': () => {
-            res.status(406).send('Not Acceptable');
-        }
-    });
-})
+        const newSongs = allSongs.filter(song => {
+            return !(songs.has(song.name) || authors.has(song.author) || albums.has(song.album))
+        })
 
+        const newAlbums = analyzer.reanalyzeAlbum(remaining_songs);
+        const newAuthors = analyzer.reanalyzeAuthor(remaining_songs);
+        const newTotalHours = analyzer.totalHoursListened(newAuthors)
 
-/**
-     * get the array of mostStreamedSongs
-     * @returns a promise which resolves to the data object
-     */
-router.get('/songs', (req, res) => {
-    let mostStreamedSongs = analyzer.mostStreamedSongs(req.user.data);
-
-    res.format({
-        'application/json': () => {
-            res.status(200).json(mostStreamedSongs);
-        },
-        'default': () => {
-            res.status(406).send('Not Acceptable');
-        }
-    });
-
-});
-
-
-/**
-     * get the array of mostStreamedAlbums
-     * @returns a promise which resolves to the data object
-     */
-router.get('/albums', (req, res) => {
-    let mostStreamedAlbums = analyzer.mostStreamedAlbums(req.user.data);
-
-    res.format({
-        'application/json': () => {
-            res.status(200).json(mostStreamedAlbums);
-        },
-        'default': () => {
-            res.status(406).send('Not Acceptable');
-        }
-    });
-
-});
-
-/**
-     * get total hours
-     * @returns a promise which resolves to the data object
-     */
-router.get('/hours', (req, res) => {
-    const totalHoursListened = req.user.data?.hours || 0; // Default to 0 if undefined
-
-    res.format({
-        'application/json': () => {
-            res.status(200).json({ hours: totalHoursListened });
-        },
-        'default': () => {
-            res.status(406).send('Not Acceptable');
-        }
-    });
-
-});
-
-router.post('/filter', (req, res) => {
-
-
-
-    
+        res.json({ albums: newAlbums, authors: newAuthors, songs: newSongs, totalHours: newTotalHours })
+    } catch (err) {
+        console.log("error while deleting elements:", err)
+        res.status(500).end()
+    }
 })

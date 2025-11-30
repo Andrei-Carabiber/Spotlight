@@ -665,14 +665,14 @@ function initDropdowns() {
 
                 // highlight clicked
                 option.classList.add("selected");
-                try{
+                try {
                     let newData = await api.sendFilter(option.innerHTML);
 
                     spotifyData.albums = newData.albums;
                     spotifyData.authors = newData.authors;
                     spotifyData.songs = newData.songs;
                     spotifyData.totalHours = newData.totalHours
-                }catch(err){
+                } catch (err) {
                     console.error("Error sending filter:", err);
                 }
 
@@ -717,11 +717,13 @@ function initDeleteMode() {
 
     toggleBtn.addEventListener("click", () => {
         deleteMode = !deleteMode;
-        document.body.classList.toggle("delete-mode", deleteMode);
+        document.querySelector("section.analysis").classList.toggle("delete-mode", deleteMode);
+        document.querySelector("div.action-bar").classList.toggle("delete-mode", deleteMode);
     });
 
     cancelBtn.addEventListener("click", () => {
-        document.body.classList.remove("delete-mode");
+        document.querySelector("section.analysis").classList.remove("delete-mode");
+        document.querySelector("div.action-bar").classList.toggle("delete-mode", deleteMode);
         deleteMode = false;
 
         // deselect everything
@@ -738,9 +740,8 @@ function initDeleteMode() {
         const songsSelected = [...document.querySelectorAll(".top-songs .delete-checkbox:checked")]
 
         if (artistsSelected.length === 0 && albumsSelected.length === 0 && songsSelected.length === 0) {
-            deleteMode = false;
-            document.body.classList.toggle("delete-mode", deleteMode);
-            return
+            refresh_overview_page();
+            return;
         }
 
         const itemsToDelete = {
@@ -788,8 +789,6 @@ function initDeleteMode() {
         }
 
         finally {
-            deleteMode = false;
-            document.body.classList.toggle("delete-mode", deleteMode);
             refresh_overview_page()
         }
 
@@ -798,10 +797,10 @@ function initDeleteMode() {
 }
 
 function initDeleteItemSelection() {
-    document.addEventListener("click", (e) => {
+    document.querySelector("section.analysis").addEventListener("click", (e) => {
 
         // Only active in delete mode
-        if (!document.body.classList.contains("delete-mode")) return;
+        if (!document.querySelector("section.analysis").classList.contains("delete-mode")) return;
 
         const item = e.target.closest(".list-item");
         if (!item) return;

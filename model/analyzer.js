@@ -146,7 +146,7 @@ let analyzer = function () {
      * Can be called without dates to ignore time filters, or without remove list to use all songs 
      */
 
-    function songsFilters(songs, dateStart = 0, dateEnd = 100000000000000, removedElements) { // Not tested
+    function songsFilters(songs, dateStart = 0, dateEnd = 100000000000000, removedElements=null) { // Not tested
         //console.log(songs)
         let songList = songs;
         //console.log(songList);

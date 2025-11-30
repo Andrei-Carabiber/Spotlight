@@ -117,6 +117,7 @@ router.post('/filter', async (req, res) => {
         }
 
         const range = req.body.option;
+        console.log(range);
         const now = new Date();
         let startDate;
 
@@ -137,11 +138,43 @@ router.post('/filter', async (req, res) => {
         const dd = String(startDate.getDate()).padStart(2, '0');
         const dateStart = Number(`${yyyy}${mm}${dd}000000`);
 
-        const songs = analyzer.songsFilters(fullData.songs, dateStart);
+        console.log(dateStart);
+
+        const songs = analyzer.songsFilters(JSON.parse(JSON.stringify(fullData.songs)), dateStart);
         const authors = analyzer.reanalyzeAuthor(songs);
         const albums = analyzer.reanalyzeAlbum(songs);
 
-        res.json({ authors, albums, songs });
+        const filteredSongs = songs.map(song => ({
+            id: song.id,
+            name: song.name,
+            author: song.author,
+            album: song.album,
+            msPlayed: song.msPlayed,
+            count: song.count,
+            skipped: song.skipped,
+            shuffle: song.shuffle,
+            genre: song.genre
+        }));
+        
+        const filteredAuthors = authors.map(author => ({
+            name: author.name,
+            msPlayed: author.msPlayed,
+            count: author.count,
+            skipped: author.skipped,
+            shuffle: author.shuffle
+        }));
+        
+        const filteredAlbums = albums.map(album => ({
+            name: album.name,
+            author: album.author,
+            msPlayed: album.msPlayed,
+            count: album.count,
+            skipped: album.skipped,
+            shuffle: album.skipped
+        }));
+        
+        res.json({ authors: filteredAuthors, albums: filteredAlbums, songs: filteredSongs });
+
     } catch (err) {
         console.error("Filter route error:", err);
         res.status(500).json({ error: "Internal server error" });

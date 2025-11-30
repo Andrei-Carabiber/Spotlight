@@ -442,7 +442,6 @@ let analyzer = function () {
         getGenres,
         yearArray,
         peakMonthSeason,
-        getSongsGenresCount,
         setSongsGenres
     };
 };

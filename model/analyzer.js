@@ -297,6 +297,97 @@ let analyzer = function () {
         return yearStrings;
     }
 
+    function peakMonthSeason(songs) {
+        let months = [];
+        for (let i = 0; i <= 12; i++) {
+            months.push({month: i, count: 0});
+        }
+        let seasons = [{season: "summer", count:0}, {season: "fall", count:0}, {season: "winter", count:0}, {season: "spring", count:0}];
+        songs.forEach(s => {
+            s.tsStats.forEach(x => {
+                let monthDay = (Math.floor(x.ts / 1000000)) % 10000;
+                if(monthDay < 200) {
+                    months[0].count++;
+                    seasons[2].count++;
+                }
+                if(monthDay >= 200 && monthDay < 300) {
+                    months[1].count++;
+                    seasons[2].count++;
+                }
+                if(monthDay >= 300 && monthDay < 320) {
+                    months[2].count++;
+                    seasons[2].count++;
+                }
+                if(monthDay >= 320 && monthDay < 400) {
+                    months[2].count++;
+                    seasons[3].count++;
+                }if(monthDay >= 400 && monthDay < 500) {
+                    months[3].count++;
+                    seasons[3].count++;
+                }
+                if(monthDay >= 500 && monthDay < 600) {
+                    months[4].count++;
+                    seasons[3].count++;
+                }
+                if(monthDay >= 600 && monthDay < 621) {
+                    months[5].count++;
+                    seasons[3].count++;
+                }
+                if(monthDay >= 621 && monthDay < 700) {
+                    months[5].count++;
+                    seasons[0].count++;
+                }
+                if(monthDay >= 700 && monthDay < 800) {
+                    months[6].count++;
+                    seasons[0].count++;
+                }
+                if(monthDay >= 800 && monthDay < 900) {
+                    months[7].count++;
+                    seasons[0].count++;
+                }
+                if(monthDay >= 900 && monthDay < 922) {
+                    months[8].count++;
+                    seasons[0].count++;
+                }
+                if(monthDay >= 922 && monthDay < 1000) {
+                    months[8].count++;
+                    seasons[1].count++;
+                }
+                if(monthDay >= 1000 && monthDay < 1100) {
+                    months[9].count++;
+                    seasons[1].count++;
+                }
+                if(monthDay >= 1100 && monthDay < 1200) {
+                    months[10].count++;
+                    seasons[1].count++;
+                }
+                if(monthDay >= 1200 && monthDay < 1221) {
+                    months[11].count++;
+                    seasons[1].count++;
+                }
+                if(monthDay >= 1221) {
+                    months[11].count++;
+                    seasons[2].count++;
+                }
+            })
+        })
+        let highestMonth = 0;
+        let highestSeason = "";
+        let maxCount = 0;
+        months.forEach(m => {
+            if(m.count > maxCount) {
+                highestMonth = m.month;
+            }
+        })
+        maxCount = 0;
+        seasons.forEach(s => {
+            if(s.count > maxCount) {
+                highestSeason = s.season;
+            }
+        })
+        return {month: highestMonth, season: highestSeason};
+    }
+
     function setTokenProvider(fn) {
         getToken = fn;
     }
@@ -395,6 +486,7 @@ let analyzer = function () {
         setTokenProvider,
         getGenres,
         yearArray,
+        peakMonthSeason,
         getSongsGenresCount,
         setSongsGenres
     };
@@ -407,7 +499,5 @@ let analyzer = function () {
 function timestampToInt(ts) {
     return Number(ts.slice(0, 4) + ts.slice(5, 7) + ts.slice(8, 10) + ts.slice(11, 13) + ts.slice(14, 16) + ts.slice(17, 19));
 }
-
-
 
 module.exports = analyzer()

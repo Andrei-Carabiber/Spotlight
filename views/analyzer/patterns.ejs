@@ -73,19 +73,33 @@
 
 
 <section class="analysis patters-content">
+
+    <!-- Peak Listening Times -->
     <div class="chart-container">
-        <h2> Peak Listening Times </h2>
+        <div class="top-header">
+            <h2> Peak Listening Times </h2>
+        </div>
         <div id="hoursChart" style="width: 50%; height: 550px; margin: 20px auto;"></div>
     </div>
 
+
+    <!-- Yearly listening Hours -->
     <div class="trend-insights">
         <div class="card genre-card">
-            <h2>Listening Hours</h2>
+            <div class="top-header">
+                <h2>Yearly Listening Hours</h2>
+            </div>
             <div id="yearlyHoursChart" style="width: 50%; height: 300px; margin: 20px auto;"></div>
         </div>
+        
 
+    <!-- Seasonal Trends -->
         <div class="card insights-card">
-            <h2>Seasonal Trends</h2>
+            <div class="top-header">
+                <h2>Listening Trends</h2>
+            </div>
+
+            <!-- Info 1 -->
             <div class="trends-info">
                 <div class="info-name">Most active season</div>
                 <div class="season">
@@ -97,6 +111,8 @@
                                 <% } %>
                 </div>
             </div>
+
+            <!-- Info 2 -->
             <div class="trends-info">
                 <div class="info-name">Peak Month</div>
                 <div class="month">
@@ -109,6 +125,8 @@
                                     <% } %>
                 </div>
             </div>
+
+            <!-- Info 3 -->
             <div class="trends-info">
                 <div class="info-name">Longest Streak</div>
                 <div class="days">
@@ -120,6 +138,46 @@
                                 <% } %>
                 </div>
             </div>
+
+            <!-- Info 4 -->
+            <div class="trends-info">
+                <div class="info-name">Average per Week</div>
+                <div class="days">
+                    <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.longestStreak !==undefined) {
+                        %>
+                        <%= patterns.seasonalTrends.longestStreak %> days
+                            <% } else { %>
+                                -
+                                <% } %>
+                </div>
+            </div>
+
+            <!-- Info 5 -->
+            <div class="trends-info">
+                <div class="info-name">New Songs per Week</div>
+                <div class="days">
+                    <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.longestStreak !==undefined) {
+                        %>
+                        <%= patterns.seasonalTrends.longestStreak %> days
+                            <% } else { %>
+                                -
+                                <% } %>
+                </div>
+            </div>
+
+            <!-- Info 6 -->
+            <div class="trends-info">
+                <div class="info-name">Song Repeat Rate</div>
+                <div class="days">
+                    <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.longestStreak !==undefined) {
+                        %>
+                        <%= patterns.seasonalTrends.longestStreak %> days
+                            <% } else { %>
+                                -
+                                <% } %>
+                </div>
+            </div>
+
         </div>
     </div>
 

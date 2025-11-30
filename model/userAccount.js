@@ -99,6 +99,17 @@ let db = function () {
         }
     }
 
+    async function getSongsByDataID(id) {
+    try {
+        // Fetch only the songs field from Data collection using the data ID
+        const data = await Data.findById(id, { songs: 1 });
+        return data ? data.songs : null;
+    } catch (error) {
+        console.error("Error getting songs by user ID:", error);
+        throw error;
+    }
+}
+
     return {
         createUser,
         getUserByEmail,
@@ -106,7 +117,8 @@ let db = function () {
         getUserByID,
         deleteUserByID,
         getUserDataById,
-        getUserDataByEmail
+        getUserDataByEmail,
+        getSongsByDataID
     };
 };
 

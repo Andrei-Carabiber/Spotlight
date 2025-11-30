@@ -76,11 +76,11 @@ function initMiddleware(app) {
 
 
     app.use(express.urlencoded({
-        limit: '32MB',
+        limit: '4MB',
         extended: false
     }));
 
-    app.use(express.json({ limit: '32MB' }));
+    app.use(express.json({ limit: '4MB' }));
 
     app.use(methodOverride("_method"));
 

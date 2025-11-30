@@ -61,24 +61,24 @@ let analyzer = function () {
      */
 
     function mostStreamedSongs(data) {
-        let counts = [];
+        const songMap = new Map();
         data = data.filter(x => x.audiobook_title == null && x.episode_name == null);
         data.forEach(e => {
             if (e.ms_played > 29999) {
                 const id = e.spotify_track_uri;
-                if (counts.some(v => v.id == id)) {
-                    const index = counts.findIndex(i => i.id == id)
-                    counts[index].count++;
-                    counts[index].ms += e.ms_played;
-                    counts[index].tsStats.push({ ts: timestampToInt(e.ts), skipped: e.skipped, shuffle: e.shuffle, ms: e.ms_played, country: e.conn_country });
-                }
-                else {
+                let song = songMap.get(id);
+                if (song) {
+                    song.count++;
+                    song.ms += e.ms_played;
+                    song.tsStats.push({ ts: timestampToInt(e.ts), skipped: e.skipped, shuffle: e.shuffle, ms: e.ms_played, country: e.conn_country });
+                } else {
                     let tsArray = [];
-                    tsArray.push({ ts: timestampToInt(e.ts), skipped: e.skipped, shuffle: e.shuffle, ms: e.ms_played, country: e.conn_country })
-                    counts.push({ id: id, count: 1, ms: e.ms_played, tsStats: tsArray });
+                    tsArray.push({ ts: timestampToInt(e.ts), skipped: e.skipped, shuffle: e.shuffle, ms: e.ms_played, country: e.conn_country });
+                    songMap.set(id, { id: id, count: 1, ms: e.ms_played, tsStats: tsArray });
                 }
             }
-        })
+        });
+        const counts = Array.from(songMap.values());
         const sorted = counts.sort((a, b) => b.count - a.count);
         return sorted;
     }
@@ -118,23 +118,21 @@ let analyzer = function () {
         const hours = totalMs / 3600000;
         return Math.round(hours);
     }
-    
+
     //Return sorted array of most common listened genres given an array of songs
     function genreCount(songs) {
-        let genres = [];
+        const genreMap = new Map();
+
         songs.forEach(s => {
             if (s.genre && s.genre !== 'unknown' && s.genre !== 'undefined') {
-                if (!genres.some(g => g.genre == s.genre)) {
-                    genres.push({ genre: s.genre, count: 1 });
-                }
-                else {
-                    const index = genres.findIndex(i => i.genre == s.genre);
-                    genres[index].count += s.count;
-                }
+                const currentCount = genreMap.get(s.genre) || 0;
+                genreMap.set(s.genre, currentCount + s.count);
             }
-        })
-        //console.log("Genres are: ", genres)
-        let sortedGenres = genres.sort((a, b) => b.count - a.count);
+        });
+
+        const genres = Array.from(genreMap, ([genre, count]) => ({ genre, count }));
+
+        const sortedGenres = genres.sort((a, b) => b.count - a.count);
         return sortedGenres;
     }
 
@@ -185,25 +183,19 @@ let analyzer = function () {
      * Can be called without dates for standard analysis
      */
     function reanalyzeAlbum(songs) {
-        let albums = [];
+        const albumMap = new Map();
         songs.forEach(s => {
-            if (!albums.some(x => x.name == s.album)) {
-                albums.push({ name: s.album, author: s.author, msPlayed: 0, count: 0, skipped: 0, shuffle: 0 });
+            let album = albumMap.get(s.album);
+            if (!album) {
+                album = { name: s.album, author: s.author, msPlayed: 0, count: 0, skipped: 0, shuffle: 0 };
+                albumMap.set(s.album, album);
             }
-        })
-        albums.forEach(a => {
-            songs.forEach(s => {
-                if (a.name == s.album) {
-                    const index = albums.findIndex(i => i.name == s.album);
-                    albums[index].author == s.author;
-                    albums[index].count += s.count;
-                    albums[index].msPlayed += s.msPlayed;
-                    albums[index].skipped += s.skipped;
-                    albums[index].shuffle += s.shuffle;
-                }
-            })
-        })
-        return albums;
+            album.count += s.count;
+            album.msPlayed += s.msPlayed;
+            album.skipped += s.skipped;
+            album.shuffle += s.shuffle;
+        });
+        return Array.from(albumMap.values());
     }
 
     /**
@@ -212,40 +204,32 @@ let analyzer = function () {
      * Can be called without dates for standard analysis
      */
     function reanalyzeAuthor(songs) {
-        let authors = [];
+        const authorMap = new Map();
         songs.forEach(s => {
-            if (!authors.some(x => x.name == s.author)) {
-                authors.push({ name: s.author, msPlayed: 0, count: 0, skipped: 0, shuffle: 0 });
+            let author = authorMap.get(s.author);
+            if (!author) {
+                author = { name: s.author, msPlayed: 0, count: 0, skipped: 0, shuffle: 0 };
+                authorMap.set(s.author, author);
             }
-        })
-        authors.forEach(a => {
-            songs.forEach(s => {
-                if (a.name == s.author) {
-                    const index = authors.findIndex(i => i.name == s.author);
-                    authors[index].count += s.count;
-                    authors[index].msPlayed += s.msPlayed;
-                    authors[index].skipped += s.skipped;
-                    authors[index].shuffle += s.shuffle;
-                }
-            })
-        })
+            author.count += s.count;
+            author.msPlayed += s.msPlayed;
+            author.skipped += s.skipped;
+            author.shuffle += s.shuffle;
+        });
+        const authors = Array.from(authorMap.values());
         const sorted = authors.sort((a, b) => b.msPlayed - a.msPlayed);
         return sorted;
     }
 
     function countriesCount(songs) { //Not tested
-        let countries = []
+        const countryMap = new Map();
         songs.forEach(s => {
             s.tsStats.forEach(x => {
-                if (!countries.some(c => c.country == x.country)) {
-                    countries.push({ country: x.country, count: 1 })
-                }
-                else {
-                    const index = countries.findIndex(c => c.country == x.country);
-                    countries[index].count++;
-                }
-            })
-        })
+                const currentCount = countryMap.get(x.country) || 0;
+                countryMap.set(x.country, currentCount + 1);
+            });
+        });
+        const countries = Array.from(countryMap, ([country, count]) => ({ country, count }));
         return countries;
     }
 

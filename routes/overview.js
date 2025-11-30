@@ -7,6 +7,8 @@ const analyzer = require("../model/analyzer");
 
 const db = require("../model/userAccount")();
 
+const Data = require("../model/dataSchema")
+
 
 /**
      * get the data object of the user
@@ -33,23 +35,29 @@ router.get('/', (req, res) => {
 });
 
 
-router.post('/deleteElements', (req, res) => {
+router.post('/deleteElements', async (req, res) => {
     try {
-        const { allSongs, albums, authors, songs } = req.body.itemsToDelete;
+        const { alreadyDeleted, albums, authors, songs } = req.body.itemsToDelete;
 
-        const songNames = new Set(songs.map(s => s.name));
-        const artistNames = new Set(artists.map(a => a.name));
-        const albumNames = new Set(albums.map(al => al.name));
+        let data = await Data.findById(req.user.data, {songs: 1})
 
-        const newSongs = allSongs.filter(song => {
-            return !(songs.has(song.name) || authors.has(song.author) || albums.has(song.album))
-        })
+        const deletedSet = new Set(alreadyDeleted);
+        const songNames = new Set(songs);
+        const authorNames = new Set(authors);
+        const albumNames = new Set(albums);
 
-        const newAlbums = analyzer.reanalyzeAlbum(remaining_songs);
-        const newAuthors = analyzer.reanalyzeAuthor(remaining_songs);
+        const newSongs = data.songs.filter(song =>
+            !songNames.has(song.name) &&
+            !authorNames.has(song.author) &&
+            !albumNames.has(song.album) &&
+            !deletedSet.has(song.name || song.author || song.album)
+        );
+
+        const newAlbums = analyzer.reanalyzeAlbum(newSongs);
+        const newAuthors = analyzer.reanalyzeAuthor(newSongs);
         const newTotalHours = analyzer.totalHoursListened(newAuthors)
 
-        res.json({ albums: newAlbums, authors: newAuthors, songs: newSongs, totalHours: newTotalHours })
+        res.json({ newAlbums, newAuthors, newSongs, newTotalHours })
     } catch (err) {
         console.log("error while deleting elements:", err)
         res.status(500).end()

@@ -14,11 +14,13 @@ async function refresh_overview_page() {
     //wait for data to be fetched if not already there
     if (!spotifyData) {
         try {
+            console.log("Fetched data from server")
             spotifyData = await api.getAllData();
         } catch (err) {
             console.log("Couldnt load data, ", err)
         }
     }
+    console.log("Data is : ", spotifyData)
 
     document.querySelector("main").innerHTML = ejs.analyzer_overview({ data: spotifyData });
 
@@ -687,6 +689,8 @@ function initDropdowns() {
 }
 //Top songs, authors albums dropdown
 
+let deletedItems = newSet();
+
 //function to delete songs, artists, albums
 function initDeleteMode() {
     const toggleBtn = document.getElementById("delete-toggle-btn");
@@ -718,12 +722,18 @@ function initDeleteMode() {
 
         const songsSelected = [...document.querySelectorAll(".top-songs .delete-checkbox:checked")]
 
+        if (artistsSelected.length === 0 && albumsSelected.length === 0 && songsSelected.length === 0) {
+            deleteMode = false;
+            document.body.classList.toggle("delete-mode", deleteMode);
+            return
+        }
+
         const itemsToDelete = {
             //All current displaying songs
-            allSongs: spotifyData.songs,
+            alreadyDeleted: deletedItems,
 
             //Items to remove
-            artists: artistsSelected.map(cb => {
+            authors: artistsSelected.map(cb => {
                 const li = cb.closest(".list-item");
                 return li?.querySelector("span.artist-name")?.textContent.trim() || ""
             }),
@@ -744,13 +754,22 @@ function initDeleteMode() {
         try {
             let newData = await api.deleteElements(itemsToDelete)
 
-            Object.assign(spotifyData, newData);
+            spotifyData.albums = newData.newAlbums;
+            spotifyData.songs = newData.newSongs;
+            spotifyData.authors = newData.newAuthors;
+            spotifyData.totalHours = newData.newTotalHours
+
+            deletedItems.add(...itemsToDelete.songs, ...itemsToDelete.authors, ...itemsToDelete.albums);
+
+            console.log("Assigned new data to spotifyData")
         } catch (error) {
             console.log("error while deleting elements:", error)
 
         }
 
         finally {
+            deleteMode = false;
+            document.body.classList.toggle("delete-mode", deleteMode);
             refresh_overview_page()
         }
 

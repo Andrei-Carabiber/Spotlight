@@ -128,8 +128,10 @@ router.post('/filter', async (req, res) => {
             skipped: album.skipped,
             shuffle: album.skipped
         }));
+
+        const totalHours = analyzer.totalHoursListened(filteredAuthors);
         
-        res.json({ authors: filteredAuthors, albums: filteredAlbums, songs: filteredSongs });
+        res.json({ authors: filteredAuthors, albums: filteredAlbums, songs: filteredSongs, totalHours});
 
     } catch (err) {
         console.error("Filter route error:", err);

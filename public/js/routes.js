@@ -671,6 +671,7 @@ function initDropdowns() {
                     spotifyData.albums = newData.albums;
                     spotifyData.authors = newData.authors;
                     spotifyData.songs = newData.songs;
+                    spotifyData.totalHours = newData.totalHours
                 }catch(err){
                     console.error("Error sending filter:", err);
                 }

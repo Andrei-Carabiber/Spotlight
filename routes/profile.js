@@ -149,7 +149,7 @@ router.get("/pfp/:id", async (req, res) => {
         }
 
         res.set("Content-Type", user.profilepicture.contentType);
-        res.send(user.profilepicture.data);   // sends raw binary (NOT base64)
+        res.send(user.profilepicture.data);
     } catch (err) {
         console.error("Error fetching profile picture:", err);
         res.status(500).send("Internal server error");

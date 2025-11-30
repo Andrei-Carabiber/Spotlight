@@ -39,18 +39,17 @@ router.post('/deleteElements', async (req, res) => {
     try {
         const { alreadyDeleted, albums, authors, songs } = req.body.itemsToDelete;
 
-        let data = await Data.findById(req.user.data, {songs: 1})
+        let data = await Data.findById(req.user.data, { songs: 1 });
 
-        const deletedSet = new Set(alreadyDeleted);
-        const songNames = new Set(songs);
-        const authorNames = new Set(authors);
-        const albumNames = new Set(albums);
+        // Combine newly deleted items with previously deleted items from the client
+        const allDeletedSongs = new Set([...alreadyDeleted.songs, ...songs]);
+        const allDeletedAlbums = new Set([...alreadyDeleted.albums, ...albums]);
+        const allDeletedAuthors = new Set([...alreadyDeleted.authors, ...authors]);
 
         const newSongs = data.songs.filter(song =>
-            !songNames.has(song.name) &&
-            !authorNames.has(song.author) &&
-            !albumNames.has(song.album) &&
-            !deletedSet.has(song.name || song.author || song.album)
+            !allDeletedSongs.has(song.name) &&
+            !allDeletedAuthors.has(song.author) &&
+            !allDeletedAlbums.has(song.album)
         );
 
         const newAlbums = analyzer.reanalyzeAlbum(newSongs);

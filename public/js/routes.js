@@ -688,8 +688,11 @@ function initDropdowns() {
     });
 }
 //Top songs, authors albums dropdown
-
-let deletedItems = newSet();
+let deletedItems = {
+    songs: new Set(),
+    authors: new Set(),
+    albums: new Set()
+};
 
 //function to delete songs, artists, albums
 function initDeleteMode() {
@@ -730,8 +733,11 @@ function initDeleteMode() {
 
         const itemsToDelete = {
             //All current displaying songs
-            alreadyDeleted: deletedItems,
-
+            alreadyDeleted: {
+                songs: Array.from(deletedItems.songs),
+                authors: Array.from(deletedItems.authors),
+                albums: Array.from(deletedItems.albums)
+            },
             //Items to remove
             authors: artistsSelected.map(cb => {
                 const li = cb.closest(".list-item");
@@ -759,7 +765,9 @@ function initDeleteMode() {
             spotifyData.authors = newData.newAuthors;
             spotifyData.totalHours = newData.newTotalHours
 
-            deletedItems.add(...itemsToDelete.songs, ...itemsToDelete.authors, ...itemsToDelete.albums);
+            itemsToDelete.songs.forEach(s => deletedItems.songs.add(s));
+            itemsToDelete.authors.forEach(a => deletedItems.authors.add(a));
+            itemsToDelete.albums.forEach(al => deletedItems.albums.add(al));
 
             console.log("Assigned new data to spotifyData")
         } catch (error) {

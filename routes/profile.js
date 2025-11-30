@@ -140,4 +140,21 @@ router.delete('/delData', async (req, res) => {
     }
 });
 
+router.get("/pfp/:id", async (req, res) => {
+    try {
+        const user = await User.findById(req.params.id);
+
+        if (!user || !user.profilepicture || !user.profilepicture.data) {
+            return res.status(404).send("No profile picture found");
+        }
+
+        res.set("Content-Type", user.profilepicture.contentType);
+        res.send(user.profilepicture.data);   // sends raw binary (NOT base64)
+    } catch (err) {
+        console.error("Error fetching profile picture:", err);
+        res.status(500).send("Internal server error");
+    }
+});
+
+
 module.exports = router;

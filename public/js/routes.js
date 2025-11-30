@@ -26,7 +26,7 @@ async function refresh_overview_page() {
         let totalHours = spotifyData?.totalHours
         let topAuthors = (spotifyData?.authors)
             ? spotifyData.authors
-                .sort((a, b) => (b.msPlayed || 0) - (a.mssPlayed || 0))
+                .sort((a, b) => (b.msPlayed || 0) - (a.msPlayed || 0))
                 .filter(artist => artist.name)
                 // .slice(0, 10)
                 .map(artist => ({
@@ -590,7 +590,7 @@ function initDropdowns() {
 
         // --- OPTION CLICK HANDLING ---
         dropdown.querySelectorAll(".option").forEach(option => {
-            option.addEventListener("click", (e) => {
+            option.addEventListener("click", async (e) => {
                 e.stopPropagation();
 
                 // remove highlight from all options in this dropdown
@@ -598,6 +598,17 @@ function initDropdowns() {
 
                 // highlight clicked
                 option.classList.add("selected");
+                try{
+                    let newData = await api.sendFilter(option.innerHTML);
+
+                    spotifyData.albums = newData.albums;
+                    spotifyData.authors = newData.authors;
+                    spotifyData.songs = newData.songs;
+                }catch(err){
+                    console.error("Error sending filter:", err);
+                }
+
+                refresh_overview_page();
 
                 // update visible label only if not a keep-text dropdown
                 if (selectedSpan && !selectedBox.classList.contains("keep-text")) {

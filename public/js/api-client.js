@@ -76,6 +76,10 @@ api = function () {
         return fetchJSON('GET', '/pattern/graphData')
     }
 
+    function sendFilter(option) {
+        return fetchJSON('POST', '/overview/filter', { option })
+    }
+
 
 
     return {
@@ -87,6 +91,7 @@ api = function () {
         getLoadingStatus,
         getGenreCount,
         getEvolutionData,
-        getPatternData
+        getPatternData,
+        sendFilter
     }
 }();

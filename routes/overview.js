@@ -107,9 +107,46 @@ router.get('/hours', (req, res) => {
 
 });
 
-router.post('/filter', (req, res) => {
+router.post('/filter', async (req, res) => {
+    try {
+        // Fetch the actual user data document
+        const fullData = await db.getUserDataById(req.user._id); // your db function
+
+        if (!fullData || !Array.isArray(fullData.songs)) {
+            return res.status(400).json({ error: "User data or songs missing" });
+        }
+
+        const range = req.body.option;
+        const now = new Date();
+        let startDate;
+
+        switch (range) {
+            case "Last year":
+                startDate = new Date(now.getFullYear() - 1, now.getMonth(), now.getDate());
+                break;
+            case "Last 6 months":
+                startDate = new Date(now.getFullYear(), now.getMonth() - 6, now.getDate());
+                break;
+            case "All time":
+            default:
+                startDate = new Date(1970, 0, 1);
+        }
+
+        const yyyy = startDate.getFullYear();
+        const mm = String(startDate.getMonth() + 1).padStart(2, '0');
+        const dd = String(startDate.getDate()).padStart(2, '0');
+        const dateStart = Number(`${yyyy}${mm}${dd}000000`);
+
+        const songs = analyzer.songsFilters(fullData.songs, dateStart);
+        const authors = analyzer.reanalyzeAuthor(songs);
+        const albums = analyzer.reanalyzeAlbum(songs);
+
+        res.json({ authors, albums, songs });
+    } catch (err) {
+        console.error("Filter route error:", err);
+        res.status(500).json({ error: "Internal server error" });
+    }
+});
 
 
 
-    
-})

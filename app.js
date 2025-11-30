@@ -76,6 +76,7 @@ function initMiddleware(app) {
 
 
     app.use(express.urlencoded({
+        limit: '4MB',
         extended: false
     }));
 

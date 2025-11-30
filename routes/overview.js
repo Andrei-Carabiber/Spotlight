@@ -7,6 +7,8 @@ const analyzer = require("../model/analyzer");
 
 const db = require("../model/userAccount")();
 
+const Data = require("../model/dataSchema")
+
 
 /**
      * get the data object of the user
@@ -33,79 +35,33 @@ router.get('/', (req, res) => {
 });
 
 
-/**
-     * get the array of mostStreamedAuthors
-     * @returns a promise which resolves to the data object
-     */
-router.get('/authors', (req, res) => {
+router.post('/deleteElements', async (req, res) => {
+    try {
+        const { alreadyDeleted, albums, authors, songs } = req.body.itemsToDelete;
 
-    let mostStreamedAuthors = analyzer.mostStreamedAuthors(req.user.data);
+        let data = await Data.findById(req.user.data, { songs: 1 });
 
-    res.format({
-        'application/json': () => {
-            res.status(200).json(mostStreamedAuthors);
-        },
-        'default': () => {
-            res.status(406).send('Not Acceptable');
-        }
-    });
+        // Combine newly deleted items with previously deleted items from the client
+        const allDeletedSongs = new Set([...alreadyDeleted.songs, ...songs]);
+        const allDeletedAlbums = new Set([...alreadyDeleted.albums, ...albums]);
+        const allDeletedAuthors = new Set([...alreadyDeleted.authors, ...authors]);
+
+        const newSongs = data.songs.filter(song =>
+            !allDeletedSongs.has(song.name) &&
+            !allDeletedAuthors.has(song.author) &&
+            !allDeletedAlbums.has(song.album)
+        );
+
+        const newAlbums = analyzer.reanalyzeAlbum(newSongs);
+        const newAuthors = analyzer.reanalyzeAuthor(newSongs);
+        const newTotalHours = analyzer.totalHoursListened(newAuthors)
+
+        res.json({ newAlbums, newAuthors, newSongs, newTotalHours })
+    } catch (err) {
+        console.log("error while deleting elements:", err)
+        res.status(500).end()
+    }
 })
-
-
-/**
-     * get the array of mostStreamedSongs
-     * @returns a promise which resolves to the data object
-     */
-router.get('/songs', (req, res) => {
-    let mostStreamedSongs = analyzer.mostStreamedSongs(req.user.data);
-
-    res.format({
-        'application/json': () => {
-            res.status(200).json(mostStreamedSongs);
-        },
-        'default': () => {
-            res.status(406).send('Not Acceptable');
-        }
-    });
-
-});
-
-
-/**
-     * get the array of mostStreamedAlbums
-     * @returns a promise which resolves to the data object
-     */
-router.get('/albums', (req, res) => {
-    let mostStreamedAlbums = analyzer.mostStreamedAlbums(req.user.data);
-
-    res.format({
-        'application/json': () => {
-            res.status(200).json(mostStreamedAlbums);
-        },
-        'default': () => {
-            res.status(406).send('Not Acceptable');
-        }
-    });
-
-});
-
-/**
-     * get total hours
-     * @returns a promise which resolves to the data object
-     */
-router.get('/hours', (req, res) => {
-    const totalHoursListened = req.user.data?.hours || 0; // Default to 0 if undefined
-
-    res.format({
-        'application/json': () => {
-            res.status(200).json({ hours: totalHoursListened });
-        },
-        'default': () => {
-            res.status(406).send('Not Acceptable');
-        }
-    });
-
-});
 
 router.post('/filter', async (req, res) => {
     try {
@@ -180,6 +136,3 @@ router.post('/filter', async (req, res) => {
         res.status(500).json({ error: "Internal server error" });
     }
 });
-
-
-

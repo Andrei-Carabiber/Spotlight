@@ -14,11 +14,13 @@ async function refresh_overview_page() {
     //wait for data to be fetched if not already there
     if (!spotifyData) {
         try {
+            console.log("Fetched data from server")
             spotifyData = await api.getAllData();
         } catch (err) {
             console.log("Couldnt load data, ", err)
         }
     }
+    console.log("Data is : ", spotifyData)
 
     document.querySelector("main").innerHTML = ejs.analyzer_overview({ data: spotifyData });
 
@@ -697,6 +699,11 @@ function initDropdowns() {
     });
 }
 //Top songs, authors albums dropdown
+let deletedItems = {
+    songs: new Set(),
+    authors: new Set(),
+    albums: new Set()
+};
 
 //function to delete songs, artists, albums
 function initDeleteMode() {
@@ -721,37 +728,71 @@ function initDeleteMode() {
         document.querySelectorAll(".list-item.selected").forEach(item => item.classList.remove("selected"));
     });
 
-    confirmBtn.addEventListener("click", () => {
-        const selected = [...document.querySelectorAll(".delete-checkbox:checked")];
+    confirmBtn.addEventListener("click", async () => {
 
-        if (selected.length === 0) return;
+        const artistsSelected = [...document.querySelectorAll(".top-artists .delete-checkbox:checked")]
 
-        const itemsToDelete = selected.map(cb => {
-            const li = cb.closest(".list-item");
-            return {
-                type: li.dataset.type,
-                name: li.dataset.name,
-                artist: li.dataset.artist || null
-            };
-        });
+        const albumsSelected = [...document.querySelectorAll(".top-albums .delete-checkbox:checked")]
+
+        const songsSelected = [...document.querySelectorAll(".top-songs .delete-checkbox:checked")]
+
+        if (artistsSelected.length === 0 && albumsSelected.length === 0 && songsSelected.length === 0) {
+            deleteMode = false;
+            document.body.classList.toggle("delete-mode", deleteMode);
+            return
+        }
+
+        const itemsToDelete = {
+            //All current displaying songs
+            alreadyDeleted: {
+                songs: Array.from(deletedItems.songs),
+                authors: Array.from(deletedItems.authors),
+                albums: Array.from(deletedItems.albums)
+            },
+            //Items to remove
+            authors: artistsSelected.map(cb => {
+                const li = cb.closest(".list-item");
+                return li?.querySelector("span.artist-name")?.textContent.trim() || ""
+            }),
+
+            albums: albumsSelected.map(cb => {
+                const li = cb.closest(".list-item");
+                return li?.querySelector("span.album-name")?.textContent.trim() || ""
+            }),
+
+            songs: songsSelected.map(cb => {
+                const li = cb.closest(".list-item");
+                return li?.querySelector("span.song-name a")?.textContent.trim() || ""
+            })
+        }
 
         console.log("Deleting:", itemsToDelete);
 
-        // send delete request to server
-        fetch("/analysis/delete-items", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ items: itemsToDelete })
-        })
-            .then(res => res.json())
-            .then(data => {
-                // Refresh your three sections
-                refresh_overview_page();
-            });
+        try {
+            let newData = await api.deleteElements(itemsToDelete)
 
-        // exit delete mode
-        document.body.classList.remove("delete-mode");
-        deleteMode = false;
+            spotifyData.albums = newData.newAlbums;
+            spotifyData.songs = newData.newSongs;
+            spotifyData.authors = newData.newAuthors;
+            spotifyData.totalHours = newData.newTotalHours
+
+            itemsToDelete.songs.forEach(s => deletedItems.songs.add(s));
+            itemsToDelete.authors.forEach(a => deletedItems.authors.add(a));
+            itemsToDelete.albums.forEach(al => deletedItems.albums.add(al));
+
+            console.log("Assigned new data to spotifyData")
+        } catch (error) {
+            console.log("error while deleting elements:", error)
+
+        }
+
+        finally {
+            deleteMode = false;
+            document.body.classList.toggle("delete-mode", deleteMode);
+            refresh_overview_page()
+        }
+
+
     });
 }
 

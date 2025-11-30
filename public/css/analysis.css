@@ -300,6 +300,8 @@ a {
 
 .delete-mode .list-item {
     position: relative;
+    padding-left: 35px;
+    cursor: pointer;
 }
 
 .plays {
@@ -454,8 +456,61 @@ a {
 
 /* checkboxes style */
 .list-item .delete-checkbox {
+  opacity: 0;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 12px;
+  width: 12px;
+  z-index: 2;
+  cursor: pointer;
+}
+
+span.custom-checkbox {
   display: none;
-  margin-right: 15px;
+}
+.delete-mode span.custom-checkbox {
+  display: block;
+}
+
+.list-item .custom-checkbox {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 12px;
+  width: 12px;
+  border: 2px solid #9787F3; /* border color */
+  border-radius: 5px;
+  background-color: #2D274B; /* background color */
+  z-index: 1;
+  transition: all 0.2s;
+}
+
+/* Checkbox checked state */
+.list-item .delete-checkbox:checked + .custom-checkbox {
+  background-color: #9787F3; /* filled color */
+  border-color: #9787F3;
+}
+
+/* Optional checkmark */
+.list-item .custom-checkbox::after {
+  content: "";
+  position: absolute;
+  display: none;
+  left: 3px;
+  top: 2px;
+  width: 3px;
+  height: 6px;
+  border: solid #EAEFFE;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Show checkmark when checked */
+.list-item .delete-checkbox:checked + .custom-checkbox::after {
+  display: block;
 }
 
 .delete-mode .list-item .delete-checkbox {
@@ -507,7 +562,6 @@ a {
   border-width: 1px;
   border-color: transparent;
   border-radius: 10px;
-  padding: 10px 8px;
   margin: 1% 0px;
   border-bottom: 1px solid rgba(151, 135, 243, 0.2);
 }
@@ -877,6 +931,110 @@ a {
 
 .filter-button .dropdown-selected:hover {
     background: #5d5b6a;
+}
+
+
+/* TRIVIA */
+.trivia-content {
+    display: flex;
+    flex-direction: column;
+    margin: 20px 3%;
+    gap: 30px;
+}
+
+.rows {
+  display: flex;
+  gap: 25px;
+  flex: 1;
+}
+
+
+.flip-card {
+    perspective: 1000px; 
+    flex: 1;
+    height: 300px;
+}
+
+.flip-card .inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.flip-card.flipped .inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card .front,
+.flip-card .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    border: 5px solid #2222;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backface-visibility: hidden;
+}
+
+.flip-card .front {
+    background-color: #675ca4d5;
+    color: #9787F3;
+    font-size: 24px;
+}
+
+.flip-card .back {
+    background-color: #9787F3;
+    color: #4b417b;
+    transform: rotateY(180deg);
+    flex-direction: column;
+    gap: 10px;
+}
+
+.close-btn {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 10px;
+    background-color: #4b417b;
+    color: #EAEFFE;
+    cursor: pointer;
+}
+
+.trivia-title {
+  font-size: 20px;
+}
+
+.fun-fact {
+  color: #EAEFFE;
+}
+
+.guess {
+  padding: 10px;
+  display: flex;
+  border-radius: 12px;
+  text-align: left;
+  width: 400px;
+  cursor: pointer;
+}
+
+.guess1 {
+  background-color: #B6B5E3;
+  border: 1px solid #A7ACD9;
+}
+
+.guess2 {
+  background-color: #C0DEC4;
+  border: 1px solid #BBD5B5;
+}
+
+.guess3 {
+  background-color: #F3B083;
+  border: 1px solid #E5AA88;
 }
 
 

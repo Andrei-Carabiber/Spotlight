@@ -580,6 +580,20 @@ async function refresh_trivia_page() {
 
     document.title = "Spotlight | Songs trivia"
 
+    if (!spotifyData) {
+        try {
+            spotifyData = await api.getAllData();
+        } catch (err) {
+            console.log("Couldnt load data, ", err)
+        }
+    }
+
+    document.querySelector("main").innerHTML = ejs.analyzer_trivia({ data: spotifyData });
+
+    triviaCardFlip();
+
+    intercept_links(document.querySelector('main'));
+
 }
 
 
@@ -815,6 +829,27 @@ function initPagination() {
     document.querySelectorAll(".prev-page").forEach(btn => {
         btn.addEventListener("click", () => {
             pagers[btn.dataset.type]?.prev();
+        });
+    });
+}
+
+/* For Trivia */
+function triviaCardFlip() {
+    document.querySelectorAll('.flip-card').forEach(card => {
+        const inner = card.querySelector('.inner');
+        const closeBtn = card.querySelector('.close-btn');
+
+        // Flip card on front click
+        card.addEventListener('click', e => {
+            if (!card.classList.contains('flipped')) {
+                card.classList.add('flipped');
+            }
+        });
+
+        // Close button flips it back
+        closeBtn.addEventListener('click', e => {
+            e.stopPropagation(); // prevent parent click
+            card.classList.remove('flipped');
         });
     });
 }

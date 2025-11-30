@@ -965,6 +965,7 @@ span.custom-checkbox {
     text-align: center;
     transition: transform 0.6s;
     transform-style: preserve-3d;
+    transform-origin: center;
 }
 
 .flip-card.flipped .inner {
@@ -983,6 +984,7 @@ span.custom-checkbox {
     justify-content: center;
     align-items: center;
     backface-visibility: hidden;
+    box-sizing: border-box;
 }
 
 .flip-card .front {
@@ -1014,6 +1016,7 @@ span.custom-checkbox {
 
 .fun-fact {
   color: #EAEFFE;
+  margin: 0 auto;
 }
 
 .guess {
@@ -1021,7 +1024,9 @@ span.custom-checkbox {
   display: flex;
   border-radius: 12px;
   text-align: left;
-  width: 400px;
+  width: 90%;
+  max-width: 350px;
+  margin: 0 auto;
   cursor: pointer;
 }
 
@@ -1100,5 +1105,14 @@ span.custom-checkbox {
   /* EVOLUTION */
   .genre-graph {
     width: 90%;
+  }
+
+
+  /* TRIVIA */
+
+
+  .guess {
+    padding: 5px;
+    font-size: 15px;
   }
 }

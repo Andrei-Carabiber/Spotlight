@@ -56,10 +56,18 @@
 <nav>
     <ul>
         <!-- TODO: All of this will be done on single page, with view rendering done on client's side! -->
-        <a href="/overview" class="option option1"><li>Overview</li></a>
-        <a href="/evolution" class="option option2"><li>Evolution</li></a>
-        <a href="/patterns" class="option option3 active"><li>Patterns</li></a>
-        <a href="/trivia" class="option option4"><li>Trivia</li></a>
+        <a href="/overview" class="option option1">
+            <li>Overview</li>
+        </a>
+        <a href="/evolution" class="option option2">
+            <li>Evolution</li>
+        </a>
+        <a href="/patterns" class="option option3 active">
+            <li>Patterns</li>
+        </a>
+        <a href="/trivia" class="option option4">
+            <li>Trivia</li>
+        </a>
     </ul>
 </nav>
 
@@ -78,18 +86,39 @@
 
         <div class="card insights-card">
             <h2>Seasonal Trends</h2>
-            <!-- placeholders -->
             <div class="trends-info">
                 <div class="info-name">Most active season</div>
-                <div class="season">Summer</div>
+                <div class="season">
+                    <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.season) { %>
+                        <%= patterns.seasonalTrends.season.charAt(0).toUpperCase() +
+                            patterns.seasonalTrends.season.slice(1) %>
+                            <% } else { %>
+                                -
+                                <% } %>
+                </div>
             </div>
             <div class="trends-info">
                 <div class="info-name">Peak Month</div>
-                <div class="month">July</div>
+                <div class="month">
+                    <% const monthNames=["January", "February" , "March" , "April" , "May" , "June" , "July" , "August"
+                        , "September" , "October" , "November" , "December" ]; %>
+                        <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.month !==undefined) { %>
+                            <%= monthNames[patterns.seasonalTrends.month] %>
+                                <% } else { %>
+                                    -
+                                    <% } %>
+                </div>
             </div>
             <div class="trends-info">
                 <div class="info-name">Longest Streak</div>
-                <div class="days">23 days</div>
+                <div class="days">
+                    <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.longestStreak !==undefined) {
+                        %>
+                        <%= patterns.seasonalTrends.longestStreak %> days
+                            <% } else { %>
+                                -
+                                <% } %>
+                </div>
             </div>
         </div>
     </div>

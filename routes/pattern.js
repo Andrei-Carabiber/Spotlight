@@ -26,10 +26,15 @@ router.get('/graphData', async (req, res) => {
             const year = years[index];
             let yearNumber = Number(year) * 10000000000;
             let nextYear = yearNumber + 10000000000;
-            hoursListenedPerYear.push({[year]: analyzer.totalHoursListened(analyzer.songsFilters(JSON.parse(JSON.stringify(songs)), yearNumber, nextYear))});
+            hoursListenedPerYear.push({ [year]: analyzer.totalHoursListened(analyzer.songsFilters(JSON.parse(JSON.stringify(songs)), yearNumber, nextYear)) });
         }
-        
-        res.json({ listeningHours, hoursListenedPerYear })
+
+        const seasonalTrends = {
+            ...analyzer.peakMonthSeason(songs),
+            longestStreak: analyzer.longestStreak(songs)
+        };
+
+        res.json({ listeningHours, hoursListenedPerYear, seasonalTrends })
 
     }
     catch (err) {

@@ -110,10 +110,10 @@ async function refresh_evolution_page() {
         }
     }
 
-     if (!topGenresYearList) {
+    if (!topGenresYearList) {
         try {
             let res = await api.getEvolutionData();
-            topGenresYearList = {topGenresYearList:res.topGenresYearList};
+            topGenresYearList = { topGenresYearList: res.topGenresYearList };
             topGenresYearList.years = res.years
             topGenresYearList.topGenres = res.topGenres;
         } catch (err) {
@@ -287,7 +287,57 @@ async function refresh_evolution_page() {
         }
     }
 
+    function refresh_genre_trends() {
+        // Ensure the dataset exists before processing
+        if (!topGenresYearList || !topGenresYearList.topGenres || !topGenresYearList.topGenresYearList)
+            return;
+
+        const genreNames = topGenresYearList.topGenres; // Example: ["Pop", "Rock", ...]
+        const genreSeries = topGenresYearList.topGenresYearList; // Example: [[year1,year2,...], ...]
+
+        const trendContainer = document.querySelector(".genre-trends");
+        if (!trendContainer) return;
+
+        const trendItems = trendContainer.querySelectorAll(".genre-info");
+
+        trendItems.forEach((item, index) => {
+            const nameEl = item.querySelector(".genre-name");
+            const statEl = item.querySelector(".statistics span");
+
+            const genreName = genreNames[index];
+            const series = genreSeries[index];
+
+            // Skip if the genre has no valid series
+            if (!series || series.length < 2) return;
+
+            // Calculate start and end values
+            const start = series[0];
+            const end = series[series.length - 1];
+
+            // Compute percentage change
+            let percent = 0;
+            if (start !== 0) {
+                percent = ((end - start) / start * 100).toFixed(1);
+            }
+
+            // Update genre name in the UI
+            nameEl.textContent = genreName;
+
+            // Update trend direction and style
+            if (end >= start) {
+                statEl.classList.remove("dec");
+                statEl.classList.add("inc");
+                statEl.innerHTML = `&nearr; +${percent}%`;  // Upward trend
+            } else {
+                statEl.classList.remove("inc");
+                statEl.classList.add("dec");
+                statEl.innerHTML = `&searr; ${percent}%`;   // Downward trend
+            }
+        });
+    }
+
     refresh_genre_chart();
+    refresh_genre_trends();
 
     intercept_links(document.querySelector('main'));
 
@@ -307,20 +357,21 @@ async function refresh_patterns_page() {
         }
     }
 
-    if(!patterns){
-        try{
+    if (!patterns) {
+        try {
             let res = await api.getPatternData();
             patterns = {};
             let topHoursListened = res.listeningHours;
             patterns.countsArray = topHoursListened.map(item => item.count);
             patterns.hoursListenedPerYear = res.hoursListenedPerYear;
-        } catch(err){
+            patterns.seasonalTrends = res.seasonalTrends;
+        } catch (err) {
             console.log("Couldnt load patterns data, ", err);
         }
     }
     console.log(patterns)
 
-    document.querySelector("main").innerHTML = ejs.analyzer_patterns({ data: spotifyData });
+    document.querySelector("main").innerHTML = ejs.analyzer_patterns({ data: spotifyData, patterns: patterns });
 
     //Hours listened per year
     function refresh_hours_per_year_chart() {
@@ -329,11 +380,11 @@ async function refresh_patterns_page() {
         const values = []
 
         patterns.hoursListenedPerYear.forEach(yearObj => {
-                    const year = Object.keys(yearObj)[0];  // Get the year key
-                    const hours = yearObj[year];           // Get the hours value
-                    years.push(year);
-                    values.push(hours);
-                });
+            const year = Object.keys(yearObj)[0];  // Get the year key
+            const hours = yearObj[year];           // Get the hours value
+            years.push(year);
+            values.push(hours);
+        });
 
         if (chartDom) {
             const echartsScript = document.createElement('script');
@@ -690,7 +741,7 @@ function initDeleteItemSelection() {
 
         const checkbox = item.querySelector(".delete-checkbox");
         if (!checkbox) return;
-        
+
         if (e.target !== checkbox) {
             checkbox.checked = !checkbox.checked;
         }
@@ -835,7 +886,7 @@ function route(url) {
 
 } //route
 
-async function refresh_page(){
+async function refresh_page() {
     refresh_overview_page();
     refresh_evolution_page();
     refresh_patterns_page();

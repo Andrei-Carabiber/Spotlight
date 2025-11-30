@@ -118,7 +118,7 @@ let analyzer = function () {
         const hours = totalMs / 3600000;
         return Math.round(hours);
     }
-
+    
     //Return sorted array of most common listened genres given an array of songs
     function genreCount(songs) {
         let genres = [];
@@ -146,7 +146,7 @@ let analyzer = function () {
      * Can be called without dates to ignore time filters, or without remove list to use all songs 
      */
 
-    function songsFilters(songs, dateStart = 0, dateEnd = 100000000000000, removedElements = null) { // Not tested
+    function songsFilters(songs, dateStart = 0, dateEnd = 100000000000000, removedElements) { // Not tested
         //console.log(songs)
         let songList = songs;
         //console.log(songList);
@@ -264,11 +264,11 @@ let analyzer = function () {
                 let t = tsStats[j];
                 let hour = Math.floor(((t.ts % 1000000) + timezone) / 10000) % 24; // normalize
                 if (hour < 0) hour += 24;
-        
+
                 // increment count
                 counts[hour].count++;
             }
-        }        
+        }
         return counts
     }
 
@@ -301,72 +301,72 @@ let analyzer = function () {
     function peakMonthSeason(songs) {
         let months = [];
         for (let i = 0; i <= 12; i++) {
-            months.push({month: i, count: 0});
+            months.push({ month: i, count: 0 });
         }
-        let seasons = [{season: "summer", count:0}, {season: "fall", count:0}, {season: "winter", count:0}, {season: "spring", count:0}];
+        let seasons = [{ season: "summer", count: 0 }, { season: "fall", count: 0 }, { season: "winter", count: 0 }, { season: "spring", count: 0 }];
         songs.forEach(s => {
             s.tsStats.forEach(x => {
                 let monthDay = (Math.floor(x.ts / 1000000)) % 10000;
-                if(monthDay < 200) {
+                if (monthDay < 200) {
                     months[0].count++;
                     seasons[2].count++;
                 }
-                if(monthDay >= 200 && monthDay < 300) {
+                if (monthDay >= 200 && monthDay < 300) {
                     months[1].count++;
                     seasons[2].count++;
                 }
-                if(monthDay >= 300 && monthDay < 320) {
+                if (monthDay >= 300 && monthDay < 320) {
                     months[2].count++;
                     seasons[2].count++;
                 }
-                if(monthDay >= 320 && monthDay < 400) {
+                if (monthDay >= 320 && monthDay < 400) {
                     months[2].count++;
                     seasons[3].count++;
-                }if(monthDay >= 400 && monthDay < 500) {
+                } if (monthDay >= 400 && monthDay < 500) {
                     months[3].count++;
                     seasons[3].count++;
                 }
-                if(monthDay >= 500 && monthDay < 600) {
+                if (monthDay >= 500 && monthDay < 600) {
                     months[4].count++;
                     seasons[3].count++;
                 }
-                if(monthDay >= 600 && monthDay < 621) {
+                if (monthDay >= 600 && monthDay < 621) {
                     months[5].count++;
                     seasons[3].count++;
                 }
-                if(monthDay >= 621 && monthDay < 700) {
+                if (monthDay >= 621 && monthDay < 700) {
                     months[5].count++;
                     seasons[0].count++;
                 }
-                if(monthDay >= 700 && monthDay < 800) {
+                if (monthDay >= 700 && monthDay < 800) {
                     months[6].count++;
                     seasons[0].count++;
                 }
-                if(monthDay >= 800 && monthDay < 900) {
+                if (monthDay >= 800 && monthDay < 900) {
                     months[7].count++;
                     seasons[0].count++;
                 }
-                if(monthDay >= 900 && monthDay < 922) {
+                if (monthDay >= 900 && monthDay < 922) {
                     months[8].count++;
                     seasons[0].count++;
                 }
-                if(monthDay >= 922 && monthDay < 1000) {
+                if (monthDay >= 922 && monthDay < 1000) {
                     months[8].count++;
                     seasons[1].count++;
                 }
-                if(monthDay >= 1000 && monthDay < 1100) {
+                if (monthDay >= 1000 && monthDay < 1100) {
                     months[9].count++;
                     seasons[1].count++;
                 }
-                if(monthDay >= 1100 && monthDay < 1200) {
+                if (monthDay >= 1100 && monthDay < 1200) {
                     months[10].count++;
                     seasons[1].count++;
                 }
-                if(monthDay >= 1200 && monthDay < 1221) {
+                if (monthDay >= 1200 && monthDay < 1221) {
                     months[11].count++;
                     seasons[1].count++;
                 }
-                if(monthDay >= 1221) {
+                if (monthDay >= 1221) {
                     months[11].count++;
                     seasons[2].count++;
                 }
@@ -376,17 +376,66 @@ let analyzer = function () {
         let highestSeason = "";
         let maxCount = 0;
         months.forEach(m => {
-            if(m.count > maxCount) {
+            if (m.count > maxCount) {
                 highestMonth = m.month;
+                maxCount = m.count;
             }
         })
         maxCount = 0;
         seasons.forEach(s => {
-            if(s.count > maxCount) {
+            if (s.count > maxCount) {
                 highestSeason = s.season;
+                maxCount = s.count;
             }
         })
-        return {month: highestMonth, season: highestSeason};
+        return { month: highestMonth, season: highestSeason };
+    }
+
+    function longestStreak(songs) {
+        // Extract all unique dates (YYYYMMDD)
+        const dates = new Set();
+        songs.forEach(s => {
+            s.tsStats.forEach(stat => {
+                // ts is YYYYMMDDHHMMSS, we want YYYYMMDD
+                const dateStr = String(stat.ts).substring(0, 8);
+                dates.add(dateStr);
+            });
+        });
+
+        const sortedDates = Array.from(dates).sort();
+        if (sortedDates.length === 0) return 0;
+
+        let maxStreak = 0;
+        let currentStreak = 0;
+        let prevDate = null;
+
+        for (const dateStr of sortedDates) {
+            const year = parseInt(dateStr.substring(0, 4));
+            const month = parseInt(dateStr.substring(4, 6)) - 1;
+            const day = parseInt(dateStr.substring(6, 8));
+            const currentDate = new Date(year, month, day);
+
+            if (prevDate) {
+                const diffTime = Math.abs(currentDate - prevDate);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+                if (diffDays === 1) {
+                    currentStreak++;
+                } else {
+                    currentStreak = 1;
+                }
+            } else {
+                currentStreak = 1;
+            }
+
+            if (currentStreak > maxStreak) {
+                maxStreak = currentStreak;
+            }
+
+            prevDate = currentDate;
+        }
+
+        return maxStreak;
     }
 
     function setTokenProvider(fn) {
@@ -442,7 +491,8 @@ let analyzer = function () {
         getGenres,
         yearArray,
         peakMonthSeason,
-        setSongsGenres
+        setSongsGenres,
+        longestStreak
     };
 };
 

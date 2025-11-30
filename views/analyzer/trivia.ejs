@@ -1,0 +1,143 @@
+<section class="info">
+
+    <div class="block">
+        <div class="left">
+            Total Tracks
+            <p class="num">
+                <%= data.songs.length %>
+            </p>
+        </div>
+        <div class="right">
+            <img class="info-icon" src="/icons/tracks-icon.png" alt="Total Tracks Icon">
+        </div>
+    </div>
+
+    <div class="block">
+        <div class="left">
+            Unique Artists
+            <p class="num">
+                <%= data.authors.length %>
+            </p>
+        </div>
+        <div class="right">
+            <img class="info-icon" src="/icons/artists-icon.png" alt="Unique Artists Icon">
+        </div>
+    </div>
+
+    <div class="block">
+        <div class="left">
+            Albums Played
+            <p class="num">
+                <%= data.albums.length %>
+            </p>
+        </div>
+        <div class="right">
+            <img class="info-icon" src="/icons/albums-icon.png" alt="Albums Played Icon">
+        </div>
+    </div>
+
+    <div class="block">
+        <div class="left">
+            Hours Listened
+            <p class="num">
+                <%= data.totalHours %>
+            </p>
+        </div>
+        <div class="right">
+            <img class="info-icon" src="/icons/hours-icon.png" alt="Hours Listened Icon">
+        </div>
+    </div>
+
+</section>
+
+<!-- Navigation bar -->
+<nav>
+    <ul>
+        <!-- TODO: All of this will be done on single page, with view rendering done on client's side! -->
+        <a href="/overview" class="option option1"><li>Overview</li></a>
+        <a href="/evolution" class="option option2"><li>Evolution</li></a>
+        <a href="/patterns" class="option option3"><li>Patterns</li></a>
+        <a href="/trivia" class="option option4 active"><li>Trivia</li></a>
+    </ul>
+</nav>
+
+<!-- Analysis -->
+        <!-- Just plain fun facts or trivia quiz? -->
+        <section class="analysis overview-content trivia-content">
+            <div class="rows">
+                <div class="trivias trivia1 flip-card">
+                    <div class="inner">
+                        <div class="front">One-play Songs</div>
+                        <div class="back">
+                            <span class="trivia-title"><b>Hit-and-Run Tracks</b></span> <!-- quiz -->
+                            <p class="fun-fact">Question</p>
+                            <div class="guess guess1">Option 1</div>
+                            <div class="guess guess2">Option 2</div>
+                            <div class="guess guess3">Option 3</div>
+                            <button class="close-btn">Close</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="trivias trivia2 flip-card">
+                    <div class="inner">
+                        <div class="front">5 Most Shuffled Songs</div>
+                        <div class="back">
+                            <span class="trivia-title"><b>Musical Roulette</b></span> <!-- fun fact -->
+                            <p class="fun-fact">Fun fact</p>
+                            <button class="close-btn">Close</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="trivias trivia3 flip-card">
+                    <div class="inner">
+                        <div class="front">Most Skipped Song</div>
+                        <div class="back">
+                            <span class="trivia-title"><b>Thank you, Next!</b></span> <!-- quiz -->
+                            <p class="fun-fact">Question</p>
+                            <div class="guess guess1">Option 1</div>
+                            <div class="guess guess2">Option 2</div>
+                            <div class="guess guess3">Option 3</div>
+                            <button class="close-btn">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rows">
+                <div class="trivias trivia4 flip-card">
+                    <div class="inner">
+                        <div class="front">Oldest Song</div>
+                        <div class="back">
+                            <span class="trivia-title"><b>Old but Gold</b></span> <!-- fun fact -->
+                            <p class="fun-fact">Fun fact</p>
+                            <button class="close-btn">Close</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="trivias trivia5 flip-card">
+                    <div class="inner">
+                        <div class="front">Most Ignored Artist</div>
+                        <div class="back">
+                            <span class="trivia-title"><b>Wait, Who's that?</b></span> <!-- quiz -->
+                            <p class="fun-fact">Question</p>
+                            <div class="guess guess1">Option 1</div>
+                            <div class="guess guess2">Option 2</div>
+                            <div class="guess guess3">Option 3</div>
+                            <button class="close-btn">Close</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="trivias trivia6 flip-card">
+                    <div class="inner">
+                        <div class="front">Latest Listened Song</div>
+                        <div class="back">
+                            <span class="trivia-title"><b>Hot Off the Headphones</b></span> <!-- fun fact -->
+                            <p class="fun-fact">Fun fact</p>
+                            <button class="close-btn">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+    </main>

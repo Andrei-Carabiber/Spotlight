@@ -28,11 +28,7 @@
         <section class="user-info">
             <div class="main-features">
                 <div class="user">
-                    <img class="user-image" 
-                    src="<%= user.profilepicture && user.profilepicture.data ? 'data:' + user.profilepicture.contentType + ';base64,' + user.profilepicture.data.toString('base64') : '/icons/profile-icon.png' %>" 
-                    alt="Profile Icon" id="profile-img"
-                    data-has-custom="<%= !!(user.profilepicture && user.profilepicture.data) %>"/>
-
+                    <img class="user-image" src="<%= user.profilepicture && user.profilepicture.data ? '/profile/pfp/' + user._id : '/icons/profile-icon.png' %>" alt="Profile Icon" id="profile-img" data-has-custom="<%= !!(user.profilepicture && user.profilepicture.data) %>"/>
                     <span class="user-name">
                         <%= user.name %>
                     </span>

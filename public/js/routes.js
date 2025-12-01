@@ -7,20 +7,18 @@ let topGenresYearList = null; //For evolution
 let patterns = null; //For patterns
 
 async function refresh_overview_page() {
-    console.log("overview")
 
     document.title = "Spotlight | Songs overview"
 
     //wait for data to be fetched if not already there
     if (!spotifyData) {
         try {
-            console.log("Fetched data from server")
+            console.log("Fetched spotify data from server")
             spotifyData = await api.getAllData();
         } catch (err) {
             console.log("Couldnt load data, ", err)
         }
     }
-    console.log("Data is : ", spotifyData)
 
     document.querySelector("main").innerHTML = ejs.analyzer_overview({ data: spotifyData });
 
@@ -100,7 +98,6 @@ async function refresh_overview_page() {
 }
 
 async function refresh_evolution_page() {
-    console.log("evolution")
 
     document.title = "Spotlight | Songs evolution"
 
@@ -115,6 +112,7 @@ async function refresh_evolution_page() {
     if (!topGenresYearList) {
         try {
             let res = await api.getEvolutionData();
+            console.log("Fetched genre data")
             topGenresYearList = { topGenresYearList: res.topGenresYearList };
             topGenresYearList.years = res.years
             topGenresYearList.topGenres = res.topGenres;
@@ -126,7 +124,6 @@ async function refresh_evolution_page() {
     document.querySelector("main").innerHTML = ejs.analyzer_evolution({ data: spotifyData });
 
     function refresh_genre_chart() {
-        console.log("Refreshing")
 
         const chartDom = document.getElementById('genreChart');
         if (chartDom) {
@@ -347,7 +344,6 @@ async function refresh_evolution_page() {
 
 
 async function refresh_patterns_page() {
-    console.log("patterns")
 
     document.title = "Spotlight | Songs patterns"
 
@@ -362,6 +358,7 @@ async function refresh_patterns_page() {
     if (!patterns) {
         try {
             let res = await api.getPatternData();
+            console.log("Fetched patterns data")
             patterns = {};
             let topHoursListened = res.listeningHours;
             patterns.countsArray = topHoursListened.map(item => item.count);
@@ -371,7 +368,6 @@ async function refresh_patterns_page() {
             console.log("Couldnt load patterns data, ", err);
         }
     }
-    console.log(patterns)
 
     document.querySelector("main").innerHTML = ejs.analyzer_patterns({ data: spotifyData, patterns: patterns });
 
@@ -578,7 +574,6 @@ async function refresh_patterns_page() {
 }
 
 async function refresh_trivia_page() {
-    console.log("trivia")
 
     document.title = "Spotlight | Songs trivia"
 
@@ -958,8 +953,6 @@ function route(url) {
             args.push(url.search);
             args.push(url);
         }
-
-        console.log(args);
 
         routes[match](...args);
 

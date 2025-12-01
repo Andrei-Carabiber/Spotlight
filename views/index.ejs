@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,174 +9,182 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/footer.css">
 </head>
+
 <body>
     <div class="content">
 
-    <header></header>
+        <header></header>
 
-    <main>
-        <section class="slider-container">
-            <div class="slider">
-                <div class="slide-track">
-                    <img class="sliders" src="/icons/slider1.png" alt="Slider 1">
-                    <img class="sliders" src="/icons/slider2.png" alt="Slider 2">
-                    <img class="sliders" src="/icons/slider3.png" alt="Slider 3">
-                    <img class="sliders" src="/icons/slider4.png" alt="Slider 4">
+        <main>
+            <section class="slider-container">
+                <div class="slider">
+                    <div class="slide-track">
+                        <img class="sliders" src="/icons/slider1.png" alt="Slider 1">
+                        <img class="sliders" src="/icons/slider2.png" alt="Slider 2">
+                        <img class="sliders" src="/icons/slider3.png" alt="Slider 3">
+                        <img class="sliders" src="/icons/slider4.png" alt="Slider 4">
 
-                    <img class="sliders" src="/icons/slider1.png" alt="Slider 1">
-                    <img class="sliders" src="/icons/slider2.png" alt="Slider 2">
-                    <img class="sliders" src="/icons/slider3.png" alt="Slider 3">
-                    <img class="sliders" src="/icons/slider4.png" alt="Slider 4">
-                </div>
-            </div>
-
-            <div class="slider-text">
-                <img class="logo" src="/icons/logo.png" alt="Logo">
-                <h1>Spotlight</h1>
-                <!-- Welcome message -->
-                <% if (user) { %>
-                    <span>Welcome, <%= user.name %></span>
-                <% } %>
-            </div>
-
-            <% if (user) { %>
-                <form action="/logout?_method=DELETE" method="POST">
-                    <button class="logout-btn" type="submit">Logout</button>
-                </form>
-                <a href="/profile">
-                    <img class="user-image" 
-                    src="<%= user.profilepicture && user.profilepicture.data ? 'data:' + user.profilepicture.contentType + ';base64,' + user.profilepicture.data.toString('base64') : '/icons/profile-icon.png' %>" 
-                    alt="Profile Icon" 
-                    id="profile-img"
-                    data-has-custom="<%= !!(user.profilepicture && user.profilepicture.data) %>"/>
-                </a>
-            <% } %>
-        </section>
-
-        <!-- Description -->
-        <p class="description">Drop your Spotify data and watch your music story come to life — your top artists, favorite songs, and listening trends, all in one vibe-filled dashboard.</p>
-
-        <!-- Features -->
-        <section class="features">
-            <div class="feature1">
-                <img class="feature1-icon" src="/icons/feature1-icon.png" alt="Feature 1 icon">
-                <h2>Top Artists & Songs</h2>
-                <p>Discover your most played artists, songs, and albums with detailed statistics.</p>
-            </div>
-
-            <div class="feature2">
-                <img class="feature2-icon" src="/icons/feature2-icon.png" alt="Feature 2 icon">
-                <h3>Music Evolution</h3>
-                <p>See how your music taste has changed and evolved over the years.</p>
-            </div>
-
-            <div class="feature3">
-                <img class="feature3-icon" src="/icons/feature3-icon.png" alt="Feature 3 icon">
-                <h4>Listening Patterns</h4>
-                <p>Track your listening habits and uncover the story behind your musical journey.</p>
-            </div>
-        </section>
-
-        <!-- Upload Data -->
-         <% if (user) { %>
-            <% if (processed) { %>
-                <form action="/analyzer" method="GET">
-                    <button class="redirect-btn" type="submit">Go to Analysis</button>
-                </form>
-             
-            <% } else /*logged in but not processed */ {%>
-
-            <section class="upload-section">
-                <form action="/analyzer" method="POST" enctype="multipart/form-data">
-                    <div id="dropZone" class="upload-box">
-                        <img class="upload-icon" src="/icons/upload-icon.png" alt="Upload icon">
-                        <h5>Upload Your Spotify Data</h5>
-
-                        <!-- Show only before uploading a valid zip file -->
-                        <p id="instructions" class="instructions">Drag and drop your Spotify data export file here, or click to browse</p>
-                        <label for="file-upload" id="chooseFileLabel" class="custom-file-upload">Choose ZIP File</label>
-                        <input id="file-upload" name="spotifyData" type="file" accept=".zip,application/zip" required/>
-
-                        <!-- Show only before uploading a valid zip file -->
-                        <p id="file-name" class="file-name">No file selected</p>
-
-                        <!-- Show only after having uploaded a valid zip file -->
-                        <div>
-                            <button id="upload-button" type="submit" class="upload-button" style="display: none;">Analyze</button>
-                        </div>
+                        <img class="sliders" src="/icons/slider1.png" alt="Slider 1">
+                        <img class="sliders" src="/icons/slider2.png" alt="Slider 2">
+                        <img class="sliders" src="/icons/slider3.png" alt="Slider 3">
+                        <img class="sliders" src="/icons/slider4.png" alt="Slider 4">
                     </div>
-                </form>
-                <p>Don't have your Spotify data? <a class="request-data" href="https://www.spotify.com/it/account/privacy/" target="_blank">Request it from Spotify</a></p>
+                </div>
+
+                <div class="slider-text">
+                    <img class="logo" src="/icons/logo.png" alt="Logo">
+                    <h1>Spotlight</h1>
+                    <!-- Welcome message -->
+                    <% if (user) { %>
+                        <span>Welcome, <%= user.name %></span>
+                        <% } %>
+                </div>
+
+                <% if (user) { %>
+                    <form action="/logout?_method=DELETE" method="POST">
+                        <button class="logout-btn" type="submit">Logout</button>
+                    </form>
+                    <a href="/profile">
+                        <img class="user-image"
+                            src="<%= user.profilepicture && user.profilepicture.data ? '/profile/pfp/' + user._id : '/icons/profile-icon.png' %>"
+                            alt="Profile Icon" id="profile-img"
+                            data-has-custom="<%= !!(user.profilepicture && user.profilepicture.data) %>" />
+                    </a>
+                    <% } %>
             </section>
 
-            <% } %>
+            <!-- Description -->
+            <p class="description">Drop your Spotify data and watch your music story come to life — your top artists,
+                favorite songs, and listening trends, all in one vibe-filled dashboard.</p>
 
-         <% } else /*not logged in */{%>
-            
-            <div class="user-controls">
-                <a class="link" href="/login">Login</a>
-                <a class="link" href="/register">Register</a>
-            </div>
+            <!-- Features -->
+            <section class="features">
+                <div class="feature1">
+                    <img class="feature1-icon" src="/icons/feature1-icon.png" alt="Feature 1 icon">
+                    <h2>Top Artists & Songs</h2>
+                    <p>Discover your most played artists, songs, and albums with detailed statistics.</p>
+                </div>
 
-        <% } %>
+                <div class="feature2">
+                    <img class="feature2-icon" src="/icons/feature2-icon.png" alt="Feature 2 icon">
+                    <h3>Music Evolution</h3>
+                    <p>See how your music taste has changed and evolved over the years.</p>
+                </div>
+
+                <div class="feature3">
+                    <img class="feature3-icon" src="/icons/feature3-icon.png" alt="Feature 3 icon">
+                    <h4>Listening Patterns</h4>
+                    <p>Track your listening habits and uncover the story behind your musical journey.</p>
+                </div>
+            </section>
+
+            <!-- Upload Data -->
+            <% if (user) { %>
+                <% if (processed) { %>
+                    <form action="/analyzer" method="GET">
+                        <button class="redirect-btn" type="submit">Go to Analysis</button>
+                    </form>
+
+                    <% } else /*logged in but not processed */ {%>
+
+                        <section class="upload-section">
+                            <form action="/analyzer" method="POST" enctype="multipart/form-data">
+                                <div id="dropZone" class="upload-box">
+                                    <img class="upload-icon" src="/icons/upload-icon.png" alt="Upload icon">
+                                    <h5>Upload Your Spotify Data</h5>
+
+                                    <!-- Show only before uploading a valid zip file -->
+                                    <p id="instructions" class="instructions">Drag and drop your Spotify data export
+                                        file here, or click to browse</p>
+                                    <label for="file-upload" id="chooseFileLabel" class="custom-file-upload">Choose ZIP
+                                        File</label>
+                                    <input id="file-upload" name="spotifyData" type="file" accept=".zip,application/zip"
+                                        required />
+
+                                    <!-- Show only before uploading a valid zip file -->
+                                    <p id="file-name" class="file-name">No file selected</p>
+
+                                    <!-- Show only after having uploaded a valid zip file -->
+                                    <div>
+                                        <button id="upload-button" type="submit" class="upload-button"
+                                            style="display: none;">Analyze</button>
+                                    </div>
+                                </div>
+                            </form>
+                            <p>Don't have your Spotify data? <a class="request-data"
+                                    href="https://www.spotify.com/it/account/privacy/" target="_blank">Request it from
+                                    Spotify</a></p>
+                        </section>
+
+                        <% } %>
+
+                            <% } else /*not logged in */{%>
+
+                                <div class="user-controls">
+                                    <a class="link" href="/login">Login</a>
+                                    <a class="link" href="/register">Register</a>
+                                </div>
+
+                                <% } %>
     </div>
 
     <!-- Community Insights -->
     <div class="carousel-container">
 
         <h2 class="carousel-title">Community Insights</h2>
-        <p class="carousel-subtitle">Join thousands of music lovers discovering their listening patterns and exploring their Spotify data.</p>
+        <p class="carousel-subtitle">Join thousands of music lovers discovering their listening patterns and exploring
+            their Spotify data.</p>
 
-    <div class="carousel-wrapper">
-        <button class="carousel-btn left">‹</button>
+        <div class="carousel-wrapper">
+            <button class="carousel-btn left">‹</button>
 
-        <div class="carousel">
-            <!-- CARD 1 -->
-            <div class="card">
-                <div class="icon">
-                    <img src="icons/artists-icon.png" />
+            <div class="carousel">
+                <!-- CARD 1 -->
+                <div class="card">
+                    <div class="icon">
+                        <img src="icons/artists-icon.png" />
+                    </div>
+                    <h3>Total Users</h3>
+                    <p class="value">1,247</p>
+                    <p class="label">and growing every day</p>
                 </div>
-                <h3>Total Users</h3>
-                <p class="value">1,247</p>
-                <p class="label">and growing every day</p>
+
+                <!-- CARD 2 -->
+                <div class="card">
+                    <div class="icon">
+                        <img src="icons/tracks-icon.png" />
+                    </div>
+                    <h3>Uploads Analyzed</h3>
+                    <p class="value">3,542</p>
+                    <p class="label">data files processed</p>
+                </div>
+
+                <!-- CARD 3 -->
+                <div class="card">
+                    <div class="icon">
+                        <img src="icons/hours-icon.png" />
+                    </div>
+                    <h3>Avg. Listening Hours</h3>
+                    <p class="value">3,617 hours</p>
+                    <p class="label">per user per year</p>
+                </div>
             </div>
 
-            <!-- CARD 2 -->
-            <div class="card">
-                <div class="icon">
-                    <img src="icons/tracks-icon.png" />
-                </div>
-                <h3>Uploads Analyzed</h3>
-                <p class="value">3,542</p>
-                <p class="label">data files processed</p>
-            </div>
-
-            <!-- CARD 3 -->
-            <div class="card">
-                <div class="icon">
-                    <img src="icons/hours-icon.png" />
-                </div>
-                <h3>Avg. Listening Hours</h3>
-                <p class="value">3,617 hours</p>
-                <p class="label">per user per year</p>
-            </div>
+            <button class="carousel-btn right">›</button>
         </div>
 
-        <button class="carousel-btn right">›</button>
+        <div class="pagination">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
     </div>
-
-    <div class="pagination">
-        <span class="dot active"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-    </div>
-</div>
 
 
 
     </main>
-    
+
 
 
     <!-- Footer Start -->
@@ -187,113 +196,116 @@
                     <img class="footer-logo" src="/icons/logo.png" alt="Logo">
                     <h8>Spotlight</h8>
                 </div>
-            <p>Discover your listening patterns and how your music taste has evolved over the years.</p>
+                <p>Discover your listening patterns and how your music taste has evolved over the years.</p>
             </div>
 
             <!-- about -->
             <div class="footer-box">
-            <h8>About</h8>
-            <p><a href="credits.html">Credits & Attributions</a></p>
-            <p><a href="">Privacy policy</a></p>
-            <p><a href="">How it works</a></p>
+                <h8>About</h8>
+                <p><a href="credits.html">Credits & Attributions</a></p>
+                <p><a href="">Privacy policy</a></p>
+                <p><a href="">How it works</a></p>
             </div>
 
             <!-- note -->
             <div class="footer-box">
-            <h8>Note</h8>
-            <p>This is an unofficial tool and is not affiliated with Spotify. All data processing happens locally in your browser.</p>
+                <h8>Note</h8>
+                <p>This is an unofficial tool and is not affiliated with Spotify. All data processing happens locally in
+                    your browser.</p>
             </div>
-         </div>
-         <!-- copyright -->
-          <hr class="divider">
+        </div>
+        <!-- copyright -->
+        <hr class="divider">
         <div style="margin: 0px 6%;">
             <p>&copy; 2025 Spotlight — Last updated Nov 16, 2025</p>
         </div>
- 
+
     </footer>
     <!-- Footer End -->
-    
+
     <script>
-        const fileInput = document.getElementById("file-upload");
-        const fileNameText = document.getElementById("file-name");
-        const uploadBtn = document.getElementById("upload-button");
-        const chooseFileLabel = document.querySelector(".custom-file-upload");
         const dropZone = document.getElementById("dropZone");
-        const instructions = document.getElementById("instructions");
 
-        function handleFile(file) {
-            // No file chosen
-            if (!file) {
-                fileNameText.textContent = "No file selected";
-                fileNameText.style.display = "block";
-                uploadBtn.style.display = "none";
-                chooseFileLabel.style.display = "inline-block";
-                instructions.style.display = "block";
-                return;
+        // Only run the upload script if the dropZone element exists on the page
+        if (dropZone) {
+            const fileInput = document.getElementById("file-upload");
+            const fileNameText = document.getElementById("file-name");
+            const uploadBtn = document.getElementById("upload-button");
+            const chooseFileLabel = document.querySelector(".custom-file-upload");
+            const instructions = document.getElementById("instructions");
+
+            function handleFile(file) {
+                // No file chosen
+                if (!file) {
+                    fileNameText.textContent = "No file selected";
+                    fileNameText.style.display = "block";
+                    uploadBtn.style.display = "none";
+                    chooseFileLabel.style.display = "inline-block";
+                    instructions.style.display = "block";
+                    return;
+                }
+
+                // Invalid ZIP
+                if (!file.name.endsWith(".zip")) {
+                    fileNameText.textContent = "Only ZIP files are allowed";
+                    fileNameText.style.color = "#ff6b6b";
+                    fileInput.value = "";
+                    uploadBtn.style.display = "none";
+                    chooseFileLabel.style.display = "inline-block";
+                    instructions.style.display = "block";
+                    return;
+                }
+
+                // Valid ZIP >> update UI
+                fileNameText.textContent = "📁 " + file.name;
+                fileNameText.style.color = "";
+                uploadBtn.style.display = "";
+                chooseFileLabel.style.display = "none";
+                instructions.style.display = "none";
+
+                // Set the file into the hidden input (needed for form submission)
+                const dataTransfer = new DataTransfer();
+                dataTransfer.items.add(file);
+                fileInput.files = dataTransfer.files;
             }
 
-            // Invalid ZIP
-            if (!file.name.endsWith(".zip")) {
-                fileNameText.textContent = "Only ZIP files are allowed";
-                fileNameText.style.color = "#ff6b6b";
-                fileInput.value = "";
-                uploadBtn.style.display = "none";
-                chooseFileLabel.style.display = "inline-block";
-                instructions.style.display = "block";
-                return;
-            }
-
-            // Valid ZIP >> update UI
-            fileNameText.textContent = "📁 " + file.name;
-            fileNameText.style.color = "";
-            uploadBtn.style.display = "";
-            chooseFileLabel.style.display = "none";
-            instructions.style.display = "none";
-
-            // Set the file into the hidden input (needed for form submission)
-            const dataTransfer = new DataTransfer();
-            dataTransfer.items.add(file);
-            fileInput.files = dataTransfer.files;
-        }
-
-        // File selected through the file input
-        function attachFileInputListener() {
+            // File selected through the file input
             fileInput.addEventListener("change", () => { // "change" is used every time the user selects a file to upload
                 const file = fileInput.files[0]; // a file list containing all files the user selected, but we take only the first one
                 handleFile(file); // checks if it's a valid zip file and handles it accordingly
             });
+
+            // Drag & drop events
+            dropZone.addEventListener("dragover", (e) => {
+                e.preventDefault(); // file is dropped in the upload-box, not opened in the browser
+                dropZone.classList.add("dragover"); // for css 
+            });
+
+            dropZone.addEventListener("dragleave", () => {
+                dropZone.classList.remove("dragover"); // recognizes when the user moves the cursor outside the upload box
+            });
+
+            dropZone.addEventListener("drop", (e) => {
+                e.preventDefault();
+                dropZone.classList.remove("dragover");
+
+                const droppedFile = e.dataTransfer.files[0]; // list of files that were dropped, but we consider only the first one
+                if (droppedFile) {
+                    handleFile(droppedFile);
+                }
+            });
+
+            // Clicking the whole box opens file picker
+            dropZone.addEventListener("click", (e) => {
+                if (e.target === uploadBtn || e.target === chooseFileLabel) return;
+
+                fileInput.click(); // lets user select a file
+            });
         }
-        attachFileInputListener();
-
-        // Drag & drop events
-        dropZone.addEventListener("dragover", (e) => {
-            e.preventDefault(); // file is dropped in the upload-box, not opened in the browser
-            dropZone.classList.add("dragover"); // for css 
-        });
-
-        dropZone.addEventListener("dragleave", () => {
-            dropZone.classList.remove("dragover"); // recognizes when the user moves the cursor outside the upload box
-        });
-
-        dropZone.addEventListener("drop", (e) => {
-            e.preventDefault();
-            dropZone.classList.remove("dragover");
-
-            const droppedFile = e.dataTransfer.files[0]; // list of files that were dropped, but we consider only the first one
-            if (droppedFile) {
-                handleFile(droppedFile);
-            }
-        });
-
-        // Clicking the whole box opens file picker
-        dropZone.addEventListener("click", (e) => {
-            if (e.target === uploadBtn || e.target === chooseFileLabel) return;
-
-            fileInput.click(); // lets user select a file
-        });
     </script>
     <script src="js/ejs.min.js"></script>
     <script src="js/views.js"></script>
 
 </body>
+
 </html>

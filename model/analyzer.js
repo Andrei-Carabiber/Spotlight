@@ -459,6 +459,22 @@ let analyzer = function () {
         }
     }
 
+        /**
+     * Returns 5 random songs whose count == 1
+     */
+    function getFiveOneReproduction(songs) {
+
+        const oneCountSongs = songs.filter(s => s.count === 1);
+
+        for (let i = oneCountSongs.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [oneCountSongs[i], oneCountSongs[j]] = [oneCountSongs[j], oneCountSongs[i]];
+        }
+
+        return oneCountSongs.slice(0, 5);
+    }
+
+
 
     return {
         getData,
@@ -476,7 +492,8 @@ let analyzer = function () {
         yearArray,
         peakMonthSeason,
         setSongsGenres,
-        longestStreak
+        longestStreak,
+        getFiveOneReproduction
     };
 };
 

@@ -1,26 +1,14 @@
-/* General */
+/* GENERAL */
+/* Body */
 html, body {
   display: flex;
-  height: 100vh;
-  margin: 0;
-  padding: 0;
   text-align: center;
   justify-content: center;
   align-items: center;
-  /* color: #2D283E; */
-  color: #EAEFFE;
-  font-family: Helvetica, Arial, sans-serif;
-}
-
-body {
-  background: radial-gradient(125% 125% at 50% 90%, #2D274B 40%, #9787F3 100%);
-  /* background: radial-gradient(125% 125% at 50% 100%, #100118 40%, #2D283E 100%); */
-  background-attachment: fixed;
-  background-size: cover;
 }
 
 
-/* Main */
+/* MAIN */
 main {
     display: flex;
     flex-direction: column;
@@ -186,7 +174,6 @@ main {
 }
 
 
-
 /* MOBILE VERSION */
 @media screen and (max-width: 768px) {
     body {
@@ -211,7 +198,6 @@ main {
     .waiting-msg, .progress-msg {
         font-size: 17px;
     }
-
 
     .step {
         font-size: 18px;

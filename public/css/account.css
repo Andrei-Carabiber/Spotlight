@@ -1,37 +1,22 @@
 /* General */
 html, body {
-  display: block;
-  height: 100%;
-  margin: 0;
-  padding: 0;
   text-align: center;
-  /* color: #2D283E; */
-  color: #EAEFFE;
-  font-family: Helvetica, Arial, sans-serif;
 }
 
-body {
-  background: radial-gradient(125% 125% at 50% 90%, #2D274B 40%, #9787F3 100%);
-  /* background: radial-gradient(125% 125% at 50% 100%, #100118 40%, #2D283E 100%); */
-  background-attachment: fixed;
-  background-size: cover;
-  display: flex;
-  flex-direction: column;
+
+/* HEADER */
+header {
+  justify-content: center;
 }
 
-.content {
-  flex: 1;
-}
-
-/* Main */
-.logo {
-  width: 60px;
+.account-logo {
+  width: 75px;
   margin-top: 10%;
 }
 
 .welcome {
   font-size: 30px;
-  margin: 20px 0;
+  margin: 40px 0;
 }
 
 .alert, .success {
@@ -43,16 +28,25 @@ body {
   font-size: 0.9rem;
 }
 
-.container {
+
+/* MAIN */
+.login-container, .register-container {
   border: 1px solid rgba(209, 215, 224, .5);
   border-right: 1px solid rgba(209, 215, 224, .2);
   border-bottom: 1px solid rgba(209, 215, 224, .2);
   width: 400px;
-  height: 500px;
   background: rgba(209, 215, 224, .1);
   backdrop-filter: blur(10px);
   border-radius: 20px;
   margin: 0 auto;
+}
+
+.login-container {
+  height: 500px;
+}
+
+.register-container {
+  height: 550px;
 }
 
 form {
@@ -69,10 +63,6 @@ form {
 h6 {
   font-size: 24px;
   margin-bottom: 60px;
-}
-
-h7 {
-  font-size: 24px;
   margin-bottom: 40px;
 }
 
@@ -111,18 +101,17 @@ input::placeholder {
 }
 
 button {
-  background-color: #EAEFFE;
-  opacity: .8;
+  background-color: #9787F3;
   height: 40px;
   line-height: 40px;
   border-radius: 40px;
   border: none;
   margin: 10px 0;
-  color: #2D274B;
+  color: #EAEFFE;
 }
 
 button:hover {
-  background-color: #a0a4ab;
+  background-color: #7e71c9;
   transition: all 250ms; 
 }
 
@@ -132,28 +121,25 @@ button:hover {
   font-size: 15px;
 }
 
-a {
+.register a, .login a {
   color: #9787F3;
+  text-decoration: underline;
 }
 
 /* MOBILE VERSION */
 @media screen and (max-width: 768px) {
     main {
         display: block;
-        /* flex-direction: column;
-        justify-content: center; 
-        align-items: center;       */
         max-height: 100vh;        
     }
 
-    .logo {
+    .account-logo {
       width: 100px;
       margin-top: 30%;
     }
 
     .welcome {
         font-size: 40px;
-        margin-top: 20px;
     }
 
     .container {
@@ -163,10 +149,11 @@ a {
 
     h6 {
         font-size: 30px;
+        margin-top: 30px;
     }
 
     label {
-        font-size: 20px;
+        font-size: 18px;
     }
 
     input[type="email"], input[type="password"], input[type="text"] {

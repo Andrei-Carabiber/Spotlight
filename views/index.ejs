@@ -7,7 +7,7 @@
     <link rel="icon" type="image/png" href="/icons/logo.png">
     <title>Spotlight - Spotify Data Analyzer</title>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/home.css">
 </head>
 
 <body>
@@ -32,11 +32,11 @@
                 </div>
 
                 <div class="slider-text">
-                    <img class="logo" src="/icons/logo.png" alt="Logo">
+                    <img class="home-logo" src="/icons/logo.png" alt="Logo">
                     <h1>Spotlight</h1>
                     <!-- Welcome message -->
                     <% if (user) { %>
-                        <span>Welcome, <%= user.name %></span>
+                        <span class="welcome-msg">Welcome, <%= user.name %></span>
                         <% } %>
                 </div>
 
@@ -61,7 +61,7 @@
             <section class="features">
                 <div class="feature1">
                     <img class="feature1-icon" src="/icons/feature1-icon.png" alt="Feature 1 icon">
-                    <h2>Top Artists & Songs</h2>
+                    <h3>Top Artists & Songs</h3>
                     <p>Discover your most played artists, songs, and albums with detailed statistics.</p>
                 </div>
 
@@ -73,7 +73,7 @@
 
                 <div class="feature3">
                     <img class="feature3-icon" src="/icons/feature3-icon.png" alt="Feature 3 icon">
-                    <h4>Listening Patterns</h4>
+                    <h3>Listening Patterns</h3>
                     <p>Track your listening habits and uncover the story behind your musical journey.</p>
                 </div>
             </section>
@@ -91,7 +91,7 @@
                             <form action="/analyzer" method="POST" enctype="multipart/form-data">
                                 <div id="dropZone" class="upload-box">
                                     <img class="upload-icon" src="/icons/upload-icon.png" alt="Upload icon">
-                                    <h5>Upload Your Spotify Data</h5>
+                                    <h4>Upload Your Spotify Data</h4>
 
                                     <!-- Show only before uploading a valid zip file -->
                                     <p id="instructions" class="instructions">Drag and drop your Spotify data export
@@ -142,7 +142,7 @@
                 <!-- CARD 1 -->
                 <div class="card">
                     <div class="icon">
-                        <img src="icons/artists-icon.png" />
+                        <img src="icons/artists-icon.png" alt="Users Icon"/>
                     </div>
                     <h3>Total Users</h3>
                     <p class="value">1,247</p>
@@ -152,7 +152,7 @@
                 <!-- CARD 2 -->
                 <div class="card">
                     <div class="icon">
-                        <img src="icons/tracks-icon.png" />
+                        <img src="icons/tracks-icon.png" alt="Music Icon"/>
                     </div>
                     <h3>Uploads Analyzed</h3>
                     <p class="value">3,542</p>
@@ -162,7 +162,7 @@
                 <!-- CARD 3 -->
                 <div class="card">
                     <div class="icon">
-                        <img src="icons/hours-icon.png" />
+                        <img src="icons/hours-icon.png" alt="Hours Icon"/>
                     </div>
                     <h3>Avg. Listening Hours</h3>
                     <p class="value">3,617 hours</p>
@@ -194,14 +194,14 @@
             <div class="footer-box">
                 <div class="footer-title">
                     <img class="footer-logo" src="/icons/logo.png" alt="Logo">
-                    <h8>Spotlight</h8>
+                    <span class="h7">Spotlight</span>
                 </div>
                 <p>Discover your listening patterns and how your music taste has evolved over the years.</p>
             </div>
 
             <!-- about -->
             <div class="footer-box">
-                <h8>About</h8>
+                <span class="h7">About</span>
                 <p><a href="credits.html">Credits & Attributions</a></p>
                 <p><a href="">Privacy policy</a></p>
                 <p><a href="">How it works</a></p>
@@ -209,7 +209,7 @@
 
             <!-- note -->
             <div class="footer-box">
-                <h8>Note</h8>
+                <span class="h7">Note</span>
                 <p>This is an unofficial tool and is not affiliated with Spotify. All data processing happens locally in
                     your browser.</p>
             </div>

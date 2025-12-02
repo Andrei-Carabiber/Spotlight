@@ -5,13 +5,13 @@
     <link rel="icon" type="image/png" href="/icons/logo.png">
     <title>Spotlight | Sign up</title>
     <link rel="stylesheet" href="css/account.css">
-    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
     <div class="content">
     <header>
-        <img class="logo" src="/icons/logo.png" alt="Logo">
+        <img class="account-logo" src="/icons/logo.png" alt="Logo">
     </header>
 
     <main>
@@ -25,9 +25,9 @@
             </div>
         <% } %>
 
-        <div class="container">
+        <div class="register-container">
             <form action="/register" method="POST">
-                <h7>Register</h7>
+                <h6>Register</h6>
                 <div>
                     <label for="name">Name</label>
                     <input type="text" id="name" name="name" value="<%= name %>" placeholder="Username" required>
@@ -56,14 +56,14 @@
             <div class="footer-box">
                 <div class="footer-title">
                     <img class="footer-logo" src="/icons/logo.png" alt="Logo">
-                    <h8>Spotlight</h8>
+                    <span class="h7">Spotlight</span>
                 </div>
             <p>Discover your listening patterns and how your music taste has evolved over the years.</p>
             </div>
 
             <!-- about -->
             <div class="footer-box">
-            <h8>About</h8>
+            <span class="h7">About</span>
             <p><a href="credits.html">Credits & Attributions</a></p>
             <p><a href="">Privacy policy</a></p>
             <p><a href="">How it works</a></p>
@@ -71,7 +71,7 @@
 
             <!-- note -->
             <div class="footer-box">
-            <h8>Note</h8>
+            <span class="h7">Note</span>
             <p>This is an unofficial tool and is not affiliated with Spotify. All data processing happens locally in your browser.</p>
             </div>
          </div>

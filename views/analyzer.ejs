@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="/icons/logo.png">
     <title>Spotlight | Your Spotify Analysis</title>
+    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/analysis.css">
-    <link rel="stylesheet" href="css/footer.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 </head>
@@ -21,9 +21,9 @@
                         <a href="/"><img class="logo" src="/icons/logo.png" alt="Logo"></a>
                     </div>
                     <% if (user) { %>
-                        <h1><%= user.name %>'s Spotify Analysis</h1>
+                        <h2><%= user.name %>'s Spotify Analysis</h2>
                     <% } else { %>
-                        <h1>Your Spotify Analysis</h1>
+                        <h2>Your Spotify Analysis</h2>
                     <% } %>
                 </div>
             </div>
@@ -34,9 +34,6 @@
                 <a href="/profile">
                     <img class="user-image" src="<%= user.profilepicture && user.profilepicture.data ? '/profile/pfp/' + user._id : '/icons/profile-icon.png' %>" alt="Profile Icon" id="profile-img" data-has-custom="<%= !!(user.profilepicture && user.profilepicture.data) %>"/>
                 </a>
-                <!-- <form action="/logout?_method=DELETE" method="POST">
-                    <button class="logout-btn" type="submit">Logout</button>
-                </form> -->
             </div>
         </header>
 
@@ -54,15 +51,15 @@
             <!-- website -->
             <div class="footer-box">
                 <div class="footer-title">
-                    <img class="footer-logo" src="/icons/logo.png">
-                    <h8>Spotlight</h8>
+                    <img class="footer-logo" src="/icons/logo.png" alt="Footer Logo">
+                    <span class="h7">Spotlight</span>
                 </div>
             <p>Discover your listening patterns and how your music taste has evolved over the years.</p>
             </div>
 
             <!-- about -->
             <div class="footer-box">
-            <h8>About</h8>
+            <span class="h7">About</span>
             <p><a href="credits.html">Credits & Attributions</a></p>
             <p><a href="">Privacy policy</a></p>
             <p><a href="">How it works</a></p>
@@ -70,7 +67,7 @@
 
             <!-- note -->
             <div class="footer-box">
-            <h8>Note</h8>
+            <span class="h7">Note</span>
             <p>This is an unofficial tool and is not affiliated with Spotify. All data processing happens locally in your browser.</p>
             </div>
          </div>

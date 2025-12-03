@@ -498,6 +498,28 @@ let analyzer = function () {
         return oneCountSongs.slice(0, 5);
     }
 
+    // returns song with highest count on a certain day (ex: bithday)
+    function highestByDay(songs, day) {
+        const songMap = new Map();
+        songs.forEach(s => {
+            const id = s.id;
+            s.tsStats.forEach(x => {
+                let tsDay = Math.floor(x.ts / 1000000) % 10000;
+                if (tsDay == day) {
+                    let count = songMap.get(id);
+                    if (count) {
+                        count++;
+                        songMap.set(id, {id: id, count: count});
+                    } else {
+                        songMap.set(id, {id: id, count: 1});
+                    }
+                }
+            })
+        })
+        sorted = Array.from(songMap.values()).sort((a, b) => b.count - a.count);
+        return sorted[0];
+    }
+
 
 
     return {
@@ -516,9 +538,10 @@ let analyzer = function () {
         yearArray,
         peakMonthSeason,
         setSongsGenres,
+        peakWeekDay,
         longestStreak,
         getFiveOneReproduction,
-        peakWeekDay
+        highestByDay
     };
 };
 

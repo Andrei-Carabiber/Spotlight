@@ -375,6 +375,30 @@ let analyzer = function () {
         return { month: highestMonth, season: highestSeason };
     }
 
+    function peakWeekDay(songs) {
+        let dayCounter = {"Monday" : 0, "Tuesday" : 0, "Wednesday" : 0, "Thursday" : 0, "Friday" : 0, "Saturday" : 0, "Sunday" : 0};
+        songs.forEach(s => {
+            s.tsStats.forEach(x => {
+                let year = Math.floor(x.ts / 10000000000);
+                let month = Math.floor((x.ts % 10000000000) / 1000000) - 1;
+                let day = Math.floor((x.ts % 1000000) / 10000);
+                let date = new Date(year, month, day);
+                let weekday = date.toLocaleString('en-US', { weekday: 'long' });
+                dayCounter[weekday]++;
+            });
+        });
+
+        let peakDay = "";
+        let maxCount = 0;
+        for (const [day, count] of Object.entries(dayCounter)) {
+            if (count > maxCount) {
+                peakDay = day;
+                maxCount = count;
+            }
+        }
+        return peakDay;
+    }
+
     function longestStreak(songs) {
         // Extract all unique dates (YYYYMMDD)
         const dates = new Set();
@@ -493,7 +517,8 @@ let analyzer = function () {
         peakMonthSeason,
         setSongsGenres,
         longestStreak,
-        getFiveOneReproduction
+        getFiveOneReproduction,
+        peakWeekDay
     };
 };
 

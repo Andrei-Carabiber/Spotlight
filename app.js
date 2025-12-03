@@ -105,36 +105,41 @@ function initMiddleware(app) {
 
 function initControllers(app) {
 
-
     let spotifyToken = null;
     let spotifyExpiration = 0;
 
     async function getSpotifyToken() {
-        const expired = Date.now() > spotifyExpiration;
 
-        if (spotifyToken && !expired)
+        try {
+            const expired = Date.now() > spotifyExpiration;
+
+            if (spotifyToken && !expired)
+                return spotifyToken;
+
+            const clientId = process.env.SPOTIFY_CLIENT_ID;
+            const clientSecret = process.env.SPOTIFY_CLIENT_SECRET;
+
+            const auth = Buffer.from(`${clientId}:${clientSecret}`).toString("base64");
+
+            const res = await fetch("https://accounts.spotify.com/api/token", {
+                method: "POST",
+                headers: {
+                    Authorization: `Basic ${auth}`,
+                    "Content-Type": "application/x-www-form-urlencoded",
+                },
+                body: "grant_type=client_credentials",
+            });
+
+            const data = await res.json();
+
+            spotifyToken = data.access_token;
+            spotifyExpiration = Date.now() + data.expires_in * 1000 - 5000;
+
             return spotifyToken;
+        } catch (error) {
+            console.log("Error while fetching token:", error)
+        }
 
-        const clientId = process.env.SPOTIFY_CLIENT_ID;
-        const clientSecret = process.env.SPOTIFY_CLIENT_SECRET;
-
-        const auth = Buffer.from(`${clientId}:${clientSecret}`).toString("base64");
-
-        const res = await fetch("https://accounts.spotify.com/api/token", {
-            method: "POST",
-            headers: {
-                Authorization: `Basic ${auth}`,
-                "Content-Type": "application/x-www-form-urlencoded",
-            },
-            body: "grant_type=client_credentials",
-        });
-
-        const data = await res.json();
-
-        spotifyToken = data.access_token;
-        spotifyExpiration = Date.now() + data.expires_in * 1000 - 5000;
-
-        return spotifyToken;
     }
 
     analyzer.setTokenProvider(getSpotifyToken);
@@ -144,28 +149,27 @@ function initControllers(app) {
         console.log("Spotify token test:", token ? "OK" : "FAILED");
     })();
 
-    //This loads index.js router, no need to setup router.get for index here!
+    // Dynamically load all routers from the /routes directory
     const routers = require("./routes");
 
-    //For login page
-    app.use("/login", isNotAuthenticated, routers["login"]);
+    // Define which routes require which authentication state
+    const publicRoutes = ["login", "register"];
+    const protectedRoutes = [
+        "logout", "analyzer", "overview", "profile",
+        "status", "evolution", "pattern", "trivia"
+    ];
 
-    //For register page
-    app.use("/register", isNotAuthenticated, routers["register"]);
+    // Apply middleware and register routers dynamically
+    for (const routeName in routers) {
+        const path = `/${routeName}`;
+        const router = routers[routeName];
 
-    app.use("/logout", isAuthenticated, routers["logout"]);
-
-    app.use("/analyzer", isAuthenticated, routers["analyzer"]);
-
-    app.use("/overview", isAuthenticated, routers["overview"])
-
-    app.use("/profile", isAuthenticated, routers["profile"])
-
-    app.use("/status", isAuthenticated, routers["status"])
-
-    app.use("/evolution", isAuthenticated, routers["evolution"])
-
-    app.use("/pattern", isAuthenticated, routers["pattern"])
+        if (publicRoutes.includes(routeName)) {
+            app.use(path, isNotAuthenticated, router);
+        } else if (protectedRoutes.includes(routeName)) {
+            app.use(path, isAuthenticated, router);
+        }
+    }
 
     //For index/home page
     app.use("/", routers["home"]);

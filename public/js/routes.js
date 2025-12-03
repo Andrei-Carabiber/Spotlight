@@ -6,6 +6,8 @@ let topGenresYearList = null; //For evolution
 
 let patterns = null; //For patterns
 
+let trivia = null; //All data for trivia
+
 async function refresh_overview_page() {
 
     document.title = "Spotlight | Songs overview"
@@ -582,6 +584,21 @@ async function refresh_trivia_page() {
             spotifyData = await api.getAllData();
         } catch (err) {
             console.log("Couldnt load data, ", err)
+        }
+    }
+
+    if (!trivia) {
+        try {
+            trivia = {}
+            let peakDayObj = await api.getPeakDay();
+            let peakDay = peakDayObj?.peakDay
+
+            trivia.peakDay = peakDay
+
+            //Testing
+            console.log(trivia)
+        } catch (err) {
+            console.log("Couldnt load trivia data, ", err);
         }
     }
 

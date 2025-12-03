@@ -63,6 +63,10 @@ api = function () {
         return fetchJSON("POST", "/overview/deleteElements", {itemsToDelete})
     }
 
+    function getPeakDay() {
+        return fetchJSON('GET', '/trivia/mostListenedDay')
+    }
+
 
 
     return {
@@ -71,6 +75,7 @@ api = function () {
         getEvolutionData,
         getPatternData,
         sendFilter,
-        deleteElements
+        deleteElements,
+        getPeakDay
     }
 }();

@@ -130,57 +130,146 @@
     </div>
 
     <!-- Community Insights -->
-    <div class="carousel-container">
+    <div class="carousel-top">
 
         <h2 class="carousel-title">Community Insights</h2>
         <p class="carousel-subtitle">Join thousands of music lovers discovering their listening patterns and exploring
             their Spotify data.</p>
+        
+        <div class="carousel" data-carousel>
+            <button class="carousel-prev">‹</button>
+        
+        <div class="carousel-viewport">
+            <div class="carousel-frame">
+                <div class="carousel-track">
 
-        <div class="carousel-wrapper">
-            <button class="carousel-btn left">‹</button>
-
-            <div class="carousel">
                 <!-- CARD 1 -->
+                <div class="carousel-slide">
                 <div class="card">
                     <div class="icon">
-                        <img src="icons/artists-icon.png" alt="Users Icon"/>
+                        <img src="icons/artists-icon.png" />
                     </div>
                     <h3>Total Users</h3>
                     <p class="value">1,247</p>
                     <p class="label">and growing every day</p>
                 </div>
+                </div>
 
                 <!-- CARD 2 -->
+                <div class="carousel-slide">
                 <div class="card">
                     <div class="icon">
-                        <img src="icons/tracks-icon.png" alt="Music Icon"/>
+                        <img src="icons/tracks-icon.png" />
                     </div>
                     <h3>Uploads Analyzed</h3>
                     <p class="value">3,542</p>
                     <p class="label">data files processed</p>
                 </div>
+                </div>
 
                 <!-- CARD 3 -->
+                <div class="carousel-slide">
                 <div class="card">
                     <div class="icon">
-                        <img src="icons/hours-icon.png" alt="Hours Icon"/>
+                        <img src="icons/hours-icon.png" />
                     </div>
                     <h3>Avg. Listening Hours</h3>
                     <p class="value">3,617 hours</p>
                     <p class="label">per user per year</p>
                 </div>
+                </div>
+
+                <!-- CARD 4 -->
+                <div class="carousel-slide">
+                <div class="card">
+                    <div class="icon">
+                        <img src="icons/hours-icon.png" />
+                    </div>
+                    <h3>Avg. Listening Hours</h3>
+                    <p class="value">3,617 hours</p>
+                    <p class="label">per user per year</p>
+                </div>
+                </div>
+
+                <!-- CARD 5 -->
+                <div class="carousel-slide">
+                <div class="card">
+                    <div class="icon">
+                        <img src="icons/hours-icon.png" />
+                    </div>
+                    <h3>Avg. Listening Hours</h3>
+                    <p class="value">3,617 hours</p>
+                    <p class="label">per user per year</p>
+                </div>
+                </div>
+
+                <!-- CARD 6 -->
+                <div class="carousel-slide">
+                <div class="card">
+                    <div class="icon">
+                        <img src="icons/hours-icon.png" />
+                    </div>
+                    <h3>Avg. Listening Hours</h3>
+                    <p class="value">3,617 hours</p>
+                    <p class="label">per user per year</p>
+                </div>
+                </div>
+
+                <!-- CARD 7 -->
+                <div class="carousel-slide">
+                <div class="card">
+                    <div class="icon">
+                        <img src="icons/hours-icon.png" />
+                    </div>
+                    <h3>Avg. Listening Hours</h3>
+                    <p class="value">3,617 hours</p>
+                    <p class="label">per user per year</p>
+                </div>
+                </div>
+
+                <!-- CARD 8 -->
+                <div class="carousel-slide">
+                <div class="card">
+                    <div class="icon">
+                        <img src="icons/hours-icon.png" />
+                    </div>
+                    <h3>Avg. Listening Hours</h3>
+                    <p class="value">3,617 hours</p>
+                    <p class="label">per user per year</p>
+                </div>
+                </div>
+
+                <!-- CARD 9 -->
+                <div class="carousel-slide">
+                <div class="card">
+                    <div class="icon">
+                        <img src="icons/hours-icon.png" />
+                    </div>
+                    <h3>Avg. Listening Hours</h3>
+                    <p class="value">3,617 hours</p>
+                    <p class="label">per user per year</p>
+                </div>
+                </div>
+                
+                <!-- CARD END -->
+            
+            
+            </div>
+            </div>
             </div>
 
-            <button class="carousel-btn right">›</button>
+            <button class="carousel-next">›</button>
         </div>
+    
 
-        <div class="pagination">
+        <div class="pagination carousel-dots">
             <span class="dot active"></span>
             <span class="dot"></span>
             <span class="dot"></span>
             <span class="dot"></span>
         </div>
     </div>
+    
 
 
 
@@ -224,6 +313,7 @@
     </footer>
     <!-- Footer End -->
 
+    <!-- UPLOAD BOX SCRIPT -->
     <script>
         const dropZone = document.getElementById("dropZone");
 
@@ -304,6 +394,117 @@
             });
         }
     </script>
+
+    <!-- CAROUSEL SCRIPT -->
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+    const track = document.querySelector(".carousel-track");
+    const viewport = document.querySelector(".carousel-viewport");
+    const cards = Array.from(document.querySelectorAll(".card"));
+    const prevBtn = document.querySelector(".carousel-prev");
+    const nextBtn = document.querySelector(".carousel-next");
+    const dotContainer = document.querySelector(".carousel-dots");
+
+    const CARDS_PER_SLIDE = 3;
+    const GAP = 25;
+
+    let currentIndex = 0;
+
+    function getTotalSlides() {
+        return Math.ceil(cards.length / CARDS_PER_SLIDE);
+    }
+
+    /* Build Dots */
+    function createDots() {
+        dotContainer.innerHTML = "";
+        const totalSlides = getTotalSlides();
+
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement("span");
+            dot.className = "dot" + (i === 0 ? " active" : "");
+            dot.addEventListener("click", () => goToSlide(i));
+            dotContainer.appendChild(dot);
+        }
+    }
+
+    function updateDots() {
+        const dots = dotContainer.querySelectorAll(".dot");
+        dots.forEach((dot, i) => {
+            dot.classList.toggle("active", i === currentIndex);
+        });
+    }
+
+    function computeSizes() {
+        const card = cards[0].getBoundingClientRect();
+        const cardWidth = card.width;
+
+        const slideWidth =
+            cardWidth * CARDS_PER_SLIDE + GAP * (CARDS_PER_SLIDE - 1);
+
+        const viewportWidth = viewport.clientWidth;
+
+        const centerOffset = (viewportWidth - slideWidth) / 2;
+
+        return { slideWidth, centerOffset };
+    }
+
+    function updateCarousel() {
+        const { slideWidth } = computeSizes();
+        
+        document.querySelector('.carousel-frame').style.width = slideWidth + 'px';
+
+        const translate = -currentIndex * slideWidth;
+        
+
+        track.style.transform = `translateX(${translate}px)`;
+        updateDots();
+    }
+
+    function nextSlide() {
+        const totalSlides = getTotalSlides();
+        currentIndex = (currentIndex + 1) % totalSlides;
+        updateCarousel();
+    }
+
+    function prevSlide() {
+        const totalSlides = getTotalSlides();
+        currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+        updateCarousel();
+    }
+
+    function goToSlide(index) {
+        currentIndex = index;
+        updateCarousel();
+    }
+
+    prevBtn.addEventListener("click", prevSlide);
+    nextBtn.addEventListener("click", nextSlide);
+
+    let autoSlideInterval;
+    function startAuto() {
+        stopAuto();
+        autoSlideInterval = setInterval(nextSlide, 5000);
+    }
+    function stopAuto() {
+        clearInterval(autoSlideInterval);
+    }
+
+    viewport.addEventListener("mouseenter", stopAuto);
+    viewport.addEventListener("mouseleave", startAuto);
+
+    window.addEventListener("resize", updateCarousel);
+
+    /* Init */
+    createDots();
+    updateCarousel();
+    startAuto();
+});
+</script>
+
+
+
+
+
     <script src="js/ejs.min.js"></script>
     <script src="js/views.js"></script>
 

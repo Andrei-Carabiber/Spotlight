@@ -210,10 +210,22 @@ html, body {
 }
 
 /* Community Insights */
+
 /* Container Layout */
-.carousel-container {
-    text-align: center;
-    font-family: "Inter", sans-serif;
+.carousel-track {
+  display: flex;
+  gap: 25px;
+  transition: transform 0.55s cubic-bezier(.25, .1, .25, 1);
+  will-change: transform;
+  justify-content:flex-start;
+}
+
+.carousel-slide {
+  flex: 0 0 auto;
+  padding: 0;
+  border: none;
+  margin: 0;
+  display: block;
 }
 
 .carousel-title {
@@ -228,38 +240,58 @@ html, body {
     margin-bottom: 40px;
 }
 
-/* Carousel Layout */
-.carousel-wrapper {
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    gap: 20px;
-    position: relative;
+.carousel-viewport {
+  overflow: hidden;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.carousel-frame {
+  width: fit-content;
+  margin: 0 auto;
+  overflow: hidden;
+  padding: 0;
 }
 
 .carousel {
-    display: flex;
-    gap: 25px;
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+
 }
 
 /* Navigation Buttons */
-.carousel-btn {
+.carousel button{
     background: rgba(151, 135, 243, 0.18);
     border: none;
     color: #EAEFFE;
-    font-size: 28px;
+    font-size: 25px;
     padding: 12px 18px;
     border-radius: 12px;
     cursor: pointer;
     transition: 0.2s ease;
+    flex-shrink: 0;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 30;
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 6px 24px rgba(20,10,40,0.4);
 }
 
-.carousel-btn:hover {
+/* place left and right */
+.carousel-prev  { left: 40px; }
+.carousel-next { right: 40px; }
+
+
+.carousel button:hover {
     background: rgba(151, 135, 243, 0.8);
 }
-
-.left { margin-right: 10px; }
-.right { margin-left: 10px; }
 
 /* Cards */
 .card {
@@ -275,6 +307,10 @@ html, body {
     color: #EAEFFE;
     position: relative;
     box-shadow: 0 0 25px rgba(116, 94, 238, 0.2);
+    flex: 0 0 300px;
+    box-sizing: border-box;
+    margin: 0;
+
 }
 
 /* Icon Styling */
@@ -298,16 +334,18 @@ html, body {
     font-size: 32px;
     font-weight: 700;
     margin-top: 10px;
+    margin-bottom: 0px;
 }
 
 .card .label {
-    font-size: 14px;
+    font-size: 16px;
     opacity: 0.7;
 }
 
 /* Pagination */
-.pagination {
-    margin-top: 25px;
+.pagination.carousel-dots {
+  text-align: center;
+  margin-top: 25px;
 }
 
 .dot {
@@ -333,7 +371,6 @@ html, body {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-10px); }
 }
-
 
 
 /* MOBILE VERSION */

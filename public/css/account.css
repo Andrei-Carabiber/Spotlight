@@ -67,7 +67,7 @@ h6 {
 }
 
 label {
-  color: rgba(209, 215, 224, .8);
+  color: #BAAEFA;
   letter-spacing: 2px;
   font-size: 12px;
   text-transform: uppercase;
@@ -80,7 +80,7 @@ label {
 input[type="email"], input[type="password"], input[type="text"] {
   border: none;
   border-radius: 20px;
-  background-color: rgba(209, 215, 224, .5);
+  background-color: #BAAEFA;
   backdrop-filter: blur(10px);
   height: 40px;
   line-height: 40px;
@@ -88,7 +88,7 @@ input[type="email"], input[type="password"], input[type="text"] {
   margin-bottom: 20px;
   width: 100%;
   box-sizing: border-box;
-  color: #EAEFFE;
+  color: #2D274B;
 }
 
 .show {
@@ -97,7 +97,7 @@ input[type="email"], input[type="password"], input[type="text"] {
 }
 
 input::placeholder {
-  color: #EAEFFE;
+  color: #2D274B;
 }
 
 button {
@@ -107,11 +107,11 @@ button {
   border-radius: 40px;
   border: none;
   margin: 10px 0;
-  color: #EAEFFE;
+  color: #2D274B;
 }
 
 button:hover {
-  background-color: #7e71c9;
+  background-color: #A899FB;
   transition: all 250ms; 
 }
 
@@ -122,8 +122,9 @@ button:hover {
 }
 
 .register a, .login a {
-  color: #9787F3;
+  color: #BAAEFA;
   text-decoration: underline;
+  text-shadow: 2px 2px #2D274B;
 }
 
 /* MOBILE VERSION */

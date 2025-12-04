@@ -74,7 +74,7 @@ img.user-image {
     background-color: #9787F3;
     padding: 15px 22px;
     border-radius: 30px;
-    color: #EAEFFE;
+    color: #2D274B;
     border: none;
     cursor: pointer;
     width: 180px;
@@ -84,14 +84,14 @@ img.user-image {
     background-color: #8f8d9c;
     padding: 15px 22px;
     border-radius: 30px;
-    color: #EAEFFE;
+    color: #2D274B;
     border: none;
     cursor: pointer;
     width: 180px;
 }
 
 .btn:hover {
-  background-color: #7e71c9;
+  background-color: #A899FB;
   transition: all 250ms;
 }
 

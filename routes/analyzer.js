@@ -42,23 +42,20 @@ async function runAnalysis(dataId, zipBuffer, fileName) {
         const data = await analyzer.getData(zipBuffer);
         await updateData(15, "Loaded zip file. Analyzing...");
 
-        const topSongs = analyzer.mostStreamedSongs(data);
+        let topSongs = analyzer.mostStreamedSongs(data);
         await updateData(30, "Analyzed top songs.");
 
-        let songDetails = topSongs.map(name => analyzer.songDetail(name, data));
-        await updateData(40, "Analyzed song details.");
-
-        await analyzer.getGenres(songDetails);
+        await analyzer.getGenres(topSongs);
         await updateData(50, "Analyzed author genres.");
 
         //Add genre to each song.
-        songDetails = await analyzer.setSongsGenres(songDetails);
+        topSongs = await analyzer.setSongsGenres(topSongs);
         await updateData(60, "Added genre to each song");
 
-        const albumDetails = analyzer.reanalyzeAlbum(songDetails);
+        const albumDetails = analyzer.reanalyzeAlbum(topSongs);
         await updateData(70, "Analyzed album details.");
 
-        const authorDetails = analyzer.reanalyzeAuthor(songDetails);
+        const authorDetails = analyzer.reanalyzeAuthor(topSongs);
         await updateData(80, "Analyzed author details.");
 
         const totalHoursListened = analyzer.totalHoursListened(authorDetails);
@@ -77,7 +74,7 @@ async function runAnalysis(dataId, zipBuffer, fileName) {
                 },
                 dataName: fileName,
                 last_processed: new Date(),
-                songs: songDetails,
+                songs: topSongs,
                 albums: albumDetails,
                 authors: authorDetails,
                 totalHours: totalHoursListened,

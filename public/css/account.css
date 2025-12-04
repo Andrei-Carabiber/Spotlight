@@ -111,7 +111,7 @@ button {
 }
 
 button:hover {
-  background-color: #7e71c9;
+  background-color: #A899FB;
   transition: all 250ms; 
 }
 
@@ -122,8 +122,9 @@ button:hover {
 }
 
 .register a, .login a {
-  color: #9787F3;
+  color: #BAAEFA;
   text-decoration: underline;
+  text-shadow: 2px 2px #2D274B;
 }
 
 /* MOBILE VERSION */

@@ -11,8 +11,7 @@ html, body {
 
 body {
   /* background: radial-gradient(125% 125% at 50% 90%, #2D274B 40%, #9787F3 100%); */
-  /* background: radial-gradient(circle at center, #BAAEFA 0%, #A899FB 30%, #9787F3 60%, #7A6DCD 100%); */
-  background: radial-gradient(circle at center, #766CBA 0%, #372F6D 30%, #372F6D 60%, #2D274B 90%);
+  background: radial-gradient(125% 125% at 50% 90%, #766CBA 0%, #554A9F 30%, #372F6D 60%, #2D274B 90%);
   background-attachment: fixed;
   background-size: cover;
   display: flex;
@@ -162,14 +161,14 @@ h5 {
   display: inline-block;
   padding: 10px 20px;
   background-color: #9787F3;
-  color: #EAEFFE;
+  color: #2D274B;
   border-radius: 6px;
   cursor: pointer;
   border: none;
 }
 
 .upload-button:hover {
-  background-color: #9787F3;
+  background-color: #A899FB;
   transition: all 250ms; 
 }
 

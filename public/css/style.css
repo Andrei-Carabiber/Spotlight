@@ -10,7 +10,9 @@ html, body {
 }
 
 body {
-  background: radial-gradient(125% 125% at 50% 90%, #2D274B 40%, #9787F3 100%);
+  /* background: radial-gradient(125% 125% at 50% 90%, #2D274B 40%, #9787F3 100%); */
+  /* background: radial-gradient(circle at center, #BAAEFA 0%, #A899FB 30%, #9787F3 60%, #7A6DCD 100%); */
+  background: radial-gradient(circle at center, #766CBA 0%, #372F6D 30%, #372F6D 60%, #2D274B 90%);
   background-attachment: fixed;
   background-size: cover;
   display: flex;
@@ -60,7 +62,7 @@ a {
 }
 
 /* Headlines */
-h1, h2, h3, h4, h5 {
+h1, h2, h3 {
   color: #9787F3;
 }
 
@@ -82,11 +84,13 @@ h3 {
 }
 
 h4 {
+  color: #A899FB;
   margin-bottom: 8px;
   font-size: 20px;
 }
 
 h5 {
+  color: #2D274B;
   margin-top: 0;
   margin-bottom: 20px;
 }
@@ -145,12 +149,12 @@ h5 {
 .custom-file-upload {
   display: inline-block;
   padding: 10px 20px;
-  color: #9787F3;
+  color: #A899FB;
   cursor: pointer;
 }
 
 .custom-file-upload:hover {
-  color: #7e71c9;
+  color: #9787F3;
   transition: all 250ms; 
 }
 
@@ -165,7 +169,7 @@ h5 {
 }
 
 .upload-button:hover {
-  background-color: #7e71c9;
+  background-color: #9787F3;
   transition: all 250ms; 
 }
 
@@ -174,12 +178,12 @@ input[type="file"] {
 }
 
 .request-data {
-  color: #9787F3;
+  color: #A899FB;
   text-decoration: underline;
 }
 
 .request-data:hover {
-  color: #7e71c9;
+  color: #9787F3;
 }
 
 

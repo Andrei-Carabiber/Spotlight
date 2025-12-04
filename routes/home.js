@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const analyzer = require("../model/analyzer");
 
 const Data = require("../model/dataSchema");
 
@@ -28,6 +29,13 @@ router.get('/', async(req, res) => {
     }
     
 });
+
+router.get("/globalStats", (req, res) => {
+    //Not yet implemented
+    let globalStats = analyzer.getGlobalStats();
+
+    res.json(globalStats)
+})
 
 
 

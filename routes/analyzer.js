@@ -1,10 +1,10 @@
 const express = require('express');
 const multer = require("multer");
 const router = express.Router();
+const { Queue } = require('bullmq'); // Import Queue from bullmq
 const analyzer = require("../model/analyzer");
 const upload = multer({ storage: multer.memoryStorage() });
 const Data = require("../model/dataSchema");
-const Genre = require("../model/genreSchema")
 
 router.get("/", async (req, res) => {
 
@@ -26,64 +26,15 @@ router.get("/", async (req, res) => {
 
 })
 
-async function runAnalysis(dataId, zipBuffer, fileName) {
-    const updateData = async (percent, message, finished = false) => {
-        //console.log(`Updating database: ${percent}% - ${message}`);
-        await Data.findByIdAndUpdate(dataId, {
-            'processed.percent': percent,
-            'processed.message': message,
-            'processed.finished': finished,
-        });
-        //console.log("Updated database");
-    };
-
-    try {
-        await updateData(5, "Reading zip file...");
-        const data = await analyzer.getData(zipBuffer);
-        await updateData(15, "Loaded zip file. Analyzing...");
-
-        let topSongs = analyzer.mostStreamedSongs(data);
-        await updateData(30, "Analyzed top songs.");
-
-        await analyzer.getGenres(topSongs);
-        await updateData(50, "Analyzed author genres.");
-
-        //Add genre to each song.
-        topSongs = await analyzer.setSongsGenres(topSongs);
-        await updateData(60, "Added genre to each song");
-
-        const albumDetails = analyzer.reanalyzeAlbum(topSongs);
-        await updateData(70, "Analyzed album details.");
-
-        const authorDetails = analyzer.reanalyzeAuthor(topSongs);
-        await updateData(80, "Analyzed author details.");
-
-        const totalHoursListened = analyzer.totalHoursListened(authorDetails);
-        await updateData(90, "Analyzed total listening time. Finishing up...");
-
-        
-
-
-        // Final update to mark as complete
-        await Data.findByIdAndUpdate(dataId,
-            {
-                processed: {
-                    finished: true,
-                    percent: 100,
-                    message: 'Done'
-                },
-                dataName: fileName,
-                last_processed: new Date(),
-                songs: topSongs,
-                albums: albumDetails,
-                authors: authorDetails,
-                totalHours: totalHoursListened,
-            });
-    } catch (err) {
-        console.error("Background analysis error:", err);
-        await updateData(100, `Error during analysis: ${err.message}`, true);
-    }
-}
+// Initialize BullMQ Queue
+// This queue will be used to add analysis jobs.
+// Ensure your Redis server is running on the default port 6379.
+const analysisQueue = new Queue('analysisQueue', {
+    connection: {
+        host: 'localhost', // Or your Redis host if it's not local
+        port: 6379,
+    },
+});
 
 router.post('/', upload.single("spotifyData"), async (req, res) => {
     try {
@@ -102,9 +53,17 @@ router.post('/', upload.single("spotifyData"), async (req, res) => {
         await updateData(0, "Starting analysis...");
         res.render('loading');
 
-        // 2. Start the long-running analysis without awaiting it.
-        // This frees up the event loop to handle other requests.
-        runAnalysis(req.user.data, req.file.buffer, req.file.originalname);
+        // 2. Add the analysis task to the BullMQ queue
+        // The actual analysis will be processed by a separate worker.
+        await analysisQueue.add('analyzeSpotifyData', {
+            dataId: req.user.data,
+            zipBuffer: req.file.buffer, // BullMQ can handle Buffers
+            fileName: req.file.originalname,
+        }, {
+            // Optional: Add job options like attempts, backoff, etc.
+            // For now, we'll keep it simple.
+        });
+        console.log(`Analysis job for user ${req.user.id} added to queue.`);
 
     } catch (err) {
         console.error("Analyze error:", err);
@@ -114,5 +73,26 @@ router.post('/', upload.single("spotifyData"), async (req, res) => {
         }
     }
 });
+
+router.get("/status", async (req, res) => {
+    if (!req.user?.data) {
+        return res.status(401).json({ message: "Not authenticated or no data available." });
+    }
+
+    try {
+        //console.log("Trying to fetch data from database")
+        const data = await Data.findById(req.user.data, 'processed');
+        if (!data) {
+            return res.status(404).json({ message: "Data not found." });
+        }
+
+        res.status(200).json(data.processed);
+
+    } catch (err) {
+        console.error("Error fetching analysis status:", err);
+        res.status(500).json({ message: "Internal server error." });
+    }
+});
+
 
 module.exports = router;

@@ -45,7 +45,7 @@ api = function () {
     }
 
     function getLoadingStatus() {
-        return fetchJSON('GET', '/status')
+        return fetchJSON('GET', '/analyzer/status')
     }
 
     function getEvolutionData() {

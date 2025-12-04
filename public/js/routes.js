@@ -773,9 +773,9 @@ function initDeleteMode() {
     });
 
     cancelBtn.addEventListener("click", () => {
-        document.querySelector("section.analysis").classList.remove("delete-mode");
-        document.querySelector("div.action-bar").classList.toggle("delete-mode", deleteMode);
         deleteMode = false;
+        document.querySelector("section.analysis").classList.remove("delete-mode");
+        document.querySelector("div.action-bar").classList.remove("delete-mode");
 
         // deselect everything
         document.querySelectorAll(".delete-checkbox").forEach(cb => cb.checked = false);

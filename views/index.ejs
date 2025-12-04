@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/home.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <!-- SwiperJS css -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
 </head>
 
 <body>
@@ -127,23 +129,109 @@
                                 </div>
 
                                 <% } %>
-    </div>
+    
 
     <!-- Community Insights -->
     <div class="carousel-top">
-
         <h2 class="carousel-title">Community Insights</h2>
         <p class="carousel-subtitle">Join thousands of music lovers discovering their listening patterns and exploring
             their Spotify data.</p>
+    </div>
+
+    <div class="carousel-root">
+    <div class="carousel-body">
+        <div class="container swiper">
+        <div class="card-wrapper">
+
+            <ul class="card-list swiper-wrapper">
+
+                <li class="card-item swiper-slide">
+                    <div class="card-container">
+                        <div class="icon">        
+                        <img src="icons/artists-icon.png">
+                        </div>    
+                        <h3>Total Users</h3>
+                        <p class="value">1,247</p>
+                        <p class="label">and growing every day</p>
+                    </div>    
+                </li>
+
+                <li class="card-item swiper-slide">
+                    <div class="card-container">
+                        <div class="icon">        
+                        <img src="icons/tracks-icon.png" />
+                        </div>
+                        <h3>Uploads Analyzed</h3>
+                        <p class="value">3,542</p>
+                        <p class="label">data files processed</p>
+                    </div>    
+                </li>
+
+                <li class="card-item swiper-slide">
+                    <div class="card-container">
+                        <div class="icon">        
+                        <img src="icons/hours-icon.png">
+                        </div>    
+                        <h3>Avg. Listening Hours</h3>
+                        <p class="value">3,617 hours</p>
+                        <p class="label">per user per year</p>
+                    </div>    
+                </li>
+
+                <li class="card-item swiper-slide">
+                    <div class="card-container">
+                        <div class="icon">        
+                        <img src="icons/hours-icon.png">
+                        </div>    
+                        <h3>Avg. Listening Hours</h3>
+                        <p class="value">3,617 hours</p>
+                        <p class="label">per user per year</p>
+                    </div>    
+                </li>
+
+                <li class="card-item swiper-slide">
+                    <div class="card-container">
+                        <div class="icon">        
+                        <img src="icons/hours-icon.png">
+                        </div>    
+                        <h3>Avg. Listening Hours</h3>
+                        <p class="value">3,617 hours</p>
+                        <p class="label">per user per year</p>
+                    </div>    
+                </li>
+
+                <li class="card-item swiper-slide">
+                    <div class="card-container">
+                        <div class="icon">        
+                        <img src="icons/hours-icon.png">
+                        </div>    
+                        <h3>Avg. Listening Hours</h3>
+                        <p class="value">3,617 hours</p>
+                        <p class="label">per user per year</p>
+                    </div>    
+                </li>
+
+                
+                
+
+            </ul>
+
+            <div class="swiper-pagination"></div>
+            <div class="swiper-slide-button swiper-button-prev"></div>
+            <div class="swiper-slide-button swiper-button-next"></div>
+
+        </div>
+    </div>
+    </div></div>
         
-        <div class="carousel" data-carousel>
+        <!-- <div class="carousel" data-carousel>
             <button class="carousel-prev">‹</button>
         
         <div class="carousel-viewport">
             <div class="carousel-frame">
                 <div class="carousel-track">
 
-                <!-- CARD 1 -->
+                <!-- CARD 1 
                 <div class="carousel-slide">
                 <div class="card">
                     <div class="icon">
@@ -155,7 +243,7 @@
                 </div>
                 </div>
 
-                <!-- CARD 2 -->
+                <!-- CARD 2 
                 <div class="carousel-slide">
                 <div class="card">
                     <div class="icon">
@@ -167,7 +255,7 @@
                 </div>
                 </div>
 
-                <!-- CARD 3 -->
+                <!-- CARD 3 
                 <div class="carousel-slide">
                 <div class="card">
                     <div class="icon">
@@ -179,7 +267,7 @@
                 </div>
                 </div>
 
-                <!-- CARD 4 -->
+                <!-- CARD 4 
                 <div class="carousel-slide">
                 <div class="card">
                     <div class="icon">
@@ -191,7 +279,7 @@
                 </div>
                 </div>
 
-                <!-- CARD 5 -->
+                <!-- CARD 5 
                 <div class="carousel-slide">
                 <div class="card">
                     <div class="icon">
@@ -203,7 +291,7 @@
                 </div>
                 </div>
 
-                <!-- CARD 6 -->
+                <!-- CARD 6 
                 <div class="carousel-slide">
                 <div class="card">
                     <div class="icon">
@@ -215,7 +303,7 @@
                 </div>
                 </div>
 
-                <!-- CARD 7 -->
+                <!-- CARD 7 
                 <div class="carousel-slide">
                 <div class="card">
                     <div class="icon">
@@ -227,7 +315,7 @@
                 </div>
                 </div>
 
-                <!-- CARD 8 -->
+                <!-- CARD 8 
                 <div class="carousel-slide">
                 <div class="card">
                     <div class="icon">
@@ -239,7 +327,7 @@
                 </div>
                 </div>
 
-                <!-- CARD 9 -->
+                <!-- CARD 9 
                 <div class="carousel-slide">
                 <div class="card">
                     <div class="icon">
@@ -251,7 +339,7 @@
                 </div>
                 </div>
                 
-                <!-- CARD END -->
+                <!-- CARD END 
             
             
             </div>
@@ -268,7 +356,9 @@
             <span class="dot"></span>
             <span class="dot"></span>
         </div>
-    </div>
+    </div> -->
+
+    
     
 
 
@@ -395,7 +485,7 @@
         }
     </script>
 
-    <!-- CAROUSEL SCRIPT -->
+    <!-- CAROUSEL SCRIPT 
     <script>
     document.addEventListener("DOMContentLoaded", function () {
     const track = document.querySelector(".carousel-track");
@@ -500,8 +590,43 @@
     startAuto();
 });
 </script>
+-->
+<!-- SwiperJS script -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
 
+<script>
+    const swiper = new Swiper('.card-wrapper', {
+    loop: true,
+    spaceBetween: 30,
 
+    // Pagination
+    pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+        dynamicBullets: true
+    },
+
+    // Navigation arrows
+    navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
+    },
+
+    // Breakpoints
+    breakpoints: {
+        0: {
+            slidesPerView: 1
+        },
+        768: {
+            slidesPerView: 2
+        },
+        1024: {
+            slidesPerView: 3
+        }
+    }
+
+    });
+</script>
 
 
 

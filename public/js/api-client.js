@@ -67,6 +67,9 @@ api = function () {
         return fetchJSON('GET', '/trivia/mostListenedDay')
     }
 
+    function getFivePlayedOnce() {
+        return fetchJSON('GET', '/trivia/playedOnceSongs')
+    }
 
 
     return {
@@ -76,6 +79,7 @@ api = function () {
         getPatternData,
         sendFilter,
         deleteElements,
-        getPeakDay
+        getPeakDay,
+        getFivePlayedOnce
     }
 }();

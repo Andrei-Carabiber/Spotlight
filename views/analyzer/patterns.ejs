@@ -91,9 +91,9 @@
             </div>
             <div id="yearlyHoursChart" style="width: 50%; height: 300px; margin: 20px auto;"></div>
         </div>
-        
 
-    <!-- Seasonal Trends -->
+
+        <!-- Seasonal Trends -->
         <div class="card insights-card">
             <div class="top-header">
                 <h5>Listening Trends</h5>
@@ -143,9 +143,9 @@
             <div class="trends-info">
                 <div class="info-name">Average per Week</div>
                 <div class="days">
-                    <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.longestStreak !==undefined) {
+                    <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.averagePerWeek !==undefined) {
                         %>
-                        <%= patterns.seasonalTrends.longestStreak %> days
+                        <%= patterns.seasonalTrends.averagePerWeek %> plays
                             <% } else { %>
                                 -
                                 <% } %>

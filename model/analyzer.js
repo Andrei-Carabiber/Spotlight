@@ -456,6 +456,51 @@ let analyzer = function () {
         return maxStreak;
     }
 
+    function averageListensPerWeek(songs) {
+        if (!songs || songs.length === 0) return 0;
+
+        // Extract all unique dates and count total plays
+        const dates = new Set();
+        let totalPlays = 0;
+
+        songs.forEach(s => {
+            s.tsStats.forEach(stat => {
+                // ts is YYYYMMDDHHMMSS, we want YYYYMMDD
+                const dateStr = String(stat.ts).substring(0, 8);
+                dates.add(dateStr);
+                totalPlays++;
+            });
+        });
+
+        if (dates.size === 0) return 0;
+
+        const sortedDates = Array.from(dates).sort();
+        const firstDateStr = sortedDates[0];
+        const lastDateStr = sortedDates[sortedDates.length - 1];
+
+        // Parse first and last dates
+        const firstYear = parseInt(firstDateStr.substring(0, 4));
+        const firstMonth = parseInt(firstDateStr.substring(4, 6)) - 1;
+        const firstDay = parseInt(firstDateStr.substring(6, 8));
+        const firstDate = new Date(firstYear, firstMonth, firstDay);
+
+        const lastYear = parseInt(lastDateStr.substring(0, 4));
+        const lastMonth = parseInt(lastDateStr.substring(4, 6)) - 1;
+        const lastDay = parseInt(lastDateStr.substring(6, 8));
+        const lastDate = new Date(lastYear, lastMonth, lastDay);
+
+        // Calculate total weeks
+        const diffTime = Math.abs(lastDate - firstDate);
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        const totalWeeks = diffDays / 7;
+
+        // Avoid division by zero
+        if (totalWeeks === 0) return totalPlays;
+
+        // Return average plays per week, rounded to 1 decimal place
+        return Math.round((totalPlays / totalWeeks) * 10) / 10;
+    }
+
     function setTokenProvider(fn) {
         getToken = fn;
     }
@@ -493,9 +538,9 @@ let analyzer = function () {
         }
     }
 
-        /**
-     * Returns 5 random songs whose count == 1
-     */
+    /**
+ * Returns 5 random songs whose count == 1
+ */
     function getFiveOneReproduction(songs) {
 
         const oneCountSongs = songs.filter(s => s.count === 1);
@@ -550,6 +595,7 @@ let analyzer = function () {
         setSongsGenres,
         peakWeekDay,
         longestStreak,
+        averageListensPerWeek,
         getFiveOneReproduction,
         highestByDay
     };

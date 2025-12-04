@@ -97,8 +97,6 @@ async function refresh_overview_page() {
     initPagination();
 
     intercept_links(document.querySelector('main'));
-
-    customCalendar();
 }
 
 async function refresh_evolution_page() {

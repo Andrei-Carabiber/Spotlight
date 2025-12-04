@@ -39,7 +39,7 @@ header {
 }
 
 .share-button:hover {
-  background-color: #2D274B;
+  background-color: #A899FB;
   transition: all 250ms;
 }
 
@@ -405,10 +405,10 @@ nav ul {
 
 #delete-toggle-btn {
   padding: 6px 14px;
-  background: #8f8d9c;
+  background: #CDC5FE;
   border: none;
   border-radius: 6px;
-  color: white;
+  color: #372F6D;
   cursor: pointer;
   font-size: 14px;
 }
@@ -419,7 +419,7 @@ nav ul {
 }
 
 #delete-toggle-btn:hover {
-  background: #5d5b6a;
+  background: #A899FB;
 }
 
 /* checkboxes style */
@@ -498,25 +498,29 @@ span.custom-checkbox {
 }
 
 .confirm-delete-btn {
-  background: #696774;
+  background: #A899FB;
   padding: 6px 14px;
   border-radius: 6px;
   border: none;
-  color: white;
+  color: #372F6D;
   cursor: pointer;
 }
 
 .confirm-delete-btn:hover {
-  background: #4b4953;
+  background: #7A6DCD;
 }
 
 .cancel-delete-btn {
-  background: #8f8d9c;
+  background: #CDC5FE;
   padding: 6px 14px;
   border-radius: 6px;
   border: none;
-  color: white;
+  color: #372F6D;
   cursor: pointer;
+}
+
+.cancel-delete-btn:hover {
+  background-color: #A899FB;
 }
 
 /* Highlight selected items */
@@ -694,10 +698,10 @@ span.custom-checkbox {
 }
 
 .filter-button .dropdown-selected {
-    background: #8f8d9c;
+    background: #CDC5FE;
     padding: 6px 14px;
     border-radius: 6px;
-    color: #EAEFFE;
+    color: #372F6D;
     cursor: pointer;
     font-size: 13px;
     display: flex;
@@ -707,7 +711,7 @@ span.custom-checkbox {
 }
 
 .filter-button .dropdown-selected:hover {
-    background: #5d5b6a;
+    background: #A899FB;
 }
 
 

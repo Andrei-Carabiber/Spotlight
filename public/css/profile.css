@@ -81,7 +81,7 @@ img.user-image {
 }
 
 .btn-delete {
-    background-color: #8f8d9c;
+    background-color: #CDC5FE;
     padding: 15px 22px;
     border-radius: 30px;
     color: #2D274B;
@@ -96,7 +96,7 @@ img.user-image {
 }
 
 .btn-delete:hover {
-  background-color: #696774;
+  background-color: #BAAEFA;
   transition: all 250ms;
 }
 
@@ -208,7 +208,7 @@ img.user-image {
 input[name="newUsername"]{
   border: none;
   border-radius: 20px;
-  background-color: rgba(209, 215, 224, .5);
+  background-color: #CDC5FE;
   backdrop-filter: blur(10px);
   height: 40px;
   line-height: 40px;
@@ -216,11 +216,11 @@ input[name="newUsername"]{
   margin-bottom: 20px;
   width: 100%;
   box-sizing: border-box;
-  color: #EAEFFE;
+  color: #2D274B;
 }
 
 input::placeholder {
-  color: #EAEFFE;
+  color: #2D274B;
 }
 
 .modal{

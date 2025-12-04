@@ -96,7 +96,9 @@ async function refresh_overview_page() {
     initDeleteItemSelection();
     initPagination();
 
-    intercept_links(document.querySelector('main'))
+    intercept_links(document.querySelector('main'));
+
+    customCalendar();
 }
 
 async function refresh_evolution_page() {
@@ -709,12 +711,109 @@ function initDropdowns() {
                 if (d !== dropdown) d.classList.remove("open");
             });
             dropdown.classList.toggle("open");
+
+            // initialize Flatpickr for Custom submenu inputs
+            dropdown.querySelectorAll(".option.has-submenu").forEach(option => {
+                const subMenu = option.querySelector(".sub-menu");
+                const startInput = option.querySelector("#startDate");
+                const endInput = option.querySelector("#endDate");
+
+                // stop clicks inside submenu from closing dropdown
+                if (subMenu) subMenu.addEventListener("click", e => e.stopPropagation());
+
+                // prevent submenu from closing when clicking inputs
+                [ startInput, endInput ].forEach(input => {
+                    if (input) {
+                        input.addEventListener("click", e => e.stopPropagation()); // prevents closing
+                    }
+                });
+
+                // initialize Flatpickr
+                if (startInput && !startInput._flatpickr) {
+                    const start = flatpickr(startInput, {
+                        enableTime: false,
+                        dateFormat: "Y-m-d",
+                        altInput: true,
+                        altFormat: "F j, Y",
+                        onChange: function(selectedDates) {
+                            if (endInput._flatpickr) endInput._flatpickr.set('minDate', selectedDates[0]);
+                        },
+                        onOpen: function(selectedDates, dateStr, instance) {
+                            // stop clicks on the calendar popup from closing dropdown
+                            instance.calendarContainer.addEventListener('click', e => e.stopPropagation());
+                        }
+                    });
+
+                    const end = flatpickr(endInput, {
+                        enableTime: false,
+                        dateFormat: "Y-m-d",
+                        altInput: true,
+                        altFormat: "F j, Y",
+                        onChange: function(selectedDates) {
+                            if (startInput._flatpickr) startInput._flatpickr.set('maxDate', selectedDates[0]);
+                        },
+                        onOpen: function(selectedDates, dateStr, instance) {
+                            // stop clicks on the calendar popup from closing dropdown
+                            instance.calendarContainer.addEventListener('click', e => e.stopPropagation());
+                        }
+                    });
+                }
+            });
+
         });
 
         // --- OPTION CLICK HANDLING ---
         dropdown.querySelectorAll(".option").forEach(option => {
             option.addEventListener("click", async (e) => {
                 e.stopPropagation();
+
+                // inside option click handler
+                if (option.classList.contains("has-submenu")) {
+                    const subMenu = option.querySelector(".sub-menu");
+                    if (subMenu) {
+                        subMenu.style.display = "block"; // show submenu
+                        subMenu.addEventListener("click", e => e.stopPropagation());
+
+                        const startInput = subMenu.querySelector("#startDate");
+                        const endInput = subMenu.querySelector("#endDate");
+
+                        [startInput, endInput].forEach(input => {
+                            if (input) input.addEventListener("click", e => e.stopPropagation());
+                        });
+
+                        // initialize Flatpickr only once
+                        if (startInput && !startInput._flatpickr) {
+                            const start = flatpickr(startInput, {
+                                enableTime: false,
+                                dateFormat: "Y-m-d",
+                                altInput: true,
+                                altFormat: "F j, Y",
+                                onChange: function(selectedDates) {
+                                    if (endInput._flatpickr) endInput._flatpickr.set('minDate', selectedDates[0]);
+                                },
+                                onOpen: function(selectedDates, dateStr, instance) {
+                                    // stop clicks on the calendar popup from closing dropdown
+                                    instance.calendarContainer.addEventListener('click', e => e.stopPropagation());
+                                }
+                            });
+
+                            const end = flatpickr(endInput, {
+                                enableTime: false,
+                                dateFormat: "Y-m-d",
+                                altInput: true,
+                                altFormat: "F j, Y",
+                                onChange: function(selectedDates) {
+                                    if (startInput._flatpickr) startInput._flatpickr.set('maxDate', selectedDates[0]);
+                                },
+                                onOpen: function(selectedDates, dateStr, instance) {
+                                    // stop clicks on the calendar popup from closing dropdown
+                                    instance.calendarContainer.addEventListener('click', e => e.stopPropagation());
+                                }
+                            });
+                        }
+                    }
+                    return; // do not close dropdown
+                }
 
                 // remove highlight from all options in this dropdown
                 dropdown.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));
@@ -751,6 +850,11 @@ function initDropdowns() {
         document.addEventListener("click", (e) => {
             if (!dropdown.contains(e.target)) {
                 dropdown.classList.remove("open");
+
+                // hide any open submenus
+                dropdown.querySelectorAll(".option.has-submenu .sub-menu").forEach(sub => {
+                    sub.style.display = "none";
+                });
             }
         });
     });

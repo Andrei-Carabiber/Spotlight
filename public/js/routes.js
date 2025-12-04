@@ -125,6 +125,8 @@ async function refresh_evolution_page() {
 
     document.querySelector("main").innerHTML = ejs.analyzer_evolution({ data: spotifyData });
 
+    const chartColors = ['#80FFA5', '#00DDFF', '#37A2FF', '#FF0087', '#FFBF00'];
+
     function refresh_genre_chart() {
 
         const chartDom = document.getElementById('genreChart');
@@ -134,11 +136,11 @@ async function refresh_evolution_page() {
             echartsScript.onload = () => {
                 const myChart = echarts.init(chartDom);
 
-                // Ex 
                 const option = {
-                    color: ['#80FFA5', '#00DDFF', '#37A2FF', '#FF0087', '#FFBF00'],
+                    color: chartColors,
                     tooltip: {
                         trigger: 'axis',
+                        order: 'valueDesc',
                         axisPointer: {
                             type: 'cross',
                             label: {
@@ -146,10 +148,12 @@ async function refresh_evolution_page() {
                             }
                         }
                     },
-                    // legend: {
-                    //     data: ['Line 1', 'Line 2', 'Line 3', 'Line 4', 'Line 5'],
-                    //     color: '#ffffff'
-                    // },
+                    legend: {
+                        data: topGenresYearList.topGenres,
+                        textStyle: {
+                            color: '#ffffff'
+                        }
+                    },
                     toolbox: {
                         feature: {
                             saveAsImage: {}
@@ -167,6 +171,14 @@ async function refresh_evolution_page() {
                     yAxis: [
                         {
                             type: 'value',
+                            name: 'Plays',
+                            nameLocation: 'middle',
+                            nameGap: 50,
+                            nameRotate: 90,
+                            nameTextStyle: {
+                                color: '#ffffff',
+                                fontSize: 14,
+                            },
                             axisLabel: { color: '#ffffff' }
                         }
                     ],
@@ -283,6 +295,27 @@ async function refresh_evolution_page() {
                 };
 
                 myChart.setOption(option);
+
+                // Synchronize hover with Genre Trends box
+                myChart.on('mouseover', function (params) {
+                    const seriesName = params.seriesName;
+                    const trendItems = document.querySelectorAll(".genre-trends .genre-info");
+                    trendItems.forEach(item => {
+                        const nameEl = item.querySelector(".genre-name");
+                        if (nameEl && nameEl.textContent.trim() === seriesName) {
+                            item.style.opacity = '1';
+                        } else {
+                            item.style.opacity = '0.3';
+                        }
+                    });
+                });
+
+                myChart.on('mouseout', function () {
+                    const trendItems = document.querySelectorAll(".genre-trends .genre-info");
+                    trendItems.forEach(item => {
+                        item.style.opacity = '1';
+                    });
+                });
             };
             document.body.appendChild(echartsScript);
         }
@@ -304,9 +337,15 @@ async function refresh_evolution_page() {
         trendItems.forEach((item, index) => {
             const nameEl = item.querySelector(".genre-name");
             const statEl = item.querySelector(".statistics span");
+            const colorEl = item.querySelector(".genre-color");
 
             const genreName = genreNames[index];
             const series = genreSeries[index];
+
+            // Apply color from the shared palette
+            if (colorEl && chartColors[index]) {
+                colorEl.style.backgroundColor = chartColors[index];
+            }
 
             // Skip if the genre has no valid series
             if (!series || series.length < 2) return;

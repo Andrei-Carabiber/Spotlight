@@ -763,7 +763,7 @@ span.custom-checkbox {
 }
 
 .genre-name {
-  margin-left: 4%;
+  margin-left: 12px;
   white-space: nowrap;
   flex-grow: 1;
   width: auto;
@@ -771,7 +771,6 @@ span.custom-checkbox {
 }
 
 .genre-color {
-  padding: 1.5% 1.5%;
   border-radius: 50%;
   width: 15px;
   height: 15px;

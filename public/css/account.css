@@ -100,6 +100,15 @@ input::placeholder {
   color: #2D274B;
 }
 
+input:focus {
+  border: 2px solid #9787F3;
+  outline: none;
+}
+
+input:not(:placeholder-shown) {
+  background-color: #CDC5FE;
+}
+
 button {
   background-color: #9787F3;
   height: 40px;

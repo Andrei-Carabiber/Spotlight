@@ -628,7 +628,7 @@ span.custom-checkbox {
 }
 
 .dropdown-selected:hover {
-  background: #3C3565;
+  background: #554A9F;
 }
 
 .arrow {
@@ -657,7 +657,7 @@ span.custom-checkbox {
 }
 
 .dropdown-menu .option:hover {
-  background: #3C3565;
+  background: #554A9F;
 }
 
 /* Sub-menu */
@@ -682,7 +682,7 @@ span.custom-checkbox {
 }
 
 .sub-menu .option:hover {
-  background: #3C3565;
+  background: #554A9F;
 }
 
 /* show menu when dropdown is active */
@@ -692,7 +692,7 @@ span.custom-checkbox {
 
 .dropdown-menu .option.selected,
 .sub-menu .option.selected {
-    background: #5d5b6a !important;
+    background: #554A9F !important;
     color: #EAEFFE;
     border-radius: 6px;
 }
@@ -755,7 +755,7 @@ span.custom-checkbox {
   justify-content: space-between;
   align-items: center;
   padding: 10px;
-  background-color:rgba(151, 135, 243, 0.18);
+  background-color: #b9aefa59;
   border-radius: 12px;
 }
 
@@ -809,11 +809,11 @@ span.custom-checkbox {
 }
 
 .inc {
-  color: rgb(131, 192, 131);
+  color: rgb(147, 216, 147);
 }
 
 .dec {
-  color: rgb(216, 133, 133);
+  color: rgb(247, 147, 147);
 }
 
 
@@ -830,7 +830,6 @@ span.custom-checkbox {
   gap: 25px;
   flex: 1;
 }
-
 
 .flip-card {
     perspective: 1000px; 

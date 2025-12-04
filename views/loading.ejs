@@ -123,10 +123,10 @@
         // Initial check
         checkAnalysisStatus();
 
-        // Start polling after 1 second
+        // Poll every 1 second
         setTimeout(() => {
-            statusInterval = setInterval(checkAnalysisStatus, 2500);
-        }, 1000);
+            statusInterval = setInterval(checkAnalysisStatus, 1000);
+        });
     </script>
 </body>
 

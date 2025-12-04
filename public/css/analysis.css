@@ -39,7 +39,7 @@ header {
 }
 
 .share-button:hover {
-  background-color: #2D274B;
+  background-color: #A899FB;
   transition: all 250ms;
 }
 
@@ -405,10 +405,10 @@ nav ul {
 
 #delete-toggle-btn {
   padding: 6px 14px;
-  background: #8f8d9c;
+  background: #CDC5FE;
   border: none;
   border-radius: 6px;
-  color: white;
+  color: #372F6D;
   cursor: pointer;
   font-size: 14px;
 }
@@ -419,7 +419,7 @@ nav ul {
 }
 
 #delete-toggle-btn:hover {
-  background: #5d5b6a;
+  background: #A899FB;
 }
 
 /* checkboxes style */
@@ -498,25 +498,29 @@ span.custom-checkbox {
 }
 
 .confirm-delete-btn {
-  background: #696774;
+  background: #A899FB;
   padding: 6px 14px;
   border-radius: 6px;
   border: none;
-  color: white;
+  color: #372F6D;
   cursor: pointer;
 }
 
 .confirm-delete-btn:hover {
-  background: #4b4953;
+  background: #7A6DCD;
 }
 
 .cancel-delete-btn {
-  background: #8f8d9c;
+  background: #CDC5FE;
   padding: 6px 14px;
   border-radius: 6px;
   border: none;
-  color: white;
+  color: #372F6D;
   cursor: pointer;
+}
+
+.cancel-delete-btn:hover {
+  background-color: #A899FB;
 }
 
 /* Highlight selected items */
@@ -624,7 +628,7 @@ span.custom-checkbox {
 }
 
 .dropdown-selected:hover {
-  background: #3C3565;
+  background: #554A9F;
 }
 
 .arrow {
@@ -653,7 +657,7 @@ span.custom-checkbox {
 }
 
 .dropdown-menu .option:hover {
-  background: #3C3565;
+  background: #554A9F;
 }
 
 /* Sub-menu */
@@ -678,7 +682,7 @@ span.custom-checkbox {
 }
 
 .sub-menu .option:hover {
-  background: #3C3565;
+  background: #554A9F;
 }
 
 /* show menu when dropdown is active */
@@ -688,16 +692,16 @@ span.custom-checkbox {
 
 .dropdown-menu .option.selected,
 .sub-menu .option.selected {
-    background: #5d5b6a !important;
+    background: #554A9F !important;
     color: #EAEFFE;
     border-radius: 6px;
 }
 
 .filter-button .dropdown-selected {
-    background: #8f8d9c;
+    background: #CDC5FE;
     padding: 6px 14px;
     border-radius: 6px;
-    color: #EAEFFE;
+    color: #372F6D;
     cursor: pointer;
     font-size: 13px;
     display: flex;
@@ -707,7 +711,7 @@ span.custom-checkbox {
 }
 
 .filter-button .dropdown-selected:hover {
-    background: #5d5b6a;
+    background: #A899FB;
 }
 
 
@@ -751,7 +755,7 @@ span.custom-checkbox {
   justify-content: space-between;
   align-items: center;
   padding: 10px;
-  background-color:rgba(151, 135, 243, 0.18);
+  background-color: #b9aefa59;
   border-radius: 12px;
 }
 
@@ -805,11 +809,11 @@ span.custom-checkbox {
 }
 
 .inc {
-  color: rgb(131, 192, 131);
+  color: rgb(147, 216, 147);
 }
 
 .dec {
-  color: rgb(216, 133, 133);
+  color: rgb(247, 147, 147);
 }
 
 
@@ -826,7 +830,6 @@ span.custom-checkbox {
   gap: 25px;
   flex: 1;
 }
-
 
 .flip-card {
     perspective: 1000px; 

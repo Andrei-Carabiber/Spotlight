@@ -68,13 +68,23 @@ let analyzer = function () {
                 const id = e.spotify_track_uri;
                 let song = songMap.get(id);
                 if (song) {
+                    song.msPlayed += e.ms_played;
                     song.count++;
-                    song.ms += e.ms_played;
+                    if(e.skipped) {song.skipped++}
+                    if(e.shuffle) {song.shuffle++}
                     song.tsStats.push({ ts: timestampToInt(e.ts), skipped: e.skipped, shuffle: e.shuffle, ms: e.ms_played, country: e.conn_country });
                 } else {
                     let tsArray = [];
                     tsArray.push({ ts: timestampToInt(e.ts), skipped: e.skipped, shuffle: e.shuffle, ms: e.ms_played, country: e.conn_country });
-                    songMap.set(id, { id: id, count: 1, ms: e.ms_played, tsStats: tsArray });
+                    songMap.set(id, { id,
+                        name: e.master_metadata_track_name,
+                        author: e.master_metadata_album_artist_name,
+                        album: e.master_metadata_album_album_name,
+                        msPlayed: e.ms_played,
+                        count: 1,
+                        skipped: e.skipped,
+                        shuffle: e.shuffle,
+                        tsStats: tsArray });
                 }
             }
         });

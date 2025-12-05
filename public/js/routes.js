@@ -351,27 +351,41 @@ async function refresh_evolution_page() {
             if (!series || series.length < 2) return;
 
             // Calculate start and end values
-            const start = series[0];
-            const end = series[series.length - 1];
-
+            // const start = series[0];
+            // const end = series[series.length - 1];
+            
             // Compute percentage change
+            // let percent = 0;
+            // if (start !== 0) {
+            //     percent = ((end - start) / start * 100).toFixed(1);
+            // }
+
+            const firstYears = series.slice(0, 2);
+            const lastYears = series.slice(-2);
+
+            const startAvg = firstYears.reduce((a, b) => a + b, 0) / firstYears.length;
+            const endAvg = lastYears.reduce((a, b) => a + b, 0) / lastYears.length;
+
             let percent = 0;
-            if (start !== 0) {
-                percent = ((end - start) / start * 100).toFixed(1);
+
+            if (startAvg > 0) {
+                percent = ((endAvg - startAvg) / startAvg * 100).toFixed(1);
             }
 
             // Update genre name in the UI
             nameEl.textContent = genreName;
 
             // Update trend direction and style
-            if (end >= start) {
+            const numericPercent = parseFloat(percent);
+
+            if (numericPercent >= 0) {
                 statEl.classList.remove("dec");
                 statEl.classList.add("inc");
-                statEl.innerHTML = `&nearr; +${percent}%`;  // Upward trend
+                statEl.innerHTML = `<span class="trend-arrow">&nearr;</span><span>+${Math.abs(numericPercent).toFixed(1)}%</span>`;
             } else {
                 statEl.classList.remove("inc");
                 statEl.classList.add("dec");
-                statEl.innerHTML = `&searr; ${percent}%`;   // Downward trend
+                statEl.innerHTML = `<span class="trend-arrow">&searr;</span><span>-${Math.abs(numericPercent).toFixed(1)}%</span>`;
             }
         });
     }
@@ -639,7 +653,7 @@ async function refresh_trivia_page() {
             let playedOnce = playedOnceObj.playedOnce;
             let twoRandom = playedOnceObj.twoRandoms;
 
-            trivia.playedOnce = {playedOneTime: playedOnce, twoRandom: twoRandom};
+            trivia.playedOnce = { playedOneTime: playedOnce, twoRandom: twoRandom };
 
             //Testing
             console.log(trivia)
@@ -722,7 +736,7 @@ function initDropdowns() {
                 if (subMenu) subMenu.addEventListener("click", e => e.stopPropagation());
 
                 // prevent submenu from closing when clicking inputs
-                [ startInput, endInput ].forEach(input => {
+                [startInput, endInput].forEach(input => {
                     if (input) {
                         input.addEventListener("click", e => e.stopPropagation()); // prevents closing
                     }
@@ -735,10 +749,10 @@ function initDropdowns() {
                         dateFormat: "Y-m-d",
                         altInput: true,
                         altFormat: "F j, Y",
-                        onChange: function(selectedDates) {
+                        onChange: function (selectedDates) {
                             if (endInput._flatpickr) endInput._flatpickr.set('minDate', selectedDates[0]);
                         },
-                        onOpen: function(selectedDates, dateStr, instance) {
+                        onOpen: function (selectedDates, dateStr, instance) {
                             // stop clicks on the calendar popup from closing dropdown
                             instance.calendarContainer.addEventListener('click', e => e.stopPropagation());
                         }
@@ -749,10 +763,10 @@ function initDropdowns() {
                         dateFormat: "Y-m-d",
                         altInput: true,
                         altFormat: "F j, Y",
-                        onChange: function(selectedDates) {
+                        onChange: function (selectedDates) {
                             if (startInput._flatpickr) startInput._flatpickr.set('maxDate', selectedDates[0]);
                         },
-                        onOpen: function(selectedDates, dateStr, instance) {
+                        onOpen: function (selectedDates, dateStr, instance) {
                             // stop clicks on the calendar popup from closing dropdown
                             instance.calendarContainer.addEventListener('click', e => e.stopPropagation());
                         }
@@ -788,10 +802,10 @@ function initDropdowns() {
                                 dateFormat: "Y-m-d",
                                 altInput: true,
                                 altFormat: "F j, Y",
-                                onChange: function(selectedDates) {
+                                onChange: function (selectedDates) {
                                     if (endInput._flatpickr) endInput._flatpickr.set('minDate', selectedDates[0]);
                                 },
-                                onOpen: function(selectedDates, dateStr, instance) {
+                                onOpen: function (selectedDates, dateStr, instance) {
                                     // stop clicks on the calendar popup from closing dropdown
                                     instance.calendarContainer.addEventListener('click', e => e.stopPropagation());
                                 }
@@ -802,10 +816,10 @@ function initDropdowns() {
                                 dateFormat: "Y-m-d",
                                 altInput: true,
                                 altFormat: "F j, Y",
-                                onChange: function(selectedDates) {
+                                onChange: function (selectedDates) {
                                     if (startInput._flatpickr) startInput._flatpickr.set('maxDate', selectedDates[0]);
                                 },
-                                onOpen: function(selectedDates, dateStr, instance) {
+                                onOpen: function (selectedDates, dateStr, instance) {
                                     // stop clicks on the calendar popup from closing dropdown
                                     instance.calendarContainer.addEventListener('click', e => e.stopPropagation());
                                 }

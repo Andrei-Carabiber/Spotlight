@@ -635,9 +635,11 @@ async function refresh_trivia_page() {
             trivia.peakDay = peakDay
 
             let playedOnceObj = await api.getFivePlayedOnce();
-            let playedOnce = playedOnceObj.playedOnce;
 
-            trivia.playedOnce = playedOnce
+            let playedOnce = playedOnceObj.playedOnce;
+            let twoRandom = playedOnceObj.twoRandoms;
+
+            trivia.playedOnce = {playedOneTime: playedOnce, twoRandom: twoRandom};
 
             //Testing
             console.log(trivia)

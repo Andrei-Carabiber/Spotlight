@@ -38,7 +38,9 @@ router.get('/playedOnceSongs', async(req, res) => {
         if (!data || !data.songs) return res.status(404).json({ message: "Song data not found." });
 
         const playedOnce = analyzer.getFiveOneReproduction(data.songs);
-        res.json({ playedOnce })
+        const twoRandoms = analyzer.getTwoRandoms(data.songs);
+        
+        res.json({ playedOnce, twoRandoms })
 
     } catch (err) {
         console.error("Error fetching most listened day:", err);

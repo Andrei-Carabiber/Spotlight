@@ -655,6 +655,11 @@ async function refresh_trivia_page() {
 
             trivia.playedOnce = { playedOneTime: playedOnce, twoRandom: twoRandom };
 
+            // Oldest Streamed Song
+            let oldestSongObj = await api.getOldestListenedSong();
+
+            trivia.oldestSong = oldestSongObj?.oldestSong;
+
             //Testing
             console.log(trivia)
         } catch (err) {
@@ -662,7 +667,7 @@ async function refresh_trivia_page() {
         }
     }
 
-    document.querySelector("main").innerHTML = ejs.analyzer_trivia({ data: spotifyData });
+    document.querySelector("main").innerHTML = ejs.analyzer_trivia({ data: spotifyData, trivia: trivia });
 
     triviaCardFlip();
 
@@ -781,7 +786,6 @@ function initDropdowns() {
             option.addEventListener("click", async (e) => {
                 e.stopPropagation();
 
-                // inside option click handler
                 if (option.classList.contains("has-submenu")) {
                     const subMenu = option.querySelector(".sub-menu");
                     if (subMenu) {
@@ -795,7 +799,7 @@ function initDropdowns() {
                             if (input) input.addEventListener("click", e => e.stopPropagation());
                         });
 
-                        // initialize Flatpickr only once
+                        // initialize Flatpickr
                         if (startInput && !startInput._flatpickr) {
                             const start = flatpickr(startInput, {
                                 enableTime: false,

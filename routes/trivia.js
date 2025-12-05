@@ -48,3 +48,23 @@ router.get('/playedOnceSongs', async(req, res) => {
     }
 
 })
+
+router.get('/oldestListenedSong', async (req, res) => {
+    try {
+        console.log('req.user.data:', req.user.data);
+        if (!req.user || !req.user.data) {
+            return res.status(401).json({ message: "Not authenticated or no data available." });
+        }
+
+        const data = await Data.findById(req.user.data).select('songs').lean();
+
+        if (!data || !data.songs) return res.status(404).json({ message: "Song data not found." });
+
+        const oldestSong = analyzer.getOldestStreamedSong(data.songs);
+        res.json({ oldestSong });
+
+    } catch (err) {
+        console.error("Error fetching most listened day:", err);
+        res.status(500).json({ message: "Internal server error." });
+    }
+})

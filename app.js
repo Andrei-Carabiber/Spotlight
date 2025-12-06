@@ -126,11 +126,16 @@ function initControllers(app) {
     for (const routeName in routers) {
         const path = `/${routeName}`;
         const router = routers[routeName];
+        console.log(`Registering route: ${path}`);
 
         if (publicRoutes.includes(routeName)) {
             app.use(path, isNotAuthenticated, router);
         } else if (protectedRoutes.includes(routeName)) {
             app.use(path, isAuthenticated, router);
+        }
+        else {
+            //Available to both authentificated and not authentificated users
+            app.use(path, router);
         }
     }
 

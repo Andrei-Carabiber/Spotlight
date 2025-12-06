@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const User = require('../model/userScheme')
+const User = require('../model/userSchema')
 
 module.exports = router;
 

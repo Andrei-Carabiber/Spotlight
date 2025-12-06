@@ -116,21 +116,20 @@ function initControllers(app) {
     const routers = require("./routes");
 
     // Define which routes require which authentication state
-    const publicRoutes = ["login", "register"];
-    const protectedRoutes = [
+    const publicRoutes = new Set(["login", "register"]);
+    const protectedRoutes = new Set([
         "logout", "analyzer", "overview", "profile",
         "status", "evolution", "pattern", "trivia"
-    ];
+    ]);
 
     // Apply middleware and register routers dynamically
     for (const routeName in routers) {
         const path = `/${routeName}`;
         const router = routers[routeName];
-        console.log(`Registering route: ${path}`);
 
-        if (publicRoutes.includes(routeName)) {
+        if (publicRoutes.has(routeName)) {
             app.use(path, isNotAuthenticated, router);
-        } else if (protectedRoutes.includes(routeName)) {
+        } else if (protectedRoutes.has(routeName)) {
             app.use(path, isAuthenticated, router);
         }
         else {

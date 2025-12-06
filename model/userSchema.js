@@ -26,6 +26,6 @@ const userSchema = new mongoose.Schema({
     required: false // Or true, depending on if a user must have data upon creation
   }
 
-});
+}, { timestamps: true });
 
 module.exports = mongoose.model("User", userSchema);

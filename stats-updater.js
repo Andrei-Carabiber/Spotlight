@@ -2,6 +2,7 @@ const { Queue, Worker } = require('bullmq');
 const mongoose = require('mongoose');
 require('dotenv').config();
 
+const Users = require('./model/userSchema');
 const Data = require('./model/dataSchema');
 const GlobalStats = require('./model/globalStatsSchema');
 
@@ -39,6 +40,7 @@ const statsWorker = new Worker(STATS_QUEUE_NAME, async (job) => {
     // 1. Fetch all completed analysis documents from the database
     console.log('Fetching all completed analyses...');
     const allAnalyses = await Data.find({ 'processed.finished': true }).lean();
+    const allUsers = await Users.find({}).lean();
     console.log(`Found ${allAnalyses.length} analyses to process.`);
 
     if (allAnalyses.length === 0) {
@@ -65,9 +67,9 @@ const statsWorker = new Worker(STATS_QUEUE_NAME, async (job) => {
             const currentMs = songMsPlayed.get(song.name) || 0;
             songMsPlayed.set(song.name, currentMs + (song.msPlayed || 0));
 
-            if (song.genre && song.genre !== 'unknown' && song.genre !== 'undefined' && song.count) {
+            if (song.genre && song.genre !== 'unknown' && song.genre !== 'undefined') {
                 const currentGenrePlays = genrePlayCounts.get(song.genre) || 0;
-                genrePlayCounts.set(song.genre, currentGenrePlays + (song.count));
+                genrePlayCounts.set(song.genre, currentGenrePlays + (song.count || 1));
             }
         });
     }
@@ -90,7 +92,7 @@ const statsWorker = new Worker(STATS_QUEUE_NAME, async (job) => {
 
     // Calculate new signups (analyses created in the last 7 days)
     const oneWeekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
-    const newSignups = allAnalyses.filter(a => new Date(a.createdAt) > oneWeekAgo).length;
+    const newSignups = allUsers.filter(a => new Date(a.createdAt) > oneWeekAgo).length;
 
     // --- Create historical snapshot ---
 

@@ -18,15 +18,15 @@ const globalStatsSchema = new mongoose.Schema({
     //Array of 2 elements: [name, value]
     mostPopularGenre: {
         type: Array,
-        default: 'Unknown',
+        default: ['Unknown', 0],
     },
     mostPopularSong: {
         type: Array,
-        default: 'Unknown',
+        default: ['Unknown', 0],
     },
     mostPopularArtist: {
         type: Array,
-        default: 'Unknown',
+        default: ['Unknown', 0],
     },
 
     

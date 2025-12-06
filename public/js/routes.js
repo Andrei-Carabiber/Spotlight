@@ -134,188 +134,188 @@ async function refresh_evolution_page() {
             const echartsScript = document.createElement('script');
             echartsScript.src = 'https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js';
             echartsScript.onload = () => {
-            const myChart = echarts.init(chartDom);
+                const myChart = echarts.init(chartDom);
 
-            const option = {
-                color: chartColors,
-                tooltip: {
-                    trigger: 'axis',
-                    order: 'valueDesc',
-                    axisPointer: {
-                        type: 'cross',
-                        label: {
-                            backgroundColor: '#6a7985'
+                const option = {
+                    color: chartColors,
+                    tooltip: {
+                        trigger: 'axis',
+                        order: 'valueDesc',
+                        axisPointer: {
+                            type: 'cross',
+                            label: {
+                                backgroundColor: '#6a7985'
+                            }
                         }
-                    }
-                },
-                legend: {
-                    data: topGenresYearList.topGenres,
-                    textStyle: {
-                        color: '#EAEFFE'
-                    }
-                },
-                toolbox: {
-                    feature: {
-                        saveAsImage: {}
-                    }
-                },
-                xAxis: [
-                    {
-                        type: 'category',
-                        boundaryGap: false,
-                        data: topGenresYearList.years,
-                        axisLine: { lineStyle: { color: '#EAEFFE' } },
-                        axisLabel: { color: '#EAEFFE' }
-                    }
-                ],
-                yAxis: [
-                    {
-                        type: 'value',
-                        name: 'Plays',
-                        nameLocation: 'middle',
-                        nameGap: 50,
-                        nameRotate: 90,
-                        nameTextStyle: {
-                            color: '#EAEFFE',
-                            fontSize: 14,
-                        },
-                        axisLabel: { color: '#EAEFFE' }
-                    }
-                ],
-                series: [
-                    {
-                        name: topGenresYearList.topGenres[0],
-                        type: 'line',
-                        stack: 'Total',
-                        smooth: true,
-                        lineStyle: {
-                            width: 0
-                        },
-                        showSymbol: false,
-                        areaStyle: {
-                            opacity: 0.8,
-                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                                {
-                                    offset: 0,
-                                    color: 'rgb(128, 255, 165)'
-                                },
-                                {
-                                    offset: 1,
-                                    color: 'rgb(1, 191, 236)'
-                                }
-                            ])
-                        },
-                        emphasis: {
-                            focus: 'series'
-                        },
-                        data: topGenresYearList.topGenresYearList[0]
                     },
-                    {
-                        name: topGenresYearList.topGenres[1],
-                        type: 'line',
-                        stack: 'Total',
-                        smooth: true,
-                        lineStyle: {
-                            width: 0
-                        },
-                        showSymbol: false,
-                        areaStyle: {
-                            opacity: 0.8,
-                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                                {
-                                    offset: 0,
-                                    color: 'rgb(0, 221, 255)'
-                                },
-                                {
-                                    offset: 1,
-                                    color: 'rgb(77, 119, 255)'
-                                }
-                            ])
-                        },
-                        emphasis: {
-                            focus: 'series'
-                        },
-                        data: topGenresYearList.topGenresYearList[1]
+                    legend: {
+                        data: topGenresYearList.topGenres,
+                        textStyle: {
+                            color: '#EAEFFE'
+                        }
                     },
-                    {
-                        name: topGenresYearList.topGenres[2],
-                        type: 'line',
-                        stack: 'Total',
-                        smooth: true,
-                        lineStyle: {
-                            width: 0
-                        },
-                        showSymbol: false,
-                        areaStyle: {
-                            opacity: 0.8,
-                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                                {
-                                    offset: 0,
-                                    color: 'rgb(55, 162, 255)'
-                                },
-                                {
-                                    offset: 1,
-                                    color: 'rgb(116, 21, 219)'
-                                }
-                            ])
-                        },
-                        emphasis: {
-                            focus: 'series'
-                        },
-                        data: topGenresYearList.topGenresYearList[2]
+                    toolbox: {
+                        feature: {
+                            saveAsImage: {}
+                        }
                     },
-                    {
-                        name: topGenresYearList.topGenres[3],
-                        type: 'line',
-                        stack: 'Total',
-                        smooth: true,
-                        lineStyle: {
-                            width: 0
+                    xAxis: [
+                        {
+                            type: 'category',
+                            boundaryGap: false,
+                            data: topGenresYearList.years,
+                            axisLine: { lineStyle: { color: '#EAEFFE' } },
+                            axisLabel: { color: '#EAEFFE' }
+                        }
+                    ],
+                    yAxis: [
+                        {
+                            type: 'value',
+                            name: 'Plays',
+                            nameLocation: 'middle',
+                            nameGap: 50,
+                            nameRotate: 90,
+                            nameTextStyle: {
+                                color: '#EAEFFE',
+                                fontSize: 14,
+                            },
+                            axisLabel: { color: '#EAEFFE' }
+                        }
+                    ],
+                    series: [
+                        {
+                            name: topGenresYearList.topGenres[0],
+                            type: 'line',
+                            stack: 'Total',
+                            smooth: true,
+                            lineStyle: {
+                                width: 0
+                            },
+                            showSymbol: false,
+                            areaStyle: {
+                                opacity: 0.8,
+                                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                                    {
+                                        offset: 0,
+                                        color: 'rgb(128, 255, 165)'
+                                    },
+                                    {
+                                        offset: 1,
+                                        color: 'rgb(1, 191, 236)'
+                                    }
+                                ])
+                            },
+                            emphasis: {
+                                focus: 'series'
+                            },
+                            data: topGenresYearList.topGenresYearList[0]
                         },
-                        showSymbol: false,
-                        areaStyle: {
-                            opacity: 0.8,
-                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                                {
-                                    offset: 0,
-                                    color: 'rgb(255, 0, 135)'
-                                },
-                                {
-                                    offset: 1,
-                                    color: 'rgb(135, 0, 157)'
-                                }
-                            ])
+                        {
+                            name: topGenresYearList.topGenres[1],
+                            type: 'line',
+                            stack: 'Total',
+                            smooth: true,
+                            lineStyle: {
+                                width: 0
+                            },
+                            showSymbol: false,
+                            areaStyle: {
+                                opacity: 0.8,
+                                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                                    {
+                                        offset: 0,
+                                        color: 'rgb(0, 221, 255)'
+                                    },
+                                    {
+                                        offset: 1,
+                                        color: 'rgb(77, 119, 255)'
+                                    }
+                                ])
+                            },
+                            emphasis: {
+                                focus: 'series'
+                            },
+                            data: topGenresYearList.topGenresYearList[1]
                         },
-                        emphasis: {
-                            focus: 'series'
+                        {
+                            name: topGenresYearList.topGenres[2],
+                            type: 'line',
+                            stack: 'Total',
+                            smooth: true,
+                            lineStyle: {
+                                width: 0
+                            },
+                            showSymbol: false,
+                            areaStyle: {
+                                opacity: 0.8,
+                                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                                    {
+                                        offset: 0,
+                                        color: 'rgb(55, 162, 255)'
+                                    },
+                                    {
+                                        offset: 1,
+                                        color: 'rgb(116, 21, 219)'
+                                    }
+                                ])
+                            },
+                            emphasis: {
+                                focus: 'series'
+                            },
+                            data: topGenresYearList.topGenresYearList[2]
                         },
-                        data: topGenresYearList.topGenresYearList[3]
-                    },
-                ]
-            };
+                        {
+                            name: topGenresYearList.topGenres[3],
+                            type: 'line',
+                            stack: 'Total',
+                            smooth: true,
+                            lineStyle: {
+                                width: 0
+                            },
+                            showSymbol: false,
+                            areaStyle: {
+                                opacity: 0.8,
+                                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                                    {
+                                        offset: 0,
+                                        color: 'rgb(255, 0, 135)'
+                                    },
+                                    {
+                                        offset: 1,
+                                        color: 'rgb(135, 0, 157)'
+                                    }
+                                ])
+                            },
+                            emphasis: {
+                                focus: 'series'
+                            },
+                            data: topGenresYearList.topGenresYearList[3]
+                        },
+                    ]
+                };
 
-            myChart.setOption(option);
+                myChart.setOption(option);
 
-            // Synchronize hover with Genre Trends box
-            myChart.on('mouseover', function (params) {
-                const seriesName = params.seriesName;
-                const trendItems = document.querySelectorAll(".genre-trends .genre-info");
-                trendItems.forEach(item => {
-                    const nameEl = item.querySelector(".genre-name");
-                    if (nameEl && nameEl.textContent.trim() === seriesName) {
+                // Synchronize hover with Genre Trends box
+                myChart.on('mouseover', function (params) {
+                    const seriesName = params.seriesName;
+                    const trendItems = document.querySelectorAll(".genre-trends .genre-info");
+                    trendItems.forEach(item => {
+                        const nameEl = item.querySelector(".genre-name");
+                        if (nameEl && nameEl.textContent.trim() === seriesName) {
+                            item.style.opacity = '1';
+                        } else {
+                            item.style.opacity = '0.3';
+                        }
+                    });
+                });
+
+                myChart.on('mouseout', function () {
+                    const trendItems = document.querySelectorAll(".genre-trends .genre-info");
+                    trendItems.forEach(item => {
                         item.style.opacity = '1';
-                    } else {
-                        item.style.opacity = '0.3';
-                    }
+                    });
                 });
-            });
-
-            myChart.on('mouseout', function () {
-                const trendItems = document.querySelectorAll(".genre-trends .genre-info");
-                trendItems.forEach(item => {
-                    item.style.opacity = '1';
-                });
-            });
             };
             document.body.appendChild(echartsScript);
         }
@@ -443,38 +443,38 @@ async function refresh_patterns_page() {
             const echartsScript = document.createElement('script');
             echartsScript.src = 'https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js';
             echartsScript.onload = () => {
-            const myChart = echarts.init(chartDom);
+                const myChart = echarts.init(chartDom);
                 // Ex
-            const option = {
-                color: ['#BAAEFA'],
-                xAxis: {
-                    type: 'category',
-                    data: years,
-                    axisLine: { lineStyle: { color: '#EAEFFE' } },
-                    axisLabel: { color: '#EAEFFE' }
-                },
-                yAxis: {
-                    type: 'value',
-                    axisLabel: { color: '#EAEFFE' },
-                    splitLine: {
-                        show: true,
-                        lineStyle: {
-                            color: '#EAEFFE',
-                            width: 1,
-                            type: 'solid'
+                const option = {
+                    color: ['#BAAEFA'],
+                    xAxis: {
+                        type: 'category',
+                        data: years,
+                        axisLine: { lineStyle: { color: '#EAEFFE' } },
+                        axisLabel: { color: '#EAEFFE' }
+                    },
+                    yAxis: {
+                        type: 'value',
+                        axisLabel: { color: '#EAEFFE' },
+                        splitLine: {
+                            show: true,
+                            lineStyle: {
+                                color: '#EAEFFE',
+                                width: 1,
+                                type: 'solid'
+                            }
                         }
-                    }
 
-                },
-                series: [
-                    {
-                        data: values,
-                        type: 'bar'
-                    }
-                ]
-            };
+                    },
+                    series: [
+                        {
+                            data: values,
+                            type: 'bar'
+                        }
+                    ]
+                };
 
-            myChart.setOption(option);
+                myChart.setOption(option);
             };
             document.body.appendChild(echartsScript);
         }
@@ -488,39 +488,39 @@ async function refresh_patterns_page() {
             const echartsScript = document.createElement('script');
             echartsScript.src = 'https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js';
             echartsScript.onload = () => {
-            const myChart = echarts.init(chartDom);
+                const myChart = echarts.init(chartDom);
 
-            // Ex
-            const option = {
-                color: ['#BAAEFA'],
-                xAxis: {
-                    type: 'category',
-                    data: ["12 AM", "1 AM", "2 AM", "3 AM", "4 AM", "5 AM", "6 AM", "7 AM", "8 AM", "9 AM", "10 AM", "11 AM", "12 PM", "1 PM", "2 PM", "3 PM", "4 PM", "5 PM", "6 PM", "7 PM", "8 PM", "9 PM", "10 PM", "11 PM"],
-                    axisLine: { lineStyle: { color: '#EAEFFE' } },
-                    axisLabel: { color: '#EAEFFE' }
-                },
-                yAxis: {
-                    type: 'value',
-                    axisLabel: { color: '#EAEFFE' },
-                    splitLine: {
-                        show: true,
-                        lineStyle: {
-                            color: '#EAEFFE',
-                            width: 1,
-                            type: 'solid'
+                // Ex
+                const option = {
+                    color: ['#BAAEFA'],
+                    xAxis: {
+                        type: 'category',
+                        data: ["12 AM", "1 AM", "2 AM", "3 AM", "4 AM", "5 AM", "6 AM", "7 AM", "8 AM", "9 AM", "10 AM", "11 AM", "12 PM", "1 PM", "2 PM", "3 PM", "4 PM", "5 PM", "6 PM", "7 PM", "8 PM", "9 PM", "10 PM", "11 PM"],
+                        axisLine: { lineStyle: { color: '#EAEFFE' } },
+                        axisLabel: { color: '#EAEFFE' }
+                    },
+                    yAxis: {
+                        type: 'value',
+                        axisLabel: { color: '#EAEFFE' },
+                        splitLine: {
+                            show: true,
+                            lineStyle: {
+                                color: '#EAEFFE',
+                                width: 1,
+                                type: 'solid'
+                            }
                         }
-                    }
 
-                },
-                series: [
-                    {
-                        data: patterns.countsArray,
-                        type: 'bar'
-                    }
-                ]
-            };
+                    },
+                    series: [
+                        {
+                            data: patterns.countsArray,
+                            type: 'bar'
+                        }
+                    ]
+                };
 
-            myChart.setOption(option);
+                myChart.setOption(option);
             };
             document.body.appendChild(echartsScript);
         }
@@ -910,7 +910,10 @@ async function refresh_patterns_page() {
         const option = {
             tooltip: {
                 trigger: "item",
-                formatter: "{b}: {c} plays"
+                formatter: function (params) {
+                    const val = params.value || 0;
+                    return `${params.name}: ${val} plays`;
+                }
             },
 
             visualMap: {

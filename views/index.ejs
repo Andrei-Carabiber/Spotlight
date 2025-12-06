@@ -8,7 +8,9 @@
     <title>Spotlight - Spotify Data Analyzer</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/home.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
     <!-- SwiperJS css -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
 </head>
@@ -129,315 +131,347 @@
                                 </div>
 
                                 <% } %>
-    
-
-            <!-- Community Insights -->
-            <section class="community-insights">
-                <div class="title">
-                <span class="h8">Community Insights</span>
-                <p class="description">Join thousands of music lovers discovering their listening patterns and exploring their Spotify data.</p>
-                </div>
 
 
-                <div class="swiper">
-                <div class="card-wrapper">
-                    <ul class="card-list swiper-wrapper">
-                    <li class="card-item swiper-slide">
-                        <div class="card-content">
-                        <div class="card-image"><img src="icons/artists-icon.png" alt="icon" /></div>
-                        <div class="card-title">Total Users</div>
-                        <p class="value">1,750</p>
-                        <p class="label">and growing every day</p>
-                        </div>
-                    </li>
+                                    <!-- Community Insights -->
+                                    <section class="community-insights">
+                                        <div class="title">
+                                            <span class="h8">Community Insights</span>
+                                            <p class="description">Join thousands of music lovers discovering their
+                                                listening patterns and exploring their Spotify data.</p>
+                                        </div>
 
-                    <li class="card-item swiper-slide">
-                        <div class="card-content">
-                        <div class="card-image"><img src="icons/artists-icon.png" alt="icon" /></div>
-                        <div class="card-title">Active Sessions</div>
-                        <p class="value">860</p>
-                        <p class="label">in the last hour</p>
-                        </div>
-                    </li>
 
-                    <li class="card-item swiper-slide">
-                        <div class="card-content">
-                        <div class="card-image"><img src="icons/artists-icon.png" alt="icon" /></div>
-                        <div class="card-title">New Signups</div>
-                        <p class="value">120</p>
-                        <p class="label">this week</p>
-                        </div>
-                    </li>
+                                        <div class="swiper">
+                                            <div class="card-wrapper">
+                                                <ul class="card-list swiper-wrapper">
+                                                    <li class="card-item swiper-slide">
+                                                        <div class="card-content" id="total-users-card">
+                                                            <div class="card-image"><img src="icons/artists-icon.png"
+                                                                    alt="icon" /></div>
+                                                            <div class="card-title">Total Users</div>
+                                                            <p class="value">...</p>
+                                                            <p class="label">and growing every day</p>
+                                                        </div>
+                                                    </li>
 
-                    <li class="card-item swiper-slide">
-                        <div class="card-content">
-                        <div class="card-image"><img src="icons/artists-icon.png" alt="icon" /></div>
-                        <div class="card-title">Playlists</div>
-                        <p class="value">4,320</p>
-                        <p class="label">created by users</p>
-                        </div>
-                    </li>
-                    </ul>
+                                                    <li class="card-item swiper-slide">
+                                                        <div class="card-content" id="new-signups-card">
+                                                            <div class="card-image"><img src="icons/artists-icon.png"
+                                                                    alt="icon" /></div>
+                                                            <div class="card-title">New Signups</div>
+                                                            <p class="value">...</p>
+                                                            <p class="label">this week</p>
+                                                        </div>
+                                                    </li>
 
-                    <!-- navigation & pagination -->
-                    <div class="swiper-button-prev"></div>
-                    <div class="swiper-button-next"></div>
-                    <div class="swiper-pagination"></div>
-                </div>
-                </div>
-            </section>
+                                                    <li class="card-item swiper-slide">
+                                                        <div class="card-content" id="top-artist-card">
+                                                            <div class="card-image"><img src="icons/artists-icon.png"
+                                                                    alt="icon" /></div>
+                                                            <div class="card-title">Top Artist</div>
+                                                            <p class="artist">...</p>
+                                                            <p class="value">...</p>
+                                                            <p class="label">across all users</p>
+                                                        </div>
+                                                    </li>
+
+                                                    <li class="card-item swiper-slide">
+                                                        <div class="card-content" id="top-song-card">
+                                                            <div class="card-image"><img src="icons/artists-icon.png"
+                                                                    alt="icon" /></div>
+                                                            <div class="card-title">Top Song</div>
+                                                            <p class="song">...</p>
+                                                            <p class="value">...</p>
+                                                            <p class="label">across all users</p>
+                                                        </div>
+                                                    </li>
+
+                                                    <li class="card-item swiper-slide">
+                                                        <div class="card-content" id="top-genre-card">
+                                                            <div class="card-image"><img src="icons/artists-icon.png"
+                                                                    alt="icon" /></div>
+                                                            <div class="card-title">Top Genre</div>
+                                                            <p class="genre">...</p>
+                                                            <p class="value">...</p>
+                                                            <p class="label">across all users</p>
+                                                        </div>
+                                                    </li>
+
+                                                    <li class="card-item swiper-slide">
+                                                        <div class="card-content" id="avg-listen-time-card">
+                                                            <div class="card-image"><img src="icons/artists-icon.png"
+                                                                    alt="icon" /></div>
+                                                            <div class="card-title">Avg. Listen Time</div>
+                                                            <p class="value">...</p>
+                                                            <p class="label">hours per user</p>
+                                                        </div>
+                                                    </li>
+
+                                                    
+                                                </ul>
+
+                                                <!-- navigation & pagination -->
+                                                <div class="swiper-button-prev"></div>
+                                                <div class="swiper-button-next"></div>
+                                                <div class="swiper-pagination"></div>
+                                            </div>
+                                        </div>
+                                    </section>
         </main>
 
 
 
-    <!-- Footer Start -->
-    <footer>
-        <div class="grid-3">
-            <!-- website -->
-            <div class="footer-box">
-                <div class="footer-title">
-                    <img class="footer-logo" src="/icons/logo.png" alt="Logo">
-                    <span class="h7">Spotlight</span>
+        <!-- Footer Start -->
+        <footer>
+            <div class="grid-3">
+                <!-- website -->
+                <div class="footer-box">
+                    <div class="footer-title">
+                        <img class="footer-logo" src="/icons/logo.png" alt="Logo">
+                        <span class="h7">Spotlight</span>
+                    </div>
+                    <p>Discover your listening patterns and how your music taste has evolved over the years.</p>
                 </div>
-                <p>Discover your listening patterns and how your music taste has evolved over the years.</p>
+
+                <!-- about -->
+                <div class="footer-box">
+                    <span class="h7">About</span>
+                    <p><a href="credits.html">Credits & Attributions</a></p>
+                    <p><a href="">Privacy policy</a></p>
+                    <p><a href="">How it works</a></p>
+                </div>
+
+                <!-- note -->
+                <div class="footer-box">
+                    <span class="h7">Note</span>
+                    <p>This is an unofficial tool and is not affiliated with Spotify. All data processing happens
+                        locally in
+                        your browser.</p>
+                </div>
+            </div>
+            <!-- copyright -->
+            <hr class="divider">
+            <div style="margin: 0px 6%;">
+                <p>&copy; 2025 Spotlight — Last updated Nov 16, 2025</p>
             </div>
 
-            <!-- about -->
-            <div class="footer-box">
-                <span class="h7">About</span>
-                <p><a href="credits.html">Credits & Attributions</a></p>
-                <p><a href="">Privacy policy</a></p>
-                <p><a href="">How it works</a></p>
-            </div>
+        </footer>
+        <!-- Footer End -->
 
-            <!-- note -->
-            <div class="footer-box">
-                <span class="h7">Note</span>
-                <p>This is an unofficial tool and is not affiliated with Spotify. All data processing happens locally in
-                    your browser.</p>
-            </div>
-        </div>
-        <!-- copyright -->
-        <hr class="divider">
-        <div style="margin: 0px 6%;">
-            <p>&copy; 2025 Spotlight — Last updated Nov 16, 2025</p>
-        </div>
-
-    </footer>
-    <!-- Footer End -->
-
-    <!-- COMMUNITY INSIGHTS CSS -->
-    <!-- IMPORTANT: DO NOT MOVE THIS CSS IN home.css (FOR THE MOMENT) -->
-    <style>
-        .h8 {
-            font-size: 25px;
-            font-weight: bold;
-        }
-
-        .community-insights { 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            gap: 18px; 
-            padding: 24px; 
-        }
-
-        .card-list { 
-            margin: 0; 
-            padding: 0; 
-            list-style: none; 
-        }
-
-        .swiper { 
-            width: 100%; 
-            max-width: 1100px; 
-            box-sizing: border-box; 
-        }
-
-        .card-wrapper { 
-            padding: 20px 10px; 
-            box-sizing: border-box; 
-        }
-
-        .swiper-wrapper { 
-            align-items: stretch; 
-        }
-
-        .swiper-slide {
-        display: flex;                     
-        justify-content: center;
-        align-items: stretch;
-        box-sizing: border-box;
-        padding: 6px;                      
-        }
-
-        .card-content {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        gap: 8px;
-        width: 100%;
-        max-width: 310px;      
-        min-width: 230px;      
-        height: 310px;
-        box-sizing: border-box;
-        padding: 18px;
-        border-radius: 12px;
-        border: 1px solid rgba(209, 215, 224, .5);
-        border-right: 1px solid rgba(209, 215, 224, .2);
-        border-bottom: 1px solid rgba(209, 215, 224, .2);
-        background: rgba(209, 215, 224, .08);
-        backdrop-filter: blur(10px);
-        text-align: center;
-        box-shadow: 0 0 25px rgba(116, 94, 238, 0.2);
-        }
-
-        .card-image {
-        width: 64px;
-        height: 64px;
-        border-radius:50%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background: #9787F3;
-        padding: 8px;
-        box-sizing: border-box;
-        }
-
-        .card-image img {
-        max-width: 100%;
-        max-height: 100%;
-        display: block;
-        object-fit: contain;
-        }
-
-        .card-title { 
-            font-size: 20px; 
-            font-weight: 700; 
-            color: #9787F3; 
-        }
-
-        .value { 
-            font-size: 28px; 
-            font-weight: 800; 
-            margin: 0; 
-        }
-
-        .label { 
-            font-size: 14px; 
-            opacity: .85; 
-            color: #BAAEFA; 
-            margin:0; 
-        }
-
-        .swiper-button-prev, .swiper-button-next {
-        color: #EAEFFE;
-        }
-
-        .swiper-pagination { 
-            margin-top: 25px; 
-        }
-
-        .swiper-pagination-bullet {
-            background: #CDC5FE;
-            opacity: .5;
-            width: 12px;
-            height: 12px;
-        }
-
-        .swiper-pagination-bullet-active {
-            background: #9787F3;
-            opacity: 1;
-            width: 28px;
-            height: 12px;
-            border-radius: 10px;
-        }
-    </style>
-
-    <!-- UPLOAD BOX SCRIPT -->
-    <script>
-        const dropZone = document.getElementById("dropZone");
-
-        // Only run the upload script if the dropZone element exists on the page
-        if (dropZone) {
-            const fileInput = document.getElementById("file-upload");
-            const fileNameText = document.getElementById("file-name");
-            const uploadBtn = document.getElementById("upload-button");
-            const chooseFileLabel = document.querySelector(".custom-file-upload");
-            const instructions = document.getElementById("instructions");
-
-            function handleFile(file) {
-                // No file chosen
-                if (!file) {
-                    fileNameText.textContent = "No file selected";
-                    fileNameText.style.display = "block";
-                    uploadBtn.style.display = "none";
-                    chooseFileLabel.style.display = "inline-block";
-                    instructions.style.display = "block";
-                    return;
-                }
-
-                // Invalid ZIP
-                if (!file.name.endsWith(".zip")) {
-                    fileNameText.textContent = "Only ZIP files are allowed";
-                    fileNameText.style.color = "#ff6b6b";
-                    fileInput.value = "";
-                    uploadBtn.style.display = "none";
-                    chooseFileLabel.style.display = "inline-block";
-                    instructions.style.display = "block";
-                    return;
-                }
-
-                // Valid ZIP >> update UI
-                fileNameText.textContent = "📁 " + file.name;
-                fileNameText.style.color = "";
-                uploadBtn.style.display = "";
-                chooseFileLabel.style.display = "none";
-                instructions.style.display = "none";
-
-                // Set the file into the hidden input (needed for form submission)
-                const dataTransfer = new DataTransfer();
-                dataTransfer.items.add(file);
-                fileInput.files = dataTransfer.files;
+        <!-- COMMUNITY INSIGHTS CSS -->
+        <!-- IMPORTANT: DO NOT MOVE THIS CSS IN home.css (FOR THE MOMENT) -->
+        <style>
+            .h8 {
+                font-size: 25px;
+                font-weight: bold;
             }
 
-            // File selected through the file input
-            fileInput.addEventListener("change", () => { // "change" is used every time the user selects a file to upload
-                const file = fileInput.files[0]; // a file list containing all files the user selected, but we take only the first one
-                handleFile(file); // checks if it's a valid zip file and handles it accordingly
-            });
+            .community-insights {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 18px;
+                padding: 24px;
+            }
 
-            // Drag & drop events
-            dropZone.addEventListener("dragover", (e) => {
-                e.preventDefault(); // file is dropped in the upload-box, not opened in the browser
-                dropZone.classList.add("dragover"); // for css 
-            });
+            .card-list {
+                margin: 0;
+                padding: 0;
+                list-style: none;
+            }
 
-            dropZone.addEventListener("dragleave", () => {
-                dropZone.classList.remove("dragover"); // recognizes when the user moves the cursor outside the upload box
-            });
+            .swiper {
+                width: 100%;
+                max-width: 1100px;
+                box-sizing: border-box;
+            }
 
-            dropZone.addEventListener("drop", (e) => {
-                e.preventDefault();
-                dropZone.classList.remove("dragover");
+            .card-wrapper {
+                padding: 20px 10px;
+                box-sizing: border-box;
+            }
 
-                const droppedFile = e.dataTransfer.files[0]; // list of files that were dropped, but we consider only the first one
-                if (droppedFile) {
-                    handleFile(droppedFile);
+            .swiper-wrapper {
+                align-items: stretch;
+            }
+
+            .swiper-slide {
+                display: flex;
+                justify-content: center;
+                align-items: stretch;
+                box-sizing: border-box;
+                padding: 6px;
+            }
+
+            .card-content {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 8px;
+                width: 100%;
+                max-width: 310px;
+                min-width: 230px;
+                height: 310px;
+                box-sizing: border-box;
+                padding: 18px;
+                border-radius: 12px;
+                border: 1px solid rgba(209, 215, 224, .5);
+                border-right: 1px solid rgba(209, 215, 224, .2);
+                border-bottom: 1px solid rgba(209, 215, 224, .2);
+                background: rgba(209, 215, 224, .08);
+                backdrop-filter: blur(10px);
+                text-align: center;
+                box-shadow: 0 0 25px rgba(116, 94, 238, 0.2);
+            }
+
+            .card-image {
+                width: 64px;
+                height: 64px;
+                border-radius: 50%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background: #9787F3;
+                padding: 8px;
+                box-sizing: border-box;
+            }
+
+            .card-image img {
+                max-width: 100%;
+                max-height: 100%;
+                display: block;
+                object-fit: contain;
+            }
+
+            .card-title {
+                font-size: 20px;
+                font-weight: 700;
+                color: #9787F3;
+            }
+
+            .value {
+                font-size: 28px;
+                font-weight: 800;
+                margin: 0;
+            }
+
+            .label {
+                font-size: 14px;
+                opacity: .85;
+                color: #BAAEFA;
+                margin: 0;
+            }
+
+            .swiper-button-prev,
+            .swiper-button-next {
+                color: #EAEFFE;
+            }
+
+            .swiper-pagination {
+                margin-top: 25px;
+            }
+
+            .swiper-pagination-bullet {
+                background: #CDC5FE;
+                opacity: .5;
+                width: 12px;
+                height: 12px;
+            }
+
+            .swiper-pagination-bullet-active {
+                background: #9787F3;
+                opacity: 1;
+                width: 28px;
+                height: 12px;
+                border-radius: 10px;
+            }
+        </style>
+
+        <!-- UPLOAD BOX SCRIPT -->
+        <script>
+            const dropZone = document.getElementById("dropZone");
+
+            // Only run the upload script if the dropZone element exists on the page
+            if (dropZone) {
+                const fileInput = document.getElementById("file-upload");
+                const fileNameText = document.getElementById("file-name");
+                const uploadBtn = document.getElementById("upload-button");
+                const chooseFileLabel = document.querySelector(".custom-file-upload");
+                const instructions = document.getElementById("instructions");
+
+                function handleFile(file) {
+                    // No file chosen
+                    if (!file) {
+                        fileNameText.textContent = "No file selected";
+                        fileNameText.style.display = "block";
+                        uploadBtn.style.display = "none";
+                        chooseFileLabel.style.display = "inline-block";
+                        instructions.style.display = "block";
+                        return;
+                    }
+
+                    // Invalid ZIP
+                    if (!file.name.endsWith(".zip")) {
+                        fileNameText.textContent = "Only ZIP files are allowed";
+                        fileNameText.style.color = "#ff6b6b";
+                        fileInput.value = "";
+                        uploadBtn.style.display = "none";
+                        chooseFileLabel.style.display = "inline-block";
+                        instructions.style.display = "block";
+                        return;
+                    }
+
+                    // Valid ZIP >> update UI
+                    fileNameText.textContent = "📁 " + file.name;
+                    fileNameText.style.color = "";
+                    uploadBtn.style.display = "";
+                    chooseFileLabel.style.display = "none";
+                    instructions.style.display = "none";
+
+                    // Set the file into the hidden input (needed for form submission)
+                    const dataTransfer = new DataTransfer();
+                    dataTransfer.items.add(file);
+                    fileInput.files = dataTransfer.files;
                 }
-            });
 
-            // Clicking the whole box opens file picker
-            dropZone.addEventListener("click", (e) => {
-                if (e.target === uploadBtn || e.target === chooseFileLabel) return;
+                // File selected through the file input
+                fileInput.addEventListener("change", () => { // "change" is used every time the user selects a file to upload
+                    const file = fileInput.files[0]; // a file list containing all files the user selected, but we take only the first one
+                    handleFile(file); // checks if it's a valid zip file and handles it accordingly
+                });
 
-                fileInput.click(); // lets user select a file
-            });
-        }
-    </script>
+                // Drag & drop events
+                dropZone.addEventListener("dragover", (e) => {
+                    e.preventDefault(); // file is dropped in the upload-box, not opened in the browser
+                    dropZone.classList.add("dragover"); // for css 
+                });
 
-    <!-- CAROUSEL SCRIPT 
+                dropZone.addEventListener("dragleave", () => {
+                    dropZone.classList.remove("dragover"); // recognizes when the user moves the cursor outside the upload box
+                });
+
+                dropZone.addEventListener("drop", (e) => {
+                    e.preventDefault();
+                    dropZone.classList.remove("dragover");
+
+                    const droppedFile = e.dataTransfer.files[0]; // list of files that were dropped, but we consider only the first one
+                    if (droppedFile) {
+                        handleFile(droppedFile);
+                    }
+                });
+
+                // Clicking the whole box opens file picker
+                dropZone.addEventListener("click", (e) => {
+                    if (e.target === uploadBtn || e.target === chooseFileLabel) return;
+
+                    fileInput.click(); // lets user select a file
+                });
+            }
+        </script>
+
+        <!-- CAROUSEL SCRIPT 
     <script>
     document.addEventListener("DOMContentLoaded", function () {
     const track = document.querySelector(".carousel-track");
@@ -543,39 +577,99 @@
 });
 </script>
 -->
-<!-- SwiperJS script -->
-<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+        <!-- SwiperJS script -->
+        <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
 
-<script>
-    const swiper = new Swiper('.card-wrapper', {
-      loop: true,              
-      spaceBetween: 20,
-      slidesPerView: 1,
-      centeredSlides: false,
+        <script>
+            const swiper = new Swiper('.card-wrapper', {
+                loop: true,
+                spaceBetween: 20,
+                slidesPerView: 1,
+                centeredSlides: false,
 
-      pagination: {
-        el: '.swiper-pagination',
-        clickable: true,
-        dynamicBullets: true
-      },
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                    dynamicBullets: true
+                },
 
-      navigation: {
-        nextEl: '.swiper-button-next',
-        prevEl: '.swiper-button-prev',
-      },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
 
-      breakpoints: {
-        640: { slidesPerView: 1 },
-        768: { slidesPerView: 2 },
-        1024: { slidesPerView: 3 }
-      }
-    });
-</script>
+                breakpoints: {
+                    640: { slidesPerView: 1 },
+                    768: { slidesPerView: 2 },
+                    1024: { slidesPerView: 3 }
+                }
+            });
+        </script>
 
+        <script src="js/api-client.js"></script>
 
+        <!-- SCRIPT TO FETCH AND DISPLAY GLOBAL STATS -->
+        <script>
+            // 1. Declare a global variable to hold the stats
+            let globalStats = null;
 
-    <script src="js/ejs.min.js"></script>
-    <script src="js/views.js"></script>
+            // 2. Function to fetch stats from the server using your API client
+            async function getGlobalStats() {
+                try {
+                    // Assuming api.getGlobalStats() fetches and returns the stats object directly
+                    const stats = await api.getGlobalStats();
+                    return stats;
+                } catch (error) {
+                    console.error("Could not fetch global stats:", error);
+                    return null;
+                }
+            }
+
+            // 3. Function to update the UI with the fetched stats
+            function updateCommunityInsights(stats) {
+                if (!stats) return;
+
+                console.log("Stats are:", stats)
+
+                // Update Total Users card
+                const totalUsersCard = document.querySelector('#total-users-card .value');
+                if (totalUsersCard) totalUsersCard.textContent = stats.totalUsers.toLocaleString();
+
+                // Update New Signups card
+                const newSignupsCard = document.querySelector('#new-signups-card .value');
+                if (newSignupsCard) newSignupsCard.textContent = stats.newSignups.toLocaleString();
+
+                // Update Top Artist card
+                const topArtistCardName = document.querySelector('#top-artist-card .artist');
+                if (topArtistCardName) topArtistCardName.textContent = stats.mostPopularArtist[0] || 'N/A';
+                const topArtistCardValue = document.querySelector('#top-artist-card .value')
+                if (topArtistCardValue) topArtistCardValue.textContent = `${stats.mostPopularArtist[1] || '0'} hours`;
+
+                // Update Top Genre card
+                const topGenreCardName = document.querySelector('#top-genre-card .genre');
+                if (topGenreCardName) topGenreCardName.textContent = stats.mostPopularGenre[0] || 'N/A';
+                const topGenreCardValue = document.querySelector('#top-genre-card .value');
+                if (topGenreCardValue) topGenreCardValue.textContent = `${stats.mostPopularGenre[1] || '0'} hours`;    
+
+                const topSongCardName = document.querySelector('#top-song-card .song');
+                if (topSongCardName) topSongCardName.textContent = stats.mostPopularSong[0] || 'N/A';
+                const topSongCardValue = document.querySelector('#top-song-card .value');
+                if (topSongCardValue) topSongCardValue.textContent = `${stats.mostPopularSong[1] || '0'} hours`;
+
+                // Update Average Listening Time card
+                const avgListenTimeCard = document.querySelector('#avg-listen-time-card .value');
+                if (avgListenTimeCard) avgListenTimeCard.textContent = `${stats.averageListeningTime.toLocaleString()} hours`;
+
+            }
+
+            // 4. Run the functions when the page loads
+            document.addEventListener('DOMContentLoaded', async () => {
+                globalStats = await getGlobalStats();
+                updateCommunityInsights(globalStats);
+            });
+        </script>
+        <script src="js/ejs.min.js"></script>
+        <script src="js/views.js"></script>
 
 </body>
 

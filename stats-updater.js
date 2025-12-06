@@ -53,7 +53,7 @@ const statsWorker = new Worker(STATS_QUEUE_NAME, async (job) => {
     let totalHours = 0;
     const artistMsPlayed = new Map();
     const songMsPlayed = new Map();
-    const genrePlayCounts = new Map();
+    const genreTimePlayed = new Map();
 
     for (const analysis of allAnalyses) {
         totalHours += analysis.totalHours || 0;
@@ -68,8 +68,8 @@ const statsWorker = new Worker(STATS_QUEUE_NAME, async (job) => {
             songMsPlayed.set(song.name, currentMs + (song.msPlayed || 0));
 
             if (song.genre && song.genre !== 'unknown' && song.genre !== 'undefined') {
-                const currentGenrePlays = genrePlayCounts.get(song.genre) || 0;
-                genrePlayCounts.set(song.genre, currentGenrePlays + (song.count || 1));
+                const currentGenreTime = genreTimePlayed.get(song.genre) || 0;
+                genreTimePlayed.set(song.genre, currentGenreTime + (song.msPlayed));
             }
         });
     }
@@ -80,15 +80,24 @@ const statsWorker = new Worker(STATS_QUEUE_NAME, async (job) => {
     // Find the most popular items
     const topArtistEntry = [...artistMsPlayed.entries()].reduce((a, b) => b[1] > a[1] ? b : a, ['', 0]);
     const topSongEntry = [...songMsPlayed.entries()].reduce((a, b) => b[1] > a[1] ? b : a, ['', 0]);
-    const topGenreEntry = [...genrePlayCounts.entries()].reduce((a, b) => b[1] > a[1] ? b : a, ['', 0]);
+    const topGenreEntry = [...genreTimePlayed.entries()].reduce((a, b) => b[1] > a[1] ? b : a, ['', 0]);
 
     // Format the data as [name, value_in_hours] for artist and song
-    const mostPopularArtist = [topArtistEntry[0], topArtistEntry[1] / MS_IN_HOUR];
-    const mostPopularSong = [topSongEntry[0], topSongEntry[1] / MS_IN_HOUR];
-    // Format for genre is [name, play_count]
-    const mostPopularGenre = topGenreEntry;
+    const mostPopularArtist = [
+        topArtistEntry[0],
+        parseFloat((topArtistEntry[1] / MS_IN_HOUR).toFixed(2))
+    ];
+    const mostPopularSong = [
+        topSongEntry[0],
+        parseFloat((topSongEntry[1] / MS_IN_HOUR).toFixed(2))
+    ];
 
-    const averageListeningTime = totalUsers > 0 ? totalHours / totalUsers : 0;
+    const mostPopularGenre = [
+        topGenreEntry[0],
+        parseFloat((topGenreEntry[1] / MS_IN_HOUR).toFixed(2))
+    ];
+
+    const averageListeningTime = totalUsers > 0 ? parseFloat((totalHours / totalUsers).toFixed(2)) : 0;
 
     // Calculate new signups (analyses created in the last 7 days)
     const oneWeekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);

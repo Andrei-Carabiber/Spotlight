@@ -75,6 +75,10 @@ api = function () {
         return fetchJSON('GET', '/trivia/oldestListenedSong');
     }
 
+    function getGlobalStats() {
+        return fetchJSON('GET', '/globalStatistics');
+    }
+
 
     return {
         getAllData,
@@ -85,6 +89,7 @@ api = function () {
         deleteElements,
         getPeakDay,
         getFivePlayedOnce,
-        getOldestListenedSong
+        getOldestListenedSong,
+        getGlobalStats
     }
 }();

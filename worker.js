@@ -73,6 +73,7 @@ async function runAnalysis(dataId, zipBuffer, fileName) {
     }
 }
 
+
 // --- The BullMQ Worker ---
 const concurrency = os.cpus().length > 2 ? os.cpus().length - 1 : os.cpus().length;
 console.log(`Starting worker with concurrency: ${concurrency}`);

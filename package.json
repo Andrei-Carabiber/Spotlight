@@ -7,7 +7,9 @@
   "license": "MIT",
   "scripts": {
     "start": "node app.js",
-    "worker": "node worker.js"
+    "worker": "node worker.js",
+    "stats:worker": "node stats-updater.js",
+    "dev": "concurrently \"yarn:start\" \"yarn:worker\" \"yarn:stats:worker\""
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
@@ -26,5 +28,8 @@
     "node-fetch": "2",
     "passport": "^0.7.0",
     "passport-local": "^1.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
   }
 }

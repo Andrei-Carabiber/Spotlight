@@ -62,82 +62,161 @@
 </nav>
 
 <!-- Analysis -->
-        <!-- Just plain fun facts or trivia quiz? -->
-        <section class="analysis overview-content trivia-content">
-            <div class="rows">
-                <div class="trivias trivia1 flip-card">
-                    <div class="inner">
-                        <div class="front">One-play Songs</div>
-                        <div class="back">
-                            <span class="trivia-title"><b>Some random songs you only played once</b></span> <!-- quiz -->
-                            <p class="fun-fact">Question</p>
-                            <div class="guess guess1">Option 1</div>
-                            <div class="guess guess2">Option 2</div>
-                            <div class="guess guess3">Option 3</div>
-                            <button class="close-btn">Close</button>
+<section class="analysis overview-content trivia-content">
+    <div class="rows">
+        <div class="trivias trivia1 flip-card">
+            <div class="inner">
+                <div class="front">One-play Songs</div>
+                <div class="back">
+                    <span class="trivia-title"><b>Hit-and-Run Tracks</b></span> 
+                    <div class="quiz-card" data-id="1">
+                        <p class="quiz-question"></p>
+                        <div class="quiz-options">
+                            <button class="guess guess1">Option</button>
+                            <button class="guess guess2">Option</button>
+                            <button class="guess guess3">Option</button>
                         </div>
                     </div>
-                </div>
-                <div class="trivias trivia2 flip-card">
-                    <div class="inner">
-                        <div class="front">5 Most Shuffled Songs</div>
-                        <div class="back">
-                            <span class="trivia-title"><b>Musical Roulette</b></span> <!-- fun fact -->
-                            <p class="fun-fact">Fun fact</p>
-                            <button class="close-btn">Close</button>
-                        </div>
+                    <div class="buttons">
+                        <button class="close-btn">Close</button>
+                        <button class="more-btn">Info</button>
                     </div>
-                </div>
-                <div class="trivias trivia3 flip-card">
-                    <div class="inner">
-                        <div class="front">Most Skipped Song</div>
-                        <div class="back">
-                            <span class="trivia-title"><b>Thank you, Next!</b></span> <!-- quiz -->
-                            <p class="fun-fact">Question</p>
-                            <div class="guess guess1">Option 1</div>
-                            <div class="guess guess2">Option 2</div>
-                            <div class="guess guess3">Option 3</div>
-                            <button class="close-btn">Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
 
-            <div class="rows">
-                <div class="trivias trivia4 flip-card">
-                    <div class="inner">
-                        <div class="front">Oldest Song</div>
-                        <div class="back">
-                            <span class="trivia-title"><b>Old but Gold</b></span> <!-- fun fact -->
-                            <p class="fun-fact">Fun fact</p>
-                            <button class="close-btn">Close</button>
+                    <div class="info-side">
+                        <div class="info-content">content</div>
+                        <button class="back-btn">Back</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="trivias trivia2 flip-card">
+            <div class="inner">
+                <div class="front">Most Shuffled Song</div>
+                <div class="back">
+                    <span class="trivia-title"><b>Musical Roulette</b></span> 
+                    <div class="quiz-card" data-id="2">
+                        <p class="quiz-question"></p>
+                        <div class="quiz-options">
+                            <button class="guess guess1">Option</button>
+                            <button class="guess guess2">Option</button>
+                            <button class="guess guess3">Option</button>
                         </div>
                     </div>
-                </div>
-                <div class="trivias trivia5 flip-card">
-                    <div class="inner">
-                        <div class="front">Most Ignored Artist</div>
-                        <div class="back">
-                            <span class="trivia-title"><b>Wait, Who's that?</b></span> <!-- quiz -->
-                            <p class="fun-fact">Question</p>
-                            <div class="guess guess1">Option 1</div>
-                            <div class="guess guess2">Option 2</div>
-                            <div class="guess guess3">Option 3</div>
-                            <button class="close-btn">Close</button>
-                        </div>
+                    <div class="buttons">
+                        <button class="close-btn">Close</button>
+                        <button class="more-btn">Info</button>
                     </div>
-                </div>
-                <div class="trivias trivia6 flip-card">
-                    <div class="inner">
-                        <div class="front">Latest Listened Song</div>
-                        <div class="back">
-                            <span class="trivia-title"><b>Hot Off the Headphones</b></span> <!-- fun fact -->
-                            <p class="fun-fact">Fun fact</p>
-                            <button class="close-btn">Close</button>
-                        </div>
+
+                    <div class="info-side">
+                        <div class="info-content">content</div>
+                        <button class="back-btn">Back</button>
                     </div>
                 </div>
             </div>
-        </section>
-    
-    </main>
+        </div>
+        <div class="trivias trivia3 flip-card">
+            <div class="inner">
+                <div class="front">Most Interrupted Song</div>
+                <div class="back">
+                    <span class="trivia-title"><b>Thank you, Next!</b></span> 
+                    <div class="quiz-card" data-id="3">
+                        <p class="quiz-question"></p>
+                        <div class="quiz-options">
+                            <button class="guess guess1">Option</button>
+                            <button class="guess guess2">Option</button>
+                            <button class="guess guess3">Option</button>
+                        </div>
+                    </div>
+                    <div class="buttons">
+                        <button class="close-btn">Close</button>
+                        <button class="more-btn">Info</button>
+                    </div>
+
+                    <div class="info-side">
+                        <div class="info-content">content</div>
+                        <button class="back-btn">Back</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="rows">
+        <div class="trivias trivia4 flip-card">
+            <div class="inner">
+                <div class="front">Oldest Song</div>
+                <div class="back">
+                    <span class="trivia-title"><b>Old but Gold</b></span> 
+                    <div class="quiz-card" data-id="4">
+                        <p class="quiz-question"></p>
+                        <div class="quiz-options">
+                            <button class="guess guess1">Option</button>
+                            <button class="guess guess2">Option</button>
+                            <button class="guess guess3">Option</button>
+                        </div>
+                    </div>
+                    <div class="buttons">
+                        <button class="close-btn">Close</button>
+                        <button class="more-btn">Info</button>
+                    </div>
+
+                    <div class="info-side">
+                        <div class="info-content">content</div>
+                        <button class="back-btn">Back</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="trivias trivia5 flip-card">
+            <div class="inner">
+                <div class="front">Played on Your Birthday</div>
+                <div class="back">
+                    <span class="trivia-title"><b>Birthday Jam</b></span> 
+                    <div class="quiz-card" data-id="5">
+                        <p class="quiz-question"></p>
+                        <div class="quiz-options">
+                            <button class="guess guess1">Option</button>
+                            <button class="guess guess2">Option</button>
+                            <button class="guess guess3">Option</button>
+                        </div>
+                    </div>
+                    <div class="buttons">
+                        <button class="close-btn">Close</button>
+                        <button class="more-btn">Info</button>
+                    </div>
+
+                    <div class="info-side">
+                        <div class="info-content">content</div>
+                        <button class="back-btn">Back</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="trivias trivia6 flip-card">
+            <div class="inner">
+                <div class="front">Most Active Day</div>
+                <div class="back">
+                    <span class="trivia-title"><b>Hot Off the Headphones</b></span> 
+                    <div class="quiz-card" data-id="6">
+                        <p class="quiz-question"></p>
+                        <div class="quiz-options">
+                            <button class="guess guess1">Option</button>
+                            <button class="guess guess2">Option</button>
+                            <button class="guess guess3">Option</button>
+                        </div>
+                    </div>
+                    <div class="buttons">
+                        <button class="close-btn">Close</button>
+                        <button class="more-btn">Info</button>
+                    </div>
+
+                    <div class="info-side">
+                        <div class="info-content">content</div>
+                        <button class="back-btn">Back</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

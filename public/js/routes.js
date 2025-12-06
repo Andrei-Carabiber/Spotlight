@@ -1036,6 +1036,7 @@ async function refresh_trivia_page() {
     document.querySelector("main").innerHTML = ejs.analyzer_trivia({ data: spotifyData, trivia: trivia });
 
     triviaCardFlip();
+    triviaQuiz();
 
     intercept_links(document.querySelector('main'));
 
@@ -1429,7 +1430,7 @@ function initPagination() {
     });
 }
 
-/* For Trivia */
+/* FOR TRIVIA */
 function triviaCardFlip() {
     document.querySelectorAll('.flip-card').forEach(card => {
         const inner = card.querySelector('.inner');
@@ -1448,6 +1449,179 @@ function triviaCardFlip() {
             card.classList.remove('flipped');
         });
     });
+}
+
+// Trivia Quiz
+// Global variable for quiz score
+globalThis.triviaScore = 0;
+
+// Randomize options order
+function shuffle(arr) {
+    return arr.slice().sort(() => Math.random() - 0.5);
+}
+
+function triviaQuiz() {
+    const quizData = {
+        "1": { 
+            question: "Which song was played only once?", 
+            answers: [
+                { text: "Song 1", correct: true }, 
+                { text: "Song 2", correct: false }, 
+                { text: "Song 3", correct: false }
+            ] 
+        },
+        "2": { 
+            question: "Which of these is one of the most shuffled songs in your Streaming History?", 
+            answers: [
+                { text: "Song 1", correct: false }, 
+                { text: "Song 2", correct: false }, 
+                { text: "Song 3", correct: true }
+            ] 
+        },
+        "3": { 
+            question: "[song name is your most interrupted song. How many times was it skipped?", 
+            answers: [
+                { text: "0", correct: false }, 
+                { text: "47", correct: true }, 
+                { text: "2659", correct: false }
+            ] 
+        },
+        "4": { 
+            question: "What is the very first song you listened to on Spotify?", 
+            answers: [
+                { text: "Song 1", correct: false }, 
+                { text: "Song 2", correct: true }, 
+                { text: "Song 3", correct: false }
+            ] 
+        },
+        "5": { 
+            question: "What song did you listen to on your birthday?", 
+            answers: [
+                { text: "Song 1", correct: false }, 
+                { text: "Song 2", correct: true }, 
+                { text: "Song 3", correct: false }
+            ] 
+        },
+        "6": { 
+            question: "What day do you listen to music the most?", 
+            answers: [
+                { text: "Monday", correct: false }, 
+                { text: "Sunday", correct: false }, 
+                { text: "Saturday", correct: true }
+            ] 
+        }
+    };
+
+    document.querySelectorAll(".flip-card").forEach(card => {
+        const front = card.querySelector(".front");
+        const closeBtn = card.querySelector(".close-btn");
+        const quizCard = card.querySelector(".quiz-card");
+        const id = quizCard.dataset.id;
+
+        const qData = quizData[id];
+
+        // Fill quiz
+        const qEl = quizCard.querySelector(".quiz-question");
+        const buttons = [...quizCard.querySelectorAll(".guess")];
+        const answers = shuffle(qData.answers);
+
+        qEl.textContent = qData.question;
+        buttons.forEach((btn, i) => {
+        btn.textContent = answers[i].text;
+        btn.dataset.correct = answers[i].correct;
+        });
+
+        // Open/Close card
+        front.addEventListener("click", () => card.classList.add("flipped"));
+        closeBtn.addEventListener("click", () => card.classList.remove("flipped"));
+
+        // Answer handler
+        buttons.forEach(btn => {
+        btn.addEventListener("click", e => {
+            e.stopPropagation();
+            if (card.dataset.answered === "true") return;
+
+            card.dataset.answered = "true";
+            const correct = btn.dataset.correct === "true";
+
+            if (correct) {
+            btn.classList.add("correct");
+            window.triviaScore++;
+            showConfetti(2000);
+            } else {
+            btn.classList.add("incorrect");
+            buttons.forEach(b => { if (b.dataset.correct === "true") b.classList.add("correct"); });
+            showShake(quizCard);
+            }
+
+            buttons.forEach(b => b.disabled = true);
+
+            // Show Info button
+            const moreBtn = card.querySelector(".more-btn");
+            if (moreBtn) moreBtn.style.display = "inline-block";
+        });
+        });
+
+        // More button shows more info about that card's topic
+        const moreBtn = card.querySelector(".more-btn");
+        if (moreBtn) {
+        moreBtn.addEventListener("click", e => {
+
+            const info = card.querySelector(".info-side");
+
+            info.classList.add("active");  // show info
+        });
+        }
+
+        // Back buttons takes you back to the quiz
+        const backBtn = card.querySelector(".back-btn");
+        if (backBtn) {
+        backBtn.addEventListener("click", e => {
+
+            const info = card.querySelector(".info-side");
+
+            info.classList.remove("active"); // hide info
+        });
+        }
+
+        // // Close button on info side flips the card
+        // const infoCloseBtn = card.querySelector(".info-side .close-btn");
+        // if (infoCloseBtn) {
+        //   infoCloseBtn.addEventListener("click", e => {
+        //     card.classList.remove("flipped");
+        //     // const back = card.querySelector(".back");
+        //     const info = card.querySelector(".info-side");
+        //     // info.style.display = "none";
+        //     // back.style.display = "flex"; // ready for next view
+
+        //     info.classList.remove("active");   // hide info
+        //   });
+        // }
+    });
+
+    // For losing animation
+    function showShake(el) {
+        el.classList.add("shake");
+        setTimeout(() => el.classList.remove("shake"), 400);
+    }
+
+    // For winning animation
+    function showConfetti(duration) {
+        const container = document.createElement("div");
+        container.className = "confetti-container";
+        for (let i = 0; i < 40; i++) {
+            const p = document.createElement("div");
+            p.className = "confetti-piece";
+            p.style.left = Math.random() * 100 + "vw";
+            p.style.animationDelay = Math.random() * 0.5 + "s";
+            container.appendChild(p);
+        }
+        document.body.appendChild(container);
+        setTimeout(() => {
+            container.classList.add("confetti-fade");
+            setTimeout(() => container.remove(), 700);
+        }, duration);
+    }
 }
 
 

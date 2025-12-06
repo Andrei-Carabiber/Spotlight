@@ -447,6 +447,18 @@ async function refresh_patterns_page() {
                 // Ex
                 const option = {
                     color: ['#BAAEFA'],
+                    tooltip: {
+                        trigger: 'axis',
+                        axisPointer: {
+                            type: 'shadow'
+                        }
+                    },
+                    grid: {
+                        left: '3%',
+                        right: '4%',
+                        bottom: '3%',
+                        containLabel: true
+                    },
                     xAxis: {
                         type: 'category',
                         data: years,
@@ -455,6 +467,14 @@ async function refresh_patterns_page() {
                     },
                     yAxis: {
                         type: 'value',
+                        name: 'Hours',
+                        nameLocation: 'middle',
+                        nameGap: 32,
+                        nameRotate: 90,
+                        nameTextStyle: {
+                            color: '#EAEFFE',
+                            fontSize: 14,
+                        },
                         axisLabel: { color: '#EAEFFE' },
                         splitLine: {
                             show: true,
@@ -469,7 +489,9 @@ async function refresh_patterns_page() {
                     series: [
                         {
                             data: values,
-                            type: 'bar'
+                            type: 'bar',
+                            name: 'Hours',
+                            barWidth: '60%',
                         }
                     ]
                 };

@@ -1465,9 +1465,9 @@ function triviaQuiz() {
         "1": { 
             question: "Which of these songs did you play only once?", 
             answers: [
-                { text: "Song 1", correct: true }, 
-                { text: "Song 2", correct: false }, 
-                { text: "Song 3", correct: false }
+                { text: trivia.playedOnce.playedOneTime[0]?.name, correct: true }, 
+                { text: trivia.playedOnce.twoRandom[0].name, correct: false }, 
+                { text: trivia.playedOnce.twoRandom[1].name, correct: false }
             ] 
         },
         "2": { 

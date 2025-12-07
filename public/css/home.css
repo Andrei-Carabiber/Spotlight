@@ -259,7 +259,7 @@ html, body {
   grid-template-rows:
       auto    /* icon */
       auto    /* title */
-      42px    /* optional line (artist/song/genre) */
+      52px    /* optional line (artist/song/genre) */
       1fr     /* value (flex space) */
       auto;   /* label */
 
@@ -305,22 +305,28 @@ html, body {
 }
 
 .card-title {
-    font-size: 25px;
-    font-weight: 700;
-    color: #9787F3;
+  font-size: 25px;
+  font-weight: 700;
+  color: #9787F3;
 }
 
 .value {
-    font-size: 28px;
-    font-weight: 700;
-    margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.card-content:has(.artist) .value,
+.card-content:has(.song) .value,
+.card-content:has(.genre) .value {
+  margin-top: -10px;
 }
 
 .label {
-    font-size: 14px;
-    opacity: .85;
-    color: #BAAEFA;
-    margin: 0;
+  font-size: 14px;
+  opacity: .85;
+  color: #BAAEFA;
+  margin: 0;
 }
 
 .card-wrapper .swiper-pagination-bullet {

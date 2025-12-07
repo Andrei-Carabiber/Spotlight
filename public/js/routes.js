@@ -1489,9 +1489,9 @@ function triviaQuiz() {
         "4": { 
             question: "What was the very first song you ever played on Spotify?", 
             answers: [
-                { text: "Song 1", correct: false }, 
-                { text: "Song 2", correct: true }, 
-                { text: "Song 3", correct: false }
+                { text: trivia.playedOnce.twoRandom[0].name, correct: false }, 
+                { text: trivia.oldestSong.track, correct: true }, 
+                { text: trivia.playedOnce.twoRandom[1].name, correct: false }
             ] 
         },
         "5": { 

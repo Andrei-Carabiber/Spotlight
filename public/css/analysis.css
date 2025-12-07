@@ -116,12 +116,7 @@ nav {
   flex-direction: row;
   align-items: center;
   justify-content: space-evenly;
-  border: 1px solid rgba(209, 215, 224, .5);
-  border-right: 1px solid rgba(209, 215, 224, .2);
-  border-bottom: 1px solid rgba(209, 215, 224, .2);
   border-radius: 50px;
-  background: rgba(209, 215, 224, .1);
-  backdrop-filter: blur(10px);
   text-align: center;
   flex: 1;
   margin: 0 3%;
@@ -1292,7 +1287,7 @@ span.custom-checkbox {
 
   /* Header */
   h5 {
-    font-size: 30px;
+    font-size: 25px;
   }
 
   .about {

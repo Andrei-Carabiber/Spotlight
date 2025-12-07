@@ -31,13 +31,7 @@ header {
 
 /* MAIN */
 .login-container, .register-container {
-  border: 1px solid rgba(209, 215, 224, .5);
-  border-right: 1px solid rgba(209, 215, 224, .2);
-  border-bottom: 1px solid rgba(209, 215, 224, .2);
   width: 400px;
-  background: rgba(209, 215, 224, .1);
-  backdrop-filter: blur(10px);
-  border-radius: 20px;
   margin: 0 auto;
 }
 

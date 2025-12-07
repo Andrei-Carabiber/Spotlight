@@ -25,12 +25,6 @@ main {
     display: flex;
     justify-content: flex-start;
     align-items: center;
-    border: 1px solid rgba(209, 215, 224, .5);
-    border-right: 1px solid rgba(209, 215, 224, .2);
-    border-bottom: 1px solid rgba(209, 215, 224, .2);
-    border-radius: 12px;
-    background: rgba(209, 215, 224, .1);
-    backdrop-filter: blur(10px);
     padding: 7% 2%;
     width: 30%;
 }
@@ -105,12 +99,6 @@ img.user-image {
 .user-history {
     display: block;
     justify-content: flex-end;
-    border: 1px solid rgba(209, 215, 224, .5);
-    border-right: 1px solid rgba(209, 215, 224, .2);
-    border-bottom: 1px solid rgba(209, 215, 224, .2);
-    border-radius: 12px;
-    background: rgba(209, 215, 224, .1);
-    backdrop-filter: blur(10px);
     padding: 2%; 
     height: fit-content;
     overflow-y: auto;
@@ -233,12 +221,6 @@ input:not(:placeholder-shown) {
 }
 
 .modal{
-    border: 1px solid rgba(209, 215, 224, .5);
-    border-right: 1px solid rgba(209, 215, 224, .2);
-    border-bottom: 1px solid rgba(209, 215, 224, .2);
-    border-radius: 12px;
-    background: rgba(97, 100, 104, 0.1);
-    backdrop-filter: blur(10px);
     padding: 2%;
     position: absolute;
     overflow: hidden;

@@ -259,7 +259,7 @@ html, body {
   grid-template-rows:
       auto    /* icon */
       auto    /* title */
-      22px    /* optional line (artist/song/genre) */
+      42px    /* optional line (artist/song/genre) */
       1fr     /* value (flex space) */
       auto;   /* label */
 
@@ -305,7 +305,7 @@ html, body {
 }
 
 .card-title {
-    font-size: 20px;
+    font-size: 25px;
     font-weight: 700;
     color: #9787F3;
 }
@@ -314,13 +314,6 @@ html, body {
     font-size: 28px;
     font-weight: 700;
     margin: 0;
-}
-
-.card-content .artist,
-.card-content .song,
-.card-content .genre {
-  height: 22px;
-  line-height: 32px;
 }
 
 .label {

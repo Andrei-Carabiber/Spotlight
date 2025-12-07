@@ -179,6 +179,7 @@ html, body {
   color: #2D274B;
   border: none;
   cursor: pointer;
+  font-size: 14px;
 }
 
 .logout-btn {
@@ -186,6 +187,10 @@ html, body {
   top: 5%;      
   z-index: 6;
   right: 20px;
+}
+
+.link {
+  width: 70px;
 }
 
 .link:hover, .logout-btn:hover {
@@ -203,6 +208,7 @@ html, body {
   cursor: pointer;
   margin-top: 30px;
   margin-bottom: 70px;
+  font-size: 14px;
 }
 
 .redirect-btn:hover {
@@ -386,6 +392,12 @@ p.artist, p.song, p.genre {
     margin-top: 5%;
   }
 
+  .user-image {
+    width: 60px;
+    height: 60px;
+    right: 130px;
+  }
+
   /* Features section */
   .features {
     display: flex;
@@ -430,6 +442,16 @@ p.artist, p.song, p.genre {
     font-size: 28px;
   }
 
+  /* Buttons */
+  .link, .redirect-btn, .logout-btn {
+    font-size: 18px;
+  }
+
+  .redirect-btn {
+    font-size: 18px;
+  }
+
+  /* Community Insights */
   .card-content {
     padding: 8%;
   }

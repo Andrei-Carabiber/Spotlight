@@ -239,9 +239,9 @@
         </div>
         <div class="trivias trivia5 flip-card">
             <div class="inner">
-                <div class="front">Played on Your Birthday</div>
+                <div class="front">Longest listening day</div>
                 <div class="back">
-                    <span class="trivia-title"><b>Birthday Jam</b></span> 
+                    <span class="trivia-title"><b>Busy day</b></span> 
                     <div class="quiz-card" data-id="5">
                         <p class="quiz-question"></p>
                         <div class="quiz-options">
@@ -256,8 +256,67 @@
                     </div>
 
                     <div class="info-side">
+                        
+                        <p><span class="trivia-title"><b>5 days you listened to music the most</b></span></p>
+
                         <div class="info-content">
-                            content
+                            
+                        
+                            
+                            <div class="top-5">
+                                <!-- 1 -->
+                                <div class="trivia-info">
+                                    <div class="trivia-name">
+                                        <p><%= trivia.fiveHighestMs.highestMsDay[0].date %></p>
+                                    </div>
+                                    <div class="trivia-value">
+                                        <p><%= trivia.fiveHighestMs.highestMsDay[0].ms%> minutes</p>
+                                    </div>
+                                </div>
+
+                                <!-- 2 -->
+                                <div class="trivia-info">
+                                    <div class="trivia-name">
+                                        <p><%= trivia.fiveHighestMs.highestMsDay[1].date %></p>
+                                    </div>
+                                    <div class="trivia-value">
+                                        <p><%= trivia.fiveHighestMs.highestMsDay[1].ms%> minutes</p>
+                                    </div>
+                                </div>
+
+                                <!-- 3 -->
+                                <div class="trivia-info">
+                                    <div class="trivia-name">
+                                        <p><%= trivia.fiveHighestMs.highestMsDay[2].date %></p>
+                                    </div>
+                                    <div class="trivia-value">
+                                        <p><%= trivia.fiveHighestMs.highestMsDay[2].ms%> minutes</p>
+                                    </div>
+                                </div>
+
+                                <!-- 4 -->
+                                <div class="trivia-info">
+                                    <div class="trivia-name">
+                                        <p><%= trivia.fiveHighestMs.highestMsDay[3].date %></p>
+                                    </div>
+                                    <div class="trivia-value">
+                                        <p><%= trivia.fiveHighestMs.highestMsDay[3].ms%> minutes</p>
+                                    </div>
+                                </div>
+
+                                <!-- 5 -->
+                                <div class="trivia-info">
+                                    <div class="trivia-name">
+                                        <p><%= trivia.fiveHighestMs.highestMsDay[4].date %></p>
+                                    </div>
+                                    <div class="trivia-value">
+                                        <p><%= trivia.fiveHighestMs.highestMsDay[4].ms%> minutes</p>
+                                    </div>
+                                </div>
+                            
+                            </div>
+
+                            
                         </div>
                         <button class="back-btn">Back</button>
                     </div>

@@ -623,8 +623,18 @@ let analyzer = function () {
                 }
             })
         })
-        sorted = Array.from(dateMap.values()).sort((a, b) => b.ms - a.ms);
-        return sorted.slice(0, 5);
+        let sorted = Array.from(dateMap.values()).sort((a, b) => b.ms - a.ms);
+
+        function helper(s) {
+            let day = s.date % 100;
+            let month = Math.floor(s.date / 100) % 100;
+            let year = Math.floor(s.date / 10000);
+            return {date: `${month}/${day}/${year}`, ms: Math.floor(s.ms / 6000)}
+        }
+
+        let result  = sorted.slice(0, 5).map(s => helper(s));
+        console.log(result);
+        return result;
     }
 
     /**

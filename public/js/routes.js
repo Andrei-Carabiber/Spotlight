@@ -1026,6 +1026,9 @@ async function refresh_trivia_page() {
 
             trivia.oldestSong = oldestSongObj?.oldestSong;
 
+            // Highest Ms day
+            let fiveHighestMs = await api.getHighestMsDay();
+            trivia.fiveHighestMs = fiveHighestMs;
             //Testing
             console.log(trivia)
         } catch (err) {
@@ -1495,11 +1498,11 @@ function triviaQuiz() {
             ] 
         },
         "5": { 
-            question: "Which song did you listen to on your birthday?", 
+            question: "What day did you listen to songs the most?",
             answers: [
-                { text: "Song 1", correct: false }, 
-                { text: "Song 2", correct: true }, 
-                { text: "Song 3", correct: false }
+                { text: trivia.fiveHighestMs.highestMsDay[4].date, correct: false }, 
+                { text: trivia.fiveHighestMs.highestMsDay[0].date, correct: true }, 
+                { text: trivia.fiveHighestMs.highestMsDay[3].date, correct: false }
             ] 
         },
         "6": { 

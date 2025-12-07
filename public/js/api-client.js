@@ -79,6 +79,10 @@ api = function () {
         return fetchJSON('GET', '/globalStatistics');
     }
 
+    function getHighestMsDay() {
+        return fetchJSON('GET', '/trivia/highestMsDay')
+    }
+
 
     return {
         getAllData,
@@ -90,6 +94,7 @@ api = function () {
         getPeakDay,
         getFivePlayedOnce,
         getOldestListenedSong,
-        getGlobalStats
+        getGlobalStats,
+        getHighestMsDay
     }
 }();

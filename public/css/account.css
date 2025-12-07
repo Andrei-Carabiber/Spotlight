@@ -130,6 +130,24 @@ button:hover {
   text-shadow: 2px 2px #2D274B;
 }
 
+
+/* LIGHT MODE */
+@media (prefers-color-scheme: light) {
+  form {
+    backdrop-filter: brightness(100%);
+  }
+
+  label {
+    color: #2D274B;
+  }
+
+  .register a, .login a {
+    color: #7A6DCD;
+    text-shadow: 0 0 #2D274B;
+  }
+}
+
+
 /* MOBILE VERSION */
 @media screen and (max-width: 768px) {
     main {

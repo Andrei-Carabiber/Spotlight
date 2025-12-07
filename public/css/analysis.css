@@ -1107,8 +1107,6 @@ span.custom-checkbox {
   font-size: 11px;
 }
 
-
-
 /* Buttons */
 .back-btn {
   background-color: #CDC5FE;
@@ -1281,6 +1279,113 @@ span.custom-checkbox {
   transition: opacity 0.7s ease; 
 }
 
+
+/* LIGHT MODE */
+@media (prefers-color-scheme: light) {
+  /* OVERVIEW */
+  .card,
+  .chart-container, .card.genre-trends,
+  .map-container, .card.genre-card, .card.insights-card {
+    background-color: #CDC5FE;
+  }
+
+  .list-item {
+    border-bottom: 1px solid rgba(131, 121, 201, 0.2);
+  }
+
+  .plays, .album-artist, .song-artist {
+    color: #7A6DCD;
+  }
+
+  .artist-name, .album-name, .song-name a {
+    color: #2D274B;
+  }
+
+  .song-name a:hover {
+    color: #9787F3;
+  }
+
+  .progress-bar {
+    background-color: #BAAEFA;
+  }
+
+  .fill {
+    background-color: #9787F3;
+  }
+
+  .page-btn {
+    border: 1px solid #2d274b80;
+    color: #2D274B;
+  }
+
+  .page-btn:hover {
+    background: #2d274b80;
+  }
+
+  /* Dropdown */
+  .dropdown-selected, .dropdown-menu, .sub-menu, .filter-button .dropdown-selected {
+    background: #554A9F;
+  }
+
+  .dropdown-selected:hover, 
+  .dropdown-menu .option:hover,
+  .dropdown-menu .option.selected,
+  .sub-menu .option.selected {
+    background: #A899FB !important;
+  }
+
+  /* Delete and Filter buttons */
+  #delete-toggle-btn, .dropdown-selected.keep-text, .confirm-delete-btn {
+    color: #EAEFFE;
+    background-color: #7A6DCD;
+  }
+
+  #delete-toggle-btn:hover, .dropdown-selected.keep-text:hover, .confirm-delete-btn:hover {
+    background-color: #A899FB;
+  }  
+
+  /* Checkbox */
+  .list-item .custom-checkbox {
+    border: 2px solid #2D274B; 
+    background-color: #9787F3;
+  }
+
+
+  /* EVOLUTION & PATTERNS */
+  .trend-insights .card {
+    color: #2D274B;
+  }
+
+  .genre-info, .trends-info {
+    background-color: #7a6dcd5e;
+  }
+
+  .inc {
+    color: rgb(80, 237, 80);
+  }
+
+  .dec {
+    color: rgb(235, 110, 110);
+  }
+
+
+  /* TRIVIA */
+  .flip-card .front {
+    background: linear-gradient(145deg, #A899FB, #9787F3 60%, #7A6DCD);
+  }
+
+  .flip-card .back {
+    background: linear-gradient(180deg, #BAAEFA 0%, #A899FB 80%);
+  }
+
+  .flip-card .info-side {
+    background-color: #7A6DCD;
+  }
+
+  .quiz-question {
+    color: #2D274B;
+  }
+}
 
 /* MOBILE VERSION */
 @media screen and (max-width: 768px) {

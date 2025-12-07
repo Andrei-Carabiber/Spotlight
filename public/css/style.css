@@ -114,6 +114,7 @@ h5 {
 .login-container, .register-container, 
 .upload-section, .upload-box, 
 .user-info, .user-history, .modal,
+.glassbox, .glassgrid, .glassbox-smaller,
 nav {
   border: 1px solid rgba(209, 215, 224, .5);
   border-right: 1px solid rgba(209, 215, 224, .2);
@@ -195,7 +196,7 @@ footer {
   text-align: left;
   padding: 50px 0;
   width: 100%;
-  background: linear-gradient(to top, #131020,#00000000)
+  background: linear-gradient(to top, #131020,#00000000);
 }
 
 footer p {
@@ -247,4 +248,62 @@ footer a {
     #00000000      
   );
   margin: 20px 0;             
+}
+
+
+/* LIGHT MODE */
+@media (prefers-color-scheme: light) {
+  html, body {
+    color: #2D274B;
+  }
+
+  body {
+    /* background: radial-gradient(125% 125% at 50% 90%, #CDC5FE 0%, #BAAEFA 30%, #A899FB 60%, #9787F3 90%); */
+    background: #BAAEFA;
+  }
+
+  a {
+    color: #372F6D;
+  }
+
+  /* Headings */
+  h1, h2 {
+    -webkit-text-stroke: .8px #372F6D;
+    text-shadow: 0 0 0;
+  }
+
+  h3, .h7 {
+    color: #2D274B;
+  }
+
+  h4 {
+    color: #7A6DCD;
+  }
+
+  /* Upload Box */
+  #file-name {
+    color: #2D274B;
+  }
+
+  .custom-file-upload, .request-data {
+    color: #7A6DCD;
+  }
+
+  /* FOOTER */
+  footer {
+    background: linear-gradient(to top, #eaeffe, #cdc5fe00);
+  }
+
+  footer p, footer a {
+    color: #7A6DCD;
+  }
+
+  .divider {
+    background: linear-gradient(
+      to right,
+      #00000024,    
+      #eaeffe1e,
+      #00000024      
+    );
+  }
 }

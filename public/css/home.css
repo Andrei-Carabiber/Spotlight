@@ -53,6 +53,16 @@ html, body {
   height: auto;
 }
 
+.sliders:nth-child(1) { content: url('/icons/slider1-dark.png'); }
+.sliders:nth-child(2) { content: url('/icons/slider2-dark.png'); }
+.sliders:nth-child(3) { content: url('/icons/slider3-dark.png'); }
+.sliders:nth-child(4) { content: url('/icons/slider4-dark.png'); }
+
+.sliders:nth-child(5) { content: url('/icons/slider1-dark.png'); }
+.sliders:nth-child(6) { content: url('/icons/slider2-dark.png'); }
+.sliders:nth-child(7) { content: url('/icons/slider3-dark.png'); }
+.sliders:nth-child(8) { content: url('/icons/slider4-dark.png'); }
+
 .slider-text {
   position: absolute;
   top: 50%;                 
@@ -102,6 +112,18 @@ html, body {
 
 .feature1-icon, .feature2-icon, .feature3-icon {
   width: 40px;
+}
+
+.feature1-icon {
+  content: url("/icons/feature1-icon.png");
+}
+
+.feature2-icon {
+  content: url("/icons/feature2-icon.png");
+}
+
+.feature3-icon {
+  content: url("/icons/feature3-icon.png");
 }
 
 .feature1, .feature2, .feature3 {
@@ -355,6 +377,59 @@ p.artist, p.song, p.genre {
   50% { transform: translateY(-10px); }
 } */
 
+
+
+/* LIGHT MODE */
+@media (prefers-color-scheme: light) {
+  /* Sliding images animation */
+  .sliders:nth-child(1) { content: url('/icons/slider1-light.png'); }
+  .sliders:nth-child(2) { content: url('/icons/slider2-light.png'); }
+  .sliders:nth-child(3) { content: url('/icons/slider3-light.png'); }
+  .sliders:nth-child(4) { content: url('/icons/slider4-light.png'); }
+
+  .sliders:nth-child(5) { content: url('/icons/slider1-light.png'); }
+  .sliders:nth-child(6) { content: url('/icons/slider2-light.png'); }
+  .sliders:nth-child(7) { content: url('/icons/slider3-light.png'); }
+  .sliders:nth-child(8) { content: url('/icons/slider4-light.png'); }
+
+  .slider::before {
+    background: linear-gradient(to bottom, #9787F3, transparent);
+  }
+
+  .slider::after {
+    background: linear-gradient(to top, #BAAEFA, transparent);   
+  }
+
+  .slider-text {
+    color: #2D274B;
+  }
+
+  /* Features Section */
+  .feature1-icon {
+    content: url("/icons/feature1-icon-dark.png");
+  }
+
+  .feature2-icon {
+    content: url("/icons/feature2-icon-dark.png");
+  }
+
+  .feature3-icon {
+    content: url("/icons/feature3-icon-dark.png");
+  }
+
+  /* Community Insights */
+  .label {
+    color: #7A6DCD;
+  }
+
+  .swiper-button-prev, .swiper-button-next {
+    color: #2D274B;
+  }
+
+  .swiper-pagination-bullet {
+    background-color: #7A6DCD;
+  }
+}
 
 
 /* MOBILE VERSION */

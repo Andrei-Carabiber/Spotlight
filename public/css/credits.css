@@ -37,12 +37,6 @@ h2 {
   margin: 0% 15%;
   flex: 1;
   width: 300px;
-  border: 1px solid rgba(209, 215, 224, .5);
-  border-right: 1px solid rgba(209, 215, 224, .2);
-  border-bottom: 1px solid rgba(209, 215, 224, .2);
-  border-radius: 12px;
-  background: rgba(209, 215, 224, .1);
-  backdrop-filter: blur(10px);
   padding: 3%;
 }
 

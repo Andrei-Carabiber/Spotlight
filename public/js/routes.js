@@ -1017,7 +1017,6 @@ async function refresh_trivia_page() {
             let playedOnceObj = await api.getFivePlayedOnce();
 
             let playedOnce = playedOnceObj.playedOnce;
-            console.log(playedOnce)
             let twoRandom = playedOnceObj.twoRandoms;
 
             trivia.playedOnce = { playedOneTime: playedOnce, twoRandom: twoRandom };

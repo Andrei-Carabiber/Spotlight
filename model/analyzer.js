@@ -573,35 +573,18 @@ let analyzer = function () {
     /**
      * Returns 2 randoms songs whose count is == 3
      */
-    function getTwoRandoms(songs) {
+    function getTwoRandoms(songs){
 
         const oneCountSongs = songs.filter(s => s.count === 3);
-    
+
         for (let i = oneCountSongs.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
             [oneCountSongs[i], oneCountSongs[j]] = [oneCountSongs[j], oneCountSongs[i]];
         }
-    
-        const selected = oneCountSongs.slice(0, 2);
-    
-        selected.forEach(song => {
-            if (song.tsStats && song.tsStats.length > 0) {
-                const ts = String(song.tsStats[0].ts);
-    
-                const year = ts.slice(0, 4);
-                const month = ts.slice(4, 6);
-                const day = ts.slice(6, 8);
-    
-                song.firstListened = `${month}/${day}/${year}`;
-            } else {
-                song.firstListened = null;
-            }
-        });
-    
-        return selected;
+
+        return oneCountSongs.slice(0, 2);
+
     }
-    
-    
 
     // returns song with highest count on a certain day (ex: bithday)
     function highestByDay(songs, day) {

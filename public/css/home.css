@@ -328,6 +328,8 @@ p.artist, p.song, p.genre {
 
 .swiper-button-prev, .swiper-button-next {
   color: #EAEFFE;
+  --swiper-navigation-size: 28px !important;
+  padding: 0px 8px;
 }
 
 .swiper-button-prev {
@@ -338,9 +340,11 @@ p.artist, p.song, p.genre {
   transform: translateX(15px);
 }
 
-.swiper-pagination { 
-  margin-top: 25px; 
-}
+
+ .swiper-pagination-bullets, .swiper-pagination-horizontal.swiper-pagination-bullets {
+  left: 48% !important;
+  bottom: 0;
+    }
 
 .swiper-pagination-bullet {
   background: #CDC5FE;

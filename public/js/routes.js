@@ -197,11 +197,11 @@ async function refresh_evolution_page() {
                                 color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
                                     {
                                         offset: 0,
-                                        color: 'rgb(128, 255, 165)'
+                                        color: 'rgba(74, 143, 255, 1)'
                                     },
                                     {
                                         offset: 1,
-                                        color: 'rgb(1, 191, 236)'
+                                        color: 'rgba(55, 218, 254, 1)'
                                     }
                                 ])
                             },
@@ -224,11 +224,11 @@ async function refresh_evolution_page() {
                                 color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
                                     {
                                         offset: 0,
-                                        color: 'rgb(0, 221, 255)'
+                                        color: '#53ed84ff'
                                     },
                                     {
                                         offset: 1,
-                                        color: 'rgb(77, 119, 255)'
+                                        color: '#FAFF81'
                                     }
                                 ])
                             },
@@ -251,11 +251,11 @@ async function refresh_evolution_page() {
                                 color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
                                     {
                                         offset: 0,
-                                        color: 'rgb(55, 162, 255)'
+                                        color: '#DAF187'
                                     },
                                     {
                                         offset: 1,
-                                        color: 'rgb(116, 21, 219)'
+                                        color: '#F27460'
                                     }
                                 ])
                             },
@@ -282,7 +282,7 @@ async function refresh_evolution_page() {
                                     },
                                     {
                                         offset: 1,
-                                        color: 'rgb(135, 0, 157)'
+                                        color: '#F0587C'
                                     }
                                 ])
                             },

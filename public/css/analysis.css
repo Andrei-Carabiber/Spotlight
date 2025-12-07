@@ -548,7 +548,7 @@ span.custom-checkbox {
 .progress-bar {
   width: 100%;
   height: 6px;
-  background: #BAAEFA;
+  background: #baaefa7d;
   border-radius: 10px;
   overflow: hidden;
   margin-top: 6px;
@@ -819,6 +819,7 @@ span.custom-checkbox {
   align-items: center;
   padding: 10px;
   background-color: #b9aefa59;
+  box-shadow: 0 0px 8px rgba(0, 0, 0, 0.2);
   border-radius: 12px;
 }
 

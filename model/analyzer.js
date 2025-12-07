@@ -608,6 +608,25 @@ let analyzer = function () {
         return sorted[0];
     }
 
+    function highestMsDay(songs) {
+        const dateMap = new Map();
+        songs.forEach(s => {
+            s.tsStats.forEach(x => {
+                let date = Math.floor(x.ts / 1000000);
+                let info = dateMap.get(date);
+                if(info) {
+                    let newMs = info.ms + x.ms;
+                    dateMap.set(date, {date: date, ms: newMs})
+                }
+                else {
+                    dateMap.set(date, {date: date, ms: x.ms})
+                }
+            })
+        })
+        sorted = Array.from(dateMap.values()).sort((a, b) => b.ms - a.ms);
+        return sorted.slice(0, 5);
+    }
+
     /**
      * Returns an object containing information (name, artist, date) about
      * the oldest song listened by the user
@@ -677,6 +696,7 @@ let analyzer = function () {
         averageListensPerWeek,
         getFiveOneReproduction,
         highestByDay,
+        highestMsDay,
         getTwoRandoms,
         getOldestStreamedSong
     };

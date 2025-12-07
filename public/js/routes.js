@@ -1463,7 +1463,7 @@ function shuffle(arr) {
 function triviaQuiz() {
     const quizData = {
         "1": { 
-            question: "Which song was played only once?", 
+            question: "Which of these songs did you play only once?", 
             answers: [
                 { text: "Song 1", correct: true }, 
                 { text: "Song 2", correct: false }, 
@@ -1471,7 +1471,7 @@ function triviaQuiz() {
             ] 
         },
         "2": { 
-            question: "Which of these is one of the most shuffled songs in your Streaming History?", 
+            question: "Which song appeared most often while shuffle was on?", 
             answers: [
                 { text: "Song 1", correct: false }, 
                 { text: "Song 2", correct: false }, 
@@ -1479,7 +1479,7 @@ function triviaQuiz() {
             ] 
         },
         "3": { 
-            question: "[song name is your most interrupted song. How many times was it skipped?", 
+            question: "[song name] is your most interrupted song. How many times was it skipped?", 
             answers: [
                 { text: "0", correct: false }, 
                 { text: "47", correct: true }, 
@@ -1487,7 +1487,7 @@ function triviaQuiz() {
             ] 
         },
         "4": { 
-            question: "What is the very first song you listened to on Spotify?", 
+            question: "What was the very first song you ever played on Spotify?", 
             answers: [
                 { text: "Song 1", correct: false }, 
                 { text: "Song 2", correct: true }, 
@@ -1495,7 +1495,7 @@ function triviaQuiz() {
             ] 
         },
         "5": { 
-            question: "What song did you listen to on your birthday?", 
+            question: "Which song did you listen to on your birthday?", 
             answers: [
                 { text: "Song 1", correct: false }, 
                 { text: "Song 2", correct: true }, 
@@ -1503,7 +1503,7 @@ function triviaQuiz() {
             ] 
         },
         "6": { 
-            question: "What day do you listen to music the most?", 
+            question: "On which day of the week do you listen to music the most?", 
             answers: [
                 { text: "Monday", correct: false }, 
                 { text: "Sunday", correct: false }, 

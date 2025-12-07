@@ -897,9 +897,15 @@ span.custom-checkbox {
 
 .flip-card {
     perspective: 1000px; 
-    height: 300px;
+    height: 410px;
     flex: 1 1 calc(33.333% - 25px); 
     max-width: calc(33.333% - 25px);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.flip-card:hover {
+    transform: translateY(-5px);
 }
 
 .flip-card .inner {
@@ -907,7 +913,7 @@ span.custom-checkbox {
     width: 100%;
     height: 100%;
     text-align: center;
-    transition: transform 0.6s;
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     transform-style: preserve-3d;
     transform-origin: center;
 }
@@ -933,13 +939,49 @@ span.custom-checkbox {
 }
 
 .flip-card .front {
-    background-color: #7A6DCD;
-    color: #2D274B;
+    /* background-color: #7A6DCD; */
+    background: linear-gradient(145deg, #9787F3, #7A6DCD 60%, #5F4ACD);
+    border: 3px solid #2D274B;
+    color: #EAEFFE;
     font-size: 24px;
+    font-weight: 700;
+    box-shadow: 
+        0 8px 20px rgba(138, 125, 240, 0.3),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.2);
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 2;
+}
+
+.flip-card .front::before {
+  display: flex;
+  justify-content: center;
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: linear-gradient(90deg, rgb(255, 0, 135), rgb(55, 162, 255), rgb(0, 221, 255), rgb(128, 255, 165));
+  border: 3px solid #2D274B;
+  border-radius: 20px 20px 0 0;
+  z-index: 1;
+}
+
+.flip-card .front::after {
+    content: '?';
+    position: absolute;
+    bottom: 20px;
+    right: 25px;
+    font-size: 60px;
+    font-weight: 900;
+    color: rgba(45, 39, 75, 0.15);
+    transform: rotate(10deg);
 }
 
 .flip-card .back {
-    background-color: #9787F3;
+    background: linear-gradient(180deg, #9787F3 0%, #7A6DCD 80%);
+    border: 3px solid #2D274B;
     color: #2D274B;
     flex-direction: column;
     gap: 10px;
@@ -950,8 +992,9 @@ span.custom-checkbox {
     height: 100%;
     backface-visibility: hidden;
     border-radius: 20px;
-    border: 5px solid #2D274B;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    box-shadow: 
+        0 8px 20px rgba(138, 125, 240, 0.3),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.2);
     display: flex;        
     justify-content: center;
     align-items: center;
@@ -959,10 +1002,27 @@ span.custom-checkbox {
     box-sizing: border-box;
 }
 
+.flip-card .back::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    border: 2px dashed #EAEFFE;
+    border-radius: 12px;
+    opacity: 0.3;
+    z-index: -1;
+}
+
+.flip-card.flipped {
+    transform: scale(1.02);
+}
+
 /* Info Side */
 .flip-card .info-side {
-    background-color: #9787F3;
-    color: #372F6D;
+    background-color: #2D274B;
+    color: #EAEFFE;
     flex-direction: column;
     gap: 10px;
     position: absolute;
@@ -971,19 +1031,27 @@ span.custom-checkbox {
     width: 100%;
     height: 100%;
     backface-visibility: hidden;
-    border-radius: 20px;
-    border: 5px solid #2222;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-    display: none;        
+    border-radius: 14px;
+    /* border: 5px solid #2222; */
+    box-shadow: 
+        0 8px 20px rgba(138, 125, 240, 0.3),
+        inset 0 0 0 2px rgba(123, 111, 197, 0.2);
+    display: flex;        
     justify-content: center;
     align-items: center;
     box-sizing: border-box;
-    z-index: 10;          
+    z-index: 10;
+
+    opacity: 0;
+    pointer-events: none;        /* disable clicks when hidden */
+    transition: opacity 0.4s ease, transform 0.4s ease;
 }
 
 /* Show Info */
 .info-side.active {
-    display: flex;
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    pointer-events: auto;  /* enable clicks when visible */
 }
 
 .show-info {
@@ -994,10 +1062,63 @@ span.custom-checkbox {
    display: block;
 }
 
+.info-content {
+  display: flex;
+  flex-direction: column;
+  counter-reset: trivia-counter;
+  width: 100%;
+  max-width: 350px;
+  margin: 0 auto;
+}
+
+.top-5 {
+  overflow: auto;
+  gap: 5px;
+  display: flex;
+  flex-direction: column;
+}
+
+.trivia-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0px 10px;
+  background-color: #9787f326;
+  box-shadow: 0 0px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  font-size: 13px;
+  counter-increment: trivia-counter;
+}
+
+.trivia-name {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.trivia-name::before {
+  content: counter(trivia-counter) ". ";
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: bold;
+  min-width: 15px;
+  text-align: left;
+  flex-shrink: 0;
+}
+
+.trivia-value {
+  color: #B6B5E3;
+  font-size: 11px;
+}
+
+
+
 /* Buttons */
 .back-btn {
-  background-color: #372F6D;
-  color: #EAEFFE;
+  background-color: #CDC5FE;
+  color: #372F6D;
   border: none;
 }
 

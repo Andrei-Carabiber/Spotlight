@@ -646,40 +646,21 @@ let analyzer = function () {
 
         let oldest = null;
 
-        // Helper to parse numeric timestamps (like 20250223110618)
-        const parseNumericTs = ts => {
-            const s = ts.toString().padStart(14, '0');
-            return new Date(Date.UTC(
-                +s.slice(0, 4),
-                +s.slice(4, 6) - 1,
-                +s.slice(6, 8)
-            )); 
-        };
-
         songs.forEach(song => {
-            const stats = Array.isArray(song.tsStats) ? song.tsStats : [{ ts: song.ts }];
+            const stats = song.tsStats || []
             stats.forEach(stat => {
-                if (!stat?.ts) return;
 
-                const date = Array.isArray(song.tsStats) ? parseNumericTs(stat.ts) : new Date(stat.ts);
+                const date = stat.ts;
 
-                if (!oldest || date < oldest.timestamp) {
+                if (!oldest || date < oldest.ts) {
                     oldest = {
-                        track: song.master_metadata_track_name || song.name,
-                        artist: song.master_metadata_album_artist_name || song.author,
-                        timestamp: date
+                        track: song.name,
+                        artist: song.author,
+                        ts: date
                     };
                 }
             });
         });
-
-        if (oldest) {
-            const d = oldest.timestamp;
-            const day = String(d.getUTCDate()).padStart(2, '0');
-            const month = String(d.getUTCMonth() + 1).padStart(2, '0');
-            const year = d.getUTCFullYear();
-            oldest.timestamp = `${day}-${month}-${year}`;
-        }
 
         return oldest;
     }

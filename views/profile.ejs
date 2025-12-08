@@ -455,10 +455,18 @@
                 const file = pfpInput.files[0];
                 if (!file) return;
 
-                // Show filename
+                // size > 4MB?
+                if (file.size > 4 * 1024 * 1024) {
+                    pfpFilename.textContent = "File too large (max 4 MB)";
+                    pfpFilename.style.color = "#ff4d4d";
+                    pfpPreview.classList.add("hidden");
+                    pfpInput.value = ""; // reset input
+                    return;
+                }
+
+                pfpFilename.style.color = ""; // reset text color
                 pfpFilename.textContent = file.name;
 
-                // Show image preview
                 const reader = new FileReader();
                 reader.onload = (e) => {
                     pfpPreview.src = e.target.result;
@@ -466,6 +474,7 @@
                 };
                 reader.readAsDataURL(file);
             });
+
 
         }
     </script>

@@ -233,6 +233,18 @@
                 return;
             }
 
+            // --- Size limit (50MB) ---
+            const MAX_ZIP_SIZE = 30 * 1024 * 1024;
+            if (file.size > MAX_ZIP_SIZE) {
+                fileNameText.textContent = "❌ File too large (max 30 MB)";
+                fileNameText.style.color = "#ff6b6b";
+                fileInput.value = "";
+                uploadBtn.style.display = "none";
+                chooseFileLabel.style.display = "inline-block";
+                instructions.style.display = "block";
+                return;
+            }
+
             // Invalid ZIP
             if (!file.name.endsWith(".zip")) {
                 fileNameText.textContent = "Only ZIP files are allowed";
@@ -256,6 +268,7 @@
             dataTransfer.items.add(file);
             fileInput.files = dataTransfer.files;
         }
+
 
         // File selected through the file input
         function attachFileInputListener() {

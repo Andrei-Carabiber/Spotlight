@@ -218,7 +218,8 @@ nav ul {
 .list-data {
   list-style: none;
   padding: 0;
-  margin: 0;
+  margin: 0; 
+  flex: 1;
 }
 
 .list-item {
@@ -251,6 +252,7 @@ nav ul {
   align-items: center;
   justify-content: space-between;
   padding: 14px 16px 14px 40px;
+  height: 45px;
   gap: 12px;
   cursor: pointer;
 }
@@ -264,7 +266,7 @@ nav ul {
 
 .song-name a,
 .song-name {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   color: #EFEFFF;
   text-decoration: none;

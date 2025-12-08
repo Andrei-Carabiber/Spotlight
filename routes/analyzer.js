@@ -5,7 +5,7 @@ const { Queue } = require('bullmq'); // Import Queue from bullmq
 const analyzer = require("../model/analyzer");
 const upload = multer({ storage: multer.memoryStorage() });
 const Data = require("../model/dataSchema");
-const AdmZip = require('adm-zip'); // Import AdmZip
+const AdmZip = require('adm-zip'); // Import AdmZip for ZIP file handling
 
 router.get("/", async (req, res) => {
 
@@ -52,15 +52,10 @@ router.post('/', upload.single("spotifyData"), async (req, res) => {
             totalUncompressedSize += entry.header.size;
         }
 
-        // Set a limit for the total uncompressed size (300 MB)
-        const MAX_UNCOMPRESSED_SIZE = 300 * 1024 * 1024;
+        // Set a limit for the total uncompressed size (e.g., 100 MB)
+        const MAX_UNCOMPRESSED_SIZE = 100 * 1024 * 1024; // 100 MB
         if (totalUncompressedSize > MAX_UNCOMPRESSED_SIZE) {
             return res.status(400).send("ZIP file is too large when decompressed.");
-        }
-
-        const MAX_FILES = 1000; // Set a limit for the number of files
-        if (entries.length > MAX_FILES) {
-            return res.status(400).send("Your ZIP file contains too many files.");
         }
 
         // Proceed with processing the ZIP file

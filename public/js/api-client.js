@@ -83,6 +83,10 @@ api = function () {
         return fetchJSON('GET', '/trivia/highestMsDay')
     }
 
+    function getTopFiveShuffle() {
+        return fetchJSON('GET', '/trivia/topFiveShuffle')
+    }
+
 
     return {
         getAllData,
@@ -95,6 +99,7 @@ api = function () {
         getFivePlayedOnce,
         getOldestListenedSong,
         getGlobalStats,
-        getHighestMsDay
+        getHighestMsDay,
+        getTopFiveShuffle
     }
 }();

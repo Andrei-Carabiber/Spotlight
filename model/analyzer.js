@@ -665,6 +665,25 @@ let analyzer = function () {
         return oldest;
     }
 
+    function getRandom(songs){
+
+        const filteredByShuffle = songs.filter(s => s.shuffle >= 3);
+
+        for (let i = filteredByShuffle.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [filteredByShuffle[i], filteredByShuffle[j]] = [filteredByShuffle[j], filteredByShuffle[i]];
+        }
+
+        return filteredByShuffle.pop();
+    }
+
+    function getTopFiveShuffle(songs) {
+        return songs
+            .slice()
+            .sort((a, b) => b.shuffle - a.shuffle)
+            .slice(0, 5);
+    }  
+
 
     return {
         getData,
@@ -689,7 +708,9 @@ let analyzer = function () {
         highestByDay,
         highestMsDay,
         getTwoRandoms,
-        getOldestStreamedSong
+        getOldestStreamedSong,
+        getRandom,
+        getTopFiveShuffle
     };
 };
 

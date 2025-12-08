@@ -158,6 +158,12 @@ async function refresh_trivia_page() {
             // Highest Ms day
             let fiveHighestMs = await api.getHighestMsDay();
             trivia.fiveHighestMs = fiveHighestMs;
+
+            // Top 5 shuffled songs
+            let shuffledSongs = await api.getTopFiveShuffle();
+            trivia.topFiveShuffle = shuffledSongs;
+
+
             //Testing
             console.log(trivia)
         } catch (err) {
@@ -617,10 +623,10 @@ function triviaQuiz() {
         "2": {
             question: "Which song appeared most often while shuffle was on?",
             answers: [
-                { text: "Song 1", correct: false },
-                { text: "Song 2", correct: false },
-                { text: "Song 3", correct: true }
-            ]
+                { text: trivia.topFiveShuffle.random.name + " - " + trivia.topFiveShuffle.random.author, correct: false }, 
+                { text: trivia.topFiveShuffle.topFiveShuffle[3].name + " - " + trivia.topFiveShuffle.topFiveShuffle[3].author, correct: false }, 
+                { text: trivia.topFiveShuffle.topFiveShuffle[0].name + " - " + trivia.topFiveShuffle.topFiveShuffle[0].author, correct: true }
+            ] 
         },
         "3": {
             question: "[song name] is your most interrupted song. How many times was it skipped?",

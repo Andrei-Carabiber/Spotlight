@@ -169,15 +169,73 @@
                         <button class="more-btn">Info</button>
                     </div>
 
+
                     <div class="info-side">
+                        <p><span class="trivia-title"><b>Top-5 most Shuffled Songs</b></span></p>
                         <div class="info-content">
-                            content
+                            
+                            <div class="top-5">
+                                <!-- 1 -->
+                                <div class="trivia-info">
+                                    <div class="trivia-name">
+                                        <p><%= trivia.topFiveShuffle.topFiveShuffle[0].name %> - <%= trivia.topFiveShuffle.topFiveShuffle[0].author %></p>
+                                    </div>
+                                    <div class="trivia-value">
+                                        <p><%= trivia.topFiveShuffle.topFiveShuffle[0].shuffle %> times</p>
+                                    </div>
+                                </div>
+
+                                <!-- 2 -->
+                                <div class="trivia-info">
+                                    <div class="trivia-name">
+                                        <p><%= trivia.topFiveShuffle.topFiveShuffle[1].name %> - <%= trivia.topFiveShuffle.topFiveShuffle[0].author %></p>
+                                    </div>
+                                    <div class="trivia-value">
+                                        <p><%= trivia.topFiveShuffle.topFiveShuffle[1].shuffle %> times</p>
+                                    </div>
+                                </div>
+
+                                <!-- 3 -->
+                                <div class="trivia-info">
+                                    <div class="trivia-name">
+                                        <p><%= trivia.topFiveShuffle.topFiveShuffle[2].name %> - <%= trivia.topFiveShuffle.topFiveShuffle[0].author %></p>
+                                    </div>
+                                    <div class="trivia-value">
+                                        <p><%= trivia.topFiveShuffle.topFiveShuffle[2].shuffle %> times</p>
+                                    </div>
+                                </div>
+
+                                <!-- 4 -->
+                                <div class="trivia-info">
+                                    <div class="trivia-name">
+                                        <p><%= trivia.topFiveShuffle.topFiveShuffle[3].name %> - <%= trivia.topFiveShuffle.topFiveShuffle[0].author %></p>
+                                    </div>
+                                    <div class="trivia-value">
+                                        <p><%= trivia.topFiveShuffle.topFiveShuffle[3].shuffle %> times</p>
+                                    </div>
+                                </div>
+
+                                <!-- 5 -->
+                                <div class="trivia-info">
+                                    <div class="trivia-name">
+                                        <p><%= trivia.topFiveShuffle.topFiveShuffle[4].name %> - <%= trivia.topFiveShuffle.topFiveShuffle[0].author %></p>
+                                    </div>
+                                    <div class="trivia-value">
+                                        <p><%= trivia.topFiveShuffle.topFiveShuffle[4].shuffle %> times</p>
+                                    </div>
+                                </div>                        
+                           </div>
+ 
                         </div>
                         <button class="back-btn">Back</button>
-                    </div>
+                        </div>
+
                 </div>
             </div>
         </div>
+
+
+
         <div class="trivias trivia3 flip-card">
             <div class="inner">
                 <div class="front">Most Interrupted Song</div>

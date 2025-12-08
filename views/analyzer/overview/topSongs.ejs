@@ -33,7 +33,7 @@
 
                 <!-- Expandable details -->
                 <div class="song-details">
-                    <p>Genre: <%= 'metalcore' %></p>
+                    <p>Genre: <%= song.genre %></p>
                     <p>Hours listened: <%= (song.msPlayed / (1000*60*60)).toFixed(1) %> hours</p>
                     <p>Shuffled: <%= song.shuffle %> times</p>
                     <p>Skipped: <%= song.skipped %> times</p>

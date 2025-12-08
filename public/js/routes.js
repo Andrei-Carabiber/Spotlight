@@ -17,8 +17,6 @@ function resetData() {
 
 async function refresh_overview_page() {
 
-    resetData();
-
     document.title = "Spotlight | Songs overview"
 
     //wait for data to be fetched if not already there
@@ -356,35 +354,109 @@ function initDropdowns() {
                 }
 
                 // remove highlight from all options in this dropdown
-                dropdown.querySelectorAll(".option").map(o => o.classList.remove("selected"));
+                dropdown.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));
 
                 // highlight clicked
                 option.classList.add("selected");
-                try {
-                    let newData = await api.sendFilter(option.innerHTML);
 
-                    spotifyData.albums = newData.albums;
-                    spotifyData.authors = newData.authors;
-                    spotifyData.songs = newData.songs;
-                    spotifyData.totalHours = newData.totalHours
-                } catch (err) {
-                    console.error("Error sending filter:", err);
+                // --- 1. Get the text of the filter that was just clicked ---
+                const filterText = option.textContent.trim();
+                let startDate = 0; // Default to "All time"
+
+                if (filterText === "Last year") {
+                    const lastYear = new Date();
+                    lastYear.setFullYear(lastYear.getFullYear() - 1);
+                    startDate = dateToNumericTimestamp(lastYear);
+                } else if (filterText === "Last 6 months") {
+                    const last6Months = new Date();
+                    last6Months.setMonth(last6Months.getMonth() - 6);
+                    startDate = dateToNumericTimestamp(last6Months);
                 }
 
-                refresh_overview_page();
+                // Now call the refactored function with correct arguments
+                filter_and_delete(startDate);
+
+                await refresh_overview_page();
+
+                // --- 2. After refresh, find the new dropdown and restore its state ---
+                const newFilterDropdown = document.querySelector(".dropdown.filter-button");
+                if (newFilterDropdown) {
+                    // Find the option that matches the text we clicked before the refresh
+                    const newSelectedOption = Array.from(newFilterDropdown.querySelectorAll('.option')).find(o => o.textContent.trim() === filterText);
+                    if (newSelectedOption) {
+                        // Clear old selection and apply new one
+                        newFilterDropdown.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+                        newSelectedOption.classList.add('selected');
+                        // Update the button text
+                        const selectedSpan = newFilterDropdown.querySelector(".dropdown-selected span");
+                        if (selectedSpan) {
+                            selectedSpan.textContent = filterText;
+                        }
+                    }
+                }
 
                 // update visible label only if not a keep-text dropdown
                 if (selectedSpan && !selectedBox.classList.contains("keep-text")) {
                     selectedSpan.textContent = option.textContent.trim();
                 }
 
-                // close menu
-                dropdown.classList.remove("open");
-
                 // OPTIONAL: call your filter logic here
                 // applyFilter(option.textContent.trim());
             });
         };
+
+        //Add event listener to calendar button
+
+        // This button is inside the modal, so we should select it once outside the loop.
+        const calendarBtn = document.querySelector("#customTimeModal .calendar-btn");
+        if (calendarBtn && !calendarBtn.dataset.initialized) {
+            calendarBtn.dataset.initialized = "true"; // Prevent adding multiple listeners
+            calendarBtn.addEventListener("click", async (e) => {
+                e.stopPropagation();
+                e.preventDefault();
+
+                //Remove modal from view (remove class show-modal)
+                let modal = document.getElementById("customTimeModal");
+                modal.classList.remove("show-modal");
+
+                // A better way to get the dates: from the flatpickr instance
+                const startInput = modal.querySelector("#startDate");
+                const endInput = modal.querySelector("#endDate");
+
+                // The flatpickr instance is stored on the input element
+                const startDate = startInput?._flatpickr?.selectedDates[0];
+                let endDate = endInput?._flatpickr?.selectedDates[0];
+
+                // Set end date to end of day for inclusive filtering
+                if (endDate) {
+                    endDate.setHours(23, 59, 59, 999);
+                }
+
+                // Convert dates to the YYYYMMDDHHMMSS numeric format
+                const startTimestamp = dateToNumericTimestamp(startDate);
+                const endTimestamp = dateToNumericTimestamp(endDate);
+
+                console.log("Start Timestamp:", startTimestamp);
+                console.log("End Timestamp:", endTimestamp);
+
+                filter_and_delete(startTimestamp, endTimestamp, null);
+
+                await refresh_overview_page();
+
+                // After refresh, make custom date as selected filter
+                const newFilterDropdown = document.querySelector(".dropdown.filter-button");
+                if (newFilterDropdown) {
+                    const customOption = newFilterDropdown.querySelector('.option.has-submenu');
+                    if (customOption) {
+                        // Clear any other selections
+                        newFilterDropdown.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+                        
+                        // Select the "Custom Range" option
+                        customOption.classList.add('selected');
+                    }
+                }
+            });
+        }
 
         // --- CLOSE WHEN CLICKING OUTSIDE ---
         document.addEventListener("click", (e) => {
@@ -399,12 +471,7 @@ function initDropdowns() {
         });
     };
 }
-//Top songs, authors albums dropdown
-let deletedItems = {
-    songs: new Set(),
-    authors: new Set(),
-    albums: new Set()
-};
+
 
 //function to delete songs, artists, albums
 function initDeleteMode() {
@@ -440,60 +507,77 @@ function initDeleteMode() {
         const songsSelected = [...document.querySelectorAll(".top-songs .delete-checkbox:checked")]
 
         if (artistsSelected.length === 0 && albumsSelected.length === 0 && songsSelected.length === 0) {
-            refresh_overview_page();
+            //Find out which was the filter before refresh
+            let filterDropDownMenu = document.querySelector(".dropdown.filter-button ul.dropdown-menu").innerHTML;
+            await refresh_overview_page()
+            //Reapply the filter on the selected
+            let newFilterDropDownMenu = document.querySelector(".dropdown.filter-button ul.dropdown-menu");
+            newFilterDropDownMenu.innerHTML = filterDropDownMenu;
             return;
         }
 
-        const itemsToDelete = {
-            //All current displaying songs
-            alreadyDeleted: {
-                songs: Array.from(deletedItems.songs),
-                authors: Array.from(deletedItems.authors),
-                albums: Array.from(deletedItems.albums)
-            },
-            //Items to remove
-            authors: artistsSelected.map(cb => {
-                const li = cb.closest(".list-item");
-                return li?.querySelector("span.artist-name")?.textContent.trim() || ""
-            }),
+        let deleteSet = new Set();
 
-            albums: albumsSelected.map(cb => {
-                const li = cb.closest(".list-item");
-                return li?.querySelector("span.album-name")?.textContent.trim() || ""
-            }),
+        artistsSelected.forEach(cb => {
+            const li = cb.closest(".list-item");
+            deleteSet.add(li?.querySelector("span.artist-name")?.textContent.trim() || "")
+        });
 
-            songs: songsSelected.map(cb => {
-                const li = cb.closest(".list-item");
-                return li?.querySelector("span.song-name a")?.textContent.trim() || ""
-            })
+        albumsSelected.forEach(cb => {
+            const li = cb.closest(".list-item");
+            deleteSet.add(li?.querySelector("span.album-name")?.textContent.trim() || "")
+        });
+
+        songsSelected.forEach(cb => {
+            const li = cb.closest(".list-item");
+            deleteSet.add(li?.querySelector("span.song-name a")?.textContent.trim() || "")
+        });
+
+
+        filter_and_delete(undefined, undefined, deleteSet);
+
+        let filterText = document.querySelector(".dropdown.filter-button .option.selected")?.textContent.trim() || "";
+
+        await refresh_overview_page();
+
+        // --- 2. After refresh, find the new dropdown and restore its state ---
+        const newFilterDropdown = document.querySelector(".dropdown.filter-button");
+        if (newFilterDropdown) {
+            // Find the option that matches the text we clicked before the refresh
+            const newSelectedOption = Array.from(newFilterDropdown.querySelectorAll('.option')).find(o => o.textContent.trim() === filterText);
+            if (newSelectedOption) {
+                // Clear old selection and apply new one
+                newFilterDropdown.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+                newSelectedOption.classList.add('selected');
+                // Update the button text
+                const selectedSpan = newFilterDropdown.querySelector(".dropdown-selected span");
+                if (selectedSpan) {
+                    selectedSpan.textContent = filterText;
+                }
+            }
         }
 
-        console.log("Deleting:", itemsToDelete);
-
-        try {
-            let newData = await api.deleteElements(itemsToDelete)
-
-            spotifyData.albums = newData.newAlbums;
-            spotifyData.songs = newData.newSongs;
-            spotifyData.authors = newData.newAuthors;
-            spotifyData.totalHours = newData.newTotalHours
-
-            itemsToDelete.songs.forEach(s => deletedItems.songs.add(s));
-            itemsToDelete.authors.forEach(a => deletedItems.authors.add(a));
-            itemsToDelete.albums.forEach(al => deletedItems.albums.add(al));
-
-            console.log("Assigned new data to spotifyData")
-        } catch (error) {
-            console.log("error while deleting elements:", error)
-
-        }
-
-        finally {
-            refresh_overview_page()
-        }
 
 
     });
+}
+
+/**
+ * Converts a JavaScript Date object to a number in YYYYMMDDHHMMSS format.
+ * @param {Date} date The date object to convert.
+ * @returns {number} The date represented as a number (e.g., 20231027143000).
+ */
+function dateToNumericTimestamp(date) {
+    if (!date) return undefined;
+
+    const yyyy = date.getFullYear();
+    const mm = String(date.getMonth() + 1).padStart(2, '0'); // Month is 0-indexed
+    const dd = String(date.getDate()).padStart(2, '0');
+    const hh = String(date.getHours()).padStart(2, '0');
+    const min = String(date.getMinutes()).padStart(2, '0');
+    const ss = String(date.getSeconds()).padStart(2, '0');
+
+    return Number(`${yyyy}${mm}${dd}${hh}${min}${ss}`);
 }
 
 function initDeleteItemSelection() {
@@ -608,20 +692,20 @@ function triviaCardFlip() {
 
 
 function initExpandableLists() {
-  document.querySelectorAll('.list-item.expandable .item-row').forEach(row => {
-    row.addEventListener('click', function (e) {
+    document.querySelectorAll('.list-item.expandable .item-row').forEach(row => {
+        row.addEventListener('click', function (e) {
 
-      if (
-        e.target.closest('a') ||
-        e.target.classList.contains('delete-checkbox') ||
-        e.target.classList.contains('custom-checkbox')
-      ) return;
+            if (
+                e.target.closest('a') ||
+                e.target.classList.contains('delete-checkbox') ||
+                e.target.classList.contains('custom-checkbox')
+            ) return;
 
-      const item = this.closest('.list-item');
+            const item = this.closest('.list-item');
 
-      item.classList.toggle('expanded');
+            item.classList.toggle('expanded');
+        });
     });
-  });
 }
 
 

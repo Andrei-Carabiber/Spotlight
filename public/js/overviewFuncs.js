@@ -86,7 +86,7 @@ function songsFilters(songs, dateStart = 0, dateEnd = 100000000000000, removedEl
     let list = [];
     for (const song of songList) {
         //If song is in removed elements, skip it
-        if (removedElements.has(song.name) || removedElements.has(song.author) || removedElements.has(song.album)) {
+        if (removedElements?.has(song.name) || removedElements?.has(song.author) || removedElements?.has(song.album)) {
             continue;
         }
 
@@ -143,8 +143,18 @@ function reanalyzeAuthor(songs) {
     return sorted;
 }
 
-function filter_and_delete(startDate, endDate, itemsToDelete) {
-    spotifyData.songs = songsFilters(structuredClone(spotifyData.songs), startDate, endDate, itemsToDelete);
-    spotifyData.authors = reanalyzeAuthor(songs);
-    spotifyData.albums = reanalyzeAlbum(songs);
+function filter_and_delete(startDate = 0, endDate = undefined, itemsToDelete = undefined) {
+    if (!spotifyData?.songs) {
+        console.log("No spotify data songs to filter.");
+        return;
+    };
+
+    // If endDate is not provided, use a very large number to include all future dates.
+    const effectiveEndDate = endDate ?? 100000000000000;
+
+    console.log(startDate, endDate, itemsToDelete);
+    // Use spotifyOriginalData as the source of truth for filtering
+    spotifyData.songs = songsFilters(structuredClone(spotifyData.songs), startDate, effectiveEndDate, itemsToDelete);
+    spotifyData.authors = reanalyzeAuthor(spotifyData.songs);
+    spotifyData.albums = reanalyzeAlbum(spotifyData.songs);
 }

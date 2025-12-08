@@ -33,7 +33,8 @@ router.get('/graphData', async (req, res) => {
             ...analyzer.peakMonthSeason(songs),
             longestStreak: analyzer.longestStreak(songs),
             averagePerWeek: analyzer.averageListensPerWeek(songs),
-            newSongsPerWeek: analyzer.averageNewSongsPerWeek(songs)
+            newSongsPerWeek: analyzer.averageNewSongsPerWeek(songs),
+            repeatRate: analyzer.calculateRepeatRate(songs)
         };
 
         res.json({ listeningHours, hoursListenedPerYear, seasonalTrends })

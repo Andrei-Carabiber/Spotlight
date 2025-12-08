@@ -740,6 +740,22 @@ let analyzer = function () {
     }
 
 
+    function calculateRepeatRate(songs) {
+        if (!songs || songs.length === 0) return 0;
+
+        let totalPlays = 0;
+        songs.forEach(s => {
+            totalPlays += s.count; // s.count should hold the number of plays for that unique song
+        });
+
+        if (totalPlays === 0) return 0;
+
+        const uniqueSongs = songs.length;
+        const repeatRate = ((totalPlays - uniqueSongs) / totalPlays) * 100;
+
+        return Math.round(repeatRate); // Return as integer percentage
+    }
+
     return {
         getData,
         mostStreamedSongs,
@@ -767,7 +783,8 @@ let analyzer = function () {
         getRandom,
         getTopFiveShuffle,
         getTopFiveSkipped,
-        averageNewSongsPerWeek
+        averageNewSongsPerWeek,
+        calculateRepeatRate
     };
 };
 

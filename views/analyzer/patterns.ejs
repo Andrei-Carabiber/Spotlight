@@ -169,9 +169,8 @@
             <div class="trends-info">
                 <div class="info-name">Song Repeat Rate</div>
                 <div class="days">
-                    <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.longestStreak !==undefined) {
-                        %>
-                        <%= patterns.seasonalTrends.longestStreak %> days
+                    <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.repeatRate !==undefined) { %>
+                        <%= patterns.seasonalTrends.repeatRate %>%
                             <% } else { %>
                                 -
                                 <% } %>

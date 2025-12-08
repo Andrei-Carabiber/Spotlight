@@ -219,18 +219,18 @@ nav ul {
   list-style: none;
   padding: 0;
   margin: 0;
-  flex-grow: 1;
 }
 
 .list-item {
   counter-increment: list-counter;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 8px;
-  border-bottom: 1px solid rgba(205, 197, 254, 0.2);
-  height: 65px;
-  box-sizing: border-box;
+  flex-direction: column;
+  border-bottom: 1px solid rgba(205, 197, 254, 0.15);
+  border-radius: 12px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  background-color: transparent;
+  transition: background-color 0.2s ease;
 }
 
 .list-item:last-child {
@@ -239,14 +239,92 @@ nav ul {
 
 .list-item::before {
   content: counter(list-counter);
-  font-size: 16px;
-  line-height: 1.5;
-  font-weight: bold;
+  position: absolute;
+  margin-left: 16px;
+  margin-top: 18px;
+  font-weight: 700;
   color: #2D274B;
-  margin-right: 15px;
-  min-width: 15px;
-  text-align: right;
 }
+
+.item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 14px 40px;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.song-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.song-name a,
+.song-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #EFEFFF;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-artist {
+  font-size: 14px;
+  color: #D6D0FF;
+  opacity: 0.9;
+}
+
+/* Plays count */
+.plays {
+  font-size: 15px;
+  font-weight: 500;
+  color: #D6D0FF;
+  white-space: nowrap;
+}
+
+/* Expandable details panel */
+.song-details,
+.album-details,
+.author-details  {
+  background-color: #554a9f;
+  padding: 0 20px 0 40px;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: 
+    max-height 0.35s ease,
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* Details lines */
+.song-details p,
+.album-details p,
+.author-details p {
+  margin: 10px 0;
+  font-size: 14px;
+  color: #ECE9FF;
+}
+
+/* Expanded state */
+.list-item.expanded {
+  background-color: #5e52b0;
+}
+
+.list-item.expanded .song-details,
+.list-item.expanded .album-details,
+.list-item.expanded .author-details {
+  max-height: 300px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
 
 #songs-list,
 #artists-list,

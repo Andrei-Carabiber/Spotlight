@@ -1,5 +1,6 @@
-
 //For client-side rendering of pages
+let spotifyOriginalData = null;
+
 let spotifyData = null; //For overview
 
 let topGenresYearList = null; //For evolution
@@ -8,7 +9,15 @@ let patterns = null; //For patterns
 
 let trivia = null; //All data for trivia
 
+function resetData() {
+    if (spotifyOriginalData) {
+        spotifyData = spotifyOriginalData;
+    }
+}
+
 async function refresh_overview_page() {
+
+    resetData();
 
     document.title = "Spotlight | Songs overview"
 
@@ -16,7 +25,8 @@ async function refresh_overview_page() {
     if (!spotifyData) {
         try {
             console.log("Fetched spotify data from server")
-            spotifyData = await api.getAllData();
+            spotifyOriginalData = await api.getAllData();
+            spotifyData = spotifyOriginalData;
         } catch (err) {
             console.log("Couldnt load data, ", err)
         }
@@ -38,6 +48,8 @@ async function refresh_overview_page() {
 async function refresh_evolution_page() {
 
     document.title = "Spotlight | Songs evolution"
+
+    resetData();
 
     if (!spotifyData) {
         try {
@@ -61,7 +73,7 @@ async function refresh_evolution_page() {
 
     document.querySelector("main").innerHTML = ejs.analyzer_evolution({ data: spotifyData });
 
-    
+
 
 
     refresh_genre_chart();
@@ -75,6 +87,8 @@ async function refresh_evolution_page() {
 async function refresh_patterns_page() {
 
     document.title = "Spotlight | Songs patterns"
+
+    resetData();
 
     if (!spotifyData) {
         try {
@@ -108,6 +122,8 @@ async function refresh_patterns_page() {
 }
 
 async function refresh_trivia_page() {
+
+    resetData();
 
     document.title = "Spotlight | Songs trivia"
 
@@ -164,7 +180,7 @@ async function refresh_trivia_page() {
 function intercept_links(dom) {
 
     //Prevent links
-    dom.querySelectorAll("a").forEach(link => {
+    for (const link of dom.querySelectorAll("a")){
         link.addEventListener("click", (e) => {
 
             // Parse the link URL
@@ -177,13 +193,13 @@ function intercept_links(dom) {
             route(url);
 
         });
-    });
+    };
 
 } //intercept_links
 
 //function to open dropdowns
 function initDropdowns() {
-    document.querySelectorAll(".dropdown").forEach(dropdown => {
+    for (const dropdown of document.querySelectorAll(".dropdown")) {
 
         const selectedBox = dropdown.querySelector(".dropdown-selected");
         const selectedSpan = selectedBox?.querySelector("span") || null;
@@ -265,7 +281,7 @@ function initDropdowns() {
         });
 
         // --- OPTION CLICK HANDLING ---
-        dropdown.querySelectorAll(".option").forEach(option => {
+        for (const option of dropdown.querySelectorAll(".option")) {
             option.addEventListener("click", async (e) => {
                 e.stopPropagation();
 
@@ -317,7 +333,7 @@ function initDropdowns() {
                 }
 
                 // remove highlight from all options in this dropdown
-                dropdown.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));
+                dropdown.querySelectorAll(".option").map(o => o.classList.remove("selected"));
 
                 // highlight clicked
                 option.classList.add("selected");
@@ -345,7 +361,7 @@ function initDropdowns() {
                 // OPTIONAL: call your filter logic here
                 // applyFilter(option.textContent.trim());
             });
-        });
+        };
 
         // --- CLOSE WHEN CLICKING OUTSIDE ---
         document.addEventListener("click", (e) => {
@@ -353,12 +369,12 @@ function initDropdowns() {
                 dropdown.classList.remove("open");
 
                 // hide any open submenus
-                dropdown.querySelectorAll(".option.has-submenu .sub-menu").forEach(sub => {
+                for (const sub of dropdown.querySelectorAll(".option.has-submenu .sub-menu")) {
                     sub.style.display = "none";
-                });
+                };
             }
         });
-    });
+    };
 }
 //Top songs, authors albums dropdown
 let deletedItems = {
@@ -578,53 +594,53 @@ function shuffle(arr) {
 
 function triviaQuiz() {
     const quizData = {
-        "1": { 
-            question: "Which of these songs did you play only once?", 
+        "1": {
+            question: "Which of these songs did you play only once?",
             answers: [
-                { text: trivia.playedOnce.playedOneTime[0]?.name, correct: true }, 
-                { text: trivia.playedOnce.twoRandom[0].name, correct: false }, 
+                { text: trivia.playedOnce.playedOneTime[0]?.name, correct: true },
+                { text: trivia.playedOnce.twoRandom[0].name, correct: false },
                 { text: trivia.playedOnce.twoRandom[1].name, correct: false }
-            ] 
+            ]
         },
-        "2": { 
-            question: "Which song appeared most often while shuffle was on?", 
+        "2": {
+            question: "Which song appeared most often while shuffle was on?",
             answers: [
-                { text: "Song 1", correct: false }, 
-                { text: "Song 2", correct: false }, 
+                { text: "Song 1", correct: false },
+                { text: "Song 2", correct: false },
                 { text: "Song 3", correct: true }
-            ] 
+            ]
         },
-        "3": { 
-            question: "[song name] is your most interrupted song. How many times was it skipped?", 
+        "3": {
+            question: "[song name] is your most interrupted song. How many times was it skipped?",
             answers: [
-                { text: "0", correct: false }, 
-                { text: "47", correct: true }, 
+                { text: "0", correct: false },
+                { text: "47", correct: true },
                 { text: "2659", correct: false }
-            ] 
+            ]
         },
-        "4": { 
-            question: "What was the very first song you ever played on Spotify?", 
+        "4": {
+            question: "What was the very first song you ever played on Spotify?",
             answers: [
-                { text: trivia.playedOnce.twoRandom[0].name, correct: false }, 
-                { text: trivia.oldestSong.track, correct: true }, 
+                { text: trivia.playedOnce.twoRandom[0].name, correct: false },
+                { text: trivia.oldestSong.track, correct: true },
                 { text: trivia.playedOnce.twoRandom[1].name, correct: false }
-            ] 
+            ]
         },
-        "5": { 
+        "5": {
             question: "What day did you listen to songs the most?",
             answers: [
-                { text: trivia.fiveHighestMs.highestMsDay[4].date, correct: false }, 
-                { text: trivia.fiveHighestMs.highestMsDay[0].date, correct: true }, 
+                { text: trivia.fiveHighestMs.highestMsDay[4].date, correct: false },
+                { text: trivia.fiveHighestMs.highestMsDay[0].date, correct: true },
                 { text: trivia.fiveHighestMs.highestMsDay[3].date, correct: false }
-            ] 
+            ]
         },
-        "6": { 
-            question: "On which day of the week do you listen to music the most?", 
+        "6": {
+            question: "On which day of the week do you listen to music the most?",
             answers: [
-                { text: "Monday", correct: false }, 
-                { text: "Sunday", correct: false }, 
+                { text: "Monday", correct: false },
+                { text: "Sunday", correct: false },
                 { text: "Saturday", correct: true }
-            ] 
+            ]
         }
     };
 
@@ -643,8 +659,8 @@ function triviaQuiz() {
 
         qEl.textContent = qData.question;
         buttons.forEach((btn, i) => {
-        btn.textContent = answers[i].text;
-        btn.dataset.correct = answers[i].correct;
+            btn.textContent = answers[i].text;
+            btn.dataset.correct = answers[i].correct;
         });
 
         // Open/Close card
@@ -653,51 +669,51 @@ function triviaQuiz() {
 
         // Answer handler
         buttons.forEach(btn => {
-        btn.addEventListener("click", e => {
-            e.stopPropagation();
-            if (card.dataset.answered === "true") return;
+            btn.addEventListener("click", e => {
+                e.stopPropagation();
+                if (card.dataset.answered === "true") return;
 
-            card.dataset.answered = "true";
-            const correct = btn.dataset.correct === "true";
+                card.dataset.answered = "true";
+                const correct = btn.dataset.correct === "true";
 
-            if (correct) {
-            btn.classList.add("correct");
-            window.triviaScore++;
-            showConfetti(2000);
-            } else {
-            btn.classList.add("incorrect");
-            buttons.forEach(b => { if (b.dataset.correct === "true") b.classList.add("correct"); });
-            showShake(quizCard);
-            }
+                if (correct) {
+                    btn.classList.add("correct");
+                    window.triviaScore++;
+                    showConfetti(2000);
+                } else {
+                    btn.classList.add("incorrect");
+                    buttons.forEach(b => { if (b.dataset.correct === "true") b.classList.add("correct"); });
+                    showShake(quizCard);
+                }
 
-            buttons.forEach(b => b.disabled = true);
+                buttons.forEach(b => b.disabled = true);
 
-            // Show Info button
-            const moreBtn = card.querySelector(".more-btn");
-            if (moreBtn) moreBtn.style.display = "inline-block";
-        });
+                // Show Info button
+                const moreBtn = card.querySelector(".more-btn");
+                if (moreBtn) moreBtn.style.display = "inline-block";
+            });
         });
 
         // More button shows more info about that card's topic
         const moreBtn = card.querySelector(".more-btn");
         if (moreBtn) {
-        moreBtn.addEventListener("click", e => {
+            moreBtn.addEventListener("click", e => {
 
-            const info = card.querySelector(".info-side");
+                const info = card.querySelector(".info-side");
 
-            info.classList.add("active");  // show info
-        });
+                info.classList.add("active");  // show info
+            });
         }
 
         // Back buttons takes you back to the quiz
         const backBtn = card.querySelector(".back-btn");
         if (backBtn) {
-        backBtn.addEventListener("click", e => {
+            backBtn.addEventListener("click", e => {
 
-            const info = card.querySelector(".info-side");
+                const info = card.querySelector(".info-side");
 
-            info.classList.remove("active"); // hide info
-        });
+                info.classList.remove("active"); // hide info
+            });
         }
 
         // // Close button on info side flips the card

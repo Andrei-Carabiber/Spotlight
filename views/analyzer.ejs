@@ -1,104 +1,117 @@
 <%# This is the file that should open after clicking the "Analyze" button in the homepage (index.ejs) %>
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="/icons/logo.png">
-    <title>Spotlight | Your Spotify Analysis</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/analysis.css">
-    <!-- <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" /> -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-    <!-- <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script> -->
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-    <script src="https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/echarts/map/js/world.js"></script>
-</head>
-<body init="refresh_page()">
-    <div class="content">
-    <section class="top-part">
-        <header>
-            <div class="left-section">
-                <div class="title-logo">
-                    <div class="circle">
-                        <a href="/"><img class="logo" src="/icons/logo.png" alt="Logo"></a>
+    <!DOCTYPE html>
+    <html>
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/png" href="/icons/logo.png">
+        <title>Spotlight | Your Spotify Analysis</title>
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/analysis.css">
+        <!-- <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" /> -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+            rel="stylesheet">
+        <!-- <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script> -->
+        <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+        <script src="https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/echarts/map/js/world.js"></script>
+    </head>
+
+    <body init="refresh_page()">
+        <div class="content">
+            <section class="top-part">
+                <header>
+                    <div class="left-section">
+                        <div class="title-logo">
+                            <div class="circle">
+                                <a href="/"><img class="logo" src="/icons/logo.png" alt="Logo"></a>
+                            </div>
+                            <% if (user) { %>
+                                <h2>
+                                    <%= user.name %>'s Spotify Analysis
+                                </h2>
+                                <% } else { %>
+                                    <h2>Your Spotify Analysis</h2>
+                                    <% } %>
+                        </div>
                     </div>
-                    <% if (user) { %>
-                        <h2><%= user.name %>'s Spotify Analysis</h2>
-                    <% } else { %>
-                        <h2>Your Spotify Analysis</h2>
-                    <% } %>
-                </div>
-            </div>
 
-            <div class="right-section">
-                <!-- share button not yet functional -->
-                <button id="share" class="share-button"><img class="share-icon" src="/icons/share-icon.png" alt="Share icon">Share</button>
-                <a href="/profile">
-                    <img class="user-image" src="<%= user.profilepicture && user.profilepicture.data ? '/profile/pfp/' + user._id : '/icons/profile-icon.png' %>" alt="Profile Icon" id="profile-img" data-has-custom="<%= !!(user.profilepicture && user.profilepicture.data) %>"/>
-                </a>
-            </div>
-        </header>
+                    <div class="right-section">
+                        <!-- share button not yet functional -->
+                        <button id="share" class="share-button"><img class="share-icon" src="/icons/share-icon.png"
+                                alt="Share icon">Share</button>
+                        <a href="/profile">
+                            <img class="user-image"
+                                src="<%= user.profilepicture && user.profilepicture.data ? '/profile/pfp/' + user._id : '/icons/profile-icon.png' %>"
+                                alt="Profile Icon" id="profile-img"
+                                data-has-custom="<%= !!(user.profilepicture && user.profilepicture.data) %>" />
+                        </a>
+                    </div>
+                </header>
 
-        <div class="about">Insights from your <%= data.songs.length %> tracks</div>
-    </section>
+                <div class="about">Insights from your <%= data.songs.length %> tracks</div>
+            </section>
 
-    <main>
-        <%# Render in routes with inner.html the pages from /analyzer_page %>
-    </main>
-    </div>
-    
-    <!-- Footer Start -->
-    <footer>
-        <div class="grid-3">
-            <!-- website -->
-            <div class="footer-box">
-                <div class="footer-title">
-                    <img class="footer-logo" src="/icons/logo.png" alt="Footer Logo">
-                    <span class="h7">Spotlight</span>
-                </div>
-            <p>Discover your listening patterns and how your music taste has evolved over the years.</p>
-            </div>
-
-            <!-- about -->
-            <div class="footer-box">
-            <span class="h7">About</span>
-            <p><a href="credits.html">Credits & Attributions</a></p>
-            <p><a href="">Privacy policy</a></p>
-            <p><a href="">How it works</a></p>
-            </div>
-
-            <!-- note -->
-            <div class="footer-box">
-            <span class="h7">Note</span>
-            <p>This is an unofficial tool and is not affiliated with Spotify. All data processing happens locally in your browser.</p>
-            </div>
-         </div>
-         <!-- copyright -->
-          <hr class="divider">
-        <div style="margin: 0px 6%;">
-            <p>&copy; 2025 Spotlight — Last updated Nov 16, 2025</p>
+            <main>
+                <%# Render in routes with inner.html the pages from /analyzer_page %>
+            </main>
         </div>
- 
-    </footer>
-    <!-- Footer End -->
-    
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            refresh_overview_page();
-        });
-    </script>
-    <script src="js/overviewFuncs.js"></script>
-    <script src="js/patternsFuncs.js"></script>
-    <script src="js/triviaFuncs.js"></script>
-    <script src="js/evolutionFuncs.js"></script>
-    <script src="js/ejs.min.js"></script>
-    <script src="js/views.js"></script>
-    <script src="js/routes.js"></script>
-    <script src="js/api-client.js"></script>
 
-    
-</body>
-</html>
+        <!-- Footer Start -->
+        <footer>
+            <div class="grid-3">
+                <!-- website -->
+                <div class="footer-box">
+                    <div class="footer-title">
+                        <img class="footer-logo" src="/icons/logo.png" alt="Footer Logo">
+                        <span class="h7">Spotlight</span>
+                    </div>
+                    <p>Discover your listening patterns and how your music taste has evolved over the years.</p>
+                </div>
+
+
+                <!-- about -->
+                <div class="footer-box">
+                    <span class="h7">About</span>
+                    <p><a href="credits.html">Credits & Attributions</a></p>
+                    <p><a href="">Privacy policy</a></p>
+                    <p><a href="">How it works</a></p>
+                </div>
+
+                <!-- note -->
+                <div class="footer-box">
+                    <span class="h7">Note</span>
+                    <p>This is an unofficial tool and is not affiliated with Spotify. All data processing happens
+                        locally in your browser.</p>
+                </div>
+            </div>
+            <!-- copyright -->
+            <hr class="divider">
+            <div style="margin: 0px 6%;">
+                <p>&copy; 2025 Spotlight — Last updated Nov 16, 2025</p>
+            </div>
+
+        </footer>
+        <!-- Footer End -->
+
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                refresh_overview_page();
+            });
+        </script>
+        <script src="js/overviewFuncs.js"></script>
+        <script src="js/patternsFuncs.js"></script>
+        <script src="js/triviaFuncs.js"></script>
+        <script src="js/evolutionFuncs.js"></script>
+        <script src="js/ejs.min.js"></script>
+        <script src="js/views.js"></script>
+        <script src="js/routes.js"></script>
+        <script src="js/api-client.js"></script>
+
+
+    </body>
+
+    </html>

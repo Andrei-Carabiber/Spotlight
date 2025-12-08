@@ -173,21 +173,21 @@ function refresh_genre_chart() {
             myChart.on('mouseover', function (params) {
                 const seriesName = params.seriesName;
                 const trendItems = document.querySelectorAll(".genre-trends .genre-info");
-                trendItems.forEach(item => {
+                for (const item of trendItems) {
                     const nameEl = item.querySelector(".genre-name");
                     if (nameEl && nameEl.textContent.trim() === seriesName) {
                         item.style.opacity = '1';
                     } else {
                         item.style.opacity = '0.3';
                     }
-                });
+                };
             });
 
             myChart.on('mouseout', function () {
                 const trendItems = document.querySelectorAll(".genre-trends .genre-info");
-                trendItems.forEach(item => {
+                for (const item of trendItems) {
                     item.style.opacity = '1';
-                });
+                };
             });
         };
         document.body.appendChild(echartsScript);
@@ -196,7 +196,7 @@ function refresh_genre_chart() {
 
 function refresh_genre_trends() {
     // Ensure the dataset exists before processing
-    if (!topGenresYearList || !topGenresYearList.topGenres || !topGenresYearList.topGenresYearList)
+    if (!topGenresYearList?.topGenres || !topGenresYearList.topGenresYearList)
         return;
 
     const genreNames = topGenresYearList.topGenres; // Example: ["Pop", "Rock", ...]

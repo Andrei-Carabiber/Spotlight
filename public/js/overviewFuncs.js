@@ -66,3 +66,75 @@ function refresh_columns() {
     refresh_top_albums();
     refresh_top_songs();
 }
+
+// -------- Filtering and deleting songs --------
+
+//removedElements is a Set!
+function songsFilters(songs, dateStart = 0, dateEnd = 100000000000000, removedElements = null) {
+
+    let songList = songs;
+    let list = [];
+    for (const song of songList) {
+        //If song is in removed elements, skip it
+        if (removedElements.has(song.name) || removedElements.has(song.author) || removedElements.has(song.album)) {
+            continue;
+        }
+
+        let filteredTsStats = song.tsStats.filter(t => t.ts <= dateEnd && t.ts >= dateStart);
+        if (filteredTsStats.length > 0) {
+            // Create a shallow copy to preserve original song properties like genre, author, etc.
+            let s = { ...song };
+            s.count = filteredTsStats.length;
+            s.msPlayed = filteredTsStats.reduce(((a, b) => a + b.ms), 0);
+            s.skipped = filteredTsStats.filter(t => t.skipped).length;
+            s.shuffle = filteredTsStats.filter(t => t.shuffle).length;
+            s.tsStats = filteredTsStats;
+
+            if (s.count > 0) {
+                list.push(s);
+            }
+
+        }
+    }
+    return list;
+}
+
+function reanalyzeAlbum(songs) {
+    const albumMap = new Map();
+    for (const s of songs) {
+        let album = albumMap.get(s.album);
+        if (!album) {
+            album = { name: s.album, author: s.author, msPlayed: 0, count: 0, skipped: 0, shuffle: 0 };
+            albumMap.set(s.album, album);
+        }
+        album.count += s.count;
+        album.msPlayed += s.msPlayed;
+        album.skipped += s.skipped;
+        album.shuffle += s.shuffle;
+    };
+    return Array.from(albumMap.values());
+}
+
+function reanalyzeAuthor(songs) {
+    const authorMap = new Map();
+    songs.forEach(s => {
+        let author = authorMap.get(s.author);
+        if (!author) {
+            author = { name: s.author, msPlayed: 0, count: 0, skipped: 0, shuffle: 0 };
+            authorMap.set(s.author, author);
+        }
+        author.count += s.count;
+        author.msPlayed += s.msPlayed;
+        author.skipped += s.skipped;
+        author.shuffle += s.shuffle;
+    });
+    const authors = Array.from(authorMap.values());
+    const sorted = authors.sort((a, b) => b.msPlayed - a.msPlayed);
+    return sorted;
+}
+
+function filter_and_delete(startDate, endDate, itemsToDelete) {
+    spotifyData.songs = songsFilters(structuredClone(spotifyData.songs), startDate, endDate, itemsToDelete);
+    spotifyData.authors = reanalyzeAuthor(songs);
+    spotifyData.albums = reanalyzeAlbum(songs);
+}

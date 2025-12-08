@@ -156,9 +156,9 @@
             <div class="trends-info">
                 <div class="info-name">New Songs per Week</div>
                 <div class="days">
-                    <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.longestStreak !==undefined) {
-                        %>
-                        <%= patterns.seasonalTrends.longestStreak %> days
+                    <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.newSongsPerWeek !==undefined)
+                        { %>
+                        <%= patterns.seasonalTrends.newSongsPerWeek %> songs
                             <% } else { %>
                                 -
                                 <% } %>

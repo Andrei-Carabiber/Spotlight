@@ -11,43 +11,43 @@
 
 <body>
     <div class="content">
-    <header>
-        <img class="account-logo" src="/icons/logo.png" alt="Logo">
-    </header>
+        <header>
+            <img class="account-logo" src="/icons/logo.png" alt="Logo">
+        </header>
 
-    <main>
-        <div class="welcome">Welcome back</div>
+        <main>
+            <div class="welcome">Welcome back</div>
 
-        <% if (messages.error) { %>
-            <div class="alert alert-danger">
-            <%= messages.error %>
-            </div>
-        <% } %>
-
-        <% if (messages.success_msg) { %>
-            <div class="success">
-            <%= messages.success_msg %>
-            </div>
-        <% } %>
-
-        <div class="login-container">
-            <form action="/login" method="POST">
-                <h6>Log in</h6>
-                <div>
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+            <% if (messages.error) { %>
+                <div class="alert alert-danger">
+                <%= messages.error %>
                 </div>
-                <div>
-                    <label for="password">Password</label>
-                    <input type="password" id="password" name="password" placeholder="Password" required>
-                    <div class="show"><input type="checkbox" onclick="password.type = this.checked ? 'text' : 'password'">Show password</div>
-                </div>
-                <button type="submit">Login</button>
-            </form>
-        </div>
+            <% } %>
 
-        <div class="register">New to Spotlight? <a href="/register">Register</a></div>
-    </main>
+            <% if (messages.success_msg) { %>
+                <div class="success">
+                <%= messages.success_msg %>
+                </div>
+            <% } %>
+
+            <div class="login-container">
+                <form action="/login" method="POST">
+                    <h6>Log in</h6>
+                    <div>
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+                    </div>
+                    <div>
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Password" required>
+                        <div class="show"><input type="checkbox" onclick="password.type = this.checked ? 'text' : 'password'">Show password</div>
+                    </div>
+                    <button type="submit">Login</button>
+                </form>
+            </div>
+
+            <div class="register">New to Spotlight? <a href="/register">Register</a></div>
+        </main>
     </div>
 
     <!-- Footer Start -->

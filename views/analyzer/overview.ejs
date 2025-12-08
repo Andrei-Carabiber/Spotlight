@@ -106,19 +106,58 @@
                                         
                     <li class="option has-submenu">
                         Custom time
-                        <div class="sub-menu">
-                                                
-                            <section class="calendar">
-                                <form>
-                                    <input class="form-control" id="startDate" type="text" placeholder="Start Date">
-                                    <input class="form-control" id="endDate" type="text" placeholder="End Date">
-                                </form>
-                            </section>
+                        <!-- <div class="sub-menu"> -->
 
-                        </div>
+                            <!-- <div class="modal-container" id="customTimeModal">
+                                <div class="modal">
+                                    <div class="modal-content"></div>            
+                                    <section class="calendar">
+                                        <form>
+                                            <div class="date-input">
+                                                <input class="form-control" id="startDate" type="text" placeholder="Start Date">
+                                                <input class="form-control" id="endDate" type="text" placeholder="End Date">
+                                            </div>
+                                            <div class="date-submit">
+                                                <button class="calendar-btn" type="submit">Apply Filter</button>
+                                            </div>
+                                        </form>
+                                    </section>
+
+                                </div>
+                            </div> -->
+
+                        <!-- </div> -->
                     </li>
                 </ul>
             </div>
     <!-- dropdown end  -->
+
+    <!-- Custom Time Popup -->
+    <section class="modal-container" id="customTimeModal">
+        <section class="modal">
+            <div class="modal-content">
+                <div class="close-modal">
+                    <button class="close-modal-btn" id="closeCustom">X</button>
+                </div>
+
+                <div class="calendar-modal">
+                    <h1>Custom Time</h1>
+
+                    <section class="calendar">
+                        <form id="customTimeForm">
+                            <div class="date-input">
+                                <input class="form-control" id="startDate" type="text" placeholder="Start Date">
+                                <input class="form-control" id="endDate" type="text" placeholder="End Date">
+                            </div>
+
+                            <div class="date-submit">
+                                <button class="calendar-btn" type="submit">Apply Filter</button>
+                            </div>
+                        </form>
+                    </section>
+                </div>
+            </div>
+        </section>
+    </section>
 
 

@@ -707,6 +707,19 @@ span.custom-checkbox {
 }
 
 /* Calendar */
+#customTimeForm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.date-input {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 10px;
+}
+
 .form-control {
   border: none;
   border-radius: 20px;
@@ -727,6 +740,21 @@ span.custom-checkbox {
 .form-control:focus {
   border: 2px solid #2D274B;
   outline: none;
+}
+
+.calendar-btn {
+  background-color: #CDC5FE;
+  padding: 15px 22px;
+  border-radius: 30px;
+  color: #2D274B;
+  border: none;
+  cursor: pointer;
+  width: 180px;
+}
+
+.calendar-btn:hover {
+  background-color: #BAAEFA;
+  transition: all 250ms;
 }
 
 .flatpickr-calendar {
@@ -770,6 +798,54 @@ span.custom-checkbox {
 
 .flatpickr-day.today {
   border: 1px solid #2D274B !important;
+}
+
+/* Calendar Popup */
+.modal-container {
+    z-index: 1;
+    background-color: rgba(0,0,0,0.6);
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.modal{
+    padding: 2%;
+    position: absolute;
+    overflow: hidden;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    max-width: 100%;
+    width: 400px;
+}
+
+.modal-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-container.show-modal {
+    display: flex;
+}
+
+.close-modal {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.close-modal-btn {
+  background-color: #9787F3;
+  color: #EAEFFE;
+  border-radius: 50%;
+  border: none;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
 }
 
 

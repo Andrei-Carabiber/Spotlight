@@ -115,6 +115,7 @@ h5 {
 .upload-section, .upload-box, 
 .user-info, .user-history, .modal,
 .glassbox, .glassgrid, .glassbox-smaller,
+.loading-box,
 nav {
   border: 1px solid rgba(209, 215, 224, .5);
   border-right: 1px solid rgba(209, 215, 224, .2);

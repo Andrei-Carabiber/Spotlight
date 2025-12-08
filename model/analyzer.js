@@ -647,28 +647,24 @@ let analyzer = function () {
         if (!Array.isArray(songs) || songs.length === 0) return null;
 
         let oldest = null;
-
-        // Helper function that changes the date format
-        function formatTS(ts) {
-            const s = String(ts); 
-            const year = s.slice(0, 4);
-            const month = s.slice(4, 6);
-            const day = s.slice(6, 8);
-
-            return `${month}/${day}/${year}`;
-        }
+        let oldestTS = null; // used only for comparing 
 
         songs.forEach(song => {
-            const stats = song.tsStats || []
+            const stats = song.tsStats || [];
             stats.forEach(stat => {
+                const ts = String(stat.ts);
 
-                const date = stat.ts;
+                if (!oldestTS || ts < oldestTS) {
+                    oldestTS = ts;  
 
-                if (!oldest || date < oldest.ts) {
+                    const year = ts.slice(0, 4);
+                    const month = ts.slice(4, 6);
+                    const day = ts.slice(6, 8);
+
                     oldest = {
                         track: song.name,
                         artist: song.author,
-                        ts: formatTS(date)
+                        ts: `${month}/${day}/${year}` 
                     };
                 }
             });

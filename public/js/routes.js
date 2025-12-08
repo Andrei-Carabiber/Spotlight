@@ -635,9 +635,9 @@ function triviaQuiz() {
         "3": {
             question: trivia.mostSkipped[0].name + " is your most interrupted song. How many times was it skipped?",
             answers: [
-                { text: trivia.mostSkipped[5].skipped, correct: false },
+                { text: trivia.mostSkipped[2].skipped, correct: false },
                 { text: trivia.mostSkipped[0].skipped, correct: true },
-                { text: trivia.mostSkipped[10].skipped, correct: false }
+                { text: trivia.mostSkipped[1].skipped, correct: false }
             ]
         },
         "4": {

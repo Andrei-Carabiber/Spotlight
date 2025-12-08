@@ -5,7 +5,11 @@ const Data = require("../model/dataSchema");
 const multer = require("multer");
 
 const storage = multer.memoryStorage();
-const upload = multer({ storage });
+const upload = multer({
+    storage: multer.memoryStorage(),
+    limits: { fileSize: 4 * 1024 * 1024 } // 4MB
+});
+
 
 router.get("/", async (req, res) => {
     try {
@@ -42,7 +46,14 @@ router.post("/changeUsername", async (req, res) => {
     }
 });
 
-router.post("/changePfp", upload.single("newPfp"), async (req, res) => {
+router.post("/changePfp", (req, res, next) => {
+    upload.single("newPfp")(req, res, function (err) {
+        if (err && err.code === "LIMIT_FILE_SIZE") {
+            return res.status(400).send("File too large");
+        }
+        next(err);
+    });
+}, async (req, res) => {
     try {
         const userId = req.user._id;
 
@@ -51,7 +62,11 @@ router.post("/changePfp", upload.single("newPfp"), async (req, res) => {
         const { originalname, mimetype, buffer } = req.file;
 
         await User.findByIdAndUpdate(userId, {
-            profilepicture: { name: originalname, data: buffer, contentType: mimetype }
+            profilepicture: {
+                name: originalname,
+                data: buffer,
+                contentType: mimetype
+            }
         });
 
         res.redirect("/profile");
@@ -60,6 +75,7 @@ router.post("/changePfp", upload.single("newPfp"), async (req, res) => {
         res.status(500).send("Internal server error");
     }
 });
+
 
 router.delete("/deletePfp", async (req, res) => {
     try {

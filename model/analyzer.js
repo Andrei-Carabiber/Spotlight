@@ -648,6 +648,16 @@ let analyzer = function () {
 
         let oldest = null;
 
+        // Helper function that changes the date format
+        function formatTS(ts) {
+            const s = String(ts); 
+            const year = s.slice(0, 4);
+            const month = s.slice(4, 6);
+            const day = s.slice(6, 8);
+
+            return `${month}/${day}/${year}`;
+        }
+
         songs.forEach(song => {
             const stats = song.tsStats || []
             stats.forEach(stat => {
@@ -658,7 +668,7 @@ let analyzer = function () {
                     oldest = {
                         track: song.name,
                         artist: song.author,
-                        ts: date
+                        ts: formatTS(date)
                     };
                 }
             });

@@ -8,6 +8,7 @@
 <% if (topAlbums.length> 0) { %>
     <ol class="list-data" id="albums-list">
         <% topAlbums.forEach((album, index)=> { %>
+            <%= console.log(topAlbums) %>
             
             <li class="list-item expandable">
                 <div class="item-row">
@@ -30,9 +31,9 @@
 
                 <!-- Expandable details -->
                 <div class="album-details">
-                    <p>Hours listened: <%= '5.5 hours' %></p>
-                    <p>Shuffled: <%= '27 times' %></p>
-                    <p>Skipped: <%= '7 times' %></p>
+                    <p>Hours listened: <%= (album.msPlayed / (1000*60*60)).toFixed(1) %> hours</p>
+                    <p>Shuffled: <%= album.shuffle %> times</p>
+                    <p>Skipped: <%= album.skipped %> times</p>
                 </div>
             </li>
             <% }); %>

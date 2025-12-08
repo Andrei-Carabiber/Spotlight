@@ -8,7 +8,10 @@ function refresh_top_authors() {
             .map(artist => ({
                 name: artist.name || 'Unknown',
                 plays: artist.count || 0,
-                hours: (artist.msPlayed / 3600000) || 0
+                hours: (artist.msPlayed / 3600000) || 0,
+                msPlayed: artist.msPlayed || 0,
+                shuffle: artist.shuffle || 0,
+                skipped: artist.skipped || 0
             }))
         : [];
 
@@ -28,7 +31,10 @@ function refresh_top_albums() {
             .map(album => ({
                 name: album.name || 'Unknown',
                 artist: album.author || 'Unknown Artist',
-                plays: album.count || 0
+                plays: album.count || 0,
+                msPlayed: album.msPlayed || 0,
+                shuffle: album.shuffle || 0,
+                skipped: album.skipped || 0
             }))
         : [];
 
@@ -49,7 +55,11 @@ function refresh_top_songs() {
                 name: song.name || 'Unknown',
                 artist: song.author || 'Unknown Artist',
                 plays: song.count || 0,
-                trackId: song.id || null
+                trackId: song.id || null,
+                genre: song.genre || null,
+                msPlayed: song.msPlayed || 0,
+                shuffle: song.shuffle || 0,
+                skipped: song.skipped || 0
             }))
         : [];
 

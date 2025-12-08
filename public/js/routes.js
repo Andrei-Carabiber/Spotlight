@@ -779,6 +779,36 @@ function triviaQuiz() {
 }
 
 
+// THEME-SWITCH: LIGHT MODE <--> DARK MODE 
+function themeSwitch() {
+    let lightmode = localStorage.getItem("lightmode");
+    const themeSwitch = document.getElementById("theme-switch");
+
+    const enableLightMode = () => {
+        document.body.classList.add("lightmode");
+        localStorage.setItem("lightmode", "active");
+    }
+
+    const disableLightMode = () => {
+        document.body.classList.remove("lightmode");
+        localStorage.setItem("lightmode", null);
+    }
+
+    if (lightmode === "active") {
+        enableLightMode();
+    }
+
+    if (themeSwitch) {
+        themeSwitch.addEventListener("click", () => {
+            lightmode = localStorage.getItem("lightmode");
+            lightmode !== "active" ? enableLightMode() : disableLightMode();
+        });
+    }
+}
+
+themeSwitch();
+
+
 
 // Lookup the function corresponding to the url and call it. If needed extract parameter values from the URL pathname
 /**

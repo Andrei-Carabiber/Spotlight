@@ -13,162 +13,232 @@
 
 <body>
     <div class="content">
-    <header>
-        <div class="left-section">
-            <div class="title-logo">
-                <div class="circle">
-                    <a href="/"><img class="logo" src="/icons/logo.png" alt="Logo"></a>
-                </div>
-                <h2>Account Information</h2>
-            </div>
-            <p class="about">Your account details and upload history</p>
-        </div>
-    </header>
-
-    <main>
-        <section class="user-info">
-            <div class="main-features">
-                <div class="user">
-                    <img class="user-image" src="<%= user.profilepicture && user.profilepicture.data ? '/profile/pfp/' + user._id : '/icons/profile-icon.png' %>" alt="Profile Icon" id="profile-img" data-has-custom="<%= !!(user.profilepicture && user.profilepicture.data) %>"/>
-                    <span class="user-name">
-                        <%= user.name %>
-                    </span>
-                </div>
-
-                <!-- BUTTONS -->
-                <div class="buttons">
-                    <!-- settings -->
-                    <button class="btn" id="open" type="button">Settings</button>
-                </div>
-
-                <div class="buttons">
-                    <!-- logout -->
-                    <form action="/logout?_method=DELETE" method="POST">
-                        <button class="btn" type="submit">Logout</button>
-                    </form>
-                </div>
-
-                <div class="buttons">
-                    <!-- analysis -->
-                    <form action="/analyzer" method="GET">
-                        <button class="btn">Go to Analysis</button>
-                    </form>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Settings popup start -->
-        <section class="modal-container" id="modal">
-            <section class="modal">
-                
-                <div class="modal-content">
-                    <button class="close-btn" id="close">X</button>
-                    <div class="back-btn-container"></div>
-
-                    <h1 style="margin-top: 0px;"> Settings </h1>
-
-                    <!-- change username -->
-                    <form action="" method="">
-                    <div id="changeUsernameContainer">
-                        <button class="btn" id="chngUsernameBtn">Change Username</button>
+        <header>
+            <div class="left-section">
+                <div class="title-logo">
+                    <div class="circle">
+                        <a href="/"><img class="logo" src="/icons/logo.png" alt="Logo"></a>
                     </div>
-                    </form>
-                    <!-- change pfp -->
-                    <form action="" method="">
-                        <div id="changePfpContainer">
-                            <button class="btn" id="chngPfpBtn" type="button">Upload Profile Picture</button>
-                        </div>
-                    </form>
-                    <!-- delete data -->
-                    <form action="/profile/delData?_method=DELETE" method="POST">
-                        <button class="btn-delete" id="deleteDataBtn" type="submit">Delete Your Data</button>
-                    </form>
-                    <!-- delete account -->
-                    <form action="/profile/delAccount?_method=DELETE" method="POST">
-                        <button class="btn-delete" id="deleteAccountBtn" type="submit">Delete Account</button>
-                    </form>
-
+                    <h2>Account Information</h2>
                 </div>
+                <p class="about">Your account details and upload history</p>
+            </div>
 
-            </section>
-        </section>
-        <!-- Settings popup end -->
+            <div class="right-section">
+                <!-- From Uiverse.io by RiccardoRapelli --> 
+                <label class="switch">
+                <input id="input" type="checkbox" checked="darkTheme" />
+                <div class="slider round">
+                    <div class="sun-moon">
+                    <svg id="moon-dot-1" class="moon-dot" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="50"></circle>
+                    </svg>
+                    <svg id="moon-dot-2" class="moon-dot" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="50"></circle>
+                    </svg>
+                    <svg id="moon-dot-3" class="moon-dot" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="50"></circle>
+                    </svg>
+                    <svg id="light-ray-1" class="light-ray" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="50"></circle>
+                    </svg>
+                    <svg id="light-ray-2" class="light-ray" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="50"></circle>
+                    </svg>
+                    <svg id="light-ray-3" class="light-ray" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="50"></circle>
+                    </svg>
 
-        <!-- DELETE CONFIRM POPUP -->
-        <section class="modal-container" id="deleteConfirmModal">
-            <section class="modal">
-                <button class="close-btn" id="closeDeleteConfirm">X</button>
-                <div class="modal-content" id="deleteConfirmContent">
-                    <!-- Filled dynamically -->
-                </div>
-            </section>
-        </section>
-
-        <div class="right-column">
-            <section class="user-history">
-                <div class="top-bar">
-                    <span class="left-text">Latest Upload</span>
-                    <div class="right-side">
+                    <svg id="cloud-1" class="cloud-dark" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="50"></circle>
+                    </svg>
+                    <svg id="cloud-2" class="cloud-dark" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="50"></circle>
+                    </svg>
+                    <svg id="cloud-3" class="cloud-dark" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="50"></circle>
+                    </svg>
+                    <svg id="cloud-4" class="cloud-light" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="50"></circle>
+                    </svg>
+                    <svg id="cloud-5" class="cloud-light" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="50"></circle>
+                    </svg>
+                    <svg id="cloud-6" class="cloud-light" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="50"></circle>
+                    </svg>
+                    </div>
+                    <div class="stars">
+                    <svg id="star-1" class="star" viewBox="0 0 20 20">
+                        <path
+                        d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"
+                        ></path>
+                    </svg>
+                    <svg id="star-2" class="star" viewBox="0 0 20 20">
+                        <path
+                        d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"
+                        ></path>
+                    </svg>
+                    <svg id="star-3" class="star" viewBox="0 0 20 20">
+                        <path
+                        d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"
+                        ></path>
+                    </svg>
+                    <svg id="star-4" class="star" viewBox="0 0 20 20">
+                        <path
+                        d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"
+                        ></path>
+                    </svg>
                     </div>
                 </div>
+                </label>
+            </div>
+        </header>
 
-                <div class="file-list">
+        <main>
+            <section class="user-info">
+                <div class="main-features">
+                    <div class="user">
+                        <img class="user-image" src="<%= user.profilepicture && user.profilepicture.data ? '/profile/pfp/' + user._id : '/icons/profile-icon.png' %>" alt="Profile Icon" id="profile-img" data-has-custom="<%= !!(user.profilepicture && user.profilepicture.data) %>"/>
+                        <span class="user-name">
+                            <%= user.name %>
+                        </span>
+                    </div>
 
-                    <!-- latest upload -->
-                    <% if (data && data.processed) { %>
-                        <div class="element">
-                            <div class="left-side">
-                                <!-- file name -->
-                                <a class="file-name" href="/analyzer"><%= data.dataName %></a>
-                                <!-- How many days ago it was updated -->
-                                <span class="years">
-                                    Updated: <%= Math.floor((new Date() - new Date(data.last_processed)) / (1000 * 60 * 60 * 24)) %> days ago
-                                </span>
-                            </div>
-                            <div class="right-side">
-                                <!-- When it was uploaded -->
-                                <span class="upload-date">
-                                    Uploaded on: <%= new Date(data.last_processed).toLocaleDateString() %>
-                                </span>
-                            </div>
-                        </div>
-                    <% } %>                                           
+                    <!-- BUTTONS -->
+                    <div class="buttons">
+                        <!-- settings -->
+                        <button class="btn" id="open" type="button">Settings</button>
+                    </div>
+
+                    <div class="buttons">
+                        <!-- logout -->
+                        <form action="/logout?_method=DELETE" method="POST">
+                            <button class="btn" type="submit">Logout</button>
+                        </form>
+                    </div>
+
+                    <div class="buttons">
+                        <!-- analysis -->
+                        <form action="/analyzer" method="GET">
+                            <button class="btn">Go to Analysis</button>
+                        </form>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Settings popup start -->
+            <section class="modal-container" id="modal">
+                <section class="modal">
                     
+                    <div class="modal-content">
+                        <button class="close-btn" id="close">X</button>
+                        <div class="back-btn-container"></div>
 
-                </div>
+                        <h1 style="margin-top: 0px;"> Settings </h1>
+
+                        <!-- change username -->
+                        <form action="" method="">
+                        <div id="changeUsernameContainer">
+                            <button class="btn" id="chngUsernameBtn">Change Username</button>
+                        </div>
+                        </form>
+                        <!-- change pfp -->
+                        <form action="" method="">
+                            <div id="changePfpContainer">
+                                <button class="btn" id="chngPfpBtn" type="button">Upload Profile Picture</button>
+                            </div>
+                        </form>
+                        <!-- delete data -->
+                        <form action="/profile/delData?_method=DELETE" method="POST">
+                            <button class="btn-delete" id="deleteDataBtn" type="submit">Delete Your Data</button>
+                        </form>
+                        <!-- delete account -->
+                        <form action="/profile/delAccount?_method=DELETE" method="POST">
+                            <button class="btn-delete" id="deleteAccountBtn" type="submit">Delete Account</button>
+                        </form>
+
+                    </div>
+
+                </section>
+            </section>
+            <!-- Settings popup end -->
+
+            <!-- DELETE CONFIRM POPUP -->
+            <section class="modal-container" id="deleteConfirmModal">
+                <section class="modal">
+                    <button class="close-btn" id="closeDeleteConfirm">X</button>
+                    <div class="modal-content" id="deleteConfirmContent">
+                        <!-- Filled dynamically -->
+                    </div>
+                </section>
             </section>
 
-            <!-- upload Data box -->
-            <section class="upload-section">
-                <h2> Want to update your data?</h2>
-                <form action="/analyzer" method="POST" enctype="multipart/form-data">
-                    <div id="dropZone" class="upload-box">
-                        <img class="upload-icon" src="/icons/upload-icon.png" alt="Upload icon">
-                        <h4>Upload Your Spotify Data</h4>
-
-                        <!-- Show only before uploading a valid zip file -->
-                        <p id="instructions" class="instructions">Drag and drop your Spotify data export file here, or
-                            click to browse</p>
-                        <label for="file-upload" id="chooseFileLabel" class="custom-file-upload">Choose ZIP File</label>
-                        <input id="file-upload" name="spotifyData" type="file" accept=".zip,application/zip" required />
-
-                        <!-- Show only before uploading a valid zip file -->
-                        <p id="file-name" class="file-name">No file selected</p>
-
-                        <!-- Show only after having uploaded a valid zip file -->
-                        <div>
-                            <button id="upload-button" type="submit" class="upload-button"
-                                style="display: none;">Analyze</button>
+            <div class="right-column">
+                <section class="user-history">
+                    <div class="top-bar">
+                        <span class="left-text">Latest Upload</span>
+                        <div class="right-side">
                         </div>
                     </div>
-                </form>
-                <p>Don't remember how to get your Spotify data? <a class="request-data"
-                        href="https://www.spotify.com/it/account/privacy/" target="_blank">Request it here</a></p>
-            </section>
 
-        </div>
-    </main>
+                    <div class="file-list">
+
+                        <!-- latest upload -->
+                        <% if (data && data.processed) { %>
+                            <div class="element">
+                                <div class="left-side">
+                                    <!-- file name -->
+                                    <a class="file-name" href="/analyzer"><%= data.dataName %></a>
+                                    <!-- How many days ago it was updated -->
+                                    <span class="years">
+                                        Updated: <%= Math.floor((new Date() - new Date(data.last_processed)) / (1000 * 60 * 60 * 24)) %> days ago
+                                    </span>
+                                </div>
+                                <div class="right-side">
+                                    <!-- When it was uploaded -->
+                                    <span class="upload-date">
+                                        Uploaded on: <%= new Date(data.last_processed).toLocaleDateString() %>
+                                    </span>
+                                </div>
+                            </div>
+                        <% } %>                                           
+                        
+
+                    </div>
+                </section>
+
+                <!-- upload Data box -->
+                <section class="upload-section">
+                    <h2> Want to update your data?</h2>
+                    <form action="/analyzer" method="POST" enctype="multipart/form-data">
+                        <div id="dropZone" class="upload-box">
+                            <img class="upload-icon" src="/icons/upload-icon.png" alt="Upload icon">
+                            <h4>Upload Your Spotify Data</h4>
+
+                            <!-- Show only before uploading a valid zip file -->
+                            <p id="instructions" class="instructions">Drag and drop your Spotify data export file here, or
+                                click to browse</p>
+                            <label for="file-upload" id="chooseFileLabel" class="custom-file-upload">Choose ZIP File</label>
+                            <input id="file-upload" name="spotifyData" type="file" accept=".zip,application/zip" required />
+
+                            <!-- Show only before uploading a valid zip file -->
+                            <p id="file-name" class="file-name">No file selected</p>
+
+                            <!-- Show only after having uploaded a valid zip file -->
+                            <div>
+                                <button id="upload-button" type="submit" class="upload-button"
+                                    style="display: none;">Analyze</button>
+                            </div>
+                        </div>
+                    </form>
+                    <p>Don't remember how to get your Spotify data? <a class="request-data"
+                            href="https://www.spotify.com/it/account/privacy/" target="_blank">Request it here</a></p>
+                </section>
+
+            </div>
+        </main>
     </div>
 
 
@@ -233,6 +303,18 @@
                 return;
             }
 
+            // --- Size limit (50MB) ---
+            const MAX_ZIP_SIZE = 30 * 1024 * 1024;
+            if (file.size > MAX_ZIP_SIZE) {
+                fileNameText.textContent = "❌ File too large (max 30 MB)";
+                fileNameText.style.color = "#ff6b6b";
+                fileInput.value = "";
+                uploadBtn.style.display = "none";
+                chooseFileLabel.style.display = "inline-block";
+                instructions.style.display = "block";
+                return;
+            }
+
             // Invalid ZIP
             if (!file.name.endsWith(".zip")) {
                 fileNameText.textContent = "Only ZIP files are allowed";
@@ -256,6 +338,7 @@
             dataTransfer.items.add(file);
             fileInput.files = dataTransfer.files;
         }
+
 
         // File selected through the file input
         function attachFileInputListener() {
@@ -455,10 +538,18 @@
                 const file = pfpInput.files[0];
                 if (!file) return;
 
-                // Show filename
+                // size > 4MB?
+                if (file.size > 4 * 1024 * 1024) {
+                    pfpFilename.textContent = "File too large (max 4 MB)";
+                    pfpFilename.style.color = "#ff4d4d";
+                    pfpPreview.classList.add("hidden");
+                    pfpInput.value = ""; // reset input
+                    return;
+                }
+
+                pfpFilename.style.color = ""; // reset text color
                 pfpFilename.textContent = file.name;
 
-                // Show image preview
                 const reader = new FileReader();
                 reader.onload = (e) => {
                     pfpPreview.src = e.target.result;
@@ -466,6 +557,7 @@
                 };
                 reader.readAsDataURL(file);
             });
+
 
         }
     </script>

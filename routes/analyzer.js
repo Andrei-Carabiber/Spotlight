@@ -3,7 +3,10 @@ const multer = require("multer");
 const router = express.Router();
 const { Queue } = require('bullmq'); // Import Queue from bullmq
 const analyzer = require("../model/analyzer");
-const upload = multer({ storage: multer.memoryStorage() });
+const upload = multer({
+    storage: multer.memoryStorage(),
+    limits: { fileSize: 50 * 1024 * 1024 }, // 50MB max ZIP upload
+});
 const Data = require("../model/dataSchema");
 const AdmZip = require('adm-zip'); // Import AdmZip for ZIP file handling
 
@@ -37,25 +40,46 @@ const analysisQueue = new Queue('analysisQueue', {
     },
 });
 
-router.post('/', upload.single("spotifyData"), async (req, res) => {
+router.post('/', (req, res, next) => {
+    upload.single("spotifyData")(req, res, function (err) {
+        if (err && err.code === "LIMIT_FILE_SIZE") {
+            return res.status(400).send("Uploaded ZIP file is too large (max 50MB).");
+        }
+        next(err);
+    });
+}, async (req, res) => {
     try {
         if (!req.user) return res.status(401).send("You must be logged in.");
         if (!req.file) return res.status(400).send("No file uploaded.");
 
-        const zip = new AdmZip(req.file.buffer);
-        const entries = zip.getEntries();
+        // Validate MIME type
+        if (req.file.mimetype !== "application/zip" &&
+            req.file.mimetype !== "application/x-zip-compressed") {
+            return res.status(400).send("Only ZIP files are allowed.");
+        }
 
+        let zip;
+        try {
+            zip = new AdmZip(req.file.buffer);
+        } catch (e) {
+            return res.status(400).send("Invalid or corrupted ZIP file.");
+        }
+
+        const entries = zip.getEntries();
         let totalUncompressedSize = 0;
 
-        // Calculate the total uncompressed size of all files in the ZIP
         for (const entry of entries) {
+            // prevents zip bombs where zero-byte entry claims huge size
+            if (entry.header.size > 200 * 1024 * 1024) {
+                return res.status(400).send("ZIP file contains suspiciously large entries.");
+            }
             totalUncompressedSize += entry.header.size;
         }
 
-        // Set a limit for the total uncompressed size (e.g., 100 MB)
-        const MAX_UNCOMPRESSED_SIZE = 100 * 1024 * 1024; // 100 MB
+        // Global anti–ZIP bomb limit
+        const MAX_UNCOMPRESSED_SIZE = 100 * 1024 * 1024; // 100MB
         if (totalUncompressedSize > MAX_UNCOMPRESSED_SIZE) {
-            return res.status(400).send("ZIP file is too large when decompressed.");
+            return res.status(400).send("ZIP file is too large when decompressed (potential ZIP bomb).");
         }
 
         // Proceed with processing the ZIP file

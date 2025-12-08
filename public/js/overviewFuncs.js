@@ -143,6 +143,15 @@ function reanalyzeAuthor(songs) {
     return sorted;
 }
 
+function totalHoursListened(authors) {
+    let totalMs = 0;
+    authors.forEach(a => {
+        totalMs += a.msPlayed;
+    });
+    const hours = totalMs / 3600000;
+    return Math.round(hours);
+}
+
 function filter_and_delete(startDate = 0, endDate = undefined, itemsToDelete = undefined) {
     if (!spotifyData?.songs) {
         console.log("No spotify data songs to filter.");
@@ -152,9 +161,10 @@ function filter_and_delete(startDate = 0, endDate = undefined, itemsToDelete = u
     // If endDate is not provided, use a very large number to include all future dates.
     const effectiveEndDate = endDate ?? 100000000000000;
 
-    console.log("Filtering from: ", spotifyOriginalData.songs.length, " songs" );
+    console.log("Filtering from: ", spotifyOriginalData.songs.length, " songs");
     // Use spotifyOriginalData as the source of truth for filtering
     spotifyData.songs = songsFilters(spotifyOriginalData.songs, startDate, effectiveEndDate, itemsToDelete);
     spotifyData.authors = reanalyzeAuthor(spotifyData.songs);
     spotifyData.albums = reanalyzeAlbum(spotifyData.songs);
+    spotifyData.totalHours = totalHoursListened(spotifyData.authors);
 }

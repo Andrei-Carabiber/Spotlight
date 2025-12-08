@@ -598,6 +598,19 @@ span.custom-checkbox {
   background-color: #A899FB;
 }
 
+/* Reset Button Style */
+#reset-filters-btn {
+    background: #CDC5FE;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: none;
+    color: #372F6D;
+    cursor: pointer;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+
 /* Highlight selected items */
 .list-item.selected {
   background: rgba(151, 135, 243, 0.18);

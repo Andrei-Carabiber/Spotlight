@@ -55,10 +55,18 @@
 <nav>
     <ul>
         <!-- Single-page Web Application, with view rendering done on client's side -->
-        <a href="/overview" class="option option1 active"><li>Overview</li></a>
-        <a href="/evolution" class="option option2"><li>Evolution</li></a>
-        <a href="/patterns" class="option option3"><li>Patterns</li></a>
-        <a href="/trivia" class="option option4"><li>Trivia</li></a>
+        <a href="/overview" class="option option1 active">
+            <li>Overview</li>
+        </a>
+        <a href="/evolution" class="option option2">
+            <li>Evolution</li>
+        </a>
+        <a href="/patterns" class="option option3">
+            <li>Patterns</li>
+        </a>
+        <a href="/trivia" class="option option4">
+            <li>Trivia</li>
+        </a>
     </ul>
 </nav>
 
@@ -83,33 +91,36 @@
 <!-- Buttons -->
 <div class="action-bar">
 
-        <!-- Delete button -->
-        <div class="delete-bar">
-            <button id="delete-toggle-btn">Delete Items</button>
-        </div>
+    <!-- Delete button -->
+    <div class="delete-bar">
+        <button id="delete-toggle-btn">Delete Items</button>
+    </div>
 
-        <div class="confirm-delete-bar">
-            <button class="confirm-delete-btn">Confirm Delete</button>
-            <button class="cancel-delete-btn">Cancel</button>
-        </div>
+    <div class="confirm-delete-bar">
+        <button class="confirm-delete-btn">Confirm Delete</button>
+        <button class="cancel-delete-btn">Cancel</button>
+    </div>
 
     <!-- dropdown start -->
-        <div class="dropdown filter-button">
-            <div class="dropdown-selected keep-text">
-                <span>Filter Items</span>
-            </div>
+    <div class="dropdown filter-button">
+        <div class="dropdown-selected keep-text">
+            <span>Filter Items</span>
+        </div>
 
-                <ul class="dropdown-menu">
-                    <li class="option" data-default>All time</li>
-                    <li class="option">Last year</li>
-                    <li class="option">Last 6 months</li>
-                                        
-                    <li class="option has-submenu">
-                        Custom time
-                    </li>
-                </ul>
-            </div>
+        <ul class="dropdown-menu">
+            <li class="option" data-default>All time</li>
+            <li class="option">Last year</li>
+            <li class="option">Last 6 months</li>
+
+            <li class="option has-submenu">
+                Custom time
+            </li>
+        </ul>
+    </div>
     <!-- dropdown end  -->
+
+    <!-- Reset Button -->
+    <button id="reset-filters-btn" class="action-btn">Reset All</button>
 
     <!-- Custom Time Popup -->
     <section class="modal-container" id="customTimeModal">
@@ -138,5 +149,3 @@
             </div>
         </section>
     </section>
-
-

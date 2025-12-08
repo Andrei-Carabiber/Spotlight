@@ -41,6 +41,7 @@ async function refresh_overview_page() {
     initDropdowns();
     initDeleteMode();
     initDeleteItemSelection();
+    initResetButton();
     initPagination();
     initExpandableLists();
 
@@ -544,6 +545,22 @@ function initDeleteMode() {
 
 
 
+    });
+}
+
+function initResetButton() {
+    const resetBtn = document.getElementById("reset-filters-btn");
+    if (!resetBtn) return;
+
+    resetBtn.addEventListener("click", async () => {
+        // Clear the set of deleted items
+        filterDeletedSet.clear();
+
+        // Reset spotifyData to a fresh copy of the original data
+        resetData();
+
+        // Refresh the page to show the unfiltered data
+        await refresh_overview_page();
     });
 }
 

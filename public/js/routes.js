@@ -41,6 +41,7 @@ async function refresh_overview_page() {
     initDeleteMode();
     initDeleteItemSelection();
     initPagination();
+    initExpandableLists();
 
     intercept_links(document.querySelector('main'));
 }
@@ -773,6 +774,25 @@ function triviaQuiz() {
         }, duration);
     }
 }
+
+function initExpandableLists() {
+  document.querySelectorAll('.list-item.expandable .item-row').forEach(row => {
+    row.addEventListener('click', function (e) {
+
+      if (
+        e.target.closest('a') ||
+        e.target.classList.contains('delete-checkbox') ||
+        e.target.classList.contains('custom-checkbox')
+      ) return;
+
+      const item = this.closest('.list-item');
+
+      item.classList.toggle('expanded');
+    });
+  });
+}
+
+
 
 
 

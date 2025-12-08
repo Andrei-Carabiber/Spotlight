@@ -8,7 +8,8 @@
     <ol class="list-data" id="artists-list">
         <% topAuthors.forEach((author, index)=> { %>
             
-            <li class="list-item">
+            <li class="list-item expandable">
+                <div class="item-row">
                 <input type="checkbox" class="delete-checkbox">
                 <span class="custom-checkbox"></span>
                 
@@ -25,6 +26,15 @@
                     <div class="progress-bar">
                         <div class="fill" style="width: <%= percent %>%"></div>
                     </div>
+                </div>
+            
+            </div>
+
+                <!-- Expandable details -->
+                <div class="author-details">
+                    <p>Hours listened: <%= '5.5 hours' %></p>
+                    <p>Shuffled: <%= '27 times' %></p>
+                    <p>Skipped: <%= '7 times' %></p>
                 </div>
             </li>
             <% }); %>

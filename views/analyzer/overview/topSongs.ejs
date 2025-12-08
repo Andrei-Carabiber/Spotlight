@@ -5,29 +5,41 @@
     <ol class="list-data" id="songs-list">
         <% topSongs.forEach((song, index)=> { %>
 
-            <li class="list-item">
+            <li class="list-item expandable">
+                <div class="item-row">
                 <input type="checkbox" class="delete-checkbox">
                 <span class="custom-checkbox"></span>
 
                 <div class="song-info">
                     <span class="song-name">
                         <% if (song.trackId && song.trackId !=='null' ) { %>
-                            <a href="https://open.spotify.com/track/<%= song.trackId.split(':')[2] %>" target="_blank"
-                                rel="noopener noreferrer" onClick="window.open(this.href); return false;">
+                            <a href="https://open.spotify.com/track/<%= song.trackId.split(':')[2] %>" 
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onclick="event.stopPropagation(); window.open(this.href); return false;">
                                 <%= song.name %>
                             </a>
-                            <% } else { %>
-                                <%= song.name %>
-                                    <% } %>
+                        <% } else { %>
+                            <%= song.name %>
+                        <% } %>
                     </span>
-                    <span class="song-artist">
-                        <%= song.artist %>
-                    </span>
+
+                    <span class="song-artist"><%= song.artist %></span>
                 </div>
-                <span class="plays">
-                    <%= song.plays %> plays
-                </span>
+
+                <span class="plays"><%= song.plays %> plays</span>
+                
+                </div>
+
+                <!-- Expandable details -->
+                <div class="song-details">
+                    <p>Genre: <%= 'metalcore' %></p>
+                    <p>Hours listened: <%= '5.5 hours' %></p>
+                    <p>Shuffled: <%= '27 times' %></p>
+                    <p>Skipped: <%= '7 times' %></p>
+                </div>
             </li>
+
             <% }); %>
     </ol>
     <div class="pagination">

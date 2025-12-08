@@ -655,7 +655,7 @@ let analyzer = function () {
                 const ts = String(stat.ts);
 
                 if (!oldestTS || ts < oldestTS) {
-                    oldestTS = ts;  
+                    oldestTS = ts;
 
                     const year = ts.slice(0, 4);
                     const month = ts.slice(4, 6);
@@ -664,7 +664,7 @@ let analyzer = function () {
                     oldest = {
                         track: song.name,
                         artist: song.author,
-                        ts: `${month}/${day}/${year}` 
+                        ts: `${month}/${day}/${year}`
                     };
                 }
             });
@@ -699,6 +699,62 @@ let analyzer = function () {
             .slice(0, 5);
     }
 
+    function averageNewSongsPerWeek(songs) {
+        if (!songs || songs.length === 0) return 0;
+
+        let minTs = Infinity;
+        let maxTs = 0;
+
+        // Iterate through all songs and their timestamps to find global min and max
+        songs.forEach(s => {
+            if (s.tsStats && s.tsStats.length > 0) {
+                s.tsStats.forEach(stat => {
+                    if (stat.ts < minTs) minTs = stat.ts;
+                    if (stat.ts > maxTs) maxTs = stat.ts;
+                });
+            }
+        });
+
+        if (minTs === Infinity) return 0;
+
+        // Helper to parse YYYYMMDDHHMMSS to Date
+        function parseTs(ts) {
+            const str = String(ts);
+            const y = parseInt(str.substring(0, 4));
+            const m = parseInt(str.substring(4, 6)) - 1;
+            const d = parseInt(str.substring(6, 8));
+            return new Date(y, m, d);
+        }
+
+        const startDate = parseTs(minTs);
+        const endDate = parseTs(maxTs);
+
+        const diffTime = Math.abs(endDate - startDate);
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        const totalWeeks = diffDays / 7;
+
+        if (totalWeeks === 0) return songs.length;
+
+        // Round to 1 decimal place
+        return Math.round((songs.length / totalWeeks) * 10) / 10;
+    }
+
+
+    function calculateRepeatRate(songs) {
+        if (!songs || songs.length === 0) return 0;
+
+        let totalPlays = 0;
+        songs.forEach(s => {
+            totalPlays += s.count; // s.count should hold the number of plays for that unique song
+        });
+
+        if (totalPlays === 0) return 0;
+
+        const uniqueSongs = songs.length;
+        const repeatRate = ((totalPlays - uniqueSongs) / totalPlays) * 100;
+
+        return Math.round(repeatRate); // Return as integer percentage
+    }
 
     return {
         getData,
@@ -726,7 +782,9 @@ let analyzer = function () {
         getOldestStreamedSong,
         getRandom,
         getTopFiveShuffle,
-        getTopFiveSkipped
+        getTopFiveSkipped,
+        averageNewSongsPerWeek,
+        calculateRepeatRate
     };
 };
 

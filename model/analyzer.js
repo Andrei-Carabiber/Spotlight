@@ -70,13 +70,14 @@ let analyzer = function () {
                 if (song) {
                     song.msPlayed += e.ms_played;
                     song.count++;
-                    if(e.skipped) {song.skipped++}
-                    if(e.shuffle) {song.shuffle++}
+                    if (e.skipped) { song.skipped++ }
+                    if (e.shuffle) { song.shuffle++ }
                     song.tsStats.push({ ts: timestampToInt(e.ts), skipped: e.skipped, shuffle: e.shuffle, ms: e.ms_played, country: e.conn_country });
                 } else {
                     let tsArray = [];
                     tsArray.push({ ts: timestampToInt(e.ts), skipped: e.skipped, shuffle: e.shuffle, ms: e.ms_played, country: e.conn_country });
-                    songMap.set(id, { id,
+                    songMap.set(id, {
+                        id,
                         name: e.master_metadata_track_name,
                         author: e.master_metadata_album_artist_name,
                         album: e.master_metadata_album_album_name,
@@ -84,7 +85,8 @@ let analyzer = function () {
                         count: 1,
                         skipped: e.skipped,
                         shuffle: e.shuffle,
-                        tsStats: tsArray });
+                        tsStats: tsArray
+                    });
                 }
             }
         });
@@ -154,7 +156,7 @@ let analyzer = function () {
      * Can be called without dates to ignore time filters, or without remove list to use all songs 
      */
 
-    function songsFilters(songs, dateStart = 0, dateEnd = 100000000000000, removedElements=null) { // Not tested
+    function songsFilters(songs, dateStart = 0, dateEnd = 100000000000000, removedElements = null) { // Not tested
         //console.log(songs)
         let songList = songs;
         //console.log(songList);
@@ -386,7 +388,7 @@ let analyzer = function () {
     }
 
     function peakWeekDay(songs) {
-        let dayCounter = {"Monday" : 0, "Tuesday" : 0, "Wednesday" : 0, "Thursday" : 0, "Friday" : 0, "Saturday" : 0, "Sunday" : 0};
+        let dayCounter = { "Monday": 0, "Tuesday": 0, "Wednesday": 0, "Thursday": 0, "Friday": 0, "Saturday": 0, "Sunday": 0 };
         songs.forEach(s => {
             s.tsStats.forEach(x => {
                 let year = Math.floor(x.ts / 10000000000);
@@ -549,31 +551,31 @@ let analyzer = function () {
             const j = Math.floor(Math.random() * (i + 1));
             [oneCountSongs[i], oneCountSongs[j]] = [oneCountSongs[j], oneCountSongs[i]];
         }
-    
+
         const selected = oneCountSongs.slice(0, 5);
-    
+
         selected.forEach(song => {
             if (song.tsStats && song.tsStats.length > 0) {
                 const ts = String(song.tsStats[0].ts);
-    
+
                 const year = ts.slice(0, 4);
                 const month = ts.slice(4, 6);
                 const day = ts.slice(6, 8);
-    
+
                 song.firstListened = `${month}/${day}/${year}`;
             } else {
                 song.firstListened = null;
             }
         });
-    
+
         return selected;
     }
-    
+
 
     /**
      * Returns 2 randoms songs whose count is == 3
      */
-    function getTwoRandoms(songs){
+    function getTwoRandoms(songs) {
 
         const oneCountSongs = songs.filter(s => s.count === 3);
 
@@ -597,9 +599,9 @@ let analyzer = function () {
                     let count = songMap.get(id);
                     if (count) {
                         count++;
-                        songMap.set(id, {id: id, count: count});
+                        songMap.set(id, { id: id, count: count });
                     } else {
-                        songMap.set(id, {id: id, count: 1});
+                        songMap.set(id, { id: id, count: 1 });
                     }
                 }
             })
@@ -614,12 +616,12 @@ let analyzer = function () {
             s.tsStats.forEach(x => {
                 let date = Math.floor(x.ts / 1000000);
                 let info = dateMap.get(date);
-                if(info) {
+                if (info) {
                     let newMs = info.ms + x.ms;
-                    dateMap.set(date, {date: date, ms: newMs})
+                    dateMap.set(date, { date: date, ms: newMs })
                 }
                 else {
-                    dateMap.set(date, {date: date, ms: x.ms})
+                    dateMap.set(date, { date: date, ms: x.ms })
                 }
             })
         })
@@ -629,10 +631,10 @@ let analyzer = function () {
             let day = s.date % 100;
             let month = Math.floor(s.date / 100) % 100;
             let year = Math.floor(s.date / 10000);
-            return {date: `${month}/${day}/${year}`, ms: Math.floor(s.ms / 6000)}
+            return { date: `${month}/${day}/${year}`, ms: Math.floor(s.ms / 6000) }
         }
 
-        let result  = sorted.slice(0, 5).map(s => helper(s));
+        let result = sorted.slice(0, 5).map(s => helper(s));
         console.log(result);
         return result;
     }
@@ -665,7 +667,7 @@ let analyzer = function () {
         return oldest;
     }
 
-    function getRandom(songs){
+    function getRandom(songs) {
 
         const filteredByShuffle = songs.filter(s => s.shuffle >= 3);
 
@@ -682,7 +684,14 @@ let analyzer = function () {
             .slice()
             .sort((a, b) => b.shuffle - a.shuffle)
             .slice(0, 5);
-    }  
+    }
+
+    function getTopFiveSkipped(songs) {
+        return songs
+            .slice()
+            .sort((a, b) => b.skipped - a.skipped)
+            .slice(0, 5);
+    }
 
 
     return {
@@ -710,7 +719,8 @@ let analyzer = function () {
         getTwoRandoms,
         getOldestStreamedSong,
         getRandom,
-        getTopFiveShuffle
+        getTopFiveShuffle,
+        getTopFiveSkipped
     };
 };
 

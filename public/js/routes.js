@@ -164,6 +164,10 @@ async function refresh_trivia_page() {
             let shuffledSongs = await api.getTopFiveShuffle();
             trivia.topFiveShuffle = shuffledSongs;
 
+            // Most skipped
+            let mostSkipped = await api.getMostSkipped();
+            trivia.mostSkipped = mostSkipped.mostSkipped;
+
 
             //Testing
             console.log(trivia)
@@ -187,7 +191,7 @@ async function refresh_trivia_page() {
 function intercept_links(dom) {
 
     //Prevent links
-    for (const link of dom.querySelectorAll("a")){
+    for (const link of dom.querySelectorAll("a")) {
         link.addEventListener("click", (e) => {
 
             // Parse the link URL
@@ -348,7 +352,7 @@ function initDropdowns() {
                 if (option.classList.contains("has-submenu")) {
                     dropdown.classList.remove("open");
                     showCustomTimeModal();
-                    return; 
+                    return;
                 }
 
                 // remove highlight from all options in this dropdown
@@ -624,17 +628,17 @@ function triviaQuiz() {
         "2": {
             question: "Which song appeared most often while shuffle was on?",
             answers: [
-                { text: trivia.topFiveShuffle.random.name + " - " + trivia.topFiveShuffle.random.author, correct: false }, 
-                { text: trivia.topFiveShuffle.topFiveShuffle[3].name + " - " + trivia.topFiveShuffle.topFiveShuffle[3].author, correct: false }, 
+                { text: trivia.topFiveShuffle.random.name + " - " + trivia.topFiveShuffle.random.author, correct: false },
+                { text: trivia.topFiveShuffle.topFiveShuffle[3].name + " - " + trivia.topFiveShuffle.topFiveShuffle[3].author, correct: false },
                 { text: trivia.topFiveShuffle.topFiveShuffle[0].name + " - " + trivia.topFiveShuffle.topFiveShuffle[0].author, correct: true }
-            ] 
+            ]
         },
         "3": {
-            question: "[song name] is your most interrupted song. How many times was it skipped?",
+            question: trivia.mostSkipped[0].name + " is your most interrupted song. How many times was it skipped?",
             answers: [
-                { text: "0", correct: false },
-                { text: "47", correct: true },
-                { text: "2659", correct: false }
+                { text: trivia.mostSkipped[5].skipped, correct: false },
+                { text: trivia.mostSkipped[0].skipped, correct: true },
+                { text: trivia.mostSkipped[10].skipped, correct: false }
             ]
         },
         "4": {

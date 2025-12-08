@@ -60,7 +60,7 @@ api = function () {
         return fetchJSON('POST', '/overview/filter', { option })
     }
     function deleteElements(itemsToDelete) {
-        return fetchJSON("POST", "/overview/deleteElements", {itemsToDelete})
+        return fetchJSON("POST", "/overview/deleteElements", { itemsToDelete })
     }
 
     function getPeakDay() {
@@ -87,6 +87,10 @@ api = function () {
         return fetchJSON('GET', '/trivia/topFiveShuffle')
     }
 
+    function getMostSkipped() {
+        return fetchJSON('GET', '/trivia/mostSkipped')
+    }
+
 
     return {
         getAllData,
@@ -100,6 +104,7 @@ api = function () {
         getOldestListenedSong,
         getGlobalStats,
         getHighestMsDay,
-        getTopFiveShuffle
+        getTopFiveShuffle,
+        getMostSkipped
     }
 }();

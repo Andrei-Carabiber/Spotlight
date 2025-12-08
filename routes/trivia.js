@@ -26,9 +26,9 @@ router.get('/mostListenedDay', async (req, res) => {
 
 })
 
-router.get('/playedOnceSongs', async(req, res) => {
+router.get('/playedOnceSongs', async (req, res) => {
 
-    try{       
+    try {
         if (!req.user || !req.user.data) {
             return res.status(401).json({ message: "Not authenticated or no data available." });
         }
@@ -39,7 +39,7 @@ router.get('/playedOnceSongs', async(req, res) => {
 
         const playedOnce = analyzer.getFiveOneReproduction(data.songs);
         const twoRandoms = analyzer.getTwoRandoms(data.songs);
-        
+
         res.json({ playedOnce, twoRandoms })
 
     } catch (err) {
@@ -100,10 +100,29 @@ router.get('/topFiveShuffle', async (req, res) => {
 
         const random = analyzer.getRandom(data.songs);
         const topFiveShuffle = analyzer.getTopFiveShuffle(data.songs);
-        res.json({ topFiveShuffle , random });      
+        res.json({ topFiveShuffle, random });
 
     } catch (err) {
         console.error("Error fetching most listened day:", err);
+        res.status(500).json({ message: "Internal server error." });
+    }
+})
+
+router.get('/mostSkipped', async (req, res) => {
+    try {
+        if (!req.user || !req.user.data) {
+            return res.status(401).json({ message: "Not authenticated or no data available." });
+        }
+
+        const data = await Data.findById(req.user.data).select('songs').lean();
+
+        if (!data || !data.songs) return res.status(404).json({ message: "Song data not found." });
+
+        const mostSkipped = analyzer.getTopFiveSkipped(data.songs);
+        res.json({ mostSkipped });
+
+    } catch (err) {
+        console.error("Error fetching most skipped songs:", err);
         res.status(500).json({ message: "Internal server error." });
     }
 })

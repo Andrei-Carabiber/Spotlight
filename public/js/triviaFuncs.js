@@ -9,6 +9,19 @@ function shuffle(arr) {
 }
 
 function triviaQuiz() {
+    const mostSkippedCount = trivia.mostSkipped[0].skipped;
+    let r1, r2;
+
+    // Generate two unique random numbers between 0 and 2 * mostSkippedCount, excluding mostSkippedCount
+    do {
+        r1 = Math.floor(Math.random() * (mostSkippedCount * 2 + 1));
+    } while (r1 === mostSkippedCount);
+
+    do {
+        r2 = Math.floor(Math.random() * (mostSkippedCount * 2 + 1));
+    } while (r2 === mostSkippedCount || r2 === r1);
+
+
     const quizData = {
         "1": {
             question: "Which of these songs did you play only once?",
@@ -29,9 +42,9 @@ function triviaQuiz() {
         "3": {
             question: trivia.mostSkipped[0].name + " is your most interrupted song. How many times was it skipped?",
             answers: [
-                { text: trivia.mostSkipped[2].skipped, correct: false },
-                { text: trivia.mostSkipped[0].skipped, correct: true },
-                { text: trivia.mostSkipped[1].skipped, correct: false }
+                { text: r1, correct: false },
+                { text: mostSkippedCount, correct: true },
+                { text: r2, correct: false }
             ]
         },
         "4": {

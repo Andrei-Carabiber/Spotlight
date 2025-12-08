@@ -152,9 +152,9 @@ function filter_and_delete(startDate = 0, endDate = undefined, itemsToDelete = u
     // If endDate is not provided, use a very large number to include all future dates.
     const effectiveEndDate = endDate ?? 100000000000000;
 
-    console.log(startDate, endDate, itemsToDelete);
+    console.log("Filtering from: ", spotifyOriginalData.songs.length, " songs" );
     // Use spotifyOriginalData as the source of truth for filtering
-    spotifyData.songs = songsFilters(structuredClone(spotifyData.songs), startDate, effectiveEndDate, itemsToDelete);
+    spotifyData.songs = songsFilters(spotifyOriginalData.songs, startDate, effectiveEndDate, itemsToDelete);
     spotifyData.authors = reanalyzeAuthor(spotifyData.songs);
     spotifyData.albums = reanalyzeAlbum(spotifyData.songs);
 }

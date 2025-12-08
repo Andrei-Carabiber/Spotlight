@@ -9,9 +9,12 @@ let patterns = null; //For patterns
 
 let trivia = null; //All data for trivia
 
+let filterDeletedSet = new Set(); //Set of deleted items
+
 function resetData() {
     if (spotifyOriginalData) {
-        spotifyData = spotifyOriginalData;
+        // Use JSON stringify/parse to create a deep copy, not a reference.
+        spotifyData = structuredClone(spotifyOriginalData);
     }
 }
 
@@ -24,7 +27,7 @@ async function refresh_overview_page() {
         try {
             console.log("Fetched spotify data from server")
             spotifyOriginalData = await api.getAllData();
-            spotifyData = spotifyOriginalData;
+            resetData();
         } catch (err) {
             console.log("Couldnt load data, ", err)
         }
@@ -217,17 +220,11 @@ function initDropdowns() {
         // Find default option (menu item with data-default)
         const defaultOption = dropdown.querySelector(".option[data-default]");
 
-        // --- INIT: mark default option in the menu (but don't change the button text if keep-text) ---
+        // --- INIT: mark default option in the menu
         if (defaultOption) {
             // clear any pre-existing selected states
             dropdown.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));
             defaultOption.classList.add("selected");
-
-            // Update button label only if the dropdown SHOULD show the selected text
-            // Use a helper class `keep-text` on .dropdown-selected to prevent changing label (e.g. Filter Items)
-            if (selectedSpan && !selectedBox.classList.contains("keep-text")) {
-                selectedSpan.textContent = defaultOption.textContent.trim();
-            }
         }
 
         // --- OPEN/CLOSE TOGGLE ---
@@ -374,7 +371,7 @@ function initDropdowns() {
                 }
 
                 // Now call the refactored function with correct arguments
-                filter_and_delete(startDate);
+                filter_and_delete(startDate,undefined, filterDeletedSet);
 
                 await refresh_overview_page();
 
@@ -387,11 +384,6 @@ function initDropdowns() {
                         // Clear old selection and apply new one
                         newFilterDropdown.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
                         newSelectedOption.classList.add('selected');
-                        // Update the button text
-                        const selectedSpan = newFilterDropdown.querySelector(".dropdown-selected span");
-                        if (selectedSpan) {
-                            selectedSpan.textContent = filterText;
-                        }
                     }
                 }
 
@@ -439,7 +431,7 @@ function initDropdowns() {
                 console.log("Start Timestamp:", startTimestamp);
                 console.log("End Timestamp:", endTimestamp);
 
-                filter_and_delete(startTimestamp, endTimestamp, null);
+                filter_and_delete(startTimestamp, endTimestamp, filterDeletedSet);
 
                 await refresh_overview_page();
 
@@ -516,25 +508,23 @@ function initDeleteMode() {
             return;
         }
 
-        let deleteSet = new Set();
-
         artistsSelected.forEach(cb => {
             const li = cb.closest(".list-item");
-            deleteSet.add(li?.querySelector("span.artist-name")?.textContent.trim() || "")
+            filterDeletedSet.add(li?.querySelector("span.artist-name")?.textContent.trim() || "")
         });
 
         albumsSelected.forEach(cb => {
             const li = cb.closest(".list-item");
-            deleteSet.add(li?.querySelector("span.album-name")?.textContent.trim() || "")
+            filterDeletedSet.add(li?.querySelector("span.album-name")?.textContent.trim() || "")
         });
 
         songsSelected.forEach(cb => {
             const li = cb.closest(".list-item");
-            deleteSet.add(li?.querySelector("span.song-name a")?.textContent.trim() || "")
+            filterDeletedSet.add(li?.querySelector("span.song-name a")?.textContent.trim() || "")
         });
 
 
-        filter_and_delete(undefined, undefined, deleteSet);
+        filter_and_delete(undefined, undefined, filterDeletedSet);
 
         let filterText = document.querySelector(".dropdown.filter-button .option.selected")?.textContent.trim() || "";
 
@@ -549,11 +539,6 @@ function initDeleteMode() {
                 // Clear old selection and apply new one
                 newFilterDropdown.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
                 newSelectedOption.classList.add('selected');
-                // Update the button text
-                const selectedSpan = newFilterDropdown.querySelector(".dropdown-selected span");
-                if (selectedSpan) {
-                    selectedSpan.textContent = filterText;
-                }
             }
         }
 

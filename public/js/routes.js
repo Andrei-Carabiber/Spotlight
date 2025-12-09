@@ -119,7 +119,7 @@ async function refresh_patterns_page() {
 
     refresh_peak_hours_chart();
     refresh_hours_per_year_chart();
-    //refresh_location_map();
+    refresh_location_map();
 
     intercept_links(document.querySelector('main'));
 }

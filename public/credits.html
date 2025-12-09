@@ -12,73 +12,116 @@
 <body onload="init()">
     <div class="content">
     <header>
-        <!-- logo -->
-        <a href="/"><img class="credits-logo" src="/icons/logo.png" alt="Logo"></a>
-        <!-- title -->
-        <h1>Credits & Attributions</h1>
+            <a href="/"><img class="credits-logo" src="/icons/logo.png" alt="Logo"></a>
+            <h1>Spotlight</h1>
     </header>
+
 
     <main>
         <!-- Description -->
-        <p class="description">This project was made possible thanks to amazing open source libraries and resources.</p>
+        <p class="subtitle">Credits & Attributions</p>
 
+        <p class="description">This project was developed as part of the Software Atelier 3 course in the second year of the Bachelor of Informatics program at USI.</p>
+
+        
         <!-- Credit 1 -->
         <section class="boxholder">
             <div class="glassbox">
-                <h2>Mongoose</h2>
-                <p>This project includes components from Mongoose, a streamlined and schema-based data modeling library that simplifies working with MongoDB in Node.js applications..</p>
-                <span><a href="https://mongoosejs.com/">⇢Visit mongoosejs.com</a></span>
+                <h2>Data Sources</h2>
+                <h3>Spotify Streaming History</h3>
+                <p>Listening data is based on exported Spotify streaming history files provided by the user. All data displayed is processed locally and belongs to the user.</p>
+                <span>Spotify is a registered trademark of Spotify AB. This project is not affiliated with, endorsed, or sponsored by Spotify.</span>
             </div>
         </section>
 
         <!-- Credit 2 -->
-        <section class="boxholder">
-            <div class="glassbox">
-                <h2>ECharts</h2>
-                <p>This project includes components from ECharts, a versatile and highly customizable charting library for creating rich, interactive data visualizations on the web.</p>
-                <span><a href="https://echarts.apache.org/">⇢Visit echarts.apache.org</a></span>
+        <section class="boxholder-grid">
+            <div class="glassgrid">
+
+                <div class="section-header">
+                <h2>Libraries & Frameworks</h2>
+                <p class="section-sub">The tools and technologies used to build this project</p>
+                </div>
+
+                <!-- Frontend -->
+                <div class="category-title">Frontend & UI</div>
+
+                <div class="glassbox-smaller">
+                <h3>HTML, CSS, JavaScript, EJS</h3>
+                <p>Core web technologies used to structure, style, and dynamically render the user interface.</p>
+                <a href="https://developer.mozilla.org/en-US/docs/Web" target="_blank">Learn more →</a>
+                </div>
+
+                <div class="glassbox-smaller">
+                <h3>ECharts & AmCharts</h3>
+                <p>Used to create interactive charts and visualizations for listening statistics and trends.</p>
+                <a href="https://echarts.apache.org/en/index.html" target="_blank">Learn more →</a>
+                </div>
+
+                 <div class="glassbox-smaller">
+                <h3>Flatpickr</h3>
+                <p>A lightweight and powerful date picker used to create clean, user-friendly date and time selection components.</p>
+                <a href="https://flatpickr.js.org/" target="_blank">Learn more →</a>
+                </div>
+
+                <div class="glassbox-smaller">
+                <h3>Swiper</h3>
+                <p>A modern touch-enabled slider and carousel library used to build smooth, responsive interfaces.</p>
+                <a href="https://swiperjs.com/" target="_blank">Learn more →</a>
+                </div>
+
+                <!-- Backend -->
+                <div class="category-title">Backend</div>
+
+                <div class="glassbox-smaller">
+                <h3>Express.js</h3>
+                <p>Handles server routing, APIs, and communication between the frontend and database.</p>
+                <a href="https://expressjs.com/" target="_blank">Learn more →</a>
+                </div>
+
+                <div class="glassbox-smaller">
+                <h3>Mongoose</h3>
+                <p>Manages database schemas and interactions with MongoDB in a structured, reliable way.</p>
+                <a href="https://mongoosejs.com/" target="_blank">Learn more →</a>
+                </div>
+
             </div>
-        </section>
+            </section>
 
         <!-- Credit 3 -->
         <section class="boxholder">
-            <div class="glassgrid">
+            <div class="glassbox">
+                <h2>Icons & Visual Assets</h2>
+                <h3>Spotlight Logo</h3>
+                <p>The design of the website logo and the loading icon was created and designed by Camuso Laura.</p>
+                
+                <h3>UI Elements</h3>
+                <p>Fonts and certain icons were provided by Google Fonts.<br>
+                <span style="margin-block-end: 1em;"><a href="https://fonts.google.com/" target="_blank">Learn more →</a></span></p>
 
-                <div class="glassbox-smaller">
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
-                    <span><a href="index.html">Visit link here</a></span>
-                </div>
-
-                <div class="glassbox-smaller">
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
-                    <span><a href="index.html">Visit link here</a></span>
-                </div>
-
-                <div class="glassbox-smaller">
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
-                    <span><a href="index.html">Visit link here</a></span>
-                </div>
-
-                <div class="glassbox-smaller">
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
-                    <span><a href="index.html">Visit link here</a></span>
-                </div>
-
+                <h3>Other visuals</h3>
+                <p>Certain elements were made through ChatGPT image generation.<br>
+                <span style="margin-block-end: 1em;"><a href="https://chatgpt.com/" target="_blank">Learn more →</a></span></p>
             </div>
         </section>
 
         <!-- Credit 4 -->
         <section class="boxholder">
             <div class="glassbox">
-                <h2>Disclaimer</h2>
-                <p>This project was developed as part of the Software Atelier 3 course in the second year of the Bachelor of Informatics program at USI.
-                    <br>It was created by: Boccella Lidia, Carabiber Luca Andrei, Mamone Sofia, Scoglio Matias, Sharon Sara, and Tugcu Matthias.
-                </p>
-                <p>We thank Camuso Laura for the design of the project logo.</p>
+                <h2>About Us</h2>
+                <h3>Legal Disclaimer</h3>
+                <p>This project was created for educational and personal use only, it was made by a dedicated team of students at USI as a course project. 
+                    <span>It is not affiliated with, endorsed by, or officially connected to Spotify or any of its partners. All trademarks and registered trademarks are the property of their respective owners.</span></p>
+                
+                <h3>Get To Know Our Team</h3>
+                <p>Boccella Lidia, Carabiber Luca Andrei, Mamone Sofia, Scoglio Matias, Sharon Sara, and Tugcu Matthias.</p>
 
-                <p>We extend our gratitude to our instructors and peers for their valuable guidance and feedback throughout the course.</p>
+                <h3>Special Thanks</h3>
+                <p>We thank Camuso Laura for the design of the project logo and we extend our gratitude to our instructors and peers for their valuable guidance and feedback throughout the course.</p>
             </div>
         </section>
+
+        
         
 
     </main>

@@ -400,15 +400,12 @@ let analyzer = function () {
             });
         });
 
-        let peakDay = "";
-        let maxCount = 0;
-        for (const [day, count] of Object.entries(dayCounter)) {
-            if (count > maxCount) {
-                peakDay = day;
-                maxCount = count;
-            }
-        }
-        return peakDay;
+        // Convert the dayCounter object to an array of [day, count] pairs
+        const sortedDays = Object.entries(dayCounter)
+            // Sort the array in descending order based on the count
+            .sort(([, countA], [, countB]) => countB - countA);
+
+        return sortedDays;
     }
 
     function longestStreak(songs) {

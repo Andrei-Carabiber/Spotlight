@@ -66,9 +66,9 @@ function triviaQuiz() {
         "6": {
             question: "On which day of the week do you listen to music the most?",
             answers: [
-                { text: "Monday", correct: false },
-                { text: "Sunday", correct: false },
-                { text: "Saturday", correct: true }
+                { text: trivia.peakDays[0][0], correct: true },
+                { text: trivia.peakDays[Math.floor(Math.random() * 2) + 2][0], correct: false },
+                { text: trivia.peakDays[Math.floor(Math.random() * 2) + 5][0], correct: false }
             ]
         }
     };

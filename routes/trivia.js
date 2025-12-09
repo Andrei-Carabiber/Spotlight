@@ -16,8 +16,8 @@ router.get('/mostListenedDay', async (req, res) => {
 
         if (!data || !data.songs) return res.status(404).json({ message: "Song data not found." });
 
-        const peakDay = analyzer.peakWeekDay(data.songs);
-        res.json({ peakDay });
+        const peakDays = analyzer.peakWeekDay(data.songs);
+        res.json({ peakDays });
 
     } catch (err) {
         console.error("Error fetching most listened day:", err);

@@ -471,8 +471,29 @@
                     </div>
 
                     <div class="info-side">
+                        
+                        <p><span class="trivia-title"><b>The most 5 listened days</b></span></p>
+
                         <div class="info-content">
-                            content
+                            
+                        
+                            
+                            <div class="top-5">
+                                <!-- 1 -->
+                                <% for( let i = 0; i < 5; i++ ) { %>
+                                    <div class="trivia-info">
+                                    <div class="trivia-name">
+                                        <p><%= trivia.peakDays[i][0] %></p>
+                                    </div>
+                                    <div class="trivia-value">
+                                        <p><%= trivia.peakDays[i][1] %> songs</p>
+                                    </div>
+                                </div>
+                                <% } %>
+                            
+                            </div>
+
+                            
                         </div>
                         <button class="back-btn">Back</button>
                     </div>

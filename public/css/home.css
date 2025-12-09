@@ -293,7 +293,47 @@ html, body {
   min-width: 230px;
   box-sizing: border-box;
   text-align: center;
+
+  animation: float 3s ease-in-out infinite;
+  will-change: transform;
 }
+
+.swiper-slide:nth-child(1) .card-content {
+  animation-delay: 0s;
+}
+
+.swiper-slide:nth-child(2) .card-content {
+  animation-delay: .3s;
+}
+
+.swiper-slide:nth-child(3) .card-content {
+  animation-delay: .6s;
+}
+
+.swiper-slide:nth-child(4) .card-content {
+  animation-delay: .9s;
+}
+
+.swiper-slide:nth-child(5) .card-content {
+  animation-delay: 1.2s;
+}
+
+.swiper-slide:nth-child(6) .card-content {
+  animation-delay: 1.5s;
+}
+
+.swiper-slide:nth-child(7) .card-content {
+  animation-delay: 0s;
+}
+
+.swiper-slide:nth-child(8) .card-content {
+  animation-delay: .3s;
+}
+
+.swiper-slide:nth-child(9) .card-content {
+  animation-delay: .6s;
+}
+
 
 .card-image {
   width: 64px;
@@ -372,10 +412,10 @@ p.artist, p.song, p.genre {
   border-radius: 10px;
 }
 
-/* @keyframes float {
+@keyframes float {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-10px); }
-} */
+}
 
 
 

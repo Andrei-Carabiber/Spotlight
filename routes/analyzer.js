@@ -77,7 +77,7 @@ router.post('/', (req, res, next) => {
         }
 
         // Global anti–ZIP bomb limit
-        const MAX_UNCOMPRESSED_SIZE = 100 * 1024 * 1024; // 100MB
+        const MAX_UNCOMPRESSED_SIZE = 1000 * 1024 * 1024; // 100MB
         if (totalUncompressedSize > MAX_UNCOMPRESSED_SIZE) {
             return res.status(400).send("ZIP file is too large when decompressed (potential ZIP bomb).");
         }

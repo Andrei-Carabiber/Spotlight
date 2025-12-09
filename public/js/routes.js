@@ -697,6 +697,9 @@ function initExpandableLists() {
     document.querySelectorAll('.list-item.expandable .item-row').forEach(row => {
         row.addEventListener('click', function (e) {
 
+            const analysisSection = document.querySelector("section.analysis");
+            if (analysisSection?.classList.contains("delete-mode")) return;
+
             if (
                 e.target.closest('a') ||
                 e.target.classList.contains('delete-checkbox') ||

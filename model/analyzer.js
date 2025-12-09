@@ -661,7 +661,7 @@ let analyzer = function () {
                     oldest = {
                         track: song.name,
                         artist: song.author,
-                        ts: `${month}/${day}/${year}`
+                        ts: `${day}/${month}/${year}`
                     };
                 }
             });

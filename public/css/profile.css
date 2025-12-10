@@ -10,7 +10,7 @@ header {
   width: 50px;
   padding: 0;
   border-radius: 50%;
-  background-color: #EAEFFE;
+  background-color: var(--non-changeable-white);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -19,7 +19,7 @@ header {
 }
 
 .lightmode #theme-switch {
-  background-color: #2D274B;
+  background-color: var(--non-changeable-dark-purple);
 }
 
 #theme-switch svg:last-child {
@@ -95,32 +95,32 @@ img.user-image {
 }
 
 .btn {
-    background-color: #9787F3;
+    background-color: var(--general-button-color);
     padding: 15px 22px;
     border-radius: 30px;
-    color: #2D274B;
+    color: var(--button-text-color);
     border: none;
     cursor: pointer;
     width: 180px;
 }
 
 .btn-delete {
-    background-color: #CDC5FE;
+    background-color: var(--other-button-color);
     padding: 15px 22px;
     border-radius: 30px;
-    color: #2D274B;
+    color: var(--button-text-color);
     border: none;
     cursor: pointer;
     width: 180px;
 }
 
 .btn:hover {
-  background-color: #A899FB;
+  background-color: var(--general-button-hover);
   transition: all 250ms;
 }
 
 .btn-delete:hover {
-  background-color: #BAAEFA;
+  background-color: var(--other-button-hover);
   transition: all 250ms;
 }
 
@@ -167,7 +167,7 @@ img.user-image {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #9787F3;
+    background-color: var(--non-changeable-purple);
     border-radius: 20px;
     padding: 20px;
     margin-bottom: 5px;
@@ -182,7 +182,7 @@ img.user-image {
 .file-name {
     font-size: 16px;
     text-decoration: none;
-    color: #EAEFFE;
+    color: var(--non-changeable-white);
 }
 
 .file-name:hover {
@@ -191,7 +191,7 @@ img.user-image {
 
 .years, .upload-date {
     font-size: 14px;
-    color: #2D274B;
+    color: var(--non-changeable-dark-purple);
 }
 
 /* Upload file section */
@@ -226,7 +226,7 @@ img.user-image {
 input[name="newUsername"]{
   border: none;
   border-radius: 20px;
-  background-color: #CDC5FE;
+  background-color: var(--input-background-color);
   backdrop-filter: blur(10px);
   height: 40px;
   line-height: 40px;
@@ -234,20 +234,20 @@ input[name="newUsername"]{
   margin-bottom: 20px;
   width: 100%;
   box-sizing: border-box;
-  color: #2D274B;
+  color: var(--input-text-color);
 }
 
 input::placeholder {
-  color: #2D274B;
+  color: var(--input-text-color);
 }
 
 input:focus {
-  border: 2px solid #9787F3;
+  border: 2px solid var(--non-changeable-purple);
   outline: none;
 }
 
 input:not(:placeholder-shown) {
-    background-color: #CDC5FE;
+    background-color: var(--input-background-color);
 }
 
 .modal{
@@ -274,11 +274,11 @@ input:not(:placeholder-shown) {
 }
 
 .close-btn, .back-btn {
-    background-color: #9787F3;
+    background-color: var(--general-button-color);
     width: 35px;
     height: 35px;
     border-radius: 50%;
-    color: #EAEFFE;
+    color: var(--button-text-color);
     border: none;
     cursor: pointer;
     display: flex;
@@ -347,7 +347,7 @@ input:not(:placeholder-shown) {
     border: 1px solid rgba(209, 215, 224, .3);
     cursor: pointer;
     font-size: 13px;
-    color: #EAEFFE;
+    color: var(--non-changeable-white);
     backdrop-filter: blur(6px);
     width: 150px;
 }
@@ -379,7 +379,7 @@ input:not(:placeholder-shown) {
     border-radius: 18px;
     backdrop-filter: blur(12px);
     width: min(400px, 90%);
-    color: #eaeffe;
+    color: var(--non-changeable-white);
     text-align: center;
 }
 
@@ -391,11 +391,11 @@ input:not(:placeholder-shown) {
 }
 
 .confirm-btn {
-    background: #e85050;
+    background: var(--non-changeable-red);
     border: none;
     padding: 10px 18px;
     border-radius: 8px;
-    color: white;
+    color: var(--non-changeable-white);
     cursor: pointer;
 }
 
@@ -404,7 +404,7 @@ input:not(:placeholder-shown) {
     border: 1px solid rgba(255, 255, 255, 0.3);
     padding: 10px 18px;
     border-radius: 8px;
-    color: white;
+    color: var(--non-changeable-white);
     cursor: pointer;
 }
 
@@ -413,7 +413,7 @@ input:not(:placeholder-shown) {
 }
 
 .confirm-btn:hover {
-    background: #d04040;
+    background: var(--non-changeable-dark-red);
 }
 
 

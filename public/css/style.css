@@ -5,6 +5,11 @@
   --general-text-color: #EAEFFE;
   --general-link-color: #EAEFFE;
   --minor-heading-color: #EAEFFE;
+  --other-button-color: #CDC5FE;
+  --input-background-color: #CDC5FE;
+  --other-button-hover: #BAAEFA;
+  --other-link-color: #BAAEFA;
+  --label-color: #BAAEFA;
   --sub-text-color: #A899FB;
   --general-button-hover: #A899FB;
   --main-heading-color: #9787F3;
@@ -13,16 +18,26 @@
   --card-color: #7A6DCD;
   --card-heading-color: #2D274B;
   --button-text-color: #2D274B;
+  --input-text-color: #2D274B;
 
   /* minor colors */
+  --glass-brightness: brightness(40%);
   --heading-outline: 0 0;
   --heading-text-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
-  --footer-text-color: #eaeffeae;
+  --text-shadow: 2px 2px #2D274B;
+  --footer-text-color: #EAEFFEAE;
 
   /* gradients */
   --main-background: radial-gradient(125% 125% at 50% 90%, #766CBA 0%, #554A9F 30%, #372F6D 60%, #2D274B 90%);
   --footer-background: linear-gradient(to top, #131020,#00000000);
-  --footer-divider: linear-gradient(to right, #00000000, #eaeffe1e, #00000000);
+  --footer-divider: linear-gradient(to right, #00000000, #EAEFFE1E, #00000000);
+
+  /* non-changeable colors */
+  --non-changeable-white: #EAEFFE;
+  --non-changeable-purple: #9787F3;
+  --non-changeable-dark-purple: #2D274B;
+  --non-changeable-red: #E85050;
+  --non-changeable-dark-red: #D04040;
 }
 
 /* Light mode colors */
@@ -31,6 +46,11 @@
   --general-text-color: #2D274B;
   --general-link-color: #372F6D;
   --minor-heading-color: #2D274B;
+  --other-button-color: #CDC5FE; /* to be modified */
+  --input-background-color: #372F6D; 
+  --other-button-hover: #BAAEFA; /* to be modified */
+  --other-link-color: #7A6DCD;
+  --label-color: #2D274B;
   --sub-text-color: #7A6DCD;
   --general-button-hover: #A899FB;
   --main-heading-color: #9787F3;
@@ -39,16 +59,19 @@
   --card-color: #7A6DCD;
   --card-heading-color: #2D274B;
   --button-text-color: #2D274B;
+  --input-text-color: #EAEFFE; 
 
   /* minor colors */
+  --glass-brightness: brightness(100%);
   --heading-outline: .8px #372F6D;
   --heading-text-shadow: 0 0 0;
+  --text-shadow: 0 0 0;
   --footer-text-color: #7A6DCD;
 
   /* gradients */
   --main-background: radial-gradient(125% 125% at 50% 90%, #CDC5FE 0%, #BAAEFA 30%, #A899FB 60%, #9787F3 90%);
-  --footer-background: linear-gradient(to top, #eaeffe, #cdc5fe00);
-  --footer-divider: linear-gradient(to right, #00000024, #eaeffe1e, #00000024);
+  --footer-background: linear-gradient(to top, #EAEFFE, #CDC5FE00);
+  --footer-divider: linear-gradient(to right, #00000024, #EAEFFE1E, #00000024);
 }
 
 /* Body */
@@ -62,7 +85,6 @@ html, body {
 }
 
 body {
-  /* background: radial-gradient(125% 125% at 50% 90%, #2D274B 40%, #9787F3 100%); */
   background: var(--main-background);
   background-attachment: fixed;
   background-size: cover;

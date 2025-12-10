@@ -609,6 +609,7 @@ let analyzer = function () {
 
     function highestMsDay(songs) {
         const dateMap = new Map();
+        dateMap.set(0, {date:0, ms:0})
         songs.forEach(s => {
             s.tsStats.forEach(x => {
                 let date = Math.floor(x.ts / 1000000);
@@ -622,17 +623,16 @@ let analyzer = function () {
                 }
             })
         })
-        let sorted = Array.from(dateMap.values()).sort((a, b) => b.ms - a.ms);
+        let sorted = Array.from(dateMap.values()).filter(x => x.ms < 86400000).sort((a, b) => b.ms - a.ms);
 
         function helper(s) {
             let day = s.date % 100;
             let month = Math.floor(s.date / 100) % 100;
             let year = Math.floor(s.date / 10000);
-            return { date: `${month}/${day}/${year}`, ms: Math.floor(s.ms / 6000) }
+            return { date: `${day}/${month}/${year}`, ms: Math.floor(s.ms / 60000) }
         }
 
         let result = sorted.slice(0, 5).map(s => helper(s));
-        console.log(result);
         return result;
     }
 

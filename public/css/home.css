@@ -352,9 +352,9 @@ html, body {
   animation-delay: .6s;
 }
 
-.card-image {
-  width: 64px;
-  height: 64px;
+.card-content svg {
+  width: 66px;
+  height: 66px;
   border-radius:50%;
   display: flex;
   justify-content: center;

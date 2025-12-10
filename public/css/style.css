@@ -1,5 +1,5 @@
 /* GENERAL */
-/* Default colors */
+/* Default colors and images */
 :root {
   /* main color palette */
   --general-text-color: #EAEFFE;
@@ -13,6 +13,7 @@
   --sub-text-color: #A899FB;
   --general-button-hover: #A899FB;
   --main-heading-color: #9787F3;
+  --other-minor-heading-color: #9787F3;
   --general-button-color: #9787F3;
   --sub-text-hover: #9787F3;
   --card-color: #7A6DCD;
@@ -29,8 +30,19 @@
 
   /* gradients */
   --main-background: radial-gradient(125% 125% at 50% 90%, #766CBA 0%, #554A9F 30%, #372F6D 60%, #2D274B 90%);
+  --slider-top: linear-gradient(to bottom, #2D274B, transparent);
+  --slider-bottom: linear-gradient(to top, #372F6D, transparent);
   --footer-background: linear-gradient(to top, #131020,#00000000);
   --footer-divider: linear-gradient(to right, #00000000, #EAEFFE1E, #00000000);
+
+  /* images and icons */
+  --slide-one: url('/icons/slider1-dark.png');
+  --slide-two: url('/icons/slider2-dark.png');
+  --slide-three: url('/icons/slider3-dark.png');
+  --slide-four: url('/icons/slider4-dark.png');
+  --feature-one-icon: url("/icons/feature1-icon.png");
+  --feature-two-icon: url("/icons/feature2-icon.png");
+  --feature-three-icon: url("/icons/feature3-icon.png");
 
   /* non-changeable colors */
   --non-changeable-white: #EAEFFE;
@@ -40,13 +52,13 @@
   --non-changeable-dark-red: #D04040;
 }
 
-/* Light mode colors */
+/* Light mode colors and images */
 .lightmode {
   /* main color palette */
   --general-text-color: #2D274B;
   --general-link-color: #372F6D;
   --minor-heading-color: #2D274B;
-  --other-button-color: #CDC5FE; /* to be modified */
+  --other-button-color: #7A6DCD; 
   --input-background-color: #372F6D; 
   --other-button-hover: #BAAEFA; /* to be modified */
   --other-link-color: #7A6DCD;
@@ -54,6 +66,7 @@
   --sub-text-color: #7A6DCD;
   --general-button-hover: #A899FB;
   --main-heading-color: #9787F3;
+  --other-minor-heading-color: #2D274B;
   --general-button-color: #9787F3;
   --sub-text-hover: #9787F3;
   --card-color: #7A6DCD;
@@ -70,8 +83,19 @@
 
   /* gradients */
   --main-background: radial-gradient(125% 125% at 50% 90%, #CDC5FE 0%, #BAAEFA 30%, #A899FB 60%, #9787F3 90%);
+  --slider-top: linear-gradient(to bottom, #9787F3, transparent);
+  --slider-bottom: linear-gradient(to top, #BAAEFA, transparent);
   --footer-background: linear-gradient(to top, #EAEFFE, #CDC5FE00);
   --footer-divider: linear-gradient(to right, #00000024, #EAEFFE1E, #00000024);
+
+  /* images and icons */
+  --slide-one: url('/icons/slider1-light.png');
+  --slide-two: url('/icons/slider2-light.png');
+  --slide-three: url('/icons/slider3-light.png');
+  --slide-four: url('/icons/slider4-light.png');
+  --feature-one-icon: url("/icons/feature1-icon-dark.png");
+  --feature-two-icon: url("/icons/feature2-icon-dark.png");
+  --feature-three-icon: url("/icons/feature3-icon-dark.png");
 }
 
 /* Body */
@@ -155,7 +179,7 @@ h3, h5 {
 
 h3 {
   margin-bottom: 10px;
-  color: var(--minor-heading-color);
+  color: var(--other-minor-heading-color);
 }
 
 h4 {

@@ -51,7 +51,7 @@ form {
   backdrop-filter: var(--glass-brightness);
   display: flex;
   flex-direction: column;
-  justify-content: space-evenly
+  justify-content: space-evenly;
 }
 
 h6 {

@@ -360,8 +360,35 @@
                         <p><span class="trivia-title"><b>Fun-fact</b></span></p>
 
                         <div class="info-content">
+                            <% 
+                            function timeSince(dateStr) {
+                                // Parse DD/MM/YYYY manually
+                                const [day, month, year] = dateStr.split("/").map(Number);
+                                const past = new Date(year, month - 1, day);
+                                const now = new Date();
+
+                                let years = now.getFullYear() - past.getFullYear();
+                                let months = now.getMonth() - past.getMonth();
+                                let days = now.getDate() - past.getDate();
+
+                                if (days < 0) {
+                                    const daysInPrevMonth = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+                                    days += daysInPrevMonth;
+                                    months--;
+                                }
+
+                                if (months < 0) {
+                                    months += 12;
+                                    years--;
+                                }
+
+                                return `${years} years, ${months} months, ${days} days ago`;
+                            }
+                            %>
+
                             You first streamed "<%= trivia.oldestSong.track %>" (by <%= trivia.oldestSong.artist %>) 
-                            on <%= trivia.oldestSong.ts %>.
+                            on <%= trivia.oldestSong.ts %>, which was <%= timeSince(trivia.oldestSong.ts) %>.
+                            <br>
                             This song marks the very beginning of your Spotify journey.
                         </div>
                         <button class="back-btn">Back</button>

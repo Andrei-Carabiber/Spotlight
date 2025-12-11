@@ -6,8 +6,8 @@ header {
 
 /* Light/Dark mode button switch */
 #theme-switch {
-  height: 50px;
-  width: 50px;
+  height: clamp(2.5rem, 5vw, 3rem);
+  width: clamp(2.5rem, 5vw, 3rem);
   padding: 0;
   border-radius: 50%;
   background-color: var(--non-changeable-white);
@@ -37,26 +37,76 @@ header {
 
 /* MAIN */
 main {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-evenly;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 4vw, 2rem);
+  padding: clamp(0.5rem, 4vw, 1rem) 0;
+  margin: 30px 3%;
+}
+
+.about {
+  padding: 0 3%;
+  margin: 0;
+}
+
+.user-history,
+.upload-section {
+  width: 95%; 
+  max-width: clamp(95%, 600px); 
+  margin: 0 auto; 
+}
+
+@media screen and (min-width: 1000px) {
+  main {
+    flex-direction: row; 
+    justify-content: center;
+    align-items: stretch;
+    gap: clamp(0.75rem, 1.5vw, 1.5rem);
     margin: 30px 3%;
+    max-width: min(1400px, 98%);
+  }
+
+  .user-info {
+    flex: 0 0 min(400px, 30%);
+    max-width: min(450px, 40%);
+    margin: 0;
+    position: sticky;
+  }
+
+  .right-column {
+    flex: 1 1 min(600px, 70%);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 4vw, 2rem);
+    max-width: min(800px, 100%);
+  }
+
+  .user-history, .upload-section {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
 }
 
 .right-column {
     display: flex;
     flex-direction: column;
-    width: 60%;
-    gap: 30px;   
+    gap: clamp(1rem, 3vw, 2rem);
+    min-width: clamp(250px, 50%, 400px);
+    margin: 0 3%;
 }
 
 /* User Info */
 .user-info {
     display: flex;
-    justify-content: flex-start;
+    flex-direction: column;
+    justify-content: center;
     align-items: center;
     padding: 7% 2%;
-    width: 30%;
+    min-width: clamp(180px, 20%, 300px);
+    width: 89%;
+    max-width: clamp(89%, 600px);
+    margin: 0 auto;
 }
 
 .main-features {
@@ -71,8 +121,8 @@ main {
 }
 
 img.user-image {
-    width: 100px;
-    height: 100px;
+    width: clamp(3rem, 10vw, 6rem);
+    height: clamp(3rem, 10vw, 6rem);
     border-radius: 50%;
     object-fit: cover;
     display: block;
@@ -82,8 +132,8 @@ img.user-image {
 .user-name {
     display: flex;
     justify-content: center;
-    font-size: 20px;
-    margin-top: 15px;
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
+    margin-top: clamp(0.5rem, 1vw, 1rem);
 }
 
 .buttons {
@@ -94,9 +144,9 @@ img.user-image {
     margin: 20px 0;
 }
 
-.btn {
-    background-color: var(--general-button-color);
-    padding: 15px 22px;
+.btn, .btn-delete {
+    padding: clamp(.75rem, 1vw, 1rem) clamp(1rem, 1.5vw, 1.3rem);
+    font-size: clamp(0.875rem, 0.5vw, 1rem);
     border-radius: 30px;
     color: var(--button-text-color);
     border: none;
@@ -104,14 +154,12 @@ img.user-image {
     width: 180px;
 }
 
+.btn {
+    background-color: var(--general-button-color);
+}
+
 .btn-delete {
     background-color: var(--other-button-color);
-    padding: 15px 22px;
-    border-radius: 30px;
-    color: var(--button-text-color);
-    border: none;
-    cursor: pointer;
-    width: 180px;
 }
 
 .btn:hover {
@@ -129,7 +177,7 @@ img.user-image {
 .user-history {
     display: block;
     justify-content: flex-end;
-    padding: 2%; 
+    padding: clamp(1.5%, 3vw, 2%); 
     height: fit-content;
     overflow-y: auto;
 }
@@ -141,8 +189,8 @@ img.user-image {
     margin-bottom: 5px;
 }
 
-.left-text, .right-text {
-    font-size: 14px;
+.left-text {
+    font-size: clamp(0.8rem, 1.5vw, 0.9rem);
     margin-bottom: 5px;
     display: flex;
     align-items: center;
@@ -152,24 +200,13 @@ img.user-image {
     justify-content: flex-start;
 }
 
-.right-text, .right-side {
-    justify-content: flex-end;
-    display: flex;
-    flex-direction: row;
-    gap: 5px;
-}
-
-.file-list {
-    display: block;
-}
-
 .element {
     display: flex;
     justify-content: space-between;
     align-items: center;
     background-color: var(--non-changeable-purple);
     border-radius: 20px;
-    padding: 20px;
+    padding: clamp(0.8rem, 2vw, 1.2rem);
     margin-bottom: 5px;
 }
 
@@ -180,9 +217,12 @@ img.user-image {
 }
 
 .file-name {
-    font-size: 16px;
+    font-size: clamp(0.9rem, 2vw, 1rem);
     text-decoration: none;
     color: var(--non-changeable-white);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .file-name:hover {
@@ -190,7 +230,7 @@ img.user-image {
 }
 
 .years, .upload-date {
-    font-size: 14px;
+    font-size: clamp(0.75rem, .75vw, 0.8rem);
     color: var(--non-changeable-dark-purple);
 }
 
@@ -229,9 +269,8 @@ input[name="newUsername"]{
   background-color: var(--input-background-color);
   backdrop-filter: blur(10px);
   height: 40px;
-  line-height: 40px;
-  padding: 0 20px;
-  margin-bottom: 20px;
+  line-height: clamp(2rem, 4vw, 2.5rem);
+  padding: 0 clamp(1rem, 3vw, 1.5rem);
   width: 100%;
   box-sizing: border-box;
   color: var(--input-text-color);
@@ -258,7 +297,7 @@ input:not(:placeholder-shown) {
     left: 50%;
     transform: translate(-50%,-50%);
     max-width: 100%;
-    width: 400px;
+    width: clamp(20rem, 80%, 25rem);
 }
 
 .modal-content {
@@ -275,8 +314,8 @@ input:not(:placeholder-shown) {
 
 .close-btn, .back-btn {
     background-color: var(--general-button-color);
-    width: 35px;
-    height: 35px;
+    width: clamp(2rem, 5vw, 2.5rem);
+    height: clamp(2rem, 5vw, 2.5rem);
     border-radius: 50%;
     color: var(--button-text-color);
     border: none;
@@ -284,7 +323,7 @@ input:not(:placeholder-shown) {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 16px;
+    font-size: clamp(0.9rem, 2vw, 1rem);
     line-height: 1;        
 }
 
@@ -304,7 +343,7 @@ input:not(:placeholder-shown) {
     border-radius: 8px;
     border: none;
     outline: none;
-    width: 150px;
+    width: min(100%, 200px);
 }
 
 .pfp-form {
@@ -320,8 +359,8 @@ input:not(:placeholder-shown) {
 }
 
 .pfp-preview {
-    width: 90px;
-    height: 90px;
+    width: clamp(5rem, 12vw, 6rem);
+    height: clamp(5rem, 12vw, 6rem);
     object-fit: cover;
     border-radius: 50%;
     display: block;
@@ -333,7 +372,7 @@ input:not(:placeholder-shown) {
 }
 
 .pfp-filename {
-    font-size: 14px;
+    font-size: clamp(0.85rem, 1.5vw, 0.9rem);
 }
 
 .file-input {
@@ -415,61 +454,3 @@ input:not(:placeholder-shown) {
 .confirm-btn:hover {
     background: var(--non-changeable-dark-red);
 }
-
-
-/* MOBILE VERSION */
-@media screen and (max-width: 768px) {
-    /* Header */
-    .title-logo {
-        display: flex;
-        align-items: center;
-    }
-
-    h2 {
-        font-size: 30px;
-    }
-
-    .about {
-        font-size: 18px;
-    }
-
-    /* Main */
-    main {
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-    }
-
-    /* User information */
-    .user-info {
-        width: 95%;
-        margin-bottom: 20px;
-    }
-
-    .user-history {
-        width: 162%;
-        max-height: 600px;
-    }
-
-    /* Upload file section */
-    .right-column {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        flex: 1;
-    }
-
-    .upload-section {
-        width: 162%;
-    }
-
-    .upload-box {
-        width: 85%;
-    }
-
-    h4 {
-        font-size: 28px;
-    }
-}
-
-

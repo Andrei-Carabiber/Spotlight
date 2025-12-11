@@ -15,12 +15,13 @@ h1 {
 }
 
 .credits-logo {
-  width: 60px;
+  width: clamp(3rem, 8vw, 4rem);
   margin-top: 20px;
 }
 
 p.subtitle {
   margin-top: 20px;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
 }
 
 /* MAIN */
@@ -30,7 +31,6 @@ h2 {
 
 h3 {
   margin: 0;
-  font-size: 18px;
   text-shadow: var(--heading-text-shadow);
 }
 
@@ -54,19 +54,21 @@ h3 {
   align-items: flex-start;
   text-align: left;
   justify-content: space-between;
-  margin: 0% 15%;
+  margin: 0% 6%;
   flex: 1;
-  width: 300px;
+  width: 100%;
   padding: 3%;
 }
 
 .glassbox p {
   margin-top: 10px;
+  font-size: clamp(0.875rem, 2vw, 1rem);
+  line-height: 1.5;
 }
 
 .glassbox a {
   margin-top: 6px;
-  font-size: 13px;
+  font-size: clamp(0.75rem, 1.8vw, 0.875rem);
   text-decoration: none;
   color: #9787F3;
   font-weight: 500;
@@ -81,10 +83,9 @@ h3 {
 
 .glassgrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(300px, 1fr));
+  grid-template-columns: 1fr 1fr;
   gap: 18px;
-  max-width: 960px;
-  margin: 0 auto;
+  margin: 0 6%;
   padding: 3%;
 }
 
@@ -95,7 +96,7 @@ h3 {
 }
 
 .section-sub {
-  font-size: 16px;
+  font-size: clamp(0.875rem, 2vw, 1rem);
   opacity: 0.9;
   margin-top: 4px;
   text-shadow: var(--heading-text-shadow);
@@ -104,7 +105,7 @@ h3 {
 .category-title {
   grid-column: 1 / -1;
   margin-top: 10px;
-  font-size: 18px;
+  font-size: clamp(1.125rem, 2.5vw, 1.25rem);
   font-weight: 700;
   text-align: left;
   text-shadow: var(--heading-text-shadow);
@@ -113,10 +114,10 @@ h3 {
 .glassbox-smaller {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  justify-content: space-evenly;
   text-align: left;
   margin: 0;
-  padding: 20px;
+  padding: clamp(1rem, 3vw, 1.25rem);
 
   width: 100% !important;
   max-width: 100%;
@@ -138,19 +139,19 @@ h3 {
 }
 
 .glassbox-smaller h3 {
-  font-size: 16px;
+  font-size: clamp(0.9375rem, 2vw, 1rem);
   margin: 0;
 }
 
 .glassbox-smaller p {
-  font-size: 13px;
+  font-size: clamp(0.7rem, 1.8vw, 0.85rem);
   line-height: 1.5;
   opacity: 0.9;
 }
 
 .glassbox-smaller a {
   margin-top: 6px;
-  font-size: 13px;
+  font-size: clamp(0.75rem, 1.8vw, 0.875rem);
   text-decoration: none;
   color: #9787F3;
   font-weight: 500;
@@ -161,6 +162,10 @@ h3 {
   text-decoration: underline;
   text-shadow: var(--heading-text-shadow);
   
+}
+
+.glassbox span {
+  margin-bottom: 18px;
 }
 
 .glassbox span, .glassbox-smaller span {

@@ -14,8 +14,10 @@ html, body {
     flex-direction: column;
     justify-content: center;
     padding: 5% 2%;
-    width: 50%;
-    height: 60%;
+    width: min(70%, 600px);
+    max-width: 90%;
+    max-height: max(80%, 700px);
+    height: 50%;
 }
 
 .first-half {
@@ -27,7 +29,7 @@ html, body {
 
 .loading-icon {
     animation: spin 3s infinite linear;
-    width: 10%;
+    width: 12%;
 }
 
 @keyframes spin {
@@ -39,15 +41,8 @@ html, body {
   }
 }
 
-.description {
-    line-height: 2;
-    width: 200px;
-    margin: 0 auto;
-    margin-top: 5%;
-}
-
 .waiting-msg, .progress-msg {
-    font-size: 13px;
+    font-size: clamp(0.875rem, 2vw, 1rem);
     margin-top: 10px;
 }
 
@@ -64,7 +59,7 @@ html, body {
 
 .fill {
   height: 100%;
-  background-color: #9787F3;
+  background-color: var(--non-changeable-purple);
   border-radius: 10px;
   transition: width 2s ease-out;
 }
@@ -85,7 +80,7 @@ html, body {
     border-radius: 12px;
     padding: 10px 10px;
     margin-top: 2%;
-    font-size: 14px;
+    font-size: clamp(0.875rem, 2vw, 1rem);
     transition: all .3 ease;
 }
 
@@ -100,54 +95,65 @@ html, body {
 }
 
 .step.completed {
-    background: #9787f3c0;
+    background: #9787F3C0;
     opacity: 1;
 }
 
 .wrapper {
     position: relative;
-    width: 28px;
-    height: 28px;
+    width: clamp(1.75rem, 4vw, 2.25rem);
+    height: clamp(1.75rem, 4vw, 2.25rem);
 }
 
 .circle {
     border-radius: 50%;
-    border: 2px solid #2D274B;
+    border: 2px solid var(--non-changeable-dark-purple);
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 28px;
+    width: 80%;
+    height: 80%;
     margin-left: 1%;
     overflow: hidden;
+    position: relative;
 }
 
 .default {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
     width: 70%;
     height: 70%;
     object-fit: contain;
     transition: all .3 ease;
+    position: absolute;
+    z-index: 1;
 }
 
 .checked {
     position: absolute;
     inset: 0;
-    width: 170%;
-    height: 170%;
+    width: 150%;
+    height: 150%;
     object-fit: contain;
     opacity: 0;
     transform-origin: center;
-    top: -8px;
-    left: -7px;
+    top: -32%;
+    left: -29%;
     transition: all .3 ease;
+    z-index: 2;
 }
 
 .step.completed .default {
     opacity: 0;
+    z-index: 1;
 }
 
 .step.completed .checked {
     opacity: 1;
+    transform: scale(1);
+    z-index: 2;
 }
 
 .wrapper.show-new .checked {
@@ -165,49 +171,4 @@ html, body {
   100% {
     transform: rotate(360deg) scale(1);
   }
-}
-
-
-/* MOBILE VERSION */
-@media screen and (max-width: 768px) {
-    body {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-    
-    main {
-        width: 70%;
-    }
-
-    .loading-icon {
-        width: 15%;
-    }
-
-    .description {
-        font-size: 24px;
-        width: 300px;
-    }
-
-    .waiting-msg, .progress-msg {
-        font-size: 17px;
-    }
-
-    .step {
-        font-size: 18px;
-    }
-
-    .wrapper, .circle {
-        width: 35px;
-        height: 35px;
-    }
-
-    .default  {
-        width: 30px;
-    }
-
-    .checked {
-        top: -10px;
-        left: -9px;
-    }
 }

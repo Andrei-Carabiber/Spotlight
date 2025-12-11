@@ -5,10 +5,10 @@
   --slider-bottom: linear-gradient(to top, #372F6D, transparent);
 
   /* images and icons */
-  --slide-one: url('/icons/slider1-dark.png');
-  --slide-two: url('/icons/slider2-dark.png');
-  --slide-three: url('/icons/slider3-dark.png');
-  --slide-four: url('/icons/slider4-dark.png');
+  --slide-one: url("/icons/slider1-dark.png");
+  --slide-two: url("/icons/slider2-dark.png");
+  --slide-three: url("/icons/slider3-dark.png");
+  --slide-four: url("/icons/slider4-dark.png");
   --feature-one-icon: url("/icons/feature1-icon.png");
   --feature-two-icon: url("/icons/feature2-icon.png");
   --feature-three-icon: url("/icons/feature3-icon.png");
@@ -21,10 +21,10 @@
   --slider-bottom: linear-gradient(to top, #BAAEFA, transparent);
 
   /* images and icons */
-  --slide-one: url('/icons/slider1-light.png');
-  --slide-two: url('/icons/slider2-light.png');
-  --slide-three: url('/icons/slider3-light.png');
-  --slide-four: url('/icons/slider4-light.png');
+  --slide-one: url("/icons/slider1-light.png");
+  --slide-two: url("/icons/slider2-light.png");
+  --slide-three: url("/icons/slider3-light.png");
+  --slide-four: url("/icons/slider4-light.png");
   --feature-one-icon: url("/icons/feature1-icon-dark.png");
   --feature-two-icon: url("/icons/feature2-icon-dark.png");
   --feature-three-icon: url("/icons/feature3-icon-dark.png");
@@ -45,7 +45,7 @@ html, body {
 
 .slider {
   width: 100%;
-  height: 100%;
+  height: 100vh;
   overflow: hidden;
   position: relative;
 
@@ -57,7 +57,7 @@ html, body {
   position: absolute;
   left: 0;
   width: 100%;
-  height: 80px; 
+  height: clamp(3.5rem, 10vw, 5rem);
   pointer-events: none;
   z-index: 2;
 }
@@ -74,14 +74,17 @@ html, body {
 
 .slide-track {
   display: flex;
-  width: calc(8 * 100rem); 
+  height: 100vh;
+  flex-wrap: nowrap;
+  align-items: center;
+  width: calc(8 * 100vw);
   animation: scroll 120s linear infinite;
   animation-timing-function: linear;
 }
 
-.sliders {
-  width: 100rem;
-  height: auto;
+.sliders {         
+  height: 100%;             
+  width: 100%;
 }
 
 .sliders:nth-child(1) { content: var(--slide-one); }
@@ -113,20 +116,29 @@ html, body {
 }
 
 .home-logo {
-  width: 100px;
+  width: 6rem;
 }
 
 .welcome-msg {
-  font-size: 25px;
+  font-size: 1.6rem;
+}
+
+.top-right {
+  position: absolute;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  top: 5%;
+  right: 20px;
 }
 
 .user-image {
-  width: 50px;
-  height: 50px;
-  position: absolute;
-  top: 4.8%;      
-  z-index: 6;
-  right: 120px;
+  width: clamp(2.2rem, 5.5vw, 3rem); 
+  height: clamp(2.2rem, 5.5vw, 3rem);
+  display: flex;
+  align-items: center;   
 }
 
 
@@ -135,13 +147,14 @@ html, body {
 .features {
   display: flex;
   justify-content: space-evenly;
-  gap: 20px;
-  margin-top: 100px;
-  margin-bottom: 20px; 
+  align-items: stretch;
+  gap: clamp(0.75rem, 3vw, 1.5rem);
+  margin-top: clamp(3rem, 10vw, 6rem);
+  margin-bottom: clamp(1rem, 4vw, 2rem);
 }
 
 .feature1-icon, .feature2-icon, .feature3-icon {
-  width: 40px;
+  width: clamp(2rem, 5vw, 3rem);
 }
 
 .feature1-icon {
@@ -160,10 +173,10 @@ html, body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-evenly;
   flex: 1;
-  width: 300px;
-  padding: 20px 15px;
+  width: clamp(12rem, 30vw, 20rem);
+  padding: clamp(1rem, 3vw, 1.5rem) clamp(0.75rem, 2vw, 1rem);
   text-align: center;
   animation: appear linear;
   animation-timeline: view();
@@ -171,15 +184,16 @@ html, body {
 }
 
 .feature1 {
-  margin-left: 20px;
+  margin-left: clamp(0.75rem, 3vw, 1.25rem);
 }
 
 .feature3 {
-  margin-right: 20px;
+  margin-right: clamp(0.75rem, 3vw, 1.25rem);
 }
 
 .features p {
   line-height: 1.5;
+  font-size: clamp(13px, 1.5vw, 16px);
 }
 
 @keyframes appear {
@@ -197,52 +211,45 @@ html, body {
 /* Upload file section */
 .upload-section {
   align-content: center;
-  margin: 70px auto;
-  padding: 30px;
-  width: 490px;
+  margin: clamp(2rem, 8vw, 4rem) auto;
+  padding: clamp(1.5rem, 4vw, 2rem);
+  width: min(90%, 32rem);
 }
 
 .upload-box {
-  padding: 40px;
-  width: 400px;
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  width: min(90%, 25rem);
 }
 
 /* Login/Register Buttons */
 .user-controls {
   display: flex;
   justify-content: center;
-  gap: 10px;
-  padding: 30px;
-  margin-bottom: 40px;
+  gap: clamp(0.5rem, 2vw, 1rem);
+  padding: clamp(1rem, 4vw, 2rem);
+  margin-bottom: clamp(2rem, 6vw, 3rem);
 }
 
 .link, .logout-btn, .redirect-btn {
   background-color: var(--general-button-color);
-  padding: 15px 22px;
-  border-radius: 30px;
+  padding: clamp(0.6rem, 1.5vw, 0.9rem) clamp(1rem, 3vw, 1.4rem);
+  border-radius: 2rem;
+  font-size: clamp(0.8rem, 1.2vw, 0.9rem);
   text-decoration: none;
   color: var(--button-text-color);
   border: none;
   cursor: pointer;
-  font-size: 14px;
-}
-
-.logout-btn {
-  position: absolute;
-  top: 5%;      
-  z-index: 6;
-  right: 20px;
 }
 
 .link {
-  width: 70px;
-  margin-top: 30px;
+  width: clamp(3.5rem, 10vw, 4.5rem);
+  margin-top: clamp(1rem, 3vw, 2rem);
   margin-bottom: 0;
 }
 
 .redirect-btn {
-  margin-top: 60px;
-  margin-bottom: 70px;
+  margin-top: clamp(2rem, 8vw, 4rem);
+  margin-bottom: clamp(2rem, 8vw, 4rem);
 }
 
 .link:hover, .logout-btn:hover, .redirect-btn:hover {
@@ -252,7 +259,7 @@ html, body {
 
 /* Community Insights */
 .h8 {
-  font-size: 25px;
+  font-size: clamp(1.3rem, 2.5vw, 1.6rem);
   font-weight: bold;
 }
 
@@ -260,8 +267,8 @@ html, body {
   display: flex; 
   flex-direction: column; 
   align-items: center; 
-  gap: 18px; 
-  padding: 24px; 
+  gap: clamp(0.8rem, 2vw, 1.2rem);
+  padding: clamp(1.2rem, 3vw, 1.6rem); 
 }
 
 .card-list { 
@@ -272,12 +279,12 @@ html, body {
 
 .swiper { 
   width: 100%; 
-  max-width: 1100px; 
+  max-width: min(90%, 68rem); 
   box-sizing: border-box; 
 }
 
 .card-wrapper { 
-  padding: 20px 10px; 
+  padding: clamp(0.8rem, 2vw, 1.25rem); 
   box-sizing: border-box; 
 }
 
@@ -288,9 +295,9 @@ html, body {
 .swiper-slide {
   display: flex;                     
   justify-content: center;
-  align-items: stretch;
+  align-items: center;
   box-sizing: border-box;
-  padding: 6px;                      
+  padding: clamp(0.25rem, 1vw, 0.5rem);                     
 }
 
 .card-content {
@@ -299,19 +306,18 @@ html, body {
       auto    /* icon */
       auto    /* title */
       auto    /* optional line (artist/song/genre) */
-      1fr     /* value (flex space) */
+      auto     /* value (flex space) */
       auto;   /* label */
-  align-items: center;
+  align-content: center;
   justify-items: center;
   width: 100%;
-  height: 310px;
-  padding: 15%;
-  gap: 10px;
-  max-width: 310px;
-  min-width: 230px;
+  height: clamp(16rem, 40vw, 19.5rem); 
+  padding: clamp(9%, 15%);
+  gap: clamp(0.4rem, 1vw, 0.75rem);
+  max-width: clamp(14rem, 35vw, 19.5rem); 
+  min-width: clamp(10rem, 28vw, 14rem);
   box-sizing: border-box;
   text-align: center;
-
   animation: float 3s ease-in-out infinite;
   will-change: transform;
 }
@@ -353,14 +359,14 @@ html, body {
 }
 
 .card-content svg {
-  width: 66px;
-  height: 66px;
+  width: clamp(3rem, 6vw, 4.1rem);
+  height: clamp(3rem, 6vw, 4.1rem);
+  padding: clamp(0.3rem, 1vw, 0.5rem);
   border-radius:50%;
   display: flex;
   justify-content: center;
   align-items: center;
   background: var(--non-changeable-purple);
-  padding: 8px;
   box-sizing: border-box;
 }
 
@@ -372,13 +378,13 @@ html, body {
 }
 
 .card-title { 
-  font-size: 25px; 
+  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
   font-weight: 700; 
   color: var(--non-changeable-purple); 
 }
 
 .value { 
-  font-size: 26px; 
+  font-size: clamp(1.3rem, 2.5vw, 1.65rem);
   font-weight: 800; 
   margin: 0; 
 }
@@ -388,7 +394,7 @@ p.artist, p.song, p.genre {
 }
 
 .label { 
-  font-size: 14px; 
+  font-size: clamp(0.7rem, 1.4vw, 0.9rem);
   opacity: .85; 
   color: var(--sub-text-color); 
   margin:0; 
@@ -396,8 +402,8 @@ p.artist, p.song, p.genre {
 
 .swiper-button-prev, .swiper-button-next {
   color: var(--general-text-color);
-  --swiper-navigation-size: 28px !important;
-  padding: 0px 8px;
+  --swiper-navigation-size: clamp(1.5rem, 2.5vw, 1.75rem);
+  padding: 0 clamp(0.25rem, 1vw, 0.5rem);
 }
 
 .swiper-button-prev {
@@ -409,119 +415,27 @@ p.artist, p.song, p.genre {
 }
 
 
- .swiper-pagination-bullets, .swiper-pagination-horizontal.swiper-pagination-bullets {
+.swiper-pagination-bullets, .swiper-pagination-horizontal.swiper-pagination-bullets {
   left: 48% !important;
   bottom: 0;
-    }
+}
 
 .swiper-pagination-bullet {
   background: var(--other-button-color);
   opacity: .5;
-  width: 12px;
-  height: 12px;
+  width: clamp(0.5rem, 1vw, 0.75rem);
+  height: clamp(0.5rem, 1vw, 0.75rem);
 }
 
 .swiper-pagination-bullet-active {
   background: var(--non-changeable-purple);
   opacity: 1;
-  width: 28px;
-  height: 12px;
-  border-radius: 10px;
+  width: clamp(1rem, 3vw, 1.75rem);
+  height: clamp(0.5rem, 1vw, 0.75rem);
+  border-radius: 0.6rem;
 }
 
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-10px); }
-}
-
-
-/* MOBILE VERSION */
-@media screen and (max-width: 768px) {
-  html, body {
-    height: auto;
-    text-align: center;
-    font-size: 20px;
-  }
-
-  span {
-    font-size: 30px;
-  }
-
-  .description {
-    width: 600px;
-    font-size: 23px;
-    margin-top: 5%;
-  }
-
-  .user-image {
-    width: 60px;
-    height: 60px;
-    right: 130px;
-  }
-
-  /* Features section */
-  .features {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: 23px;
-    gap: 30px;
-  }
-
-  .feature1, .feature2, .feature3 {
-    width: 682px;
-  }
-
-  .feature1 {
-    margin-left: 0;
-  }
-
-  .feature3 {
-    margin-right: 0;
-  }
-
-  .feature1-icon, .feature2-icon, .feature3-icon {
-    width: 62px;
-  }
-
-  h2 {
-    font-size: 32px;
-    margin-top: 30px;
-  }
-
-  /* Upload file section */
-  .upload-section {
-    width: 85%;
-  }
-
-  .upload-box {
-    width: 85%;
-  }
-
-  h4 {
-    font-size: 28px;
-  }
-
-  /* Buttons */
-  .link, .redirect-btn, .logout-btn {
-    font-size: 18px;
-  }
-
-  .redirect-btn {
-    font-size: 18px;
-  }
-
-  /* Community Insights */
-  .card-content {
-    padding: 8%;
-  }
-
-  .value {
-    font-size: 24px;
-  }
-
-  p.artist, p.song, p.genre {
-    font-size: 15px;
-  }
 }

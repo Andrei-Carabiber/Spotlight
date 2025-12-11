@@ -47,15 +47,17 @@
                 </div>
 
                 <% if (user) { %>
-                    <form action="/logout?_method=DELETE" method="POST">
-                        <button class="logout-btn" type="submit">Logout</button>
-                    </form>
-                    <a href="/profile">
-                        <img class="user-image"
-                            src="<%= user.profilepicture && user.profilepicture.data ? '/profile/pfp/' + user._id : '/icons/profile-icon.png' %>"
-                            alt="Profile Icon" id="profile-img"
-                            data-has-custom="<%= !!(user.profilepicture && user.profilepicture.data) %>" />
-                    </a>
+                    <div class="top-right">
+                        <a href="/profile">
+                            <img class="user-image"
+                                src="<%= user.profilepicture && user.profilepicture.data ? '/profile/pfp/' + user._id : '/icons/profile-icon.png' %>"
+                                alt="Profile Icon" id="profile-img"
+                                data-has-custom="<%= !!(user.profilepicture && user.profilepicture.data) %>" />
+                        </a>
+                        <form action="/logout?_method=DELETE" method="POST">
+                            <button class="logout-btn" type="submit">Logout</button>
+                        </form>
+                    </div>
                     <% } %>
             </section>
 

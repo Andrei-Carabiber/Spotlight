@@ -91,6 +91,10 @@ api = function () {
         return fetchJSON('GET', '/trivia/mostSkipped')
     }
 
+    function getTrivia() {
+        return fetchJSON('GET', '/trivia/allTrivia')
+    }
+
 
     return {
         getAllData,
@@ -105,6 +109,7 @@ api = function () {
         getGlobalStats,
         getHighestMsDay,
         getTopFiveShuffle,
-        getMostSkipped
+        getMostSkipped,
+        getTrivia
     }
 }();

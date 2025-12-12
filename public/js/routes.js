@@ -140,10 +140,8 @@ async function refresh_trivia_page() {
 
     if (!trivia) {
         try {
-            trivia = {}
-            let peakDayObj = await api.getPeakDay();
-            let peakDays = peakDayObj?.peakDays
-            trivia.peakDays = peakDays;
+            trivia = await api.getTrivia();
+
 
             let playedOnceObj = await api.getFivePlayedOnce();
 

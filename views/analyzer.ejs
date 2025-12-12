@@ -41,20 +41,24 @@
                     </div>
 
                     <div class="right-section">
-                        <!-- share button not yet functional -->
-                        <button id="share" class="share-button"><img class="share-icon" src="/icons/share-icon.png"
-                                alt="Share icon">Share</button>
-                        <div id="share1" style="display:none;" class="hidden-capture">
-                            <%- include("share/share1", { data: data }) %>
+                        
+                        <form action="/share" method="GET">
+                            <button type="submit" id="share" class="share-button">
+                                <img class="share-icon" src="/icons/share-icon.png" alt="Share icon">
+                                Share
+                            </button>
+                        </form>                        
+                        <!-- <div id="share1" style="display:none;" class="hidden-capture">
+                            <%- //include("share/share1", { data: data }) %>
                         </div>
 
                         <div id="share2" style="display:none;" class="hidden-capture">
-                            <%- include("share/share2", { data: data }) %>
+                            <%- //include("share/share2", { data: data }) %>
                         </div>
 
                         <div id="share3" style="display:none;" class="hidden-capture">
-                            <%- include("share/share3", { data: data }) %>
-                        </div>
+                            <%- //include("share/share3", { data: data }) %>
+                        </div> -->
                         <a href="/profile">
                             <img class="user-image"
                                 src="<%= user.profilepicture && user.profilepicture.data ? '/profile/pfp/' + user._id : '/icons/profile-icon.png' %>"
@@ -122,7 +126,7 @@
         <script src="js/views.js"></script>
         <script src="js/routes.js"></script>
         <script src="js/api-client.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
+        <!-- <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
         <script>
             async function captureAndDownload(elementId, fileName) {
                 const element = document.getElementById(elementId);
@@ -167,7 +171,7 @@
                 await captureAndDownload("share2", "share2.png");
                 await captureAndDownload("share3", "share3.png");
             });
-        </script>
+        </script> -->
 
 
 

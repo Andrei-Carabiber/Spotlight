@@ -17,17 +17,17 @@
 /* Light mode colors and images */
 .lightmode {
   /* gradients */
-  --slider-top: linear-gradient(to bottom, #9787F3, transparent);
-  --slider-bottom: linear-gradient(to top, #BAAEFA, transparent);
+  --slider-top: linear-gradient(to bottom, #BCB0FC, transparent);
+  --slider-bottom: linear-gradient(to top, #DCD6FF, transparent);
 
   /* images and icons */
   --slide-one: url("/icons/slider1-light.png");
   --slide-two: url("/icons/slider2-light.png");
   --slide-three: url("/icons/slider3-light.png");
   --slide-four: url("/icons/slider4-light.png");
-  --feature-one-icon: url("/icons/feature1-icon-dark.png");
-  --feature-two-icon: url("/icons/feature2-icon-dark.png");
-  --feature-three-icon: url("/icons/feature3-icon-dark.png");
+  --feature-one-icon: url("/icons/feature1-icon-light.png");
+  --feature-two-icon: url("/icons/feature2-icon-light.png");
+  --feature-three-icon: url("/icons/feature3-icon-light.png");
 }
 
 html, body {

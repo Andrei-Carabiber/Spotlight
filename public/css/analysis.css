@@ -275,6 +275,7 @@ nav ul {
   overflow: hidden;
   background-color: transparent;
   transition: background-color 0.2s ease;
+  position: relative;
 }
 
 .list-item:last-child {
@@ -284,17 +285,21 @@ nav ul {
 .list-item::before {
   content: counter(list-counter);
   position: absolute;
-  margin-left: 16px;
-  margin-top: 28px;
+  left: 16px;
+  top: calc(14px + clamp(1.25rem, 3.5vw, 1.5rem));
+  transform: translateY(-50%);
   font-weight: 700;
   color: var(--card-heading-color);
+  display: flex;
+  align-items: center;
+  height: 1em;
 }
 
 .item-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 16px 14px 40px;
+  padding: 14px 16px 14px 60px;
   height: clamp(2.5rem, 7vw, 3rem);
   gap: 12px;
   cursor: pointer;

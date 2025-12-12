@@ -10,17 +10,18 @@
         <link rel="stylesheet" href="css/style.css">
         <link rel="stylesheet" href="css/analysis.css">
         <!-- <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" /> -->
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"
+            crossorigin="anonymous">
         <link
             href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
-            rel="stylesheet">
+            rel="stylesheet" crossorigin="anonymous">
         <!-- <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script> -->
         <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
         <script src="https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/echarts/map/js/world.js"></script>
     </head>
 
-    <body init="refresh_page()">
+    <body>
         <div class="content">
             <section class="top-part">
                 <header>
@@ -43,17 +44,17 @@
                         <!-- share button not yet functional -->
                         <button id="share" class="share-button"><img class="share-icon" src="/icons/share-icon.png"
                                 alt="Share icon">Share</button>
-                                <div id="share1" style="display:none;" class="hidden-capture">
-                                    <%- include("share1", { data: data }) %>
-                                </div>
-                                
-                                <div id="share2" style="display:none;" class="hidden-capture">
-                                    <%- include("share2", { data: data }) %>
-                                </div>
-                                
-                                <div id="share3" style="display:none;" class="hidden-capture">
-                                    <%- include("share3", { data: data }) %>
-                                </div>
+                        <div id="share1" style="display:none;" class="hidden-capture">
+                            <%- include("share1", { data: data }) %>
+                        </div>
+
+                        <div id="share2" style="display:none;" class="hidden-capture">
+                            <%- include("share2", { data: data }) %>
+                        </div>
+
+                        <div id="share3" style="display:none;" class="hidden-capture">
+                            <%- include("share3", { data: data }) %>
+                        </div>
                         <a href="/profile">
                             <img class="user-image"
                                 src="<%= user.profilepicture && user.profilepicture.data ? '/profile/pfp/' + user._id : '/icons/profile-icon.png' %>"
@@ -121,31 +122,53 @@
         <script src="js/views.js"></script>
         <script src="js/routes.js"></script>
         <script src="js/api-client.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
         <script>
-        async function captureAndDownload(elementId, fileName) {
-            const element = document.getElementById(elementId);
-            element.style.display = "block"; // temporarily show for rendering
-        
-            const canvas = await html2canvas(element, { scale: 2, backgroundColor: "white" });
-        
-            element.style.display = "none"; // hide again
-        
-            const image = canvas.toDataURL("image/png");
-            const link = document.createElement("a");
-            link.href = image;
-            link.download = fileName;
-            link.click();
-        }
-        
-        document.getElementById("share").addEventListener("click", async () => {
-            // Download all 3 images sequentially
-            await captureAndDownload("share1", "share1.png");
-            await captureAndDownload("share2", "share2.png");
-            await captureAndDownload("share3", "share3.png");
-        });
+            async function captureAndDownload(elementId, fileName) {
+                const element = document.getElementById(elementId);
+
+                // Clone the element to render it properly without affecting the UI
+                const clone = element.cloneNode(true);
+
+                // Style the clone to be visible but behind everything
+                clone.style.display = "inline-block"; // Ensure it fits the content width
+                clone.style.position = "fixed";
+                clone.style.top = "0";
+                clone.style.left = "0";
+                clone.style.zIndex = "-9999";
+                clone.style.opacity = "0"; // Hide from user
+                clone.style.pointerEvents = "none"; // Prevent interaction
+
+                document.body.appendChild(clone);
+
+                // Wait for layout to settle
+                await new Promise(resolve => setTimeout(resolve, 100));
+
+                try {
+                    const dataUrl = await htmlToImage.toPng(clone, {
+                        pixelRatio: 2,
+                        backgroundColor: "white",
+                        style: { opacity: '1' } // Force visible in the generated image
+                    });
+                    const link = document.createElement("a");
+                    link.download = fileName;
+                    link.href = dataUrl;
+                    link.click();
+                } catch (error) {
+                    console.error('Error generating image:', error);
+                } finally {
+                    document.body.removeChild(clone);
+                }
+            }
+
+            document.getElementById("share").addEventListener("click", async () => {
+                // Download all 3 images sequentially
+                await captureAndDownload("share1", "share1.png");
+                await captureAndDownload("share2", "share2.png");
+                await captureAndDownload("share3", "share3.png");
+            });
         </script>
-                  
+
 
 
 

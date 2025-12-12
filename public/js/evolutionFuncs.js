@@ -1,4 +1,4 @@
-const chartColors = ['#80FFA5', '#00DDFF', '#37A2FF', '#FF0087', '#FFBF00'];
+const chartColors = ['#37DAFE', '#53ED84', '#F27460', '#FF0087'];
 
 function refresh_genre_chart() {    
 
@@ -70,11 +70,11 @@ function refresh_genre_chart() {
                             color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
                                 {
                                     offset: 0,
-                                    color: 'rgba(74, 143, 255, 1)'
+                                    color: '#4A8FFF'
                                 },
                                 {
                                     offset: 1,
-                                    color: 'rgba(55, 218, 254, 1)'
+                                    color: '#37DAFE'
                                 }
                             ])
                         },
@@ -97,7 +97,7 @@ function refresh_genre_chart() {
                             color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
                                 {
                                     offset: 0,
-                                    color: '#53ed84ff'
+                                    color: '#53ED84'
                                 },
                                 {
                                     offset: 1,
@@ -151,7 +151,7 @@ function refresh_genre_chart() {
                             color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
                                 {
                                     offset: 0,
-                                    color: 'rgb(255, 0, 135)'
+                                    color: '#FF0087'
                                 },
                                 {
                                     offset: 1,

@@ -104,24 +104,9 @@ header {
 }
 
 .share-button {
-  background-color: var(--general-button-color);
-  border-radius: 30px;
-  color: var(--button-text-color);
-  border: none;
-  padding: 12px 23px;
-  font-size: 16px;
-  min-width: 90px;
-  text-align: center;
   display: flex;
   align-items: center;
   gap: 3px;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.share-button:hover {
-  background-color: var(--general-button-hover);
-  transition: all 250ms;
 }
 
 .share-icon {
@@ -131,26 +116,12 @@ header {
   content: var(--share-icon);
 }
 
-.user-image {
-  width: 40px;
-  height: 40px;
-  top: 4%;
-  right: 10.3%;
-  flex-shrink: 0;
-  display: flex;
-}
-
-.about {
-  padding: 0 3%;
-}
-
 /* MAIN */
 /* Main information */
 .info {
   display: flex;
+  flex-wrap: wrap;
   flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
   margin: 30px 3%;
   gap: 10px;
 }
@@ -161,20 +132,21 @@ header {
   border-radius: 12px;
   padding: 15px;
   display: flex;
+  flex-grow: 1;
   justify-content: space-between;
   align-items: center;
 }
 
 .left {
   color: var(--non-changeable-other-purple);
-  font-size: 14px;
+  font-size: clamp(0.75rem, 1.8vw, 0.875rem);
   display: block;
   justify-content: flex-start;
 }
 
 .num {
   color: var(--non-changeable-dark-purple);
-  font-size: 20px;
+  font-size: clamp(1.2rem, 2vw, 1.3rem);
   margin: 0;
   margin-top: 10px;
 }
@@ -188,7 +160,7 @@ header {
 }
 
 .info-icon {
-  width: 40px;
+  width: clamp(2rem, 6vw, 2.5rem);
   padding: 2px;
 }
 
@@ -277,6 +249,7 @@ nav ul {
 
 .top-list-container {
   display: flex;
+  flex-wrap: wrap;
   gap: 20px;
   padding: 0px 3%;
   align-items: stretch;
@@ -1379,86 +1352,6 @@ span.custom-checkbox {
 .confetti-fade { 
   opacity: 0; 
   transition: opacity 0.7s ease; 
-}
-
-
-/* MOBILE VERSION */
-@media screen and (max-width: 768px) {
-
-  /* Header */
-  h5 {
-    font-size: 25px;
-  }
-
-  .about {
-    font-size: 22px;
-  }
-
-  .share-button,
-  .profile-btn {
-    padding: 12px 18px;
-    font-size: 15px;
-  }
-
-  .share-icon {
-    transform: translateY(0.5px);
-  }
-
-  .user-image {
-    width: 35px;
-    height: 35px;
-  }
-
-  /* MAIN */
-  /* Main information */
-  .info {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  .block {
-    width: 97%;
-  }
-
-  .left {
-    font-size: 17px;
-  }
-
-  .num {
-    font-size: 23px;
-  }
-
-
-  /* OVERVIEW */
-  /* Analysis - Top List */
-  .top-list-container {
-    display: flex;
-    flex-direction: column;
-  }
-
-
-  /* EVOLUTION */
-  .genre-graph {
-    width: 90%;
-  }
-
-
-  /* TRIVIA */
-  .flip-card {
-    height: 400px;
-  }
-  .guess {
-    padding: 10px;
-    font-size: 15px;
-  }
-
-  .flip-card {
-    flex: 1 1 100%;
-    max-width: 100%;
-  }
 }
 
 /* SHARE FUNCTION */

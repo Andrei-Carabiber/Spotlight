@@ -44,11 +44,6 @@ main {
   margin: 30px 3%;
 }
 
-.about {
-  padding: 0 3%;
-  margin: 0;
-}
-
 .user-history,
 .upload-section {
   width: 95%; 

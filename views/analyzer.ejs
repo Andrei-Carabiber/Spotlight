@@ -43,6 +43,9 @@
                         <!-- share button not yet functional -->
                         <button id="share" class="share-button"><img class="share-icon" src="/icons/share-icon.png"
                                 alt="Share icon">Share</button>
+                        <div id="shareView" style="display:none;">
+                            <%- include("share", { data: data }) %>
+                        </div>
                         <a href="/profile">
                             <img class="user-image"
                                 src="<%= user.profilepicture && user.profilepicture.data ? '/profile/pfp/' + user._id : '/icons/profile-icon.png' %>"
@@ -110,6 +113,33 @@
         <script src="js/views.js"></script>
         <script src="js/routes.js"></script>
         <script src="js/api-client.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+        <script>
+            document.getElementById("share").addEventListener("click", async () => {
+                const shareElement = document.getElementById("shareView");
+            
+                // Show temporarily to capture it
+                shareElement.style.display = "block";
+            
+                const canvas = await html2canvas(shareElement, {
+                    scale: 2,               // high resolution
+                    useCORS: true,
+                    backgroundColor: "white"
+                });
+            
+                // Hide it again
+                shareElement.style.display = "none";
+            
+                // Convert canvas to image and download
+                const image = canvas.toDataURL("image/png");
+                const link = document.createElement("a");
+                link.href = image;
+                link.download = "share.png";
+                link.click();
+            });
+            </script>            
+
 
 
     </body>

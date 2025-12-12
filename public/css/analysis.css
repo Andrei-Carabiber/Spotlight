@@ -1171,6 +1171,7 @@ span.custom-checkbox {
   flex: 1;
   display: flex;
   align-items: baseline;
+  text-align: left;
   gap: 8px;
 }
 
@@ -1191,8 +1192,8 @@ span.custom-checkbox {
 
 /* Buttons */
 .back-btn {
-  background-color: var(--close-trivia-button);
-  color: var(--button-text-color);
+  background-color: var(--button-text-color);
+  color: var(--general-text-color);
   border: none;
 }
 

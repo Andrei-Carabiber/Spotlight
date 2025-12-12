@@ -77,7 +77,7 @@
   --trivia-card-back: linear-gradient(180deg, #AFA2F6 0%, #9085D5 80%);
 
   /* images and icons */
-  --share-icon: url('/icons/upload-icon.png');
+  --share-icon: url('/icons/share-icon-light.png');
 }
 
 
@@ -207,8 +207,8 @@ nav ul {
 
 .option:hover,
 .option.active {
-  background: rgba(209, 215, 224, .1);
-  backdrop-filter: blur(10px);
+  background: var(--glass-background);
+  backdrop-filter: var(--glass-blur);
   border-radius: 50px;
 }
 
@@ -589,8 +589,9 @@ span.custom-checkbox {
   justify-content: center;
 }
 
-.cancel-delete-btn:hover, #reset-filters-btn:hover, .filter-button .dropdown-selected:hover {
-  background-color: var(--general-button-hover);
+
+#delete-toggle-btn:hover, .cancel-delete-btn:hover, #reset-filters-btn:hover, .filter-button .dropdown-selected:hover {
+  background-color: var(--other-button-hover);
 }
 
 /* Highlight selected items */

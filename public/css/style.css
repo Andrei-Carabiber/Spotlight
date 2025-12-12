@@ -22,6 +22,8 @@
 
   /* minor colors */
   --glass-brightness: brightness(40%);
+  --glass-background: rgba(209, 215, 224, .1);
+  --glass-blur: blur(10px);
   --heading-outline: 0 0;
   --heading-text-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
   --text-shadow: 2px 2px #2D274B;
@@ -34,6 +36,7 @@
 
   /* non-changeable colors */
   --non-changeable-white: #EAEFFE;
+  --small-info-color: #2D274B;
   --non-changeable-purple: #9787F3;
   --non-changeable-other-purple: #7A6DCD;
   --non-changeable-dark-purple: #2D274B;
@@ -50,14 +53,14 @@
   --general-text-color: #302951;          /* darkest, primary body text */
   --general-link-color: #4F439D;          /* link color (strong purple) */
   --minor-heading-color: #4F439D;
-  --other-button-color: #DCD6FF;          /* light button fill */
+  --other-button-color: #9085D5;          /* light button fill */
   --input-background-color: #FAFBFF;     /* very light input bg */
   --other-button-hover: #CEC5FB;          /* hover for secondary buttons */
   --other-link-color: #7166B7;            /* alt link / accent */
   --label-color: #7166B7;
   --sub-text-color: #9085D5;              /* muted text */
   --general-button-hover: #9085D5;        /* primary button hover */
-  --main-heading-color: #7166B7;          /* headings */
+  --main-heading-color: #9787F3;          /* headings */
   --other-minor-heading-color: #7166B7;
   --general-button-color: #AFA2F6;        /* primary button background */
   --sub-text-hover: #AFA2F6;
@@ -67,6 +70,8 @@
 
   /* minor colors */
   --glass-brightness: brightness(100%);
+  --glass-background: rgba(255, 255, 255, 0.4);
+  --glass-blur: blur(8px);
   --heading-outline: 0 0;
   --heading-text-shadow: 0 0 8px rgba(79, 67, 157, 0.06); /* subtle glow */
   --text-shadow: 0 0 0 rgba(0,0,0,0); /* no heavy shadow on light bg */
@@ -80,6 +85,7 @@
 
   /* non-changeable colors  */
   --non-changeable-white: #FAFBFF;
+  --small-info-color: #AFA2F6;
   --non-changeable-purple: #7166B7;
   --non-changeable-other-purple: #9085D5;
   --non-changeable-dark-purple: #302951;
@@ -159,11 +165,8 @@ a {
 }
 
 /* Headlines */
-h1, h2, h3 {
-  color: var(--main-heading-color);
-}
-
 h1, h2 {
+  color: var(--main-heading-color);
   -webkit-text-stroke: var(--heading-outline);
   text-shadow: var(--heading-text-shadow);
 }
@@ -220,8 +223,8 @@ nav {
   border-right: 1px solid rgba(209, 215, 224, .2);
   border-bottom: 1px solid rgba(209, 215, 224, .2);
   border-radius: 12px;
-  background: rgba(209, 215, 224, .1);
-  backdrop-filter: blur(10px);
+  background: var(--glass-background);
+  backdrop-filter: var(--glass-blur);
   box-shadow: 0 0 25px rgba(116, 94, 238, 0.2);
 }
 

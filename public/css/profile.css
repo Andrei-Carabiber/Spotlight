@@ -226,7 +226,7 @@ img.user-image {
 
 .years, .upload-date {
     font-size: clamp(0.75rem, .75vw, 0.8rem);
-    color: var(--non-changeable-dark-purple);
+    color: var(--small-info-color);
 }
 
 /* Upload file section */

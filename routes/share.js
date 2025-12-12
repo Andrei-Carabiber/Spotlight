@@ -18,8 +18,8 @@ router.get("/", async (req, res) => {
         const data = await Data.findById(req.user.data);
 
         res.format({
-            'text/html': () => res.render('/share/share1', { user: req.user, data: data }),
-            'default': () => res.status(4044).send('Not existing')
+            'text/html': () => res.render('share/share1', { user: req.user, data: data }),
+            'default': () => res.status(404).send('Not existing')
         });
 
     } catch (err) {

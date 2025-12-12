@@ -16,6 +16,7 @@
   --other-minor-heading-color: #9787F3;
   --general-button-color: #9787F3;
   --sub-text-hover: #9787F3;
+  --community-insights-icon: #2D274B;
   --button-text-color: #2D274B;
   --input-text-color: #2D274B;
 
@@ -46,7 +47,7 @@
 /* Light mode colors and images */
 .lightmode {
   /* main color palette */
---general-text-color: #302951;          /* darkest, primary body text */
+  --general-text-color: #302951;          /* darkest, primary body text */
   --general-link-color: #4F439D;          /* link color (strong purple) */
   --minor-heading-color: #4F439D;
   --other-button-color: #DCD6FF;          /* light button fill */
@@ -60,6 +61,7 @@
   --other-minor-heading-color: #7166B7;
   --general-button-color: #AFA2F6;        /* primary button background */
   --sub-text-hover: #AFA2F6;
+  --community-insights-icon: #FAFBFF;
   --button-text-color: #FAFBFF;           /* text on colored buttons (light) */
   --input-text-color: #302951;     
 
@@ -121,8 +123,8 @@ header {
   border-radius: 50%;
   object-fit: cover;
   cursor: pointer;
-  width: clamp(2.2rem, 5.5vw, 3rem); 
-  height: clamp(2.2rem, 5.5vw, 3rem);
+  width: clamp(2rem, 5vw, 2.8rem); 
+  height: clamp(2rem, 5vw, 2.8rem);
   display: flex;
   align-items: center;
   flex-shrink: 0;   

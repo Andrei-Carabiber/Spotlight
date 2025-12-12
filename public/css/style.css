@@ -337,3 +337,12 @@ footer a {
   margin: clamp(0.75rem, 3vw, 1.25rem) 0;         
   background: var(--footer-divider);            
 }
+
+.hidden-capture {
+  position: absolute;
+  left: -9999px;        /* Move it offscreen */
+  top: 0;
+  opacity: 0;           /* Make it invisible */
+  pointer-events: none; /* Don’t affect layout */
+  transform: scale(1);  /* Required for html2canvas */
+}

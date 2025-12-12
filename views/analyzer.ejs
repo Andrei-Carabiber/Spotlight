@@ -43,8 +43,17 @@
                         <!-- share button not yet functional -->
                         <button id="share" class="share-button"><img class="share-icon" src="/icons/share-icon.png"
                                 alt="Share icon">Share</button>
-                        <div id="shareView" style="display:none;">
-                            <%- include("share", { data: data }) %>
+                        <!-- Hidden containers for screenshot rendering -->
+                        <div id="share1View" style="display:none;" class="hidden-capture">
+                            <%- include("share1", { data: data }) %>
+                        </div>
+
+                        <div id="share2View" style="display:none;" class="hidden-capture">
+                            <%- include("share2", { data: data }) %>
+                        </div>
+
+                        <div id="share3View" style="display:none;" class="hidden-capture">
+                            <%- include("share3", { data: data }) %>
                         </div>
                         <a href="/profile">
                             <img class="user-image"
@@ -114,31 +123,51 @@
         <script src="js/routes.js"></script>
         <script src="js/api-client.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+
 
         <script>
-            document.getElementById("share").addEventListener("click", async () => {
-                const shareElement = document.getElementById("shareView");
+            async function captureElementAsPng(element) {
+                element.style.display = "block"; // temporarily show for rendering
             
-                // Show temporarily to capture it
-                shareElement.style.display = "block";
-            
-                const canvas = await html2canvas(shareElement, {
-                    scale: 2,               // high resolution
+                const canvas = await html2canvas(element, {
+                    scale: 2,
                     useCORS: true,
                     backgroundColor: "white"
                 });
             
-                // Hide it again
-                shareElement.style.display = "none";
+                element.style.display = "none"; // hide again
             
-                // Convert canvas to image and download
-                const image = canvas.toDataURL("image/png");
+                return canvas.toDataURL("image/png");
+            }
+            
+            document.getElementById("share").addEventListener("click", async () => {
+                const zip = new JSZip();
+            
+                const elements = [
+                    { id: "share1View", name: "share1.png" },
+                    { id: "share2View", name: "share2.png" },
+                    { id: "share3View", name: "share3.png" }
+                ];
+            
+                for (const item of elements) {
+                    const el = document.getElementById(item.id);
+                    const pngDataUrl = await captureElementAsPng(el);
+            
+                    // strip prefix "data:image/png;base64,"
+                    const base64 = pngDataUrl.split(",")[1];
+                    zip.file(item.name, base64, { base64: true });
+                }
+            
+                const content = await zip.generateAsync({ type: "blob" });
+            
                 const link = document.createElement("a");
-                link.href = image;
-                link.download = "share.png";
+                link.href = URL.createObjectURL(content);
+                link.download = "share.zip";
                 link.click();
             });
-            </script>            
+            </script>
+                       
 
 
 

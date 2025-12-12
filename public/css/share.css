@@ -1,154 +1,180 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-        }
+/* share.css - namespaced under .share-root to avoid conflicts with style.css */
 
-body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    background-color: #000;
-    color: #EAEFFE;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem;
+/* Reset only inside .share-root */
+.share-root * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.container {
-    width: 100%;
-    max-height: 100%;
-    max-width: 28rem;
-    position: relative;
+/* layout / body for the share area (not the page body) */
+.share-root {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: #000; /* card background uses own gradients below */
+  color: #EAEFFE;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  /* prevent inherited body styles from bleeding in */
+  all: initial;
+  /* restore styles we want */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  color: #EAEFFE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: #000;
 }
 
-.cards-wrapper {
-    position: relative;
-    overflow: hidden;
+.share-root h1 {
+  color: #9787F3;
+  -webkit-text-stroke: 0 0;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
 }
 
-.cards-container {
-    display: flex;
-    transition: transform 0.3s ease-out;
-    touch-action: pan-y;
+
+/* container inside the share wrapper */
+.share-root .container {
+  width: 100%;
+  max-height: 100%;
+  max-width: 28rem;
+  position: relative;
 }
 
-.stats-card {
-    min-width: 100%;
-    aspect-ratio: 9/16;
-    border-radius: 1.5rem;
-    overflow: hidden;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-    padding: 2rem;
-    display: flex;
-    flex-direction: column;
-    position: relative;
+/* cards wrapper & container */
+.share-root .cards-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.share-root .cards-container {
+  display: flex;
+  transition: transform 0.3s ease-out;
+  touch-action: pan-y;
+}
+
+/* each card */
+.share-root .stats-card {
+  min-width: 100%;
+  aspect-ratio: 9/16;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
 }
 
 /* Card Gradients */
-.card-1 {
-    background: linear-gradient(to bottom left, #766CBA 0%, #554A9F 50%, #372F6D 80%, #2D274B 100%);
+.share-root .card-1 {
+  background: linear-gradient(to bottom left, #766CBA 0%, #554A9F 50%, #372F6D 80%, #2D274B 100%);
 }
 
-.card-2 {
-    background: linear-gradient(to bottom right, #766CBA 0%, #554A9F 50%, #372F6D 80%, #2D274B 100%);
+.share-root .card-2 {
+  background: linear-gradient(to bottom right, #766CBA 0%, #554A9F 50%, #372F6D 80%, #2D274B 100%);
 }
-.card-3 {
-    background: linear-gradient(to bottom, #766CBA 0%, #554A9F 50%, #372F6D 80%, #2D274B 100%);
+.share-root .card-3 {
+  background: linear-gradient(to bottom, #766CBA 0%, #554A9F 50%, #372F6D 80%, #2D274B 100%);
 }
 
 /* Profile Section */
-.profile-section {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 2rem;
+.share-root .profile-section {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
 }
 
-.profile-icon {
-    width: clamp(2.5rem, 6vw, 3.75rem);  
-    height: clamp(2.5rem, 6vw, 3.75rem);
-    border-radius: 50px;
-    overflow: hidden;
-    box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.25);
-    flex-shrink: 0;
+.share-root .profile-icon {
+  width: clamp(2.5rem, 6vw, 3.75rem);
+  height: clamp(2.5rem, 6vw, 3.75rem);
+  border-radius: 50px;
+  overflow: hidden;
+  box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
 }
 
-.profile-info p:last-child {
-    color: #EAEFFE;
+.share-root .profile-info p:last-child {
+  color: #EAEFFE;
 }
 
-.profile-info span {
-    font-size: 23px;
-    color: #EAEFFE;
+.share-root .profile-info span {
+  font-size: 23px;
+  color: #EAEFFE;
 }
 
-/* Card 1 - Top Artists */
-.main-title {
-    font-size: 34px;
-    color: #EAEFFE;
-    margin-bottom: 2rem;
-    line-height: 1;
+/* Card 1 - Top artist */
+.share-root .main-title {
+  font-size: 34px;
+  color: #EAEFFE;
+  margin-bottom: 2rem;
+  line-height: 1;
 }
 
-.artist-name, .year-name {
-    font-size: 18px;
-    color: #EAEFFE;
+.share-root .artist-name, .share-root .year-name {
+  font-size: 18px;
+  color: #EAEFFE;
 }
 
-.artist-plays {
-    color: rgba(255, 255, 255, 0.6);
-    font-size: 14px;
+.share-root .artist-plays {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
 }
 
-.list-data {
+/* lists */
+.share-root .list-data {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.item-row {
+.share-root .item-row {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 4px 0;
 }
 
-.artist-rank { 
-    font-size: 1.5rem; 
-    color: rgba(255, 255, 255, 0.6); 
-    width: 1.5rem; 
+.share-root .artist-rank {
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.6);
+  width: 1.5rem;
 }
 
-.artist-info-wrapper {
+.share-root .artist-info-wrapper {
   display: flex;
   flex-direction: column;
   width: 100%;
   min-width: 0;
 }
 
-.artist-text-row {
+.share-root .artist-text-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
 }
 
-.hours, .genre {
+.share-root .hours, .share-root .genre {
   font-size: 13px;
   color: rgba(255,255,255,0.6);
   white-space: nowrap;
   margin-left: 12px;
 }
 
-.author-details {
+.share-root .author-details {
   color: rgba(234,239,254,0.9);
   font-size: 13px;
   padding: 8px 0 0 0;
   opacity: 0.9;
 }
 
-#artists-list, #genres-list {
+/* list container styling */
+.share-root #artist-list, .share-root #genres-list {
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -158,7 +184,9 @@ body {
   padding: 1rem;
 }
 
-#artists-list .list-item, #genres-list .list-item {
+/* list items */
+.share-root #artist-list .list-item,
+.share-root #genres-list .list-item {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -168,7 +196,10 @@ body {
   padding: 0;
 }
 
-#artists-list .progress-bar, #genres-list .progress-bar {
+/* progress bars */
+.share-root #artist-list .progress-bar,
+.share-root #genres-list .progress-bar,
+.share-root .progress-bar {
   height: 0.5rem;
   background: rgba(255,255,255,0.12);
   border-radius: 9999px;
@@ -176,69 +207,57 @@ body {
   margin-top: 6px;
 }
 
-#artists-list .item-row, #genres-list .item-row {
+.share-root #artist-list .item-row,
+.share-root #genres-list .item-row {
   padding: 8px 0;
   align-items: stretch;
 }
 
-.progress-bar {
-    height: 0.5rem;
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 9999px;
-    overflow: hidden;
+/* progress fills */
+.share-root .progress-fill-1,
+.share-root .progress-fill-2,
+.share-root .progress-fill-3,
+.share-root .progress-fill-4,
+.share-root .progress-fill-5 {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.3s;
 }
 
-.progress-fill-1 {
-    height: 100%;
-    background: linear-gradient(to right, rgba(74, 143, 255, 1), rgba(55, 218, 254, 1));
-    border-radius: 9999px;
-    transition: width 0.3s;
+/* distinct gradients for fills */
+.share-root .progress-fill-1 {
+  background: linear-gradient(to right, rgba(74, 143, 255, 1), rgba(55, 218, 254, 1));
+}
+.share-root .progress-fill-2 {
+  background: linear-gradient(to right, #53ed84ff, #FAFF81);
+}
+.share-root .progress-fill-3 {
+  background: linear-gradient(to right, #DAF187, #F27460);
+}
+.share-root .progress-fill-4 {
+  background: linear-gradient(to right, rgb(255, 0, 135), #F0587C);
+}
+.share-root .progress-fill-5 {
+  background: linear-gradient(to right,#29E7CD,#7AE9FF);
 }
 
-.progress-fill-2 {
-    height: 100%;
-    background: linear-gradient(to right, #53ed84ff, #FAFF81);
-    border-radius: 9999px;
-    transition: width 0.3s;
+/* stats footer */
+.share-root .stats-footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin-bottom: 0.75rem;
 }
 
-.progress-fill-3 {
-    height: 100%;
-    background: linear-gradient(to right, #DAF187, #F27460);
-    border-radius: 9999px;
-    transition: width 0.3s;
+.share-root .extra-stats {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, 1fr);
 }
 
-.progress-fill-4 {
-    height: 100%;
-    background: linear-gradient(to right, rgb(255, 0, 135), #F0587C);
-    border-radius: 9999px;
-    transition: width 0.3s;
-}
-
-.progress-fill-5 {
-    height: 100%;
-    background: linear-gradient(to right,#29E7CD,#7AE9FF);
-    border-radius: 9999px;
-    transition: width 0.3s;
-}
-
-.stats-footer {
-    margin-top: 2rem;
-    padding-top: 1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
-    margin-bottom: 0.75rem;
-}
-
-.extra-stats {
-    margin-top: 1rem;
-    display: grid;
-    gap: 0.75rem;
-    grid-template-columns: repeat(2, 1fr);
-    
-}
-
-.block {
+/* small stat block */
+.share-root .block {
   background: rgba(255,255,255,0.12);
   border-radius: 12px;
   padding: 15px;
@@ -247,21 +266,21 @@ body {
   align-items: center;
 }
 
-.left {
+.share-root .left {
   color: rgba(255, 255, 255, 0.6);
   font-size: 14px;
   display: block;
   justify-content: flex-start;
 }
 
-.num {
-  color:#EAEFFE; 
+.share-root .num {
+  color:#EAEFFE;
   font-size: 20px;
   margin: 0;
   margin-top: 10px;
 }
 
-.right {
+.share-root .right {
   border-radius: 50%;
   border: 2px solid transparent;
   background-color: #EAEFFE;
@@ -270,295 +289,179 @@ body {
   align-items: center;
 }
 
-.info-icon {
+.share-root .info-icon {
   width: 40px;
   padding: 2px;
   opacity: .9;
 }
 
-
-/* Card 2 - Genre Journey */
-.section-header {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 1.5rem;
+/* section headers for other cards */
+.share-root .section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
 }
 
-.section-title {
-    font-size: 2.25rem;
-    color: #EAEFFE;
+.share-root .section-title {
+  font-size: 2.25rem;
+  color: #EAEFFE;
 }
 
-.section-subtitle {
-    color: rgba(255, 255, 255, 0.8);
-    margin-bottom: 1.5rem;
+.share-root .section-subtitle {
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 1.5rem;
 }
 
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-    margin-bottom: 1rem;
+/* stats grid */
+.share-root .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
 }
 
-.stat-box {
+.share-root .stat-box {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.share-root .stat-label {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 0.25rem;
+}
+
+.share-root .stat-value {
+  font-size: 1.5rem;
+  color: #EAEFFE;
+}
+
+/* repeated small components */
+.share-root .country-box,
+.share-root .song-item,
+.share-root .trivia-item {
+  border-radius: 1rem;
+  padding: 1rem;
+}
+
+.share-root .country-box {
     background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
     border-radius: 12px;
     padding: 15px;
 }
 
-.stat-label {
-    font-size: 0.875rem;
-    color: rgba(255, 255, 255, 0.6);
-    margin-bottom: 0.25rem;
+.share-root .country-label, .share-root .country-detail {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 0.5rem;
 }
 
-.stat-value {
-    font-size: 1.5rem;
-    color: #EAEFFE;
+.share-root .country-value {
+  font-size: 1.5rem;
+  color: #EAEFFE;
 }
 
-.stat-note {
-    font-size: 0.75rem;
-    color: rgba(255, 255, 255, 0.6);
+/* song/album/trivia lists */
+.share-root .song-list,
+.share-root .album-list,
+.share-root .trivia-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
-.country-box {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    border-radius: 1rem;
-    padding: 1rem;
+/* small text styles */
+.share-root .song-title,
+.share-root .album-title,
+.share-root .trivia-title {
+  color: #EAEFFE;
 }
 
-.country-label {
-    font-size: 0.875rem;
-    color: rgba(255, 255, 255, 0.6);
-    margin-bottom: 0.5rem;
+/* navigation dots and arrows */
+.share-root .navigation-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
 }
 
-.country-value {
-    font-size: 1.5rem;
-    color: #EAEFFE;
+.share-root .dot {
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.3);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  width: 0.5rem;
 }
 
-.country-detail {
-    font-size: 0.875rem;
-    color: rgba(255, 255, 255, 0.6);
-    margin-top: 0.25rem;
+.share-root .dot.active {
+  width: 2rem;
+  background: #EAEFFE;
 }
 
-/* Card 3 - Top Songs & Fun Facts */
-
-.songs-section, .albums-section, .trivia-section {
-    margin-bottom: 1.5rem;
+/* nav arrows */
+.share-root .navigation-arrows {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
 }
 
-.section-title-small {
-    font-size: 1.875rem;
-    color: #EAEFFE;
-    margin-bottom: 1rem;
+.share-root .nav-btn {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
 }
 
-.song-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+.share-root .nav-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
 }
 
-.song-item {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    border-radius: 0.75rem;
-    padding: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
+/* icons */
+.share-root .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  stroke: white;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.song-rank {
-    font-size: 1.25rem;
-    color: rgba(255, 255, 255, 0.6);
-    width: 1.5rem;
+.share-root .icon-small {
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
-.song-info {
-    flex: 1;
-}
-
-.song-title {
-    color: #EAEFFE;
-}
-
-.song-artist {
-    font-size: 0.875rem;
-    color: rgba(255, 255, 255, 0.6);
-}
-
-.song-plays {
-    font-size: 0.875rem;
-    color: rgba(255, 255, 255, 0.8);
-}
-
-.album-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
-
-.album-item {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-}
-
-.album-rank {
-    color: rgba(255, 255, 255, 0.6);
-    width: 1.5rem;
-}
-
-.album-title {
-    color: #EAEFFE;
-}
-
-.album-artist {
-    font-size: 0.875rem;
-    color: rgba(255, 255, 255, 0.6);
-}
-
-.trivia-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    margin-bottom: 1rem;
-}
-
-.trivia-item {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    border-radius: 0.75rem;
-    padding: 1rem;
-}
-
-.trivia-item.highlight {
-    background: linear-gradient(to right, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
-}
-
-.trivia-header {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.5rem;
-}
-
-.trivia-label {
-    font-size: 0.875rem;
-    color: rgba(255, 255, 255, 0.8);
-}
-
-.trivia-title {
-    color: #EAEFFE;
-}
-
-.trivia-detail {
-    font-size: 0.875rem;
-    color: rgba(255, 255, 255, 0.6);
-}
-
-.trivia-value {
-    font-size: 1.5rem;
-    color: #EAEFFE;
-}
-
-.trivia-note {
-    font-size: 0.75rem;
-    color: rgba(255, 255, 255, 0.6);
-}
-
-/* Navigation Dots */
-.navigation-dots {
-    display: flex;
-    justify-content: center;
-    gap: 0.5rem;
-    margin-top: 1.5rem;
-}
-
-.dot {
-    height: 0.5rem;
-    border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.3);
-    border: none;
-    cursor: pointer;
-    transition: all 0.3s;
-    width: 0.5rem;
-}
-
-.dot.active {
-    width: 2rem;
-    background: #EAEFFE;
-}
-
-/* Navigation Arrows */
-.navigation-arrows {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 1rem;
-}
-
-.nav-btn {
-    width: 3rem;
-    height: 3rem;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.1);
-    border: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.2s;
-}
-
-.nav-btn:hover {
-    background: rgba(255, 255, 255, 0.2);
-}
-
-/* SVG Icons */
-.icon {
-    width: 1.5rem;
-    height: 1.5rem;
-    stroke: white;
-    fill: none;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.icon-small {
-    width: 1.25rem;
-    height: 1.25rem;
-}
-
-/* export layout for cloned node (landscape example) */
-.export-wrapper {
+/* export wrapper (hidden offscreen for html2canvas) */
+.share-root .export-wrapper {
   position: fixed !important;
-  left: -9999px; /* keep offscreen */
+  left: -9999px;
   top: 0;
-  width: 1200px;         /* exported image width (px) — change as needed */
-  height: auto;          /* will be calculated dynamically */
+  width: 1200px;
+  height: auto;
   padding: 40px;
   border-radius: 24px;
   box-shadow: none !important;
   transform: none !important;
   display: flex;
   gap: 32px;
-  background: #0b0b10; /* or use computed background from original */
+  background: #0b0b10;
   color: #EAEFFE;
   overflow: visible !important;
 }
 
-/* Example: make profile section a vertical column at left */
-.export-wrapper .profile-section {
+/* keep the profile section layout for export wrapper */
+.share-root .export-wrapper .profile-section {
   width: 320px;
   flex-shrink: 0;
   background: transparent;
@@ -566,19 +469,15 @@ body {
 }
 
 /* main content area */
-.export-wrapper .scrollable-content {
+.share-root .export-wrapper .scrollable-content {
   width: calc(100% - 320px);
   overflow: visible !important;
   max-height: none !important;
 }
 
-/* remove any blur/backdrop effects (some browsers render differently in canvas) */
-.export-wrapper .profile-icon,
-.export-wrapper .stat-box,
-.export-wrapper .song-item,
-.export-wrapper .trivia-item {
-  backdrop-filter: none !important;
-  background-blend-mode: normal !important;
+/* images used in share area */
+.share-root img {
+  display: block;
+  max-width: 100%;
 }
-
 

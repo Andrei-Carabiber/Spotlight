@@ -108,6 +108,18 @@ header {
   align-items: center;
 }
 
+/* Profile picture */
+.user-image {
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+  width: clamp(2.2rem, 5.5vw, 3rem); 
+  height: clamp(2.2rem, 5.5vw, 3rem);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;   
+}
+
 .title-logo {
     display: flex;
     align-items: center;
@@ -128,10 +140,6 @@ header {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.about {
-  font-size: clamp(0.85rem, 1vw, 1rem);
 }
 
 /* Links */
@@ -184,11 +192,10 @@ h5 {
   margin-top: clamp(1rem, 3vw, 2rem);
 }
 
-/* Profile picture */
-.user-image {
-  border-radius: 50%;
-  object-fit: cover;
-  cursor: pointer;
+.about {
+  padding: 0 3%;
+  font-size: clamp(0.85rem, 1vw, 1rem);
+  margin: 0;
 }
 
 /* Glass effect */
@@ -206,6 +213,27 @@ nav {
   background: rgba(209, 215, 224, .1);
   backdrop-filter: blur(10px);
   box-shadow: 0 0 25px rgba(116, 94, 238, 0.2);
+}
+
+/* Buttons */
+.link, .logout-btn, .redirect-btn, 
+.share-button {
+  background-color: var(--general-button-color);
+  padding: clamp(0.6rem, 1.5vw, 0.9rem) clamp(1rem, 3vw, 1.4rem);
+  border-radius: 2rem;
+  font-size: clamp(0.8rem, 1.2vw, 0.9rem);
+  text-decoration: none;
+  color: var(--button-text-color);
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.link:hover, .logout-btn:hover, .redirect-btn:hover, 
+.share-button:hover {
+  background-color: var(--general-button-hover);
+  transition: all 250ms;
 }
 
 /* Upload file section */

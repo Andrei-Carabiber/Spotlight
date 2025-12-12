@@ -56,7 +56,7 @@
   --label-color: #2D274B;
   --sub-text-color: #7A6DCD;
   --general-button-hover: #372F6D;
-  --main-heading-color: #9787F3;
+  --main-heading-color: #2D274B;
   --other-minor-heading-color: #2D274B;
   --general-button-color: #554A9F;
   --sub-text-hover: #9787F3;
@@ -65,14 +65,15 @@
 
   /* minor colors */
   --glass-brightness: brightness(100%);
-  --heading-outline: .8px #372F6D;
-  --heading-text-shadow: 0 0 0;
-  --text-shadow: 0 0 0;
+  /* --heading-text-shadow: 0 0 0; */
+  /* --text-shadow: 0 0 0; */
+  --heading-text-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+  --text-shadow: 2px 2px #372F6D;
   --footer-text-color: #7A6DCD;
 
   /* gradients */
-  --main-background: radial-gradient(125% 125% at 50% 90%, #CDC5FE 0%, #BAAEFA 30%, #A899FB 60%, #9787F3 90%);
-  /* --main-background: radial-gradient(125% 125% at 50% 90%, #BAAEFA 0%, #A899FB 30%, #9787F3 60%, #7A6DCD 90%); */
+  /* --main-background: radial-gradient(125% 125% at 50% 90%, #CDC5FE 0%, #BAAEFA 30%, #A899FB 60%, #9787F3 90%); */
+  --main-background: radial-gradient(125% 125% at 50% 90%, #BAAEFA 0%, #A899FB 30%, #9787F3 60%, #7A6DCD 90%);
   --footer-background: linear-gradient(to top, #EAEFFE, #CDC5FE00);
   --footer-divider: linear-gradient(to right, #00000024, #EAEFFE1E, #00000024);
 

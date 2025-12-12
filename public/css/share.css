@@ -10,23 +10,16 @@
 /* layout / body for the share area (not the page body) */
 .share-root {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  background-color: #000; /* card background uses own gradients below */
   color: #EAEFFE;
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  /* prevent inherited body styles from bleeding in */
-  all: initial;
-  /* restore styles we want */
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  color: #EAEFFE;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
   background-color: #000;
+  position: relative; /* keep for absolute children like share-actions */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .share-root h1 {
@@ -116,7 +109,7 @@
 }
 
 .share-root .artist-name, .share-root .year-name {
-  font-size: 18px;
+  font-size: 16px;
   color: #EAEFFE;
 }
 
@@ -243,8 +236,7 @@
 
 /* stats footer */
 .share-root .stats-footer {
-  margin-top: 2rem;
-  padding-top: 1rem;
+  margin-top: 1rem;
   border-top: 1px solid rgba(255, 255, 255, 0.2);
   margin-bottom: 0.75rem;
 }
@@ -254,6 +246,10 @@
   display: grid;
   gap: 0.75rem;
   grid-template-columns: repeat(2, 1fr);
+}
+
+.share-root .extra-stats-2 {
+  margin-top: 1rem;
 }
 
 /* small stat block */
@@ -268,14 +264,14 @@
 
 .share-root .left {
   color: rgba(255, 255, 255, 0.6);
-  font-size: 14px;
+  font-size: 13px;
   display: block;
   justify-content: flex-start;
 }
 
 .share-root .num {
   color:#EAEFFE;
-  font-size: 20px;
+  font-size: 18px;
   margin: 0;
   margin-top: 10px;
 }
@@ -328,22 +324,58 @@
 }
 
 .share-root .stat-label {
-  font-size: 0.875rem;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.6);
   margin-bottom: 0.25rem;
 }
 
 .share-root .stat-value {
-  font-size: 1.5rem;
+  font-size: 18px;
   color: #EAEFFE;
 }
 
 /* repeated small components */
-.share-root .country-box,
 .share-root .song-item,
+.share-root .album-item,
 .share-root .trivia-item {
-  border-radius: 1rem;
-  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.share-root .song-item .song-rank,
+.share-root .album-item .album-rank {
+  min-width: 1.6rem;
+  text-align: center;
+  font-weight: 700;
+  color: rgba(255,255,255,0.85);
+  opacity: 0.95;
+}
+
+.share-root .song-item .song-info,
+.share-root .album-item .album-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.share-root .song-artist,
+.share-root .album-artist {
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  margin: 0;
+}
+
+.share-root .song-plays, .share-root .album-plays {
+  font-size: 13px;
+  color: rgba(255,255,255,0.75);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .share-root .country-box {
@@ -353,13 +385,13 @@
 }
 
 .share-root .country-label, .share-root .country-detail {
-  font-size: 0.875rem;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.6);
   margin-bottom: 0.5rem;
 }
 
 .share-root .country-value {
-  font-size: 1.5rem;
+  font-size: 18px;
   color: #EAEFFE;
 }
 
@@ -369,14 +401,71 @@
 .share-root .trivia-list {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 10px;
+  margin-top: 1.5rem;
 }
 
 /* small text styles */
 .share-root .song-title,
 .share-root .album-title,
 .share-root .trivia-title {
+  font-size: 16px;
+  font-weight: 700;
   color: #EAEFFE;
+  margin: 0;
+}
+
+.share-root .trivia-item {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 12px;
+}
+
+.share-root .trivia-header {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.share-root .trivia-label {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+/* section titles inside Card 3 */
+.share-root .section-title-small {
+  font-size: 24px;
+  color: #EAEFFE;
+  margin: 0 0 0.5rem 0;
+}
+
+.mini-icon {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.mini-icon .mini-icon-inner {
+  transform-origin: 50% 50%;
+  transform: scale(0.55);
+}
+
+.trivias-title {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.trivia-detail {
+    font-size:13px;
+    color:rgba(255, 255, 255, 0.6);
+}
+
+.trivia-title {
+    font-size:16px;
+    color:#EAEFFE;
+    margin:0;
+    font-weight:700;
 }
 
 /* navigation dots and arrows */

@@ -1,19 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="/icons/logo.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/icons/logo.png" />
   <title>Spotlight - Share</title>
   <!-- Style css-->
   <link rel="stylesheet" href="/css/share.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=social_leaderboard">
+  <!-- html2canvas CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    /* small inline button style so it's always visible */
+    .share-root .share-actions {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: flex;
+      gap: 8px;
+      z-index: 1000;
+    }
+    .share-root .share-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(234,239,254,0.12);
+      color: #EAEFFE;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    }
+    .share-root .share-btn:active { transform: translateY(1px); }
+  </style>
 </head>
 
 <body>
   <div class="share-root">
+    <!-- share action button(s) -->
+    <div class="share-actions" aria-hidden="false">
+      <button class="share-btn" id="saveJpegBtn" title="Save as JPEG">
+        Save JPEG
+      </button>
+    </div>
+
     <div class="container">
       <div class="cards-wrapper">
         <div class="cards-container" id="cardsContainer">
@@ -166,8 +199,449 @@
               </div>
             </div>
           </div> <!-- /.card-1 -->
-        </div> <!-- /.cards-container -->
-  </div> <!-- /.share-root -->
-</body>
 
+          <!-- Card 2: Genre Journey -->
+          <div class="stats-card card-2">
+            <div class="profile-section">
+              <div class="profile-icon">
+                <img class="logo" src="./icons/logo.png" alt="Logo" />
+              </div>
+              <div class="profile-info">
+                <h1>Spotlight <span>| All-Time Stats</span></h1>
+                <p>@musiclover</p>
+              </div>
+            </div>
+
+            <div class="content">
+              <div class="section-header">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                  <polyline points="17 6 23 6 23 12"></polyline>
+                </svg>
+                <h2 class="section-title">Genre Journey</h2>
+              </div>
+
+              <ol class="list-data" id="genres-list">
+                <li class="list-item" data-hours="12847">
+                  <div class="item-row">
+                    <div class="artist-info-wrapper">
+                      <div class="artist-text-row">
+                        <span class="year-name">2025</span>
+                        <span class="genre">Pop - <span class="percent">0.0%</span></span>
+                      </div>
+                      <div class="progress-bar">
+                        <div class="progress-fill-1" style="width: 99%"></div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="list-item" data-hours="12847">
+                  <div class="item-row">
+                    <div class="artist-info-wrapper">
+                      <div class="artist-text-row">
+                        <span class="year-name">2024</span>
+                        <span class="genre">Pop - <span class="percent">0.0%</span></span>
+                      </div>
+                      <div class="progress-bar">
+                        <div class="progress-fill-2" style="width: 44%"></div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="list-item" data-hours="12847">
+                  <div class="item-row">
+                    <div class="artist-info-wrapper">
+                      <div class="artist-text-row">
+                        <span class="year-name">2023</span>
+                        <span class="genre">Pop - <span class="percent">0.0%</span></span>
+                      </div>
+                      <div class="progress-bar">
+                        <div class="progress-fill-3" style="width: 33%"></div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="list-item" data-hours="12847">
+                  <div class="item-row">
+                    <div class="artist-info-wrapper">
+                      <div class="artist-text-row">
+                        <span class="year-name">2022</span>
+                        <span class="genre">Pop - <span class="percent">0.0%</span></span>
+                      </div>
+                      <div class="progress-bar">
+                        <div class="progress-fill-4" style="width: 22%"></div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="list-item" data-hours="12847">
+                  <div class="item-row">
+                    <div class="artist-info-wrapper">
+                      <div class="artist-text-row">
+                        <span class="year-name">2021</span>
+                        <span class="genre">Pop - <span class="percent">0.0%</span></span>
+                      </div>
+                      <div class="progress-bar">
+                        <div class="progress-fill-5" style="width: 11%"></div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ol>
+
+              <div class="stats-footer">
+                <div class="extra-stats-2">
+                <div class="stats-grid">
+                  <div class="stat-box">
+                    <p class="stat-label">Peak Time</p>
+                    <p class="stat-value">11 PM</p>
+                  </div>
+                  <div class="stat-box">
+                    <p class="stat-label">Listening Streak</p>
+                    <p class="stat-value">189 days</p>
+                  </div>
+                </div>
+
+                <div class="country-box">
+                  <p class="country-label">Most Listened Country</p>
+                  <p class="country-value">🇺🇸 United States <span class="country-detail">| 6,247 hours</span></p>
+                </div>
+              </div>
+            </div>
+            </div>
+          </div> <!-- /.card-2 -->
+
+          <!-- Card 3: Top Songs & Fun Facts -->
+            <div class="stats-card card-3" aria-label="Top songs and fun facts card">
+            <div class="profile-section">
+                <div class="profile-icon">
+                <img class="logo" src="./icons/logo.png" alt="Spotlight logo" />
+                </div>
+                <div class="profile-info">
+                <h1>Spotlight <span>| All-Time Stats</span></h1>
+                <p>@musiclover</p>
+                </div>
+            </div>
+
+            <div class="content">
+                <!-- Top Songs -->
+                <div class="songs-section">
+                <h2 class="section-title-small">Top Songs</h2>
+
+                <div class="song-list" aria-label="Top songs list">
+                    <div class="song-item" role="listitem">
+                    <span class="song-rank" aria-hidden="true">1</span>
+                    <div class="song-info">
+                        <p class="song-title">Blinding Lights</p>
+                        <p class="song-artist">The Weeknd</p>
+                    </div>
+                    <span class="song-plays" aria-label="Plays">523 plays</span>
+                    </div>
+
+                    <div class="song-item" role="listitem">
+                    <span class="song-rank" aria-hidden="true">2</span>
+                    <div class="song-info">
+                        <p class="song-title">Anti-Hero</p>
+                        <p class="song-artist">Taylor Swift</p>
+                    </div>
+                    <span class="song-plays" aria-label="Plays">487 plays</span>
+                    </div>
+
+                    <div class="song-item" role="listitem">
+                    <span class="song-rank" aria-hidden="true">3</span>
+                    <div class="song-info">
+                        <p class="song-title">Flowers</p>
+                        <p class="song-artist">Miley Cyrus</p>
+                    </div>
+                    <span class="song-plays" aria-label="Plays">412 plays</span>
+                    </div>
+                </div>
+                </div>
+
+                <!-- Top Albums -->
+                <div class="albums-section" style="margin-top:1rem;">
+                <h2 class="section-title-small">Top Albums</h2>
+
+                <div class="album-list" role="list" aria-label="Top albums list">
+                    <div class="album-item" role="listitem">
+                    <span class="album-rank" aria-hidden="true">1</span>
+                    <div class="album-info">
+                        <p class="album-title">Midnights</p>
+                        <p class="album-artist">Taylor Swift</p>
+                    </div>
+                    <span class="album-plays" aria-label="Plays">523 plays</span>
+                    </div>
+
+                    <div class="album-item" role="listitem">
+                    <span class="album-rank" aria-hidden="true">2</span>
+                    <div class="album-info">
+                        <p class="album-title">After Hours</p>
+                        <p class="album-artist">The Weeknd</p>
+                    </div>
+                    <span class="album-plays" aria-label="Plays">523 plays</span>
+                    </div>
+
+                    <div class="album-item" role="listitem">
+                    <span class="album-rank" aria-hidden="true">3</span>
+                    <div class="album-info">
+                        <p class="album-title">Un Verano Sin Ti</p>
+                        <p class="album-artist">Bad Bunny</p>
+                    </div>
+                    <span class="album-plays" aria-label="Plays">523 plays</span>
+                    </div>
+                </div>
+                </div>
+
+                <!-- Fun Facts / Trivia -->
+                <div class="stats-footer">
+                <div class="extra-stats" aria-label="Fun facts">
+
+                    <div class="block">
+                    <div class="left" style="display:flex;gap:8px;align-items:center;">
+                        <!-- small decorative icon (keeps it HTML-only) -->
+                        
+                        <svg class="mini-icon" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="10" fill="rgba(255,255,255,0.08)"></circle>
+
+                        <!-- inner icon kept as a <g> so CSS can target it -->
+                        <g class="mini-icon-inner" stroke="#EAEFFE" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                            <polyline points="16 3 21 3 21 8"></polyline>
+                            <line x1="4" y1="20" x2="21" y2="3"></line>
+                            <polyline points="21 16 21 21 16 21"></polyline>
+                            <line x1="15" y1="15" x2="21" y2="21"></line>
+                            <line x1="4" y1="4" x2="9" y2="9"></line>
+                        </g>
+                        </svg>
+
+
+                        <div>
+                        <div class="trivias-title">
+                            Most Shuffled
+                        </div>
+                        <p class="trivia-title">Cruel Summer</p>
+                        <p class="trivia-detail" >Taylor Swift</p>
+                        </div>
+                    </div>
+                </div>
+
+                    <div class="block">
+                    <div class="left" style="display:flex;gap:8px;align-items:center;">
+                        <svg class="mini-icon" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="10" fill="rgba(255,255,255,0.08)"></circle>
+                        <path d="M9 8l6 4-6 4V8z" stroke="#EAEFFE" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                        </svg>
+
+                        <div>
+                        <div class="trivias-title">
+                            First Song
+                        </div>
+                        <p class="trivia-title">One Dance</p>
+                        <p class="trivia-detail">Drake</p>
+                        </div>
+                    </div>
+                </div>
+
+                </div>
+                </div>
+            </div> <!-- /.content -->
+            </div> <!-- /.card-3 -->
+
+
+        </div> <!-- /.cards-container -->
+      </div> <!-- /.cards-wrapper -->
+
+      <!-- Navigation Dots -->
+      <div class="navigation-dots" id="navigationDots">
+        <button class="dot active" onclick="goToCard(0)" aria-label="Go to card 1"></button>
+        <button class="dot" onclick="goToCard(1)" aria-label="Go to card 2"></button>
+        <button class="dot" onclick="goToCard(2)" aria-label="Go to card 3"></button>
+      </div>
+
+      <!-- Navigation Arrows -->
+      <div class="navigation-arrows">
+        <button class="nav-btn" onclick="previousCard()" aria-label="Previous card">
+          <svg class="icon" viewBox="0 0 24 24">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button class="nav-btn" onclick="nextCard()" aria-label="Next card">
+          <svg class="icon" viewBox="0 0 24 24">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div> <!-- /.container -->
+
+    <script>
+      let currentCard = 0;
+      const totalCards = 3;
+      const cardsContainer = document.getElementById('cardsContainer');
+      const dots = document.querySelectorAll('.dot');
+
+      // Touch/Swipe support
+      let touchStartX = 0;
+      let touchEndX = 0;
+
+      function updateCardPosition() {
+        const offset = -currentCard * 100;
+        cardsContainer.style.transform = `translateX(${offset}%)`;
+
+        // Update dots
+        dots.forEach((dot, index) => {
+          dot.classList.toggle('active', index === currentCard);
+        });
+      }
+
+      function goToCard(index) {
+        currentCard = index;
+        updateCardPosition();
+      }
+
+      function nextCard() {
+        currentCard = (currentCard + 1) % totalCards;
+        updateCardPosition();
+      }
+
+      function previousCard() {
+        currentCard = (currentCard - 1 + totalCards) % totalCards;
+        updateCardPosition();
+      }
+
+      // Touch events for swipe
+      cardsContainer.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      });
+
+      cardsContainer.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+      });
+
+      function handleSwipe() {
+        const swipeThreshold = 50;
+        const diff = touchStartX - touchEndX;
+
+        if (Math.abs(diff) > swipeThreshold) {
+          if (diff > 0) {
+            // Swipe left - next card
+            nextCard();
+          } else {
+            // Swipe right - previous card
+            previousCard();
+          }
+        }
+      }
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          previousCard();
+        } else if (e.key === 'ArrowRight') {
+          nextCard();
+        }
+      });
+    </script>
+  </div> <!-- /.share-root -->
+
+  <script>
+    // Utility: set same-origin images to crossorigin="anonymous" so html2canvas can capture them when server allows CORS.
+    function setImagesCrossOrigin(node) {
+      const imgs = node.querySelectorAll('img');
+      imgs.forEach(img => {
+        try {
+          // only set for same-origin (quick heuristic)
+          const src = img.getAttribute('src') || '';
+          if (src && !src.startsWith('http')) {
+            img.setAttribute('crossorigin', 'anonymous');
+          } else {
+            // If absolute URL, you can still set crossorigin if the server has CORS
+            // img.setAttribute('crossorigin', 'anonymous');
+          }
+        } catch(e) {}
+      });
+    }
+
+    async function saveShareAsJpeg() {
+      const btn = document.getElementById('saveJpegBtn');
+      const originalText = btn.innerHTML;
+      try {
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Saving...';
+
+        const node = document.querySelector('.share-root');
+
+        // Ensure images have CORS attribute if they are local so html2canvas can use them reliably
+        setImagesCrossOrigin(node);
+
+        // If you want only the card (not the action button) captured, clone and remove actions:
+        const clone = node.cloneNode(true);
+
+        // Example: hide navigation dots and arrows if they are inside the container
+        clone.querySelectorAll('.navigation-dots, .navigation-arrows, .share-actions').forEach(el => el.remove());
+
+        // Remove the .share-actions from the clone so button isn't visible in capture
+        const actions = clone.querySelector('.share-actions');
+        if (actions) actions.remove();
+
+        // Append clone to body offscreen so CSS still applies (keep same classes)
+        const exportWrapper = document.createElement('div');
+        exportWrapper.style.position = 'fixed';
+        exportWrapper.style.left = '-9999px';
+        exportWrapper.style.top = '0';
+        exportWrapper.style.pointerEvents = 'none';
+        exportWrapper.appendChild(clone);
+        document.body.appendChild(exportWrapper);
+
+        // Give browser a tick to render cloned node (helps capturing fonts/images)
+        await new Promise(r => setTimeout(r, 50));
+
+        const scale = Math.min(3, window.devicePixelRatio || 2); // cap scale to avoid huge images
+        const canvas = await html2canvas(clone, {
+          useCORS: true,
+          allowTaint: false,
+          scale: scale,
+          backgroundColor: null, // preserve transparent background if any; if you want opaque, set e.g. '#000'
+          logging: false,
+          imageTimeout: 15000
+        });
+
+        // Remove the clone
+        document.body.removeChild(exportWrapper);
+
+        // Convert to blob (JPEG)
+        canvas.toBlob(function(blob) {
+          if (!blob) {
+            alert('Failed to create image blob.');
+            return;
+          }
+          const ts = new Date().toISOString().replace(/[:.]/g, '-');
+          const filename = `spotlight-share-${ts}.jpg`;
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.download = filename;
+          document.body.appendChild(link);
+          link.click();
+          // cleanup
+          setTimeout(() => {
+            URL.revokeObjectURL(link.href);
+            document.body.removeChild(link);
+          }, 1000);
+        }, 'image/jpeg', 0.92);
+
+      } catch (err) {
+        console.error('Error creating JPEG:', err);
+        alert('An error occurred while saving the image. Check console for details.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+      }
+    }
+
+    document.getElementById('saveJpegBtn').addEventListener('click', saveShareAsJpeg);
+  </script>
+</body>
 </html>

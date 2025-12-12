@@ -26,9 +26,9 @@ function triviaQuiz() {
         "1": {
             question: "Which of these songs did you play only once?",
             answers: [
-                { text: trivia.playedOnce.playedOneTime[0]?.name, correct: true },
-                { text: trivia.playedOnce.twoRandom[0].name, correct: false },
-                { text: trivia.playedOnce.twoRandom[1].name, correct: false }
+                { text: trivia.playedOnce.playedOneTime[0]?.name + " - " + trivia.playedOnce.playedOneTime[0]?.author, correct: true },
+                { text: trivia.playedOnce.twoRandom[0].name + " - " + trivia.playedOnce.twoRandom[0].author, correct: false },
+                { text: trivia.playedOnce.twoRandom[1].name + " - " + trivia.playedOnce.twoRandom[1].author, correct: false }
             ]
         },
         "2": {
@@ -50,9 +50,9 @@ function triviaQuiz() {
         "4": {
             question: "What was the very first song you ever played on Spotify?",
             answers: [
-                { text: trivia.playedOnce.twoRandom[0].name, correct: false },
-                { text: trivia.oldestSong.track, correct: true },
-                { text: trivia.playedOnce.twoRandom[1].name, correct: false }
+                { text: trivia.playedOnce.twoRandom[0].name + " - " + trivia.playedOnce.twoRandom[0].author, correct: false },
+                { text: trivia.oldestSong.track + " - " + trivia.oldestSong.artist, correct: true },
+                { text: trivia.playedOnce.twoRandom[1].name + " - " + trivia.playedOnce.twoRandom[1].author, correct: false }
             ]
         },
         "5": {

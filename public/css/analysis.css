@@ -42,37 +42,39 @@
 /* Light mode colors and images */
 .lightmode {
   /* main color palette */
-  --close-trivia-button: transparent;
-  --info-text-color: #7A6DCD;
-  --confirm-delete-color: #554A9F;
-  --checkbox-border-color: #2D274B;
-  --card-color: #CDC5FE;
-  --confirm-delete-hover: #372F6D;
-  --detail-panel-color: #A899FB;
-  --dropdown-option-selected: #A899FB;
-  --dropdown-selected-hover: #A899FB;
-  --trivia-card-info: #7A6DCD;
-  --progress-bar-fill: #9787F3;
-  --checkbox-color: #9787F3;
-  --card-border-color: #7A6DCD;
-  --card-heading-color: #7A6DCD;
-  --dropdown-color: #CDC5FE;
-  --back-trivia-title: #EAEFFE;
+  --close-trivia-button: #DCD6FF;
+  --calendar-button-color: #DCD6FF;
+  --calendar-button-hover: #CEC5FB;
+  --info-text-color: #7166B7;
+  --confirm-delete-color: #AFA2F6;
+  --checkbox-border-color: #9085D5;
+  --card-color: #FAFBFF;                  /* card background (very light) */
+  --confirm-delete-hover: #9085D5;
+  --detail-panel-color: #CEC5FB;          /* slightly stronger panel */
+  --dropdown-option-selected: #CEC5FB;
+  --dropdown-selected-hover: #BCB0FC;
+  --trivia-card-info: #BCB0FC;
+  --progress-bar-fill: #7166B7;           /* progress accent */
+  --checkbox-color: #302951;              /* check mark color (dark) */
+  --card-border-color: #DCD6FF;           
+  --card-heading-color: #302951;
+  --dropdown-color: #302951;
+  --back-trivia-title: #302951;
 
   /* minor colors */
-  --card-bar-color: #7A6DCD5E;
-  --trivia-info-bar: #9787F326;
-  --progress-bar-empty: #BAAEFA;
-  --detail-expansion-color: #BAAEFA;
-  --element-bottom-border: rgba(131, 121, 201, 0.2);
-  --pagination-color: 1px solid rgba(0, 0, 0, 0.3);
-  --pagination-hover: rgba(0, 0, 0, 0.2);
-  --decrement-color: rgb(235, 110, 110);
-  --increment-color: rgb(80, 237, 80);
+  --card-bar-color: rgba(145,133,250,0.22); /* soft translucent highlight */
+  --trivia-info-bar: rgba(113,102,183,0.15);
+  --progress-bar-empty: rgba(145,135,243,0.15);
+  --detail-expansion-color: #9085D5;
+  --element-bottom-border: rgba(79, 67, 157, 0.08);
+  --pagination-color: 1px solid rgba(48, 41, 81, 0.12);
+  --pagination-hover: rgba(48, 41, 81, 0.08);
+  --decrement-color: rgb(247, 147, 147);
+  --increment-color: rgb(147, 216, 147);
 
   /* gradients */
-  --trivia-card-front: linear-gradient(145deg, #A899FB, #9787F3 60%, #7A6DCD);
-  --trivia-card-back: linear-gradient(180deg, #BAAEFA 0%, #A899FB 80%);
+  --trivia-card-front: linear-gradient(145deg, #AFA2F6, #9085D5 60%, #7166B7);
+  --trivia-card-back: linear-gradient(180deg, #AFA2F6 0%, #9085D5 80%);
 
   /* images and icons */
   --share-icon: url('/icons/upload-icon.png');

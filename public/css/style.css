@@ -46,36 +46,43 @@
 /* Light mode colors and images */
 .lightmode {
   /* main color palette */
-  --general-text-color: #2D274B;
-  --general-link-color: #372F6D;
-  --minor-heading-color: #2D274B;
-  --other-button-color: #7A6DCD; 
-  --input-background-color: #372F6D; 
-  --other-button-hover: #9787F3; 
-  --other-link-color: #7A6DCD;
-  --label-color: #2D274B;
-  --sub-text-color: #7A6DCD;
-  --general-button-hover: #372F6D;
-  --main-heading-color: #2D274B;
-  --other-minor-heading-color: #2D274B;
-  --general-button-color: #554A9F;
-  --sub-text-hover: #9787F3;
-  --button-text-color: #EAEFFE;
-  --input-text-color: #EAEFFE; 
+--general-text-color: #302951;          /* darkest, primary body text */
+  --general-link-color: #4F439D;          /* link color (strong purple) */
+  --minor-heading-color: #4F439D;
+  --other-button-color: #DCD6FF;          /* light button fill */
+  --input-background-color: #FAFBFF;     /* very light input bg */
+  --other-button-hover: #CEC5FB;          /* hover for secondary buttons */
+  --other-link-color: #7166B7;            /* alt link / accent */
+  --label-color: #7166B7;
+  --sub-text-color: #9085D5;              /* muted text */
+  --general-button-hover: #9085D5;        /* primary button hover */
+  --main-heading-color: #7166B7;          /* headings */
+  --other-minor-heading-color: #7166B7;
+  --general-button-color: #AFA2F6;        /* primary button background */
+  --sub-text-hover: #AFA2F6;
+  --button-text-color: #FAFBFF;           /* text on colored buttons (light) */
+  --input-text-color: #302951;     
 
   /* minor colors */
   --glass-brightness: brightness(100%);
-  /* --heading-text-shadow: 0 0 0; */
-  /* --text-shadow: 0 0 0; */
-  --heading-text-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
-  --text-shadow: 2px 2px #372F6D;
-  --footer-text-color: #7A6DCD;
+  --heading-outline: 0 0;
+  --heading-text-shadow: 0 0 8px rgba(79, 67, 157, 0.06); /* subtle glow */
+  --text-shadow: 0 0 0 rgba(0,0,0,0); /* no heavy shadow on light bg */
+  --footer-text-color: rgba(48, 41, 81, 0.75); /* dark but softened */
 
   /* gradients */
   /* --main-background: radial-gradient(125% 125% at 50% 90%, #CDC5FE 0%, #BAAEFA 30%, #A899FB 60%, #9787F3 90%); */
-  --main-background: radial-gradient(125% 125% at 50% 90%, #BAAEFA 0%, #A899FB 30%, #9787F3 60%, #7A6DCD 90%);
-  --footer-background: linear-gradient(to top, #EAEFFE, #CDC5FE00);
-  --footer-divider: linear-gradient(to right, #00000024, #EAEFFE1E, #00000024);
+  --main-background: radial-gradient(125% 125% at 50% 90%, #FAFBFF 0%, #DCD6FF 35%, #CEC5FB 65%, #BCB0FC 100%);
+  --footer-background: linear-gradient(to top, rgba(250,251,255,0.95), rgba(250,251,255,0.0));
+  --footer-divider: linear-gradient(to right, #00000000, rgba(48,41,81,0.08), #00000000);
+
+  /* non-changeable colors  */
+  --non-changeable-white: #FAFBFF;
+  --non-changeable-purple: #7166B7;
+  --non-changeable-other-purple: #9085D5;
+  --non-changeable-dark-purple: #302951;
+  --non-changeable-red: #E85050;
+  --non-changeable-dark-red: #D04040;
 
   /* images and icons */
   --upload-icon: url('/icons/share-icon.png');

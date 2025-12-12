@@ -18,6 +18,8 @@
         <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
         <script src="https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/echarts/map/js/world.js"></script>
+        <!-- html2canvas for DOM -> canvas rendering -->
+        <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
     </head>
 
     <body init="refresh_page()">
@@ -102,6 +104,190 @@
                 refresh_overview_page();
             });
         </script>
+
+        <script>
+        /**
+         * captureThreeShareSlides()
+         * - Finds the 3 .stats-card slides inside #cardsContainer
+         * - For each: clone -> append offscreen wrapper -> wait for fonts/images -> html2canvas render -> download jpeg
+         *
+         * Notes:
+         * - scale controls resolution; 2 is retina. Increase to 3 for even higher res (larger file).
+         * - If your images are cross-origin, enable CORS on the image hosts or serve them via your server.
+         */
+
+        document.addEventListener('DOMContentLoaded', () => {
+        const shareBtn = document.getElementById('share');
+        if (shareBtn) {
+            shareBtn.addEventListener('click', async (e) => {
+            try {
+                // disable while processing
+                shareBtn.disabled = true;
+                shareBtn.textContent = 'Preparing images...';
+
+                // Attempt to get slides from DOM
+                const slides = getSlidesFromDOM();
+
+                // If not present, attempt to fetch a partial '/share-cards' (optional — see server code below)
+                let cards = slides;
+                if (!cards || cards.length === 0) {
+                const partial = await fetchSharePartial(); // returns a DocumentFragment or null
+                if (partial) {
+                    // insert temporary offscreen container to parse nodes
+                    const temp = document.createElement('div');
+                    temp.style.display = 'none';
+                    temp.innerHTML = partial;
+                    document.body.appendChild(temp);
+                    cards = Array.from(temp.querySelectorAll('.stats-card'));
+                    // keep temp around until capture done
+                    temp.remove(); // remove it now — we will clone the nodes below
+                }
+                }
+
+                if (!cards || cards.length === 0) {
+                alert('Share cards not found on this page. Make sure the share cards markup is present.');
+                return;
+                }
+
+                // Only capture the first 3 (or fewer)
+                const toCapture = Array.from(cards).slice(0, 3);
+
+                // Sequentially render each slide (to avoid memory spikes)
+                for (let i = 0; i < toCapture.length; i++) {
+                await renderCardAndDownload(toCapture[i], i + 1);
+                }
+
+            } catch (err) {
+                console.error('Error generating share images:', err);
+                alert('Failed to generate images: ' + (err.message || err));
+            } finally {
+                shareBtn.disabled = false;
+                shareBtn.innerHTML = '<img class="share-icon" src="/icons/share-icon.png" alt="Share icon">Share';
+            }
+            });
+        }
+        });
+
+        // Try to locate slides already in the DOM (common case for single-page)
+        function getSlidesFromDOM() {
+        // Common selectors you might have: #cardsContainer .stats-card or .cards-container .stats-card
+        const containerSelectors = ['#cardsContainer', '.cards-container', '#shareCardsContainer'];
+        for (const sel of containerSelectors) {
+            const cont = document.querySelector(sel);
+            if (cont) {
+            const found = Array.from(cont.querySelectorAll('.stats-card'));
+            if (found.length) return found;
+            }
+        }
+        // fallback: any .stats-card
+        const fallback = Array.from(document.querySelectorAll('.stats-card'));
+        return fallback.length ? fallback : [];
+        }
+
+        // If your share cards live in a partial route, this fetch attempts to pull the HTML.
+        // Optional: create an express route that returns the share cards HTML only (see server code below).
+        async function fetchSharePartial() {
+        try {
+            const res = await fetch('/share-cards'); // optional route you can create
+            if (!res.ok) return null;
+            const html = await res.text();
+            return html;
+        } catch (e) {
+            return null;
+        }
+        }
+
+        async function renderCardAndDownload(cardNode, index) {
+        // Clone the card to avoid touching live UI
+        const clone = cardNode.cloneNode(true);
+
+        // Create export wrapper and apply class defined in CSS
+        const wrapper = document.createElement('div');
+        wrapper.className = 'export-wrapper';
+        wrapper.appendChild(clone);
+        document.body.appendChild(wrapper);
+
+        // Make sure scrollable areas expand
+        wrapper.querySelectorAll('.scrollable-content').forEach(el => {
+            el.style.overflow = 'visible';
+            el.style.maxHeight = 'none';
+        });
+
+        // Wait for fonts + images to be ready inside wrapper
+        await document.fonts.ready;
+        await waitForImages(wrapper, 7000);
+
+        // Choose scale (2 for retina). Increase for higher resolution (larger file).
+        const scale = 2;
+
+        // Measure wrapper dimensions to supply html2canvas with correct size
+        const width = wrapper.scrollWidth;
+        const height = wrapper.scrollHeight;
+
+        // Render using html2canvas
+        const canvas = await html2canvas(wrapper, {
+            scale,
+            width,
+            height,
+            useCORS: true,
+            allowTaint: false,
+            backgroundColor: null,
+            windowWidth: Math.max(document.documentElement.clientWidth, width),
+            windowHeight: Math.max(document.documentElement.clientHeight, height)
+        });
+
+        // Convert canvas to blob (JPEG) and trigger download
+        await new Promise((resolve) => {
+            canvas.toBlob((blob) => {
+            if (!blob) {
+                console.error('Failed to get blob from canvas');
+                resolve();
+                return;
+            }
+
+            const fileName = `spotlight-${index}.jpg`;
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            resolve();
+            }, 'image/jpeg', 0.92);
+        });
+
+        // cleanup
+        wrapper.remove();
+        }
+
+        // Wait for images inside a container to load (timeout fallback)
+        function waitForImages(container, timeout = 5000) {
+        const imgs = Array.from(container.querySelectorAll('img'));
+        if (imgs.length === 0) return Promise.resolve();
+        return new Promise((resolve) => {
+            let count = 0;
+            const done = () => {
+            count++;
+            if (count >= imgs.length) resolve();
+            };
+            imgs.forEach(img => {
+            if (img.complete && img.naturalWidth !== 0) {
+                done();
+            } else {
+                img.addEventListener('load', done, { once: true });
+                img.addEventListener('error', done, { once: true });
+                // try to set crossOrigin in case remote server supports it
+                try { img.crossOrigin = 'anonymous'; } catch(e) {}
+            }
+            });
+            // Fallback timeout
+            setTimeout(resolve, timeout);
+        });
+        }
+        </script>
+
         <script src="js/overviewFuncs.js"></script>
         <script src="js/patternsFuncs.js"></script>
         <script src="js/triviaFuncs.js"></script>

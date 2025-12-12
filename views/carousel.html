@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotlight - Spotify Data Analyzer</title>
+    <link rel="stylesheet" href="/public/css/style.css">
+    <link rel="stylesheet" href="/public/css/home.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <!-- SwiperJS css -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
+</head>
+
+<body>
+    <div class="content">
+    </div>
+
+        <header></header>
+
+    <main>
+
+    <div class="carousel-root">
+    <div class="carousel-body">
+        <div class="container swiper">
+        <div class="card-wrapper">
+
+            <ul class="card-list swiper-wrapper">
+
+                <li class="card-item swiper-slide">
+                    <div class="card-container">
+                        <div class="icon">        
+                        <img src="/public/icons/hours-icon.png">
+                        </div>    
+                        <h3>Avg. Listening Hours</h3>
+                        <p class="value">3,617 hours</p>
+                        <p class="label">per user per year</p>
+                    </div>    
+                </li>
+
+                <li class="card-item swiper-slide">
+                    <div class="card-container">
+                        <div class="icon">        
+                        <img src="/public/icons/hours-icon.png">
+                        </div>    
+                        <h3>Avg. Listening Hours</h3>
+                        <p class="value">3,617 hours</p>
+                        <p class="label">per user per year</p>
+                    </div>    
+                </li>
+
+                <li class="card-item swiper-slide">
+                    <div class="card-container">
+                        <div class="icon">        
+                        <img src="/public/icons/hours-icon.png">
+                        </div>    
+                        <h3>Avg. Listening Hours</h3>
+                        <p class="value">3,617 hours</p>
+                        <p class="label">per user per year</p>
+                    </div>    
+                </li>
+
+                <li class="card-item swiper-slide">
+                    <div class="card-container">
+                        <div class="icon">        
+                        <img src="/public/icons/hours-icon.png">
+                        </div>    
+                        <h3>Avg. Listening Hours</h3>
+                        <p class="value">3,617 hours</p>
+                        <p class="label">per user per year</p>
+                    </div>    
+                </li>
+
+                <li class="card-item swiper-slide">
+                    <div class="card-container">
+                        <div class="icon">        
+                        <img src="/public/icons/hours-icon.png">
+                        </div>    
+                        <h3>Avg. Listening Hours</h3>
+                        <p class="value">3,617 hours</p>
+                        <p class="label">per user per year</p>
+                    </div>    
+                </li>
+
+                <li class="card-item swiper-slide">
+                    <div class="card-container">
+                        <div class="icon">        
+                        <img src="/public/icons/hours-icon.png">
+                        </div>    
+                        <h3>Avg. Listening Hours</h3>
+                        <p class="value">3,617 hours</p>
+                        <p class="label">per user per year</p>
+                    </div>    
+                </li>
+
+                
+
+            </ul>
+
+            <div class="swiper-pagination"></div>
+            <div class="swiper-slide-button swiper-button-prev"></div>
+            <div class="swiper-slide-button swiper-button-next"></div>
+
+        </div>
+    </div>
+    </div></div>
+
+
+    </main>
+    <footer></footer>
+
+
+
+
+
+
+
+<!-- SwiperJS script -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+
+<script>
+    const swiper = new Swiper('.card-wrapper', {
+    loop: true,
+    spaceBetween: 30,
+
+    // Pagination
+    pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+        dynamicBullets: true
+    },
+
+    // Navigation arrows
+    navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
+    },
+
+    // Breakpoints
+    breakpoints: {
+        0: {
+            slidesPerView: 1
+        },
+        768: {
+            slidesPerView: 2
+        },
+        1024: {
+            slidesPerView: 3
+        }
+    }
+
+    });
+</script>
+</body>
+</html>

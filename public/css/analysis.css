@@ -1460,3 +1460,62 @@ span.custom-checkbox {
     max-width: 100%;
   }
 }
+
+/* SHARE FUNCTION */
+
+/* export helpers for share image generation */
+:root {
+  --export-width: 1200px; /* px width of exported image; change to 1080 for IG square, etc */
+  --export-padding: 48px;
+}
+
+/* offscreen wrapper used to render clones for export */
+.export-wrapper {
+  position: fixed !important;
+  left: -99999px !important; /* keep offscreen */
+  top: 0 !important;
+  width: var(--export-width) !important;
+  padding: var(--export-padding) !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  color: inherit !important;
+  z-index: 999999 !important;
+  display: block !important;
+  overflow: visible !important;
+}
+
+/* make the cloned card full width of wrapper */
+.export-wrapper .stats-card {
+  width: 100% !important;
+  min-width: 0 !important;
+  aspect-ratio: auto !important;
+  border-radius: 20px !important;
+  overflow: visible !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* force scrollable content to expand so we capture everything */
+.export-wrapper .scrollable-content {
+  overflow: visible !important;
+  max-height: none !important;
+}
+
+/* hide interactive or nav elements (don't include share buttons inside exported images) */
+.export-wrapper .share-btn,
+.export-wrapper .navigation-dots,
+.export-wrapper .navigation-arrows,
+.export-wrapper button,
+.export-wrapper a[role="button"] {
+  display: none !important;
+}
+
+/* remove backdrop-filter / blur to avoid inconsistent output */
+.export-wrapper * {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background-blend-mode: normal !important;
+}
+
+/* optional: scale up big title for export clarity */
+.export-wrapper .main-title { font-size: 56px !important; }

@@ -1,0 +1,584 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+        }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: #000;
+    color: #EAEFFE;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.container {
+    width: 100%;
+    max-height: 100%;
+    max-width: 28rem;
+    position: relative;
+}
+
+.cards-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+.cards-container {
+    display: flex;
+    transition: transform 0.3s ease-out;
+    touch-action: pan-y;
+}
+
+.stats-card {
+    min-width: 100%;
+    aspect-ratio: 9/16;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Card Gradients */
+.card-1 {
+    background: linear-gradient(to bottom left, #766CBA 0%, #554A9F 50%, #372F6D 80%, #2D274B 100%);
+}
+
+.card-2 {
+    background: linear-gradient(to bottom right, #766CBA 0%, #554A9F 50%, #372F6D 80%, #2D274B 100%);
+}
+.card-3 {
+    background: linear-gradient(to bottom, #766CBA 0%, #554A9F 50%, #372F6D 80%, #2D274B 100%);
+}
+
+/* Profile Section */
+.profile-section {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.profile-icon {
+    width: clamp(2.5rem, 6vw, 3.75rem);  
+    height: clamp(2.5rem, 6vw, 3.75rem);
+    border-radius: 50px;
+    overflow: hidden;
+    box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.25);
+    flex-shrink: 0;
+}
+
+.profile-info p:last-child {
+    color: #EAEFFE;
+}
+
+.profile-info span {
+    font-size: 23px;
+    color: #EAEFFE;
+}
+
+/* Card 1 - Top Artists */
+.main-title {
+    font-size: 34px;
+    color: #EAEFFE;
+    margin-bottom: 2rem;
+    line-height: 1;
+}
+
+.artist-name, .year-name {
+    font-size: 18px;
+    color: #EAEFFE;
+}
+
+.artist-plays {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 14px;
+}
+
+.list-data {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.artist-rank { 
+    font-size: 1.5rem; 
+    color: rgba(255, 255, 255, 0.6); 
+    width: 1.5rem; 
+}
+
+.artist-info-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.artist-text-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hours, .genre {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  white-space: nowrap;
+  margin-left: 12px;
+}
+
+.author-details {
+  color: rgba(234,239,254,0.9);
+  font-size: 13px;
+  padding: 8px 0 0 0;
+  opacity: 0.9;
+}
+
+#artists-list, #genres-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 0;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+#artists-list .list-item, #genres-list .list-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  border-bottom: none;
+  background: transparent;
+  padding: 0;
+}
+
+#artists-list .progress-bar, #genres-list .progress-bar {
+  height: 0.5rem;
+  background: rgba(255,255,255,0.12);
+  border-radius: 9999px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+#artists-list .item-row, #genres-list .item-row {
+  padding: 8px 0;
+  align-items: stretch;
+}
+
+.progress-bar {
+    height: 0.5rem;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 9999px;
+    overflow: hidden;
+}
+
+.progress-fill-1 {
+    height: 100%;
+    background: linear-gradient(to right, rgba(74, 143, 255, 1), rgba(55, 218, 254, 1));
+    border-radius: 9999px;
+    transition: width 0.3s;
+}
+
+.progress-fill-2 {
+    height: 100%;
+    background: linear-gradient(to right, #53ed84ff, #FAFF81);
+    border-radius: 9999px;
+    transition: width 0.3s;
+}
+
+.progress-fill-3 {
+    height: 100%;
+    background: linear-gradient(to right, #DAF187, #F27460);
+    border-radius: 9999px;
+    transition: width 0.3s;
+}
+
+.progress-fill-4 {
+    height: 100%;
+    background: linear-gradient(to right, rgb(255, 0, 135), #F0587C);
+    border-radius: 9999px;
+    transition: width 0.3s;
+}
+
+.progress-fill-5 {
+    height: 100%;
+    background: linear-gradient(to right,#29E7CD,#7AE9FF);
+    border-radius: 9999px;
+    transition: width 0.3s;
+}
+
+.stats-footer {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 0.75rem;
+}
+
+.extra-stats {
+    margin-top: 1rem;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(2, 1fr);
+    
+}
+
+.block {
+  background: rgba(255,255,255,0.12);
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.left {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  display: block;
+  justify-content: flex-start;
+}
+
+.num {
+  color:#EAEFFE; 
+  font-size: 20px;
+  margin: 0;
+  margin-top: 10px;
+}
+
+.right {
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background-color: #EAEFFE;
+  justify-content: flex-end;
+  display: flex;
+  align-items: center;
+}
+
+.info-icon {
+  width: 40px;
+  padding: 2px;
+  opacity: .9;
+}
+
+
+/* Card 2 - Genre Journey */
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.section-title {
+    font-size: 2.25rem;
+    color: #EAEFFE;
+}
+
+.section-subtitle {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 1.5rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.stat-box {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 0.25rem;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    color: #EAEFFE;
+}
+
+.stat-note {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.country-box {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 1rem;
+    padding: 1rem;
+}
+
+.country-label {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 0.5rem;
+}
+
+.country-value {
+    font-size: 1.5rem;
+    color: #EAEFFE;
+}
+
+.country-detail {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 0.25rem;
+}
+
+/* Card 3 - Top Songs & Fun Facts */
+
+.songs-section, .albums-section, .trivia-section {
+    margin-bottom: 1.5rem;
+}
+
+.section-title-small {
+    font-size: 1.875rem;
+    color: #EAEFFE;
+    margin-bottom: 1rem;
+}
+
+.song-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.song-item {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.song-rank {
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, 0.6);
+    width: 1.5rem;
+}
+
+.song-info {
+    flex: 1;
+}
+
+.song-title {
+    color: #EAEFFE;
+}
+
+.song-artist {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.song-plays {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.album-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.album-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.album-rank {
+    color: rgba(255, 255, 255, 0.6);
+    width: 1.5rem;
+}
+
+.album-title {
+    color: #EAEFFE;
+}
+
+.album-artist {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.trivia-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.trivia-item {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 0.75rem;
+    padding: 1rem;
+}
+
+.trivia-item.highlight {
+    background: linear-gradient(to right, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+}
+
+.trivia-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.trivia-label {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.trivia-title {
+    color: #EAEFFE;
+}
+
+.trivia-detail {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.trivia-value {
+    font-size: 1.5rem;
+    color: #EAEFFE;
+}
+
+.trivia-note {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Navigation Dots */
+.navigation-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+.dot {
+    height: 0.5rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.3);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 0.5rem;
+}
+
+.dot.active {
+    width: 2rem;
+    background: #EAEFFE;
+}
+
+/* Navigation Arrows */
+.navigation-arrows {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1rem;
+}
+
+.nav-btn {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* SVG Icons */
+.icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    stroke: white;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.icon-small {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+/* export layout for cloned node (landscape example) */
+.export-wrapper {
+  position: fixed !important;
+  left: -9999px; /* keep offscreen */
+  top: 0;
+  width: 1200px;         /* exported image width (px) — change as needed */
+  height: auto;          /* will be calculated dynamically */
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow: none !important;
+  transform: none !important;
+  display: flex;
+  gap: 32px;
+  background: #0b0b10; /* or use computed background from original */
+  color: #EAEFFE;
+  overflow: visible !important;
+}
+
+/* Example: make profile section a vertical column at left */
+.export-wrapper .profile-section {
+  width: 320px;
+  flex-shrink: 0;
+  background: transparent;
+  padding-right: 16px;
+}
+
+/* main content area */
+.export-wrapper .scrollable-content {
+  width: calc(100% - 320px);
+  overflow: visible !important;
+  max-height: none !important;
+}
+
+/* remove any blur/backdrop effects (some browsers render differently in canvas) */
+.export-wrapper .profile-icon,
+.export-wrapper .stat-box,
+.export-wrapper .song-item,
+.export-wrapper .trivia-item {
+  backdrop-filter: none !important;
+  background-blend-mode: normal !important;
+}
+
+

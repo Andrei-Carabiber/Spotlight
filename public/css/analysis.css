@@ -464,7 +464,7 @@ nav ul {
 }
 
 .artist-name:hover,
-.song-name:hover, .song-artist:hover,
+.song-name a:hover, .song-artist:hover,
 .album-name:hover, .album-artist:hover {
   overflow-x: auto;
   text-overflow: clip;

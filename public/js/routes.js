@@ -11,6 +11,8 @@ let trivia = null; //All data for trivia
 
 let filterDeletedSet = new Set(); //Set of deleted items
 
+let filterSettings = {start: 0, end:100000000000000}
+
 function resetData() {
     if (spotifyOriginalData) {
         // Use JSON stringify/parse to create a deep copy, not a reference.
@@ -370,6 +372,8 @@ function initDropdowns() {
                 }
 
                 // Now call the refactored function with correct arguments
+                filterSettings.start = startDate;
+
                 filter_and_delete(startDate,undefined, filterDeletedSet);
 
                 await refresh_overview_page();
@@ -429,6 +433,9 @@ function initDropdowns() {
 
                 console.log("Start Timestamp:", startTimestamp);
                 console.log("End Timestamp:", endTimestamp);
+
+                filterSettings.start = startTimestamp;
+                filterSettings.end = endTimestamp;
 
                 filter_and_delete(startTimestamp, endTimestamp, filterDeletedSet);
 
@@ -523,7 +530,7 @@ function initDeleteMode() {
         });
 
 
-        filter_and_delete(undefined, undefined, filterDeletedSet);
+        filter_and_delete(filterSettings.start, filterSettings.end, filterDeletedSet);
 
         let filterText = document.querySelector(".dropdown.filter-button .option.selected")?.textContent.trim() || "";
 
@@ -553,6 +560,7 @@ function initResetButton() {
     resetBtn.addEventListener("click", async () => {
         // Clear the set of deleted items
         filterDeletedSet.clear();
+        filterSettings = {start: 0, end:100000000000000}
 
         // Reset spotifyData to a fresh copy of the original data
         resetData();

@@ -211,17 +211,17 @@
                 <div class="stats-grid">
                   <div class="stat-box">
                     <p class="stat-label">Peak Time</p>
-                    <p class="stat-value">11 PM</p>
+                    <p class="stat-value"><%= hour %>:00</p>
                   </div>
                   <div class="stat-box">
                     <p class="stat-label">Listening Streak</p>
-                    <p class="stat-value">189 days</p>
+                    <p class="stat-value"><%= streak %> days</p>
                   </div>
                 </div>
 
                 <div class="country-box">
                   <p class="country-label">Most Listened Country</p>
-                  <p class="country-value">🇺🇸 United States <span class="country-detail">| 6,247 hours</span></p>
+                  <p class="country-value"> <%= country.country %> <span class="country-detail">| <%= country.count %> plays</span></p>
                 </div>
               </div>
             </div>

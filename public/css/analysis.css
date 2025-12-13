@@ -344,7 +344,7 @@ nav ul {
     position-anchor: --top-list-carousel;
   }
 
-  .top-list-container::scroll-button(right):disabled, 
+  .top-list-container::scroll-button(right):disabled,
   .top-list-container::scroll-button(left):disabled {
     opacity: 0.5;
     cursor: auto;
@@ -1580,4 +1580,36 @@ span.custom-checkbox {
 /* optional: scale up big title for export clarity */
 .export-wrapper .main-title {
   font-size: 56px !important;
+}
+
+/* Map Zoom Controls */
+.map-controls {
+  position: absolute;
+  bottom: 30px;
+  left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 1000;
+}
+
+.map-controls button {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background-color: var(--dropdown-color);
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.map-controls button:hover {
+  background-color: var(--dropdown-selected-hover);
 }

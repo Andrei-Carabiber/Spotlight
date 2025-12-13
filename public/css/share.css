@@ -85,10 +85,18 @@
 .share-root .profile-icon {
   width: clamp(2.5rem, 6vw, 3.75rem);
   height: clamp(2.5rem, 6vw, 3.75rem);
-  border-radius: 50px;
+  border-radius: 50%;
   overflow: hidden;
   box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.25);
   flex-shrink: 0;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.profile-icon img.user-image {
+  display: none; /* hide the img */
 }
 
 .share-root .profile-info p:last-child {
@@ -350,7 +358,6 @@
 .share-root .album-item .album-rank {
   min-width: 1.6rem;
   text-align: center;
-  font-weight: 700;
   color: rgba(255,255,255,0.85);
   opacity: 0.95;
 }
@@ -410,7 +417,6 @@
 .share-root .album-title,
 .share-root .trivia-title {
   font-size: 16px;
-  font-weight: 700;
   color: #EAEFFE;
   margin: 0;
 }
@@ -569,4 +575,6 @@
   display: block;
   max-width: 100%;
 }
+
+
 

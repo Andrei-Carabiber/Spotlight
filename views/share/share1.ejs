@@ -52,150 +52,63 @@
         <div class="cards-container" id="cardsContainer">
 
           <!-- Card 1: Top Artists -->
-          <div class="stats-card card-1">
+          <div class="stats-card card-1 top-artists">
             <div class="profile-section">
-              <div class="profile-icon">
-                <img class="logo" src="./icons/logo.png" alt="Logo" />
+              <div class="profile-icon"
+                style="background-image: url('<%= user.profilepicture && user.profilepicture.data ? '/profile/pfp/' + user._id : '/icons/profile-icon.png' %>');">
               </div>
               <div class="profile-info">
                 <h1>Spotlight <span>| All-Time Stats</span></h1>
-                <p>@musiclover</p>
+                <p>@<%= user.name %></p>
               </div>
             </div>
 
             <div class="content">
-              <h1 class="main-title"><span class="material-symbols-outlined">social_leaderboard</span> Your Top Artists</h1>
-
-              <ol class="list-data" id="artist-list">
-                <li class="list-item" data-hours="12847">
-                  <div class="item-row">
-                    <span class="artist-rank">1</span>
-                    <div class="artist-info-wrapper">
-                      <div class="artist-text-row">
-                        <span class="artist-name">The Weeknd</span>
-                        <span class="hours">52 hours - <span class="percent">0.0%</span></span>
-                      </div>
-                      <div class="progress-bar">
-                        <div class="progress-fill-1" style="width: 99%"></div>
-                      </div>
-                    </div>
-                  </div>
-                </li>
-
-                <li class="list-item" data-hours="11134">
-                  <div class="item-row">
-                    <span class="artist-rank">2</span>
-                    <div class="artist-info-wrapper">
-                      <div class="artist-text-row">
-                        <span class="artist-name">Taylor Swift</span>
-                        <span class="hours">52 hours - <span class="percent">0.0%</span></span>
-                      </div>
-                      <div class="progress-bar">
-                        <div class="progress-fill-2" style="width: 55%"></div>
-                      </div>
-                    </div>
-                  </div>
-                </li>
-
-                <li class="list-item" data-hours="9892">
-                  <div class="item-row">
-                    <span class="artist-rank">3</span>
-                    <div class="artist-info-wrapper">
-                      <div class="artist-text-row">
-                        <span class="artist-name">Drake</span>
-                        <span class="hours">52 hours - <span class="percent">0.0%</span></span>
-                      </div>
-                      <div class="progress-bar">
-                        <div class="progress-fill-3" style="width: 22%"></div>
-                      </div>
-                    </div>
-                  </div>
-                </li>
-
-                <li class="list-item" data-hours="8673">
-                  <div class="item-row">
-                    <span class="artist-rank">4</span>
-                    <div class="artist-info-wrapper">
-                      <div class="artist-text-row">
-                        <span class="artist-name">Billie Eilish</span>
-                        <span class="hours">52 hours - <span class="percent">0.0%</span></span>
-                      </div>
-                      <div class="progress-bar">
-                        <div class="progress-fill-4" style="width: 22%"></div>
-                      </div>
-                    </div>
-                  </div>
-                </li>
-
-                <li class="list-item" data-hours="7521">
-                  <div class="item-row">
-                    <span class="artist-rank">5</span>
-                    <div class="artist-info-wrapper">
-                      <div class="artist-text-row">
-                        <span class="artist-name">Bad Bunny</span>
-                        <span class="hours">52 hours - <span class="percent">0.0%</span></span>
-                      </div>
-                      <div class="progress-bar">
-                        <div class="progress-fill-5" style="width: 10%"></div>
-                      </div>
-                    </div>
-                  </div>
-                </li>
-              </ol>
+              <h1 class="main-title">
+                <span class="material-symbols-outlined">social_leaderboard</span> Your Top Artists
+              </h1>
+              <!-- empty list, will be populated client-side -->
+              <ol class="list-data" id="artist-list"></ol>
             </div>
 
-            <!-- stats block -->
             <div class="stats-footer">
               <div class="extra-stats">
-
                 <div class="block">
                   <div class="left">
                     Total Tracks
-                    <p class="num">
-                      6930
-                    </p>
+                    <p class="num">6930</p>
                   </div>
                   <div class="right">
                     <img class="info-icon" src="./icons/tracks-icon.png" alt="Total Tracks Icon" />
                   </div>
                 </div>
-
                 <div class="block">
                   <div class="left">
                     Unique Artists
-                    <p class="num">
-                      2372
-                    </p>
+                    <p class="num">2372</p>
                   </div>
                   <div class="right">
-                    <img class="info-icon" src="./icons/artists-icon.png" alt="Total Tracks Icon" />
+                    <img class="info-icon" src="./icons/artists-icon.png" alt="Unique Artists Icon" />
                   </div>
                 </div>
-
                 <div class="block">
                   <div class="left">
                     Albums Played
-                    <p class="num">
-                      4095
-                    </p>
+                    <p class="num">4095</p>
                   </div>
                   <div class="right">
-                    <img class="info-icon" src="./icons/albums-icon.png" alt="Total Tracks Icon" />
+                    <img class="info-icon" src="./icons/albums-icon.png" alt="Albums Played Icon" />
                   </div>
                 </div>
-
                 <div class="block">
                   <div class="left">
                     Hours Listened
-                    <p class="num">
-                      988
-                    </p>
+                    <p class="num">988</p>
                   </div>
                   <div class="right">
-                    <img class="info-icon" src="./icons/hours-icon.png" alt="Total Tracks Icon" />
+                    <img class="info-icon" src="./icons/hours-icon.png" alt="Hours Listened Icon" />
                   </div>
                 </div>
-
               </div>
             </div>
           </div> <!-- /.card-1 -->
@@ -203,12 +116,12 @@
           <!-- Card 2: Genre Journey -->
           <div class="stats-card card-2">
             <div class="profile-section">
-              <div class="profile-icon">
-                <img class="logo" src="./icons/logo.png" alt="Logo" />
-              </div>
+              <div class="profile-icon"
+                style="background-image: url('<%= user.profilepicture && user.profilepicture.data ? '/profile/pfp/' + user._id : '/icons/profile-icon.png' %>');">
+            </div>
               <div class="profile-info">
                 <h1>Spotlight <span>| All-Time Stats</span></h1>
-                <p>@musiclover</p>
+                <p>@<%= user.name %></p>
               </div>
             </div>
 
@@ -318,12 +231,12 @@
           <!-- Card 3: Top Songs & Fun Facts -->
             <div class="stats-card card-3" aria-label="Top songs and fun facts card">
             <div class="profile-section">
-                <div class="profile-icon">
-                <img class="logo" src="./icons/logo.png" alt="Spotlight logo" />
-                </div>
+                <div class="profile-icon"
+                style="background-image: url('<%= user.profilepicture && user.profilepicture.data ? '/profile/pfp/' + user._id : '/icons/profile-icon.png' %>');">
+            </div>
                 <div class="profile-info">
                 <h1>Spotlight <span>| All-Time Stats</span></h1>
-                <p>@musiclover</p>
+                <p>@<%= user.name %></p>
                 </div>
             </div>
 
@@ -476,172 +389,109 @@
       </div>
     </div> <!-- /.container -->
 
-    <script>
-      let currentCard = 0;
-      const totalCards = 3;
-      const cardsContainer = document.getElementById('cardsContainer');
-      const dots = document.querySelectorAll('.dot');
-
-      // Touch/Swipe support
-      let touchStartX = 0;
-      let touchEndX = 0;
-
-      function updateCardPosition() {
-        const offset = -currentCard * 100;
-        cardsContainer.style.transform = `translateX(${offset}%)`;
-
-        // Update dots
-        dots.forEach((dot, index) => {
-          dot.classList.toggle('active', index === currentCard);
-        });
-      }
-
-      function goToCard(index) {
-        currentCard = index;
-        updateCardPosition();
-      }
-
-      function nextCard() {
-        currentCard = (currentCard + 1) % totalCards;
-        updateCardPosition();
-      }
-
-      function previousCard() {
-        currentCard = (currentCard - 1 + totalCards) % totalCards;
-        updateCardPosition();
-      }
-
-      // Touch events for swipe
-      cardsContainer.addEventListener('touchstart', (e) => {
-        touchStartX = e.changedTouches[0].screenX;
-      });
-
-      cardsContainer.addEventListener('touchend', (e) => {
-        touchEndX = e.changedTouches[0].screenX;
-        handleSwipe();
-      });
-
-      function handleSwipe() {
-        const swipeThreshold = 50;
-        const diff = touchStartX - touchEndX;
-
-        if (Math.abs(diff) > swipeThreshold) {
-          if (diff > 0) {
-            // Swipe left - next card
-            nextCard();
-          } else {
-            // Swipe right - previous card
-            previousCard();
-          }
-        }
-      }
-
-      // Keyboard navigation
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') {
-          previousCard();
-        } else if (e.key === 'ArrowRight') {
-          nextCard();
-        }
-      });
-    </script>
-  </div> <!-- /.share-root -->
-
+<!-- Client-side scripts -->
   <script>
-    // Utility: set same-origin images to crossorigin="anonymous" so html2canvas can capture them when server allows CORS.
-    function setImagesCrossOrigin(node) {
-      const imgs = node.querySelectorAll('img');
-      imgs.forEach(img => {
-        try {
-          // only set for same-origin (quick heuristic)
-          const src = img.getAttribute('src') || '';
-          if (src && !src.startsWith('http')) {
-            img.setAttribute('crossorigin', 'anonymous');
-          } else {
-            // If absolute URL, you can still set crossorigin if the server has CORS
-            // img.setAttribute('crossorigin', 'anonymous');
-          }
-        } catch(e) {}
-      });
-    }
+  // Card navigation
+  let currentCard = 0;
+  const totalCards = 3;
+  const cardsContainer = document.getElementById('cardsContainer');
+  const dots = document.querySelectorAll('.dot');
 
-    async function saveShareAsJpeg() {
-      const btn = document.getElementById('saveJpegBtn');
-      const originalText = btn.innerHTML;
-      try {
-        btn.disabled = true;
-        btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Saving...';
+  function updateCardPosition() {
+    cardsContainer.style.transform = `translateX(${-currentCard * 100}%)`;
+    dots.forEach((dot,i) => dot.classList.toggle('active', i===currentCard));
+  }
+  function goToCard(index){currentCard=index;updateCardPosition();}
+  function nextCard(){currentCard=(currentCard+1)%totalCards;updateCardPosition();}
+  function previousCard(){currentCard=(currentCard-1+totalCards)%totalCards;updateCardPosition();}
+  cardsContainer.addEventListener('touchstart', e=>touchStartX=e.changedTouches[0].screenX);
+  cardsContainer.addEventListener('touchend', e=>{touchEndX=e.changedTouches[0].screenX;handleSwipe();});
+  let touchStartX=0,touchEndX=0;
+  function handleSwipe(){const diff=touchStartX-touchEndX; if(Math.abs(diff)>50){diff>0?nextCard():previousCard();}}
+  document.addEventListener('keydown', e=>{if(e.key==='ArrowLeft') previousCard(); else if(e.key==='ArrowRight') nextCard();});
 
-        const node = document.querySelector('.share-root');
+  // Save as JPEG
+  function setImagesCrossOrigin(node){
+    node.querySelectorAll('img').forEach(img=>{
+      const src=img.getAttribute('src')||'';
+      if(src && !src.startsWith('http')) img.setAttribute('crossorigin','anonymous');
+    });
+  }
 
-        // Ensure images have CORS attribute if they are local so html2canvas can use them reliably
-        setImagesCrossOrigin(node);
+  async function saveShareAsJpeg(){
+    const btn=document.getElementById('saveJpegBtn'), original=btn.innerHTML;
+    try{
+      btn.disabled=true; btn.innerHTML='Saving...';
+      const node=document.querySelector('.share-root'); setImagesCrossOrigin(node);
+      const clone=node.cloneNode(true);
+      clone.querySelectorAll('.navigation-dots, .navigation-arrows, .share-actions').forEach(el=>el.remove());
+      const exportWrapper=document.createElement('div');
+      exportWrapper.style.position='fixed'; exportWrapper.style.left='-9999px'; exportWrapper.style.top='0';
+      exportWrapper.style.pointerEvents='none'; exportWrapper.appendChild(clone); document.body.appendChild(exportWrapper);
+      await new Promise(r=>setTimeout(r,50));
+      const canvas=await html2canvas(clone,{scale:3,useCORS:true,allowTaint:false,backgroundColor:null});
+      document.body.removeChild(exportWrapper);
+      canvas.toBlob(blob=>{
+        if(!blob) return alert('Failed to create image blob.');
+        const ts=new Date().toISOString().replace(/[:.]/g,'-');
+        const link=document.createElement('a'); link.href=URL.createObjectURL(blob); link.download=`spotlight-share-${ts}.jpg`;
+        document.body.appendChild(link); link.click(); setTimeout(()=>{URL.revokeObjectURL(link.href); document.body.removeChild(link);},1000);
+      },'image/jpeg',0.92);
+    } catch(err){console.error(err); alert('Error saving image.');}
+    finally{btn.disabled=false; btn.innerHTML=original;}
+  }
+  document.getElementById('saveJpegBtn').addEventListener('click', saveShareAsJpeg);
 
-        // If you want only the card (not the action button) captured, clone and remove actions:
-        const clone = node.cloneNode(true);
+  // Fetch top authors from server and populate
+ async function refresh_top_authors() {
+  try {
+    const res = await fetch('/overview', { headers: { 'Accept': 'application/json' } });
+    if (!res.ok) throw new Error('Failed to fetch user data');
 
-        // Example: hide navigation dots and arrows if they are inside the container
-        clone.querySelectorAll('.navigation-dots, .navigation-arrows, .share-actions').forEach(el => el.remove());
+    const data = await res.json();
+    const artistList = document.getElementById('artist-list');
+    artistList.innerHTML = '';
 
-        // Remove the .share-actions from the clone so button isn't visible in capture
-        const actions = clone.querySelector('.share-actions');
-        if (actions) actions.remove();
+    // Sort authors by msPlayed descending
+    const sortedAuthors = (data.authors || [])
+      .sort((a, b) => (b.msPlayed || 0) - (a.msPlayed || 0))
+      .slice(0, 5);
+    const maxHours = sortedAuthors[0]?.msPlayed || 1; // for progress calculation
 
-        // Append clone to body offscreen so CSS still applies (keep same classes)
-        const exportWrapper = document.createElement('div');
-        exportWrapper.style.position = 'fixed';
-        exportWrapper.style.left = '-9999px';
-        exportWrapper.style.top = '0';
-        exportWrapper.style.pointerEvents = 'none';
-        exportWrapper.appendChild(clone);
-        document.body.appendChild(exportWrapper);
+    sortedAuthors.forEach((author, index) => {
+      const hours = ((author.msPlayed || 0) / 3600000).toFixed(1); // convert ms -> hours
+      const percent = ((author.msPlayed || 0) / maxHours * 100).toFixed(0);
 
-        // Give browser a tick to render cloned node (helps capturing fonts/images)
-        await new Promise(r => setTimeout(r, 50));
+      // Create the li element
+      const li = document.createElement('li');
+      li.className = 'list-item';
+      li.setAttribute('data-hours', author.msPlayed || 0);
 
-        const scale = Math.min(3, window.devicePixelRatio || 2); // cap scale to avoid huge images
-        const canvas = await html2canvas(clone, {
-          useCORS: true,
-          allowTaint: false,
-          scale: scale,
-          backgroundColor: null, // preserve transparent background if any; if you want opaque, set e.g. '#000'
-          logging: false,
-          imageTimeout: 15000
-        });
+      li.innerHTML = `
+        <div class="item-row">
+          <span class="artist-rank">${index + 1}</span>
+          <div class="artist-info-wrapper">
+            <div class="artist-text-row">
+              <span class="artist-name">${author.name}</span>
+              <span class="hours">${hours} hours - <span class="percent">${percent}%</span></span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill-${index + 1}" style="width: ${percent}%"></div>
+            </div>
+          </div>
+        </div>
+      `;
 
-        // Remove the clone
-        document.body.removeChild(exportWrapper);
+      artistList.appendChild(li);
+    });
+  } catch (err) {
+    console.error('Error loading top authors:', err);
+  }
+}
 
-        // Convert to blob (JPEG)
-        canvas.toBlob(function(blob) {
-          if (!blob) {
-            alert('Failed to create image blob.');
-            return;
-          }
-          const ts = new Date().toISOString().replace(/[:.]/g, '-');
-          const filename = `spotlight-share-${ts}.jpg`;
-          const link = document.createElement('a');
-          link.href = URL.createObjectURL(blob);
-          link.download = filename;
-          document.body.appendChild(link);
-          link.click();
-          // cleanup
-          setTimeout(() => {
-            URL.revokeObjectURL(link.href);
-            document.body.removeChild(link);
-          }, 1000);
-        }, 'image/jpeg', 0.92);
-
-      } catch (err) {
-        console.error('Error creating JPEG:', err);
-        alert('An error occurred while saving the image. Check console for details.');
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = originalText;
-      }
-    }
-
-    document.getElementById('saveJpegBtn').addEventListener('click', saveShareAsJpeg);
+document.addEventListener('DOMContentLoaded', refresh_top_authors);
   </script>
+
+</div> <!-- /.share-root -->
 </body>
 </html>

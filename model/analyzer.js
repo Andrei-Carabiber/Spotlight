@@ -627,9 +627,11 @@ let analyzer = function () {
 
         function helper(s) {
             let day = s.date % 100;
-            let month = Math.floor(s.date / 100) % 100;
+            let monthNumber = Math.floor(s.date / 100) % 100;
+            let months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+            let month = months[monthNumber - 1];
             let year = Math.floor(s.date / 10000);
-            return { date: `${day}/${month}/${year}`, ms: Math.floor(s.ms / 60000) }
+            return { date: `${day} ${month} ${year}`, ms: Math.floor(s.ms / 60000) }
         }
 
         let result = sorted.slice(0, 5).map(s => helper(s));

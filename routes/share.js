@@ -25,7 +25,8 @@ router.get("/", async (req, res) => {
 
         const hour = analyzer.hourCount(songs, timezone).sort((a,b) => b.count - a.count)[0].time;
         const streak = analyzer.longestStreak(songs);
-        const country = analyzer.countriesCount(songs).sort((a,b) => b.count - a.count)[0];
+        const countryObj = analyzer.countriesCount(songs).sort((a,b) => b.count - a.count)[0];
+        const country = {country: analyzer.countryMap(countryObj.country), count: countryObj.count}
 
         const years = analyzer.yearArray(songs)
         const sliced = years.slice(years.length - 5, years.length);

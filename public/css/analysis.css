@@ -135,7 +135,7 @@ header {
 }
 
 .block {
-  background-color: var(--non-changeable-white);
+  background-color: var(--white-color);
   border-radius: 12px;
   padding: 15px;
   display: flex;
@@ -158,14 +158,14 @@ header {
 }
 
 .left {
-  color: var(--non-changeable-other-purple);
+  color: var(--other-purple-color);
   font-size: clamp(0.75rem, 1.8vw, 0.875rem);
   display: block;
   justify-content: flex-start;
 }
 
 .num {
-  color: var(--non-changeable-dark-purple);
+  color: var(--dark-purple-color);
   font-size: clamp(1.2rem, 2vw, 1.3rem);
   margin: 0;
   margin-top: 10px;
@@ -173,7 +173,7 @@ header {
 
 .right {
   border-radius: 50%;
-  border: 2px solid var(--non-changeable-dark-purple);
+  border: 2px solid var(--dark-purple-color);
   justify-content: flex-end;
   display: flex;
   align-items: center;
@@ -316,7 +316,7 @@ nav ul {
   }
 
   .card::scroll-marker:target-current {
-    background: var(--non-changeable-purple);
+    background: var(--purple-color);
     opacity: 1;
   }
 
@@ -680,8 +680,8 @@ span.custom-checkbox {
 
 /* Checkbox checked state */
 .list-item .delete-checkbox:checked+.custom-checkbox {
-  background-color: var(--non-changeable-purple);
-  border-color: var(--non-changeable-purple);
+  background-color: var(--purple-color);
+  border-color: var(--purple-color);
 }
 
 /* Optional checkmark */
@@ -693,7 +693,7 @@ span.custom-checkbox {
   top: 2px;
   width: 3px;
   height: 6px;
-  border: solid var(--non-changeable-white);
+  border: solid var(--white-color);
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
@@ -821,7 +821,7 @@ span.custom-checkbox {
 .form-control {
   border: none;
   border-radius: 20px;
-  background-color: var(--non-changeable-white);
+  background-color: var(--white-color);
   backdrop-filter: blur(10px);
   height: 40px;
   line-height: 40px;
@@ -832,11 +832,11 @@ span.custom-checkbox {
 }
 
 .form-control::placeholder {
-  color: var(--non-changeable-dark-purple);
+  color: var(--dark-purple-color);
 }
 
 .form-control:focus {
-  border: 2px solid var(--non-changeable-dark-purple);
+  border: 2px solid var(--dark-purple-color);
   outline: none;
 }
 
@@ -858,46 +858,46 @@ span.custom-checkbox {
 
 .flatpickr-calendar {
   font-family: "Inter", Helvetica, sans-serif !important;
-  color: var(--non-changeable-dark-purple);
-  border: 1px solid var(--non-changeable-dark-purple) !important;
+  color: var(--dark-purple-color);
+  border: 1px solid var(--dark-purple-color) !important;
 }
 
 .flatpickr-weekday {
-  color: var(--non-changeable-dark-purple) !important;
+  color: var(--dark-purple-color) !important;
   margin-bottom: 5px;
 }
 
 .flatpickr-prev-month svg,
 .flatpickr-next-month svg {
-  stroke: var(--non-changeable-dark-purple) !important;
+  stroke: var(--dark-purple-color) !important;
   transition: stroke 0.2s;
 }
 
 .flatpickr-prev-month:hover svg,
 .flatpickr-next-month:hover svg {
-  stroke: var(--non-changeable-purple) !important;
+  stroke: var(--purple-color) !important;
 }
 
 .flatpickr-day {
   background: transparent !important;
-  color: var(--non-changeable-dark-purple);
+  color: var(--dark-purple-color);
 }
 
 .flatpickr-day:hover {
-  background-color: var(--non-changeable-purple) !important;
-  color: var(--non-changeable-white) !important;
+  background-color: var(--purple-color) !important;
+  color: var(--white-color) !important;
   border-radius: 50% !important;
 }
 
 .flatpickr-day.selected,
 .flatpickr-day.selected:hover {
-  background-color: var(--non-changeable-purple) !important;
-  color: var(--non-changeable-white) !important;
+  background-color: var(--purple-color) !important;
+  color: var(--white-color) !important;
   border: none !important;
 }
 
 .flatpickr-day.today {
-  border: 1px solid var(--non-changeable-dark-purple) !important;
+  border: 1px solid var(--dark-purple-color) !important;
 }
 
 /* Calendar Popup */
@@ -1088,7 +1088,7 @@ span.custom-checkbox {
   width: 100%;
   height: 100%;
   border-radius: 20px;
-  border: 3px solid var(--non-changeable-dark-purple);
+  border: 3px solid var(--dark-purple-color);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
   display: flex;
   justify-content: center;
@@ -1126,7 +1126,7 @@ span.custom-checkbox {
 /* ------------------- Trivia Card Front --------------------- */
 .flip-card .front {
   background: var(--trivia-card-front);
-  border: 3px solid var(--non-changeable-dark-purple);
+  border: 3px solid var(--dark-purple-color);
   color: var(--general-text-color);
   font-size: clamp(1.125rem, 2.5vw, 1.5rem);
   font-weight: 700;
@@ -1148,7 +1148,7 @@ span.custom-checkbox {
   right: 0;
   height: 8px;
   background: linear-gradient(90deg, rgba(55, 218, 254, 1), #FAFF81, #F27460, rgb(255, 0, 135));
-  border: 3px solid var(--non-changeable-dark-purple);
+  border: 3px solid var(--dark-purple-color);
   border-radius: 20px 20px 0 0;
   z-index: 1;
 }
@@ -1196,7 +1196,7 @@ span.custom-checkbox {
   left: 15px;
   right: 15px;
   bottom: 15px;
-  border: 2px dashed var(--non-changeable-white);
+  border: 2px dashed var(--white-color);
   border-radius: 12px;
   opacity: 0.3;
   z-index: -1;

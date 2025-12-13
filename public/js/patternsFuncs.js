@@ -242,9 +242,14 @@ function refresh_location_map() {
         ]);
 
         polygonSeries.mapPolygons.template.setAll({
-            tooltipText: "{name} {value} plays",
             fill: polygonColor,
             stroke: am5.color(0xffffff),
+        });
+
+        polygonSeries.mapPolygons.template.adapters.add("tooltipText", function (text, target) {
+            const dataItem = target.dataItem;
+            const value = dataItem.get("value") || 0;
+            return "{name}: " + value + " plays";
         });
 
         polygonSeries.data.setAll(data);

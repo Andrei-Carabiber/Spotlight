@@ -96,7 +96,7 @@ router.post('/filter', async (req, res) => {
 
         //console.log(dateStart);
 
-        const songs = analyzer.songsFilters(JSON.parse(JSON.stringify(fullData.songs)), dateStart);
+        const songs = analyzer.songsFilters(fullData.songs, dateStart);
         const authors = analyzer.reanalyzeAuthor(songs);
         const albums = analyzer.reanalyzeAlbum(songs);
 

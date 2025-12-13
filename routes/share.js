@@ -49,8 +49,7 @@ router.get("/", async (req, res) => {
                     ? Number(((topGenre.count / totalPlays) * 100).toFixed(1))
                     : 0
             };
-        });
-        console.log(topGenres);        
+        });       
 
 
         res.format({

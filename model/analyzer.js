@@ -679,8 +679,8 @@ let analyzer = function () {
                     const day = ts.slice(6, 8);
 
                     oldest = {
-                        track: song.name,
-                        artist: song.author,
+                        name: song.name,
+                        author: song.author,
                         ts: `${day}/${month}/${year}`
                     };
                 }

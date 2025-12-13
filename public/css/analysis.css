@@ -216,6 +216,7 @@ nav ul {
   flex: 1;
   padding: 4px 40px;
   font-size: clamp(0.75rem, 2vw, 0.9rem);
+  transition: all 250ms;
 }
 
 .option1 {
@@ -444,7 +445,7 @@ nav ul {
   text-overflow: ellipsis;
   display: block;
   line-height: 1.5;
-  transition: color 0.2s ease;
+  transition: all 250ms;
 }
 
 .song-name a:hover {
@@ -459,6 +460,7 @@ nav ul {
   overflow: hidden;
   text-overflow: ellipsis;
   display: block;
+  transition: all 250ms;
 }
 
 .artist-name::-webkit-scrollbar,
@@ -522,7 +524,7 @@ nav ul {
   padding: clamp(0.375rem, 2vw, 0.5rem) clamp(0.875rem, 2vw, 1rem);
   border-radius: 8px;
   cursor: pointer;
-  transition: 0.2s;
+  transition: all 250ms;
 }
 
 .page-btn:hover {
@@ -601,6 +603,7 @@ nav ul {
   font-size: clamp(0.75rem, 1.5vw, 0.8125rem);
   white-space: nowrap;
   cursor: pointer;
+  transition: all 250ms;
 }
 
 .filter-button .dropdown-selected {
@@ -734,6 +737,7 @@ span.custom-checkbox {
   border: none;
   color: var(--button-text-color);
   cursor: pointer;
+  transition: all 250ms;
 }
 
 .confirm-delete-btn:hover {
@@ -764,6 +768,7 @@ span.custom-checkbox {
   align-items: center;
   cursor: pointer;
   user-select: none;
+  transition: all 250ms;
 }
 
 .dropdown-menu {
@@ -786,6 +791,7 @@ span.custom-checkbox {
   white-space: nowrap;
   justify-content: left;
   font-size: clamp(0.625rem, 1.5vw, 0.75rem);
+  transition: all 250ms;
 }
 
 .dropdown-menu .option:hover,
@@ -849,11 +855,11 @@ span.custom-checkbox {
   border: none;
   cursor: pointer;
   width: 180px;
+  transition: all 250ms;
 }
 
 .calendar-btn:hover {
   background-color: var(--calendar-button-hover);
-  transition: all 250ms;
 }
 
 .flatpickr-calendar {
@@ -881,6 +887,7 @@ span.custom-checkbox {
 .flatpickr-day {
   background: transparent !important;
   color: var(--dark-purple-color);
+  transition: all 250ms;
 }
 
 .flatpickr-day:hover {
@@ -894,6 +901,7 @@ span.custom-checkbox {
   background-color: var(--purple-color) !important;
   color: var(--white-color) !important;
   border: none !important;
+  transition: all 250ms;
 }
 
 .flatpickr-day.today {
@@ -948,7 +956,6 @@ span.custom-checkbox {
   font-size: clamp(0.9rem, 2vw, 1rem);
   cursor: pointer;
 }
-
 /* ----------------------------------------------------------- */
 
 
@@ -1120,7 +1127,6 @@ span.custom-checkbox {
     height: 100%;
   }
 }
-
 /* ----------------------------------------------------------- */
 
 /* ------------------- Trivia Card Front --------------------- */
@@ -1163,7 +1169,6 @@ span.custom-checkbox {
   color: rgba(45, 39, 75, 0.15);
   transform: rotate(10deg);
 }
-
 /* ----------------------------------------------------------- */
 
 /* -------------------- Trivia Card Back --------------------- */
@@ -1205,7 +1210,6 @@ span.custom-checkbox {
 .flip-card.flipped {
   transform: scale(1.02);
 }
-
 /* ----------------------------------------------------------- */
 
 /* -------------------- Trivia Card Info --------------------- */
@@ -1342,7 +1346,6 @@ span.custom-checkbox {
   color: var(--info-text-color);
   font-size: clamp(0.65rem, 1vw, 0.75rem);
 }
-
 /* ----------------------------------------------------------- */
 
 /* ------------------------ Buttons -------------------------- */
@@ -1378,7 +1381,6 @@ span.custom-checkbox {
   border: none;
   display: none;
 }
-
 /* ----------------------------------------------------------- */
 
 /* ------------------- Trivia Card Quiz ---------------------- */
@@ -1438,6 +1440,7 @@ span.custom-checkbox {
   width: 85%;
   max-width: 400px;
   margin: 0 auto;
+  transition: all 250ms;
 }
 
 .guess.correct {
@@ -1527,7 +1530,6 @@ span.custom-checkbox {
   opacity: 0;
   transition: opacity 0.7s ease;
 }
-
 /* ----------------------------------------------------------- */
 
 

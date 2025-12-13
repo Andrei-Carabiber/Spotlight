@@ -110,11 +110,11 @@ button {
   border: none;
   margin: 10px 0;
   color: var(--button-text-color);
+  transition: all 250ms;
 }
 
 button:hover {
   background-color: var(--general-button-hover);
-  transition: all 250ms; 
 }
 
 .register, .login {

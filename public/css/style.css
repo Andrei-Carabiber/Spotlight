@@ -240,12 +240,12 @@ nav {
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
+  transition: all 250ms;
 }
 
 .link:hover, .logout-btn:hover, .redirect-btn:hover, 
 .share-button:hover {
   background-color: var(--general-button-hover);
-  transition: all 250ms;
 }
 
 /* Upload file section */
@@ -282,11 +282,11 @@ nav {
 
 .custom-file-upload {
   color: var(--sub-text-color);
+  transition: all 250ms;
 }
 
 .custom-file-upload:hover {
   color: var(--sub-text-hover);
-  transition: all 250ms; 
 }
 
 .upload-button {
@@ -294,11 +294,11 @@ nav {
   color: var(--button-text-color);
   border-radius: 6px;
   border: none;
+  transition: all 250ms;
 }
 
 .upload-button:hover {
   background-color: var(--general-button-hover);
-  transition: all 250ms; 
 }
 
 input[type="file"] {
@@ -312,6 +312,7 @@ input[type="file"] {
 .request-data {
   color: var(--sub-text-color);
   text-decoration: underline;
+  transition: all 250ms;
 }
 
 .request-data:hover {

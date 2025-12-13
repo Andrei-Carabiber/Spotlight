@@ -4,7 +4,7 @@ header {
   justify-content: space-between;
 }
 
-/* Light/Dark mode button switch */
+/* -------------------- Light/Dark mode button switch --------------------- */
 #theme-switch {
   height: clamp(2.5rem, 5vw, 3rem);
   width: clamp(2.5rem, 5vw, 3rem);
@@ -33,6 +33,7 @@ header {
 .lightmode #theme-switch svg:first-child {
   display: none;
 }
+/* ------------------------------------------------------------------------ */
 
 
 /* MAIN */
@@ -91,7 +92,8 @@ main {
     margin: 0 3%;
 }
 
-/* User Info */
+/* -------------------------- User Info section --------------------------- */
+/* General layout */
 .user-info {
     display: flex;
     flex-direction: column;
@@ -115,6 +117,7 @@ main {
     justify-content: center;
 }
 
+/* User recognition */
 img.user-image {
     width: clamp(3rem, 10vw, 6rem);
     height: clamp(3rem, 10vw, 6rem);
@@ -131,6 +134,7 @@ img.user-image {
     margin-top: clamp(0.5rem, 1vw, 1rem);
 }
 
+/* User controls buttons */
 .buttons {
     display: flex;
     flex-direction: row;
@@ -166,9 +170,9 @@ img.user-image {
   background-color: var(--other-button-hover);
   transition: all 250ms;
 }
+/* ------------------------------------------------------------------------ */
 
-
-/* User History */
+/* ------------------------ User History section -------------------------- */
 .user-history {
     display: block;
     justify-content: flex-end;
@@ -177,6 +181,7 @@ img.user-image {
     overflow-y: auto;
 }
 
+/* Top bar */
 .top-bar {
     display: flex;
     border-bottom: 1px solid rgba(151, 135, 243, 0.2);
@@ -195,6 +200,7 @@ img.user-image {
     justify-content: flex-start;
 }
 
+/* File container */
 .element {
     display: flex;
     justify-content: space-between;
@@ -218,6 +224,7 @@ img.user-image {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    transition: all 250ms;
 }
 
 .file-name:hover {
@@ -228,8 +235,9 @@ img.user-image {
     font-size: clamp(0.75rem, .75vw, 0.8rem);
     color: var(--small-info-color);
 }
+/* ------------------------------------------------------------------------ */
 
-/* Upload file section */
+/* -------------------------- Upload file section ------------------------- */
 .form {
     width: 80%;
 }
@@ -244,8 +252,10 @@ img.user-image {
   padding: 7% 2%;
   width: 80%;
 }
+/* ------------------------------------------------------------------------ */
 
-/* Popup */
+/* --------------------------------- Popups ------------------------------- */
+/* Genral layout */
 .modal-container {
     z-index: 1;
     background-color: rgba(0,0,0,0.6);
@@ -255,6 +265,49 @@ img.user-image {
     left: 0;
     right: 0;
     bottom: 0;
+}
+
+.modal{
+    padding: 2%;
+    position: absolute;
+    overflow: hidden;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    max-width: 100%;
+    width: clamp(20rem, 80%, 25rem);
+}
+
+.modal-content {
+    text-align: center;
+}
+
+.modal form {
+    padding: 8px;
+}
+
+.modal-container.show-modal {
+    display: block;
+}
+
+/* Close/Back buttons */
+.back-btn-container {
+    margin-bottom: 15px;
+}
+
+.close-btn, .back-btn {
+    background-color: var(--general-button-color);
+    width: clamp(2rem, 5vw, 2.5rem);
+    height: clamp(2rem, 5vw, 2.5rem);
+    border-radius: 50%;
+    color: var(--button-text-color);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    line-height: 1;        
 }
 
 /* Change username settings */
@@ -284,48 +337,6 @@ input:not(:placeholder-shown) {
     background-color: var(--input-background-color);
 }
 
-.modal{
-    padding: 2%;
-    position: absolute;
-    overflow: hidden;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%,-50%);
-    max-width: 100%;
-    width: clamp(20rem, 80%, 25rem);
-}
-
-.modal-content {
-    text-align: center;
-}
-
-.modal form {
-    padding: 8px;
-}
-
-.back-btn-container {
-    margin-bottom: 15px;
-}
-
-.close-btn, .back-btn {
-    background-color: var(--general-button-color);
-    width: clamp(2rem, 5vw, 2.5rem);
-    height: clamp(2rem, 5vw, 2.5rem);
-    border-radius: 50%;
-    color: var(--button-text-color);
-    border: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: clamp(0.9rem, 2vw, 1rem);
-    line-height: 1;        
-}
-
-.modal-container.show-modal {
-    display: block;
-}
-
 .username-form {
     display: flex;
     gap: 12px;          
@@ -341,6 +352,7 @@ input:not(:placeholder-shown) {
     width: min(100%, 200px);
 }
 
+/* Change profile picture settings */
 .pfp-form {
     display: flex;
     gap: 12px;
@@ -385,11 +397,11 @@ input:not(:placeholder-shown) {
     color: var(--white-color);
     backdrop-filter: blur(6px);
     width: 150px;
+    transition: all 250ms;
 }
 
 .file-label:hover {
     background-color: rgba(209, 215, 224, 0.2);
-    transition: 200ms;
 }
 
 /* Delete confirmation modal uses the same styling */
@@ -432,6 +444,11 @@ input:not(:placeholder-shown) {
     border-radius: 8px;
     color: var(--white-color);
     cursor: pointer;
+    transition: all 250ms;
+}
+
+.confirm-btn:hover {
+    background: var(--non-changeable-dark-red);
 }
 
 .cancel-btn {
@@ -441,12 +458,10 @@ input:not(:placeholder-shown) {
     border-radius: 8px;
     color: var(--white-color);
     cursor: pointer;
+    transition: all 250ms;
 }
 
 .cancel-btn:hover {
     background: rgba(255, 255, 255, 0.2);
 }
-
-.confirm-btn:hover {
-    background: var(--non-changeable-dark-red);
-}
+/* ------------------------------------------------------------------------ */

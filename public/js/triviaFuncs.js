@@ -50,9 +50,9 @@ function triviaQuiz() {
         "4": {
             question: "What was the very first song you ever played on Spotify?",
             answers: [
-                { text: trivia.playedOnce.twoRandom[0].name + " - " + trivia.playedOnce.twoRandom[0].author, correct: false },
-                { text: trivia.oldestSong.track + " - " + trivia.oldestSong.artist, correct: true },
-                { text: trivia.playedOnce.twoRandom[1].name + " - " + trivia.playedOnce.twoRandom[1].author, correct: false }
+                { text: (trivia.oldestSong.twoRandom[0]?.name ?? "Unknown") + " - " + (trivia.oldestSong.twoRandom[0]?.author ?? ""), correct: false },
+                { text: trivia.oldestSong.oldestStreamed.name + " - " + trivia.oldestSong.oldestStreamed.author, correct: true },
+                { text: (trivia.oldestSong.twoRandom[1]?.name ?? "Unknown") + " - " + (trivia.oldestSong.twoRandom[1]?.author ?? ""), correct: false }
             ]
         },
         "5": {
@@ -144,20 +144,6 @@ function triviaQuiz() {
                 info.classList.remove("active"); // hide info
             });
         }
-
-        // // Close button on info side flips the card
-        // const infoCloseBtn = card.querySelector(".info-side .close-btn");
-        // if (infoCloseBtn) {
-        //   infoCloseBtn.addEventListener("click", e => {
-        //     card.classList.remove("flipped");
-        //     // const back = card.querySelector(".back");
-        //     const info = card.querySelector(".info-side");
-        //     // info.style.display = "none";
-        //     // back.style.display = "flex"; // ready for next view
-
-        //     info.classList.remove("active");   // hide info
-        //   });
-        // }
     });
 
     // For losing animation

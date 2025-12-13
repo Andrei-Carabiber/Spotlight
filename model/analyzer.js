@@ -577,7 +577,7 @@ let analyzer = function () {
                 const month = ts.slice(4, 6);
                 const day = ts.slice(6, 8);
 
-                song.firstListened = `${month}/${day}/${year}`;
+                song.firstListened = `${day}/${month}/${year}`;
             } else {
                 song.firstListened = null;
             }

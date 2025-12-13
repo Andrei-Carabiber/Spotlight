@@ -29,12 +29,27 @@ router.get("/", async (req, res) => {
 
         const years = analyzer.yearArray(songs)
         const sliced = years.slice(years.length - 5, years.length);
-        const topGenres = sliced.map((a) => {
-            let year = Number(a);
-            let filtered = analyzer.songsFilters(songs, year * 10000000000, year * 10000000000 + 10000000000);
-            let topGenre = analyzer.genreCount(filtered)[0];
-            return topGenre;
-        })
+        const topGenres = sliced.map(a => {
+            const year = Number(a);
+        
+            const filtered = analyzer.songsFilters(
+                songs,
+                year * 10000000000,
+                year * 10000000000 + 10000000000
+            );
+        
+            const totalPlays = filtered.reduce((sum, s) => sum + s.count, 0);
+        
+            const topGenre = analyzer.genreCount(filtered)[0];
+        
+            return {
+                ...topGenre,
+                percentage: totalPlays > 0
+                    ? Number(((topGenre.count / totalPlays) * 100).toFixed(1))
+                    : 0
+            };
+        });
+        console.log(topGenres);        
 
 
         res.format({

@@ -143,11 +143,11 @@
                           <span class="year-name"><%= years[i] %></span>
                           <span class="genre">
                             <%= topGenres[i].genre %> -
-                            <span class="percent">0.0%</span>
+                            <span class="percent"><%= topGenres[i].percentage %></span>
                           </span>
                         </div>
                         <div class="progress-bar">
-                          <div class="progress-fill-<%= i + 1 %>" style="width: 0%"></div>
+                          <div class="progress-fill-<%= i + 1 %>" style="width: <%= topGenres[i].percentage %>%"></div>
                         </div>
                       </div>
                     </div>

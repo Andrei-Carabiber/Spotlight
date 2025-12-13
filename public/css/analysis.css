@@ -1088,7 +1088,7 @@ span.custom-checkbox {
   width: 100%;
   height: 100%;
   border-radius: 20px;
-  border: 5px solid var(--non-changeable-dark-purple);
+  border: 3px solid var(--non-changeable-dark-purple);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
   display: flex;
   justify-content: center;
@@ -1169,7 +1169,6 @@ span.custom-checkbox {
 /* -------------------- Trivia Card Back --------------------- */
 .flip-card .back {
   background: var(--trivia-card-back);
-  border: 3px solid var(--non-changeable-dark-purple);
   color: var(--back-trivia-title);
   flex-direction: column;
   gap: 10px;

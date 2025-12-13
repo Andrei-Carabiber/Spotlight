@@ -67,8 +67,83 @@
               <h1 class="main-title">
                 <span class="material-symbols-outlined">social_leaderboard</span> Your Top Artists
               </h1>
-              <!-- empty list, will be populated client-side -->
-              <ol class="list-data" id="artist-list"></ol>
+
+              <ol class="list-data" id="artist-list">
+                <li class="list-item" data-hours="12847">
+                  <div class="item-row">
+                    <span class="artist-rank">1</span>
+                    <div class="artist-info-wrapper">
+                      <div class="artist-text-row">
+                        <span class="artist-name">The Weeknd</span>
+                        <span class="hours">52 hours - <span class="percent">0.0%</span></span>
+                      </div>
+                      <div class="progress-bar">
+                        <div class="progress-fill-1" style="width: 99%"></div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="list-item" data-hours="11134">
+                  <div class="item-row">
+                    <span class="artist-rank">2</span>
+                    <div class="artist-info-wrapper">
+                      <div class="artist-text-row">
+                        <span class="artist-name">Taylor Swift</span>
+                        <span class="hours">52 hours - <span class="percent">0.0%</span></span>
+                      </div>
+                      <div class="progress-bar">
+                        <div class="progress-fill-2" style="width: 55%"></div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="list-item" data-hours="9892">
+                  <div class="item-row">
+                    <span class="artist-rank">3</span>
+                    <div class="artist-info-wrapper">
+                      <div class="artist-text-row">
+                        <span class="artist-name">Drake</span>
+                        <span class="hours">52 hours - <span class="percent">0.0%</span></span>
+                      </div>
+                      <div class="progress-bar">
+                        <div class="progress-fill-3" style="width: 22%"></div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="list-item" data-hours="8673">
+                  <div class="item-row">
+                    <span class="artist-rank">4</span>
+                    <div class="artist-info-wrapper">
+                      <div class="artist-text-row">
+                        <span class="artist-name">Billie Eilish</span>
+                        <span class="hours">52 hours - <span class="percent">0.0%</span></span>
+                      </div>
+                      <div class="progress-bar">
+                        <div class="progress-fill-4" style="width: 22%"></div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="list-item" data-hours="7521">
+                  <div class="item-row">
+                    <span class="artist-rank">5</span>
+                    <div class="artist-info-wrapper">
+                      <div class="artist-text-row">
+                        <span class="artist-name">Bad Bunny</span>
+                        <span class="hours">52 hours - <span class="percent">0.0%</span></span>
+                      </div>
+                      <div class="progress-bar">
+                        <div class="progress-fill-5" style="width: 10%"></div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ol>
             </div>
 
             <div class="stats-footer">
@@ -330,53 +405,6 @@
   document.getElementById('saveJpegBtn').addEventListener('click', saveShareAsJpeg);
 
   // Fetch top authors from server and populate
- async function refresh_top_authors() {
-  try {
-    const res = await fetch('/overview', { headers: { 'Accept': 'application/json' } });
-    if (!res.ok) throw new Error('Failed to fetch user data');
-
-    const data = await res.json();
-    const artistList = document.getElementById('artist-list');
-    artistList.innerHTML = '';
-
-    // Sort authors by msPlayed descending
-    const sortedAuthors = (data.authors || [])
-      .sort((a, b) => (b.msPlayed || 0) - (a.msPlayed || 0))
-      .slice(0, 5);
-    const maxHours = sortedAuthors[0]?.msPlayed || 1; // for progress calculation
-
-    sortedAuthors.forEach((author, index) => {
-      const hours = ((author.msPlayed || 0) / 3600000).toFixed(1); // convert ms -> hours
-      const percent = ((author.msPlayed || 0) / maxHours * 100).toFixed(0);
-
-      // Create the li element
-      const li = document.createElement('li');
-      li.className = 'list-item';
-      li.setAttribute('data-hours', author.msPlayed || 0);
-
-      li.innerHTML = `
-        <div class="item-row">
-          <span class="artist-rank">${index + 1}</span>
-          <div class="artist-info-wrapper">
-            <div class="artist-text-row">
-              <span class="artist-name">${author.name}</span>
-              <span class="hours">${hours} hours - <span class="percent">${percent}%</span></span>
-            </div>
-            <div class="progress-bar">
-              <div class="progress-fill-${index + 1}" style="width: ${percent}%"></div>
-            </div>
-          </div>
-        </div>
-      `;
-
-      artistList.appendChild(li);
-    });
-  } catch (err) {
-    console.error('Error loading top authors:', err);
-  }
-}
-
-document.addEventListener('DOMContentLoaded', refresh_top_authors);
 
 async function loadTrivia() {
     const res = await fetch('/trivia/allTrivia');

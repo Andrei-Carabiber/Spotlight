@@ -1274,6 +1274,8 @@ span.custom-checkbox {
   flex-direction: column;
   align-items: center;
   margin: 0 auto;
+  width: 100%;
+  /* Ensure it takes full width of container */
 }
 
 .trivia-info {
@@ -1293,15 +1295,38 @@ span.custom-checkbox {
 .trivia-name {
   flex: 1;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   text-align: left;
   gap: 8px;
+  min-width: 0;
+}
+
+.trivia-name p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  margin-right: 10px;
+  /* Add spacing to avoid overlap with value */
+}
+
+.trivia-name p:hover {
+  overflow-x: auto;
+  text-overflow: clip;
+  scrollbar-width: none;
+}
+
+.trivia-name p::-webkit-scrollbar {
+  display: none;
 }
 
 .trivia-name::before {
   content: counter(trivia-counter) ". ";
   font-size: clamp(0.75rem, 1.8vw, 0.875rem);
-  line-height: 1.5;
+  line-height: normal;
+  /* changed from 1.5 to normal to align better with single line */
   font-weight: bold;
   min-width: 15px;
   text-align: left;
@@ -1613,6 +1638,7 @@ span.custom-checkbox {
 .map-controls button:hover {
   background-color: var(--dropdown-selected-hover);
 }
+
 .map-controls button:active,
 .map-controls button.pressed {
   transform: scale(0.95);

@@ -229,139 +229,76 @@
           </div> <!-- /.card-2 -->
 
           <!-- Card 3: Top Songs & Fun Facts -->
-            <div class="stats-card card-3" aria-label="Top songs and fun facts card">
-            <div class="profile-section">
-                <div class="profile-icon"
-                style="background-image: url('<%= user.profilepicture && user.profilepicture.data ? '/profile/pfp/' + user._id : '/icons/profile-icon.png' %>');">
+<div class="stats-card card-3" aria-label="Top songs and fun facts card">
+    <div class="profile-section">
+        <div class="profile-icon"
+            style="background-image: url('<%= user.profilepicture && user.profilepicture.data ? '/profile/pfp/' + user._id : '/icons/profile-icon.png' %>');">
+        </div>
+        <div class="profile-info">
+            <h1>Spotlight <span>| All-Time Stats</span></h1>
+            <p>@<%= user.name %></p>
+        </div>
+    </div>
+
+    <div class="content">
+        <!-- Top Songs -->
+        <div class="songs-section">
+            <h2 class="section-title-small">Top Songs</h2>
+            <div class="song-list" aria-label="Top songs list">
+                <!-- dynamically populated -->
             </div>
-                <div class="profile-info">
-                <h1>Spotlight <span>| All-Time Stats</span></h1>
-                <p>@<%= user.name %></p>
-                </div>
+        </div>
+
+        <!-- Top Albums -->
+        <div class="albums-section" style="margin-top:1rem;">
+            <h2 class="section-title-small">Top Albums</h2>
+            <div class="album-list" role="list" aria-label="Top albums list">
+                <!-- dynamically populated -->
             </div>
+        </div>
 
-            <div class="content">
-                <!-- Top Songs -->
-                <div class="songs-section">
-                <h2 class="section-title-small">Top Songs</h2>
-
-                <div class="song-list" aria-label="Top songs list">
-                    <div class="song-item" role="listitem">
-                    <span class="song-rank" aria-hidden="true">1</span>
-                    <div class="song-info">
-                        <p class="song-title">Blinding Lights</p>
-                        <p class="song-artist">The Weeknd</p>
-                    </div>
-                    <span class="song-plays" aria-label="Plays">523 plays</span>
-                    </div>
-
-                    <div class="song-item" role="listitem">
-                    <span class="song-rank" aria-hidden="true">2</span>
-                    <div class="song-info">
-                        <p class="song-title">Anti-Hero</p>
-                        <p class="song-artist">Taylor Swift</p>
-                    </div>
-                    <span class="song-plays" aria-label="Plays">487 plays</span>
-                    </div>
-
-                    <div class="song-item" role="listitem">
-                    <span class="song-rank" aria-hidden="true">3</span>
-                    <div class="song-info">
-                        <p class="song-title">Flowers</p>
-                        <p class="song-artist">Miley Cyrus</p>
-                    </div>
-                    <span class="song-plays" aria-label="Plays">412 plays</span>
-                    </div>
-                </div>
-                </div>
-
-                <!-- Top Albums -->
-                <div class="albums-section" style="margin-top:1rem;">
-                <h2 class="section-title-small">Top Albums</h2>
-
-                <div class="album-list" role="list" aria-label="Top albums list">
-                    <div class="album-item" role="listitem">
-                    <span class="album-rank" aria-hidden="true">1</span>
-                    <div class="album-info">
-                        <p class="album-title">Midnights</p>
-                        <p class="album-artist">Taylor Swift</p>
-                    </div>
-                    <span class="album-plays" aria-label="Plays">523 plays</span>
-                    </div>
-
-                    <div class="album-item" role="listitem">
-                    <span class="album-rank" aria-hidden="true">2</span>
-                    <div class="album-info">
-                        <p class="album-title">After Hours</p>
-                        <p class="album-artist">The Weeknd</p>
-                    </div>
-                    <span class="album-plays" aria-label="Plays">523 plays</span>
-                    </div>
-
-                    <div class="album-item" role="listitem">
-                    <span class="album-rank" aria-hidden="true">3</span>
-                    <div class="album-info">
-                        <p class="album-title">Un Verano Sin Ti</p>
-                        <p class="album-artist">Bad Bunny</p>
-                    </div>
-                    <span class="album-plays" aria-label="Plays">523 plays</span>
-                    </div>
-                </div>
-                </div>
-
-                <!-- Fun Facts / Trivia -->
-                <div class="stats-footer">
-                <div class="extra-stats" aria-label="Fun facts">
-
-                    <div class="block">
-                    <div class="left" style="display:flex;gap:8px;align-items:center;">
-                        <!-- small decorative icon (keeps it HTML-only) -->
-                        
-                        <svg class="mini-icon" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                        <circle cx="12" cy="12" r="10" fill="rgba(255,255,255,0.08)"></circle>
-
-                        <!-- inner icon kept as a <g> so CSS can target it -->
-                        <g class="mini-icon-inner" stroke="#EAEFFE" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
-                            <polyline points="16 3 21 3 21 8"></polyline>
-                            <line x1="4" y1="20" x2="21" y2="3"></line>
-                            <polyline points="21 16 21 21 16 21"></polyline>
-                            <line x1="15" y1="15" x2="21" y2="21"></line>
-                            <line x1="4" y1="4" x2="9" y2="9"></line>
-                        </g>
-                        </svg>
-
-
-                        <div>
-                        <div class="trivias-title">
-                            Most Shuffled
-                        </div>
-                        <p class="trivia-title">Cruel Summer</p>
-                        <p class="trivia-detail" >Taylor Swift</p>
-                        </div>
-                    </div>
-                </div>
-
-                    <div class="block">
+        <!-- Fun Facts / Trivia -->
+        <div class="stats-footer">
+            <div class="extra-stats" aria-label="Fun facts">
+                <div class="block">
                     <div class="left" style="display:flex;gap:8px;align-items:center;">
                         <svg class="mini-icon" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                        <circle cx="12" cy="12" r="10" fill="rgba(255,255,255,0.08)"></circle>
-                        <path d="M9 8l6 4-6 4V8z" stroke="#EAEFFE" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                            <circle cx="12" cy="12" r="10" fill="rgba(255,255,255,0.08)"></circle>
+                            <g class="mini-icon-inner" stroke="#EAEFFE" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" fill="none">
+                                <polyline points="16 3 21 3 21 8"></polyline>
+                                <line x1="4" y1="20" x2="21" y2="3"></line>
+                                <polyline points="21 16 21 21 16 21"></polyline>
+                                <line x1="15" y1="15" x2="21" y2="21"></line>
+                                <line x1="4" y1="4" x2="9" y2="9"></line>
+                            </g>
                         </svg>
-
                         <div>
-                        <div class="trivias-title">
-                            First Song
-                        </div>
-                        <p class="trivia-title">One Dance</p>
-                        <p class="trivia-detail">Drake</p>
+                            <div class="trivias-title">Most Shuffled</div>
+                            <p class="trivia-title" id="most-shuffled-title">—</p>
+                            <p class="trivia-detail" id="most-shuffled-artist">—</p>
                         </div>
                     </div>
                 </div>
 
+                <div class="block">
+                    <div class="left" style="display:flex;gap:8px;align-items:center;">
+                        <svg class="mini-icon" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <circle cx="12" cy="12" r="10" fill="rgba(255,255,255,0.08)"></circle>
+                            <path d="M9 8l6 4-6 4V8z" stroke="#EAEFFE" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" fill="none" />
+                        </svg>
+                        <div>
+                            <div class="trivias-title">First Song</div>
+                            <p class="trivia-title" id="first-song-title">—</p>
+                            <p class="trivia-detail" id="first-song-artist">—</p>
+                        </div>
+                    </div>
                 </div>
-                </div>
-            </div> <!-- /.content -->
-            </div> <!-- /.card-3 -->
+            </div>
+        </div>
+    </div> <!-- /.content -->
+</div> <!-- /.card-3 -->
 
 
         </div> <!-- /.cards-container -->
@@ -490,7 +427,98 @@
 }
 
 document.addEventListener('DOMContentLoaded', refresh_top_authors);
+
+async function loadTrivia() {
+    const res = await fetch('/trivia/allTrivia');
+    spotifyData = await res.json();
+
+    // Update First Song
+    if (spotifyData?.oldestSong) {
+        const firstSong = spotifyData.oldestSong;
+        document.getElementById('first-song-title').textContent = firstSong.track;
+        document.getElementById('first-song-artist').textContent = firstSong.artist;
+    }
+}
+document.addEventListener('DOMContentLoaded', loadTrivia);
   </script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    try {
+        const res = await fetch('/overview', { headers: { 'Accept': 'application/json' } });
+        if (!res.ok) throw new Error('Failed to fetch user data');
+        const spotifyData = await res.json();
+
+        // --- Top 3 Songs ---
+        const topSongsContainer = document.querySelector('.card-3 .song-list');
+        if (topSongsContainer && spotifyData?.songs) {
+            topSongsContainer.innerHTML = '';
+            const topSongs = spotifyData.songs
+                .sort((a,b) => (b.count||0) - (a.count||0))
+                .slice(0,3);
+            topSongs.forEach((song,i) => {
+                const div = document.createElement('div');
+                div.className = 'song-item';
+                div.setAttribute('role','listitem');
+                div.innerHTML = `
+                    <span class="song-rank" aria-hidden="true">${i+1}</span>
+                    <div class="song-info">
+                        <p class="song-title">${song.name}</p>
+                        <p class="song-artist">${song.author}</p>
+                    </div>
+                    <span class="song-plays" aria-label="Plays">${song.count} plays</span>
+                `;
+                topSongsContainer.appendChild(div);
+            });
+        }
+
+        // --- Top 3 Albums ---
+        const topAlbumsContainer = document.querySelector('.card-3 .album-list');
+        if (topAlbumsContainer && spotifyData?.albums) {
+            topAlbumsContainer.innerHTML = '';
+            const topAlbums = spotifyData.albums
+                .sort((a,b) => (b.count||0) - (a.count||0))
+                .slice(0,3);
+            topAlbums.forEach((album,i) => {
+                const div = document.createElement('div');
+                div.className = 'album-item';
+                div.setAttribute('role','listitem');
+                div.innerHTML = `
+                    <span class="album-rank" aria-hidden="true">${i+1}</span>
+                    <div class="album-info">
+                        <p class="album-title">${album.name}</p>
+                        <p class="album-artist">${album.author}</p>
+                    </div>
+                    <span class="album-plays" aria-label="Plays">${album.count} plays</span>
+                `;
+                topAlbumsContainer.appendChild(div);
+            });
+        }
+
+        // --- Fun Facts ---
+        if (spotifyData?.songs?.length) {
+            const mostShuffled = spotifyData.songs
+                .filter(s => s.shuffle>0)
+                .sort((a,b) => b.shuffle - a.shuffle)[0];
+            const firstSong = spotifyData.songs[0];
+
+            if (mostShuffled) {
+                document.getElementById('most-shuffled-title').textContent = mostShuffled.name;
+                document.getElementById('most-shuffled-artist').textContent = mostShuffled.author;
+            }
+
+            if (spotifyData?.oldestSong) {
+                const firstSong = spotifyData.oldestSong;
+                document.getElementById('first-song-title').textContent = firstSong.track;
+                document.getElementById('first-song-artist').textContent = firstSong.artist;
+            }
+        }
+    } catch(err) {
+        console.error('Error loading top songs/albums:', err);
+    }
+});
+</script>
+
 
 </div> <!-- /.share-root -->
 </body>

@@ -119,6 +119,9 @@
 .share-root .artist-name, .share-root .year-name {
   font-size: 16px;
   color: #EAEFFE;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .share-root .artist-plays {
@@ -141,7 +144,7 @@
 }
 
 .share-root .artist-rank {
-  font-size: 1.5rem;
+  font-size: 18px;
   color: rgba(255, 255, 255, 0.6);
   width: 1.5rem;
 }
@@ -416,9 +419,12 @@
 .share-root .song-title,
 .share-root .album-title,
 .share-root .trivia-title {
-  font-size: 16px;
-  color: #EAEFFE;
-  margin: 0;
+    font-size: 16px;
+    color: #EAEFFE;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .share-root .trivia-item {
@@ -465,6 +471,9 @@
 .trivia-detail {
     font-size:13px;
     color:rgba(255, 255, 255, 0.6);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .trivia-title {

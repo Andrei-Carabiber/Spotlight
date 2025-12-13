@@ -467,8 +467,8 @@
                                 0).getDate(); days +=daysInPrevMonth; months--; } if (months < 0) { months +=12;
                                 years--; } return `${years} years, ${months} months, ${days} days ago`; } %>
 
-                                You first streamed "<%= trivia.oldestSong.track %>" (by <%= trivia.oldestSong.artist %>)
-                                        on <%= trivia.oldestSong.ts %>, which was <%= timeSince(trivia.oldestSong.ts) %>
+                                You first streamed "<%= trivia.oldestSong.oldestStreamed.name %>" (by <%= trivia.oldestSong.oldestStreamed.author %>)
+                                        on <%= trivia.oldestSong.oldestStreamed.ts %>, which was <%= timeSince(trivia.oldestSong.oldestStreamed.ts) %>
                                                 .
                                                 <br>
                                                 This song marks the very beginning of your Spotify journey.

@@ -85,83 +85,32 @@
               <h1 class="main-title">
                 <span class="material-symbols-outlined">social_leaderboard</span> Your Top Artists
               </h1>
-
               <ol class="list-data" id="artist-list">
-                <li class="list-item" data-hours="12847">
-                  <div class="item-row">
-                    <span class="artist-rank">1</span>
-                    <div class="artist-info-wrapper">
-                      <div class="artist-text-row">
-                        <span class="artist-name">The Weeknd</span>
-                        <span class="hours">52 hours - <span class="percent">0.0%</span></span>
-                      </div>
-                      <div class="progress-bar">
-                        <div class="progress-fill-1" style="width: 99%"></div>
-                      </div>
-                    </div>
-                  </div>
-                </li>
-
-                <li class="list-item" data-hours="11134">
-                  <div class="item-row">
-                    <span class="artist-rank">2</span>
-                    <div class="artist-info-wrapper">
-                      <div class="artist-text-row">
-                        <span class="artist-name">Taylor Swift</span>
-                        <span class="hours">52 hours - <span class="percent">0.0%</span></span>
-                      </div>
-                      <div class="progress-bar">
-                        <div class="progress-fill-2" style="width: 55%"></div>
+                <% for (let i = 0; i < 5; i++) { %>
+                  <li class="list-item" data-hours="<%= Math.round(data.authors[i].msPlayed / 3600000) %>">
+                    <div class="item-row">
+                      <span class="artist-rank"><%= i + 1 %></span>
+              
+                      <div class="artist-info-wrapper">
+                        <div class="artist-text-row">
+                          <span class="artist-name"><%= data.authors[i].name %></span>
+                          <span class="hours">
+                            <%= (data.authors[i].msPlayed / 3600000).toFixed(1) %> hours -
+                            <span class="percent"><%= (Math.round(data.authors[i].msPlayed / 3600000) / data.totalHours * 100).toFixed(1) %>%</span>
+                          </span>
+                        </div>
+              
+                        <div class="progress-bar">
+                          <div
+                            class="progress-fill-<%= i + 1 %>"
+                            style="width: <%= (Math.round(data.authors[i].msPlayed / 3600000) / data.totalHours * 100).toFixed(1) %>%"
+                          ></div>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </li>
-
-                <li class="list-item" data-hours="9892">
-                  <div class="item-row">
-                    <span class="artist-rank">3</span>
-                    <div class="artist-info-wrapper">
-                      <div class="artist-text-row">
-                        <span class="artist-name">Drake</span>
-                        <span class="hours">52 hours - <span class="percent">0.0%</span></span>
-                      </div>
-                      <div class="progress-bar">
-                        <div class="progress-fill-3" style="width: 22%"></div>
-                      </div>
-                    </div>
-                  </div>
-                </li>
-
-                <li class="list-item" data-hours="8673">
-                  <div class="item-row">
-                    <span class="artist-rank">4</span>
-                    <div class="artist-info-wrapper">
-                      <div class="artist-text-row">
-                        <span class="artist-name">Billie Eilish</span>
-                        <span class="hours">52 hours - <span class="percent">0.0%</span></span>
-                      </div>
-                      <div class="progress-bar">
-                        <div class="progress-fill-4" style="width: 22%"></div>
-                      </div>
-                    </div>
-                  </div>
-                </li>
-
-                <li class="list-item" data-hours="7521">
-                  <div class="item-row">
-                    <span class="artist-rank">5</span>
-                    <div class="artist-info-wrapper">
-                      <div class="artist-text-row">
-                        <span class="artist-name">Bad Bunny</span>
-                        <span class="hours">52 hours - <span class="percent">0.0%</span></span>
-                      </div>
-                      <div class="progress-bar">
-                        <div class="progress-fill-5" style="width: 10%"></div>
-                      </div>
-                    </div>
-                  </div>
-                </li>
-              </ol>
+                  </li>
+                <% } %>
+              </ol>              
             </div>
 
             <div class="stats-footer">

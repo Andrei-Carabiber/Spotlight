@@ -156,7 +156,10 @@ async function refresh_trivia_page() {
             // Oldest Streamed Song
             let oldestSongObj = await api.getOldestListenedSong();
 
-            trivia.oldestSong = oldestSongObj?.oldestSong;
+            let oldestSong = oldestSongObj.oldestSong;
+            let otherTwoRandom = oldestSongObj.twoRandoms;
+
+            trivia.oldestSong = { oldestStreamed: oldestSong, twoRandom: otherTwoRandom };
 
             // Highest Ms day
             let fiveHighestMs = await api.getHighestMsDay();

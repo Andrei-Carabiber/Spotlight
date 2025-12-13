@@ -61,7 +61,8 @@ router.get('/oldestListenedSong', async (req, res) => {
         if (!data || !data.songs) return res.status(404).json({ message: "Song data not found." });
 
         const oldestSong = analyzer.getOldestStreamedSong(data.songs);
-        res.json({ oldestSong });
+        const twoRandoms = analyzer.getTwoRandoms(data.songs);
+        res.json({ oldestSong, twoRandoms });
 
     } catch (err) {
         console.error("Error fetching most listened day:", err);

@@ -368,6 +368,7 @@ input:not(:placeholder-shown) {
 
 .pfp-filename {
     font-size: clamp(0.85rem, 1.5vw, 0.9rem);
+    overflow-wrap: anywhere;
 }
 
 .file-input {

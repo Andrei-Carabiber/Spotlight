@@ -1,6 +1,6 @@
 const chartColors = ['#37DAFE', '#53ED84', '#F27460', '#FF0087'];
 
-function refresh_genre_chart() {    
+function refresh_genre_chart() {
 
     const chartDom = document.getElementById('genreChart');
     if (chartDom) {
@@ -169,25 +169,79 @@ function refresh_genre_chart() {
 
             myChart.setOption(option);
 
-            // Synchronize hover with Genre Trends box
+            let hoveredSeries = null;
+
+            // Synchronize hover with Genre Trends box AND Tooltip
             myChart.on('mouseover', function (params) {
-                const seriesName = params.seriesName;
+                hoveredSeries = params.seriesName;
+
+                // Update Genre Trends box
                 const trendItems = document.querySelectorAll(".genre-trends .genre-info");
                 for (const item of trendItems) {
                     const nameEl = item.querySelector(".genre-name");
-                    if (nameEl && nameEl.textContent.trim() === seriesName) {
+                    if (nameEl && nameEl.textContent.trim() === hoveredSeries) {
                         item.style.opacity = '1';
+                        item.style.filter = 'none';
                     } else {
-                        item.style.opacity = '0.3';
+                        item.style.opacity = '0.5';
+                        item.style.filter = 'grayscale(100%)';
                     }
                 };
             });
 
             myChart.on('mouseout', function () {
+                hoveredSeries = null;
+
+                // Reset Genre Trends box
                 const trendItems = document.querySelectorAll(".genre-trends .genre-info");
                 for (const item of trendItems) {
                     item.style.opacity = '1';
+                    item.style.filter = 'none';
                 };
+            });
+
+            // Update formatter to respond to hoveredSeries
+            myChart.setOption({
+                tooltip: {
+                    formatter: function (params) {
+                        // params is an array in 'axis' trigger
+                        if (!Array.isArray(params)) {
+                            params = [params];
+                        }
+
+                        let html = `<div style="margin-bottom: 5px; font-weight: bold;">${params[0].axisValueLabel}</div>`;
+
+                        params.forEach(item => {
+                            const seriesName = item.seriesName;
+                            const value = item.value;
+                            const color = item.color;
+
+                            // Determine style based on hover state
+                            let opacity = '1';
+                            let filter = 'none';
+                            let weight = 'normal';
+
+                            if (hoveredSeries) {
+                                if (hoveredSeries === seriesName) {
+                                    weight = 'bold';
+                                } else {
+                                    opacity = '0.4';
+                                    filter = 'grayscale(100%)';
+                                }
+                            }
+
+                            const marker = `<span style="display:inline-block;margin-right:5px;border-radius:10px;width:10px;height:10px;background-color:${color};"></span>`;
+
+                            html += `<div style="display: flex; align-items: center; opacity: ${opacity}; filter: ${filter}; font-weight: ${weight}; margin-top: 3px;">
+                                ${marker}
+                                <span style="flex: 1; margin-right: 15px;">${seriesName}</span>
+                                <span>${value}</span>
+                            </div>`;
+                        });
+
+                        return html;
+                    }
+                }
             });
         };
         document.body.appendChild(echartsScript);

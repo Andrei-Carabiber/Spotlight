@@ -608,7 +608,10 @@ span.custom-checkbox {
   justify-content: center;
 }
 
-#delete-toggle-btn:hover, .cancel-delete-btn:hover, #reset-filters-btn:hover, .filter-button .dropdown-selected:hover {
+#delete-toggle-btn:hover,
+.cancel-delete-btn:hover,
+#reset-filters-btn:hover,
+.filter-button .dropdown-selected:hover {
   background-color: var(--other-button-hover);
 }
 
@@ -861,15 +864,15 @@ span.custom-checkbox {
   bottom: 0;
 }
 
-.modal{
-    padding: 2%;
-    position: absolute;
-    overflow: hidden;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%,-50%);
-    max-width: 100%;
-    width: clamp(20rem, 80%, 25rem);
+.modal {
+  padding: 2%;
+  position: absolute;
+  overflow: hidden;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 100%;
+  width: clamp(20rem, 80%, 25rem);
 }
 
 .modal-content {
@@ -942,6 +945,7 @@ span.custom-checkbox {
   background-color: var(--card-bar-color);
   box-shadow: 0 0px 8px rgba(0, 0, 0, 0.2);
   border-radius: 12px;
+  transition: opacity 0.3s ease, filter 0.3s ease;
 }
 
 .genre,
@@ -986,10 +990,10 @@ span.custom-checkbox {
 
 /* TRIVIA */
 .trivia-content {
-    display: flex;
-    flex-direction: column;
-    margin: 20px 3%;
-    gap: 20px;
+  display: flex;
+  flex-direction: column;
+  margin: 20px 3%;
+  gap: 20px;
 }
 
 .rows {
@@ -999,13 +1003,13 @@ span.custom-checkbox {
 }
 
 .flip-card {
-    position: relative;
-    perspective: 1000px; 
-    height: 410px;
-    flex: 1 1 calc(33.333% - 25px); 
-    max-width: calc(33.333% - 25px);
-    cursor: pointer;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  perspective: 1000px;
+  height: 410px;
+  flex: 1 1 calc(33.333% - 25px);
+  max-width: calc(33.333% - 25px);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .flip-card:hover {
@@ -1029,31 +1033,31 @@ span.custom-checkbox {
 .flip-card .front,
 .flip-card .back,
 .flip-card .info-side {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    border-radius: 20px;
-    border: 5px solid var(--non-changeable-dark-purple);
-    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    backface-visibility: hidden;
-    box-sizing: border-box;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  border: 5px solid var(--non-changeable-dark-purple);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backface-visibility: hidden;
+  box-sizing: border-box;
 }
 
 .flip-card .front {
-    background: var(--trivia-card-front);
-    border: 3px solid var(--non-changeable-dark-purple);
-    color: var(--general-text-color);
-    font-size: clamp(1.125rem, 2.5vw, 1.5rem);
-    font-weight: 700;
-    box-shadow: 
-        0 8px 20px rgba(138, 125, 240, 0.3),
-        inset 0 0 0 2px rgba(255, 255, 255, 0.2);
-    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
-    position: relative;
-    z-index: 2;
+  background: var(--trivia-card-front);
+  border: 3px solid var(--non-changeable-dark-purple);
+  color: var(--general-text-color);
+  font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+  font-weight: 700;
+  box-shadow:
+    0 8px 20px rgba(138, 125, 240, 0.3),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.2);
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 2;
 }
 
 .flip-card .front::before {
@@ -1072,14 +1076,14 @@ span.custom-checkbox {
 }
 
 .flip-card .front::after {
-    content: '?';
-    position: absolute;
-    bottom: 20px;
-    right: 25px;
-    font-size: clamp(2.5rem, 8vw, 4rem);
-    font-weight: 900;
-    color: rgba(45, 39, 75, 0.15);
-    transform: rotate(10deg);
+  content: '?';
+  position: absolute;
+  bottom: 20px;
+  right: 25px;
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  font-weight: 900;
+  color: rgba(45, 39, 75, 0.15);
+  transform: rotate(10deg);
 }
 
 .flip-card .back {
@@ -1265,10 +1269,10 @@ span.custom-checkbox {
   width: 100%;
   max-width: 350px;
   margin: 0 auto;
-  display: flex; 
-  flex-direction: column; 
-  align-items: center; 
-  justify-content: center; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
 }
 
@@ -1291,9 +1295,9 @@ span.custom-checkbox {
   box-shadow: 0 0px 8px rgba(0, 0, 0, 0.2);
   border: 0px solid;
   font-size: clamp(0.75rem, 1.8vw, 0.875rem);
-  white-space: normal; 
-  word-wrap: break-word; 
-  overflow-wrap: break-word; 
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
   flex: 1;
 }
 
@@ -1310,8 +1314,8 @@ span.custom-checkbox {
   flex-direction: column;
   gap: 5px;
   align-items: stretch;
-  width: 85%; 
-  max-width: 400px; 
+  width: 85%;
+  max-width: 400px;
   margin: 0 auto;
 }
 

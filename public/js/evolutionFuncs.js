@@ -17,14 +17,14 @@ function refresh_genre_chart() {
                     axisPointer: {
                         type: 'cross',
                         label: {
-                            backgroundColor: '#6a7985'
+                            backgroundColor: '#AFA2F6'
                         }
                     }
                 },
                 legend: {
                     data: topGenresYearList.topGenres,
                     textStyle: {
-                        color: '#EAEFFE'
+                        color: '#AFA2F6'
                     }
                 },
                 toolbox: {
@@ -37,8 +37,8 @@ function refresh_genre_chart() {
                         type: 'category',
                         boundaryGap: false,
                         data: topGenresYearList.years,
-                        axisLine: { lineStyle: { color: '#EAEFFE' } },
-                        axisLabel: { color: '#EAEFFE' }
+                        axisLine: { lineStyle: { color: '#AFA2F6' } },
+                        axisLabel: { color: '#AFA2F6' }
                     }
                 ],
                 yAxis: [
@@ -49,10 +49,10 @@ function refresh_genre_chart() {
                         nameGap: 50,
                         nameRotate: 90,
                         nameTextStyle: {
-                            color: '#EAEFFE',
+                            color: '#AFA2F6',
                             fontSize: 14,
                         },
-                        axisLabel: { color: '#EAEFFE' }
+                        axisLabel: { color: '#AFA2F6' }
                     }
                 ],
                 series: [

@@ -135,76 +135,26 @@
               </div>
 
               <ol class="list-data" id="genres-list">
-                <li class="list-item" data-hours="12847">
-                  <div class="item-row">
-                    <div class="artist-info-wrapper">
-                      <div class="artist-text-row">
-                        <span class="year-name">2025</span>
-                        <span class="genre">Pop - <span class="percent">0.0%</span></span>
-                      </div>
-                      <div class="progress-bar">
-                        <div class="progress-fill-1" style="width: 99%"></div>
-                      </div>
-                    </div>
-                  </div>
-                </li>
-
-                <li class="list-item" data-hours="12847">
-                  <div class="item-row">
-                    <div class="artist-info-wrapper">
-                      <div class="artist-text-row">
-                        <span class="year-name">2024</span>
-                        <span class="genre">Pop - <span class="percent">0.0%</span></span>
-                      </div>
-                      <div class="progress-bar">
-                        <div class="progress-fill-2" style="width: 44%"></div>
+                <% for (let i = 0; i < years.length; i++) { %>
+                  <li class="list-item">
+                    <div class="item-row">
+                      <div class="artist-info-wrapper">
+                        <div class="artist-text-row">
+                          <span class="year-name"><%= years[i] %></span>
+                          <span class="genre">
+                            <%= topGenres[i].genre %> -
+                            <span class="percent">0.0%</span>
+                          </span>
+                        </div>
+                        <div class="progress-bar">
+                          <div class="progress-fill-<%= i + 1 %>" style="width: 0%"></div>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </li>
-
-                <li class="list-item" data-hours="12847">
-                  <div class="item-row">
-                    <div class="artist-info-wrapper">
-                      <div class="artist-text-row">
-                        <span class="year-name">2023</span>
-                        <span class="genre">Pop - <span class="percent">0.0%</span></span>
-                      </div>
-                      <div class="progress-bar">
-                        <div class="progress-fill-3" style="width: 33%"></div>
-                      </div>
-                    </div>
-                  </div>
-                </li>
-
-                <li class="list-item" data-hours="12847">
-                  <div class="item-row">
-                    <div class="artist-info-wrapper">
-                      <div class="artist-text-row">
-                        <span class="year-name">2022</span>
-                        <span class="genre">Pop - <span class="percent">0.0%</span></span>
-                      </div>
-                      <div class="progress-bar">
-                        <div class="progress-fill-4" style="width: 22%"></div>
-                      </div>
-                    </div>
-                  </div>
-                </li>
-
-                <li class="list-item" data-hours="12847">
-                  <div class="item-row">
-                    <div class="artist-info-wrapper">
-                      <div class="artist-text-row">
-                        <span class="year-name">2021</span>
-                        <span class="genre">Pop - <span class="percent">0.0%</span></span>
-                      </div>
-                      <div class="progress-bar">
-                        <div class="progress-fill-5" style="width: 11%"></div>
-                      </div>
-                    </div>
-                  </div>
-                </li>
+                  </li>
+                <% } %>
               </ol>
+              
 
               <div class="stats-footer">
                 <div class="extra-stats-2">

@@ -27,8 +27,18 @@ router.get("/", async (req, res) => {
         const streak = analyzer.longestStreak(songs);
         const country = analyzer.countriesCount(songs).sort((a,b) => b.count - a.count)[0];
 
+        const years = analyzer.yearArray(songs)
+        const sliced = years.slice(years.length - 5, years.length);
+        const topGenres = sliced.map((a) => {
+            let year = Number(a);
+            let filtered = analyzer.songsFilters(songs, year * 10000000000, year * 10000000000 + 10000000000);
+            let topGenre = analyzer.genreCount(filtered)[0];
+            return topGenre;
+        })
+
+
         res.format({
-            'text/html': () => res.render('share/share1', { user: req.user, data: data, hour: hour, streak: streak, country: country}),
+            'text/html': () => res.render('share/share1', { user: req.user, data: data, hour: hour, streak: streak, country: country, topGenres: topGenres, years: sliced}),
             'default': () => res.status(404).send('Not existing')
         });
 

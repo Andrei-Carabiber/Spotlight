@@ -96,29 +96,6 @@ let analyzer = function () {
     }
 
     /**
-     * Returns detailed statistics about one specific song.
-     * Includes total minutes played, artist, album, count, skips, and shuffle count.
-     */
-    function songDetail(song, data) {
-        let id = song.id, name = "", ms = song.ms, author = "", album = "", count = song.count, skipped = 0, shuffle = 0;
-
-        data.forEach(e => {
-            if (e.spotify_track_uri === id) {
-                name = e.master_metadata_track_name;
-                author = e.master_metadata_album_artist_name;
-                album = e.master_metadata_album_album_name;
-            }
-        });
-
-        skipped = song.tsStats.filter(x => x.skipped).length;
-        shuffle = song.tsStats.filter(x => x.shuffle).length;
-        let stats = song.tsStats;
-        return { id, name, author, album, msPlayed: ms, count, skipped, shuffle, tsStats: stats };
-    }
-
-
-
-    /**
     * Returns total listening time in hours.
     * Counts EVERY playback event (ms_played of all items).
     */
@@ -758,7 +735,6 @@ let analyzer = function () {
     return {
         getData,
         mostStreamedSongs,
-        songDetail,
         totalHoursListened,
         genreCount,
         songsFilters,

@@ -25,7 +25,7 @@ function refresh_hours_per_year_chart() {
                     }
                 },
                 grid: {
-                    left: '3%',
+                    left: '10%',
                     right: '4%',
                     bottom: '3%',
                     containLabel: true
@@ -40,7 +40,7 @@ function refresh_hours_per_year_chart() {
                     type: 'value',
                     name: 'Hours',
                     nameLocation: 'middle',
-                    nameGap: 32,
+                    nameGap: 50,
                     nameRotate: 90,
                     nameTextStyle: {
                         color: '#EAEFFE',
@@ -93,7 +93,7 @@ function refresh_peak_hours_chart() {
                     }
                 },
                 grid: {
-                    left: '3%',
+                    left: '10%',
                     right: '4%',
                     bottom: '3%',
                     containLabel: true
@@ -108,7 +108,7 @@ function refresh_peak_hours_chart() {
                     type: 'value',
                     name: 'Plays',
                     nameLocation: 'middle',
-                    nameGap: 40,
+                    nameGap: 50,
                     nameRotate: 90,
                     nameTextStyle: {
                         color: '#EAEFFE',
@@ -128,6 +128,7 @@ function refresh_peak_hours_chart() {
                 series: [
                     {
                         data: patterns.countsArray,
+                        name: 'Plays',
                         type: 'bar'
                     }
                 ]

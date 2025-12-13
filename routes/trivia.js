@@ -142,10 +142,12 @@ router.get('/allTrivia', async (req, res) => {
         const peakDays = analyzer.peakWeekDay(data.songs);
 
         const playedOnce = analyzer.getFiveOneReproduction(data.songs);
-        const twoRandoms = analyzer.getTwoRandoms(data.songs);
+        let twoRandoms = analyzer.getTwoRandoms(data.songs);
         const playedOnceObj = {playedOnce, twoRandoms}
 
-        const oldestSong = analyzer.getOldestStreamedSong(data.songs);
+        const oldestSong = analyzer.getOldestStreamedSong(data.songs)
+        twoRandoms = analyzer.getTwoRandoms(data.songs);
+        const oldestSongObj = {oldestSong, twoRandoms};
 
         const highestMsDay = analyzer.highestMsDay(data.songs);
 
@@ -156,7 +158,7 @@ router.get('/allTrivia', async (req, res) => {
 
         const mostSkipped = analyzer.getTopFiveSkipped(data.songs);
 
-        const trivia = {peakDays, playedOnceObj, oldestSong, highestMsDay, topFiveShuffleObj, mostSkipped}
+        const trivia = {peakDays, playedOnceObj, oldestSongObj, highestMsDay, topFiveShuffleObj, mostSkipped}
 
         res.json(trivia);
 

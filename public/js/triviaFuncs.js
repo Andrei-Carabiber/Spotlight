@@ -26,17 +26,17 @@ function triviaQuiz() {
         "1": {
             question: "Which of these songs did you play only once?",
             answers: [
-                { text: trivia.playedOnce.playedOneTime[0]?.name + " - " + trivia.playedOnce.playedOneTime[0]?.author, correct: true },
-                { text: trivia.playedOnce.twoRandom[0].name + " - " + trivia.playedOnce.twoRandom[0].author, correct: false },
-                { text: trivia.playedOnce.twoRandom[1].name + " - " + trivia.playedOnce.twoRandom[1].author, correct: false }
+                { text: trivia.playedOnceObj.playedOnce[0]?.name + " - " + trivia.playedOnceObj.playedOnce[0]?.author, correct: true },
+                { text: trivia.playedOnceObj.twoRandoms[0].name + " - " + trivia.playedOnceObj.twoRandoms[0].author, correct: false },
+                { text: trivia.playedOnceObj.twoRandoms[1].name + " - " + trivia.playedOnceObj.twoRandoms[1].author, correct: false }
             ]
         },
         "2": {
             question: "Which song appeared most often while shuffle was on?",
             answers: [
-                { text: trivia.topFiveShuffle.random.name + " - " + trivia.topFiveShuffle.random.author, correct: false },
-                { text: trivia.topFiveShuffle.topFiveShuffle[3].name + " - " + trivia.topFiveShuffle.topFiveShuffle[3].author, correct: false },
-                { text: trivia.topFiveShuffle.topFiveShuffle[0].name + " - " + trivia.topFiveShuffle.topFiveShuffle[0].author, correct: true }
+                { text: trivia.topFiveShuffleObj.random.name + " - " + trivia.topFiveShuffleObj.random.author, correct: false },
+                { text: trivia.topFiveShuffleObj.topFiveShuffle[3].name + " - " + trivia.topFiveShuffleObj.topFiveShuffle[3].author, correct: false },
+                { text: trivia.topFiveShuffleObj.topFiveShuffle[0].name + " - " + trivia.topFiveShuffleObj.topFiveShuffle[0].author, correct: true }
             ]
         },
         "3": {
@@ -50,17 +50,17 @@ function triviaQuiz() {
         "4": {
             question: "What was the very first song you ever played on Spotify?",
             answers: [
-                { text: (trivia.oldestSong.twoRandom[0]?.name ?? "Unknown") + " - " + (trivia.oldestSong.twoRandom[0]?.author ?? ""), correct: false },
-                { text: trivia.oldestSong.oldestStreamed.name + " - " + trivia.oldestSong.oldestStreamed.author, correct: true },
-                { text: (trivia.oldestSong.twoRandom[1]?.name ?? "Unknown") + " - " + (trivia.oldestSong.twoRandom[1]?.author ?? ""), correct: false }
+                { text: (trivia.oldestSongObj.twoRandoms[0]?.name ?? "Unknown") + " - " + (trivia.oldestSongObj.twoRandoms[0]?.author ?? ""), correct: false },
+                { text: trivia.oldestSongObj.oldestSong.name + " - " + trivia.oldestSongObj.oldestSong.author, correct: true },
+                { text: (trivia.oldestSongObj.twoRandoms[1]?.name ?? "Unknown") + " - " + (trivia.oldestSongObj.twoRandoms[1]?.author ?? ""), correct: false }
             ]
         },
         "5": {
             question: "What day did you listen to songs the most?",
             answers: [
-                { text: trivia.fiveHighestMs.highestMsDay[4].date, correct: false },
-                { text: trivia.fiveHighestMs.highestMsDay[0].date, correct: true },
-                { text: trivia.fiveHighestMs.highestMsDay[3].date, correct: false }
+                { text: trivia.highestMsDay[4].date, correct: false },
+                { text: trivia.highestMsDay[0].date, correct: true },
+                { text: trivia.highestMsDay[3].date, correct: false }
             ]
         },
         "6": {

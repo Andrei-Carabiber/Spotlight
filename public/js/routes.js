@@ -145,35 +145,6 @@ async function refresh_trivia_page() {
         try {
             trivia = await api.getTrivia();
 
-
-            let playedOnceObj = await api.getFivePlayedOnce();
-
-            let playedOnce = playedOnceObj.playedOnce;
-            let twoRandom = playedOnceObj.twoRandoms;
-
-            trivia.playedOnce = { playedOneTime: playedOnce, twoRandom: twoRandom };
-
-            // Oldest Streamed Song
-            let oldestSongObj = await api.getOldestListenedSong();
-
-            let oldestSong = oldestSongObj.oldestSong;
-            let otherTwoRandom = oldestSongObj.twoRandoms;
-
-            trivia.oldestSong = { oldestStreamed: oldestSong, twoRandom: otherTwoRandom };
-
-            // Highest Ms day
-            let fiveHighestMs = await api.getHighestMsDay();
-            trivia.fiveHighestMs = fiveHighestMs;
-
-            // Top 5 shuffled songs
-            let shuffledSongs = await api.getTopFiveShuffle();
-            trivia.topFiveShuffle = shuffledSongs;
-
-            // Most skipped
-            let mostSkipped = await api.getMostSkipped();
-            trivia.mostSkipped = mostSkipped.mostSkipped;
-
-
             //Testing
             console.log(trivia)
         } catch (err) {

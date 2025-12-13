@@ -99,91 +99,26 @@
 
 
                             <div class="top-5">
-                                <!-- 1 -->
-                                <div class="trivia-info">
+                                <% for( let i = 0; i < trivia.playedOnceObj.playedOnce.length; i++ ) { %>
+
+                                    <div class="trivia-info">
                                     <div class="trivia-name">
-                                        <p><a href="https://open.spotify.com/track/<%= trivia.playedOnce.playedOneTime[0]?.id.split(':')[2] %>"
+                                        <p><a href="https://open.spotify.com/track/<%= trivia.playedOnceObj.playedOnce[i]?.id.split(':')[2] %>"
                                                 target="_blank" rel="noopener noreferrer"
                                                 onclick="event.stopPropagation(); window.open(this.href); return false;">
-                                                <%= trivia.playedOnce.playedOneTime[0]?.name + " - " +
-                                                    trivia.playedOnce.playedOneTime[0]?.author%>
+                                                <%= trivia.playedOnceObj.playedOnce[i]?.name + " - " +
+                                                    trivia.playedOnceObj.playedOnce[i]?.author%>
                                             </a></p>
                                     </div>
                                     <div class="trivia-value">
                                         <p>
-                                            <%= trivia.playedOnce.playedOneTime[0]?.firstListened %>
+                                            <%= trivia.playedOnceObj.playedOnce[i]?.firstListened %>
                                         </p>
                                     </div>
                                 </div>
-
-
-                                <!-- 2 -->
-                                <div class="trivia-info">
-                                    <div class="trivia-name">
-                                        <p><a href="https://open.spotify.com/track/<%= trivia.playedOnce.playedOneTime[1]?.id.split(':')[2] %>"
-                                                target="_blank" rel="noopener noreferrer"
-                                                onclick="event.stopPropagation(); window.open(this.href); return false;">
-                                                <%= trivia.playedOnce.playedOneTime[1]?.name + " - " +
-                                                    trivia.playedOnce.playedOneTime[1]?.author%>
-                                            </a></p>
-                                    </div>
-                                    <div class="trivia-value">
-                                        <p>
-                                            <%= trivia.playedOnce.playedOneTime[1]?.firstListened %>
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <!-- 3 -->
-                                <div class="trivia-info">
-                                    <div class="trivia-name">
-                                        <p><a href="https://open.spotify.com/track/<%= trivia.playedOnce.playedOneTime[2]?.id.split(':')[2] %>"
-                                                target="_blank" rel="noopener noreferrer"
-                                                onclick="event.stopPropagation(); window.open(this.href); return false;">
-                                                <%= trivia.playedOnce.playedOneTime[2]?.name + " - " +
-                                                    trivia.playedOnce.playedOneTime[2]?.author%>
-                                            </a></p>
-                                    </div>
-                                    <div class="trivia-value">
-                                        <p>
-                                            <%= trivia.playedOnce.playedOneTime[2]?.firstListened %>
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <!-- 4 -->
-                                <div class="trivia-info">
-                                    <div class="trivia-name">
-                                        <p><a href="https://open.spotify.com/track/<%= trivia.playedOnce.playedOneTime[3]?.id.split(':')[2] %>"
-                                                target="_blank" rel="noopener noreferrer"
-                                                onclick="event.stopPropagation(); window.open(this.href); return false;">
-                                                <%= trivia.playedOnce.playedOneTime[3]?.name + " - " +
-                                                    trivia.playedOnce.playedOneTime[3]?.author%>
-                                            </a></p>
-                                    </div>
-                                    <div class="trivia-value">
-                                        <p>
-                                            <%= trivia.playedOnce.playedOneTime[3]?.firstListened %>
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <!-- 5 -->
-                                <div class="trivia-info">
-                                    <div class="trivia-name">
-                                        <p><a href="https://open.spotify.com/track/<%= trivia.playedOnce.playedOneTime[4]?.id.split(':')[2] %>"
-                                                target="_blank" rel="noopener noreferrer"
-                                                onclick="event.stopPropagation(); window.open(this.href); return false;">
-                                                <%= trivia.playedOnce.playedOneTime[4]?.name + " - " +
-                                                    trivia.playedOnce.playedOneTime[4]?.author%>
-                                            </a></p>
-                                    </div>
-                                    <div class="trivia-value">
-                                        <p>
-                                            <%= trivia.playedOnce.playedOneTime[4]?.firstListened %>
-                                        </p>
-                                    </div>
-                                </div>
+                                
+                                <% } %>
+                                
 
                             </div>
 
@@ -219,90 +154,27 @@
                         <div class="info-content">
 
                             <div class="top-5">
-                                <!-- 1 -->
-                                <div class="trivia-info">
-                                    <div class="trivia-name">
-                                        <p><a href="https://open.spotify.com/track/<%= trivia.topFiveShuffle.topFiveShuffle[0].id.split(':')[2] %>"
-                                                target="_blank" rel="noopener noreferrer"
-                                                onclick="event.stopPropagation(); window.open(this.href); return false;">
-                                                <%= trivia.topFiveShuffle.topFiveShuffle[0].name %> - <%=
-                                                        trivia.topFiveShuffle.topFiveShuffle[0].author %>
-                                            </a></p>
-                                    </div>
-                                    <div class="trivia-value">
-                                        <p>
-                                            <%= trivia.topFiveShuffle.topFiveShuffle[0].shuffle %> times
-                                        </p>
-                                    </div>
-                                </div>
+                                <% for( let index = 0; index < trivia.topFiveShuffleObj.topFiveShuffle.length; index++ ) { %>
 
-                                <!-- 2 -->
-                                <div class="trivia-info">
+                                    <div class="trivia-info">
                                     <div class="trivia-name">
-                                        <p><a href="https://open.spotify.com/track/<%= trivia.topFiveShuffle.topFiveShuffle[1].id.split(':')[2] %>"
+                                        <p><a href="https://open.spotify.com/track/<%= trivia.topFiveShuffleObj.topFiveShuffle[index].id.split(':')[2] %>"
                                                 target="_blank" rel="noopener noreferrer"
                                                 onclick="event.stopPropagation(); window.open(this.href); return false;">
-                                                <%= trivia.topFiveShuffle.topFiveShuffle[1].name %> - <%=
-                                                        trivia.topFiveShuffle.topFiveShuffle[1].author %>
+                                                <%= trivia.topFiveShuffleObj.topFiveShuffle[index].name %> - <%=
+                                                        trivia.topFiveShuffleObj.topFiveShuffle[index].author %>
                                             </a></p>
                                     </div>
                                     <div class="trivia-value">
                                         <p>
-                                            <%= trivia.topFiveShuffle.topFiveShuffle[1].shuffle %> times
+                                            <%= trivia.topFiveShuffleObj.topFiveShuffle[index].shuffle %> times
                                         </p>
                                     </div>
                                 </div>
+                                
+                                <% } %>
+                                
 
-                                <!-- 3 -->
-                                <div class="trivia-info">
-                                    <div class="trivia-name">
-                                        <p><a href="https://open.spotify.com/track/<%= trivia.topFiveShuffle.topFiveShuffle[2].id.split(':')[2] %>"
-                                                target="_blank" rel="noopener noreferrer"
-                                                onclick="event.stopPropagation(); window.open(this.href); return false;">
-                                                <%= trivia.topFiveShuffle.topFiveShuffle[2].name %> - <%=
-                                                        trivia.topFiveShuffle.topFiveShuffle[2].author %>
-                                            </a></p>
-                                    </div>
-                                    <div class="trivia-value">
-                                        <p>
-                                            <%= trivia.topFiveShuffle.topFiveShuffle[2].shuffle %> times
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <!-- 4 -->
-                                <div class="trivia-info">
-                                    <div class="trivia-name">
-                                        <p><a href="https://open.spotify.com/track/<%= trivia.topFiveShuffle.topFiveShuffle[3].id.split(':')[2] %>"
-                                                target="_blank" rel="noopener noreferrer"
-                                                onclick="event.stopPropagation(); window.open(this.href); return false;">
-                                                <%= trivia.topFiveShuffle.topFiveShuffle[3].name %> - <%=
-                                                        trivia.topFiveShuffle.topFiveShuffle[3].author %>
-                                            </a></p>
-                                    </div>
-                                    <div class="trivia-value">
-                                        <p>
-                                            <%= trivia.topFiveShuffle.topFiveShuffle[3].shuffle %> times
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <!-- 5 -->
-                                <div class="trivia-info">
-                                    <div class="trivia-name">
-                                        <p><a href="https://open.spotify.com/track/<%= trivia.topFiveShuffle.topFiveShuffle[4].id.split(':')[2] %>"
-                                                target="_blank" rel="noopener noreferrer"
-                                                onclick="event.stopPropagation(); window.open(this.href); return false;">
-                                                <%= trivia.topFiveShuffle.topFiveShuffle[4].name %> - <%=
-                                                        trivia.topFiveShuffle.topFiveShuffle[4].author %>
-                                            </a></p>
-                                    </div>
-                                    <div class="trivia-value">
-                                        <p>
-                                            <%= trivia.topFiveShuffle.topFiveShuffle[4].shuffle %> times
-                                        </p>
-                                    </div>
-                                </div>
                             </div>
 
                         </div>
@@ -467,8 +339,8 @@
                                 0).getDate(); days +=daysInPrevMonth; months--; } if (months < 0) { months +=12;
                                 years--; } return `${years} years, ${months} months, ${days} days ago`; } %>
 
-                                You first streamed "<%= trivia.oldestSong.oldestStreamed.name %>" (by <%= trivia.oldestSong.oldestStreamed.author %>)
-                                        on <%= trivia.oldestSong.oldestStreamed.ts %>, which was <%= timeSince(trivia.oldestSong.oldestStreamed.ts) %>
+                                You first streamed "<%= trivia.oldestSongObj.oldestSong.name %>" (by <%= trivia.oldestSongObj.oldestSong.author %>)
+                                        on <%= trivia.oldestSongObj.oldestSong.ts %>, which was <%= timeSince(trivia.oldestSongObj.oldestSong.ts) %>
                                                 .
                                                 <br>
                                                 This song marks the very beginning of your Spotify journey.
@@ -505,75 +377,23 @@
 
 
                             <div class="top-5">
-                                <!-- 1 -->
-                                <div class="trivia-info">
-                                    <div class="trivia-name">
-                                        <p>
-                                            <%= trivia.fiveHighestMs.highestMsDay[0].date %>
-                                        </p>
-                                    </div>
-                                    <div class="trivia-value">
-                                        <p>
-                                            <%= trivia.fiveHighestMs.highestMsDay[0].ms%> minutes
-                                        </p>
-                                    </div>
-                                </div>
+                                <% for( let index = 0; index < trivia.highestMsDay.length; index++ ) { %>
 
-                                <!-- 2 -->
-                                <div class="trivia-info">
+                                    <div class="trivia-info">
                                     <div class="trivia-name">
                                         <p>
-                                            <%= trivia.fiveHighestMs.highestMsDay[1].date %>
+                                            <%= trivia.highestMsDay[index].date %>
                                         </p>
                                     </div>
                                     <div class="trivia-value">
                                         <p>
-                                            <%= trivia.fiveHighestMs.highestMsDay[1].ms%> minutes
+                                            <%= trivia.highestMsDay[index].ms%> minutes
                                         </p>
                                     </div>
                                 </div>
-
-                                <!-- 3 -->
-                                <div class="trivia-info">
-                                    <div class="trivia-name">
-                                        <p>
-                                            <%= trivia.fiveHighestMs.highestMsDay[2].date %>
-                                        </p>
-                                    </div>
-                                    <div class="trivia-value">
-                                        <p>
-                                            <%= trivia.fiveHighestMs.highestMsDay[2].ms%> minutes
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <!-- 4 -->
-                                <div class="trivia-info">
-                                    <div class="trivia-name">
-                                        <p>
-                                            <%= trivia.fiveHighestMs.highestMsDay[3].date %>
-                                        </p>
-                                    </div>
-                                    <div class="trivia-value">
-                                        <p>
-                                            <%= trivia.fiveHighestMs.highestMsDay[3].ms%> minutes
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <!-- 5 -->
-                                <div class="trivia-info">
-                                    <div class="trivia-name">
-                                        <p>
-                                            <%= trivia.fiveHighestMs.highestMsDay[4].date %>
-                                        </p>
-                                    </div>
-                                    <div class="trivia-value">
-                                        <p>
-                                            <%= trivia.fiveHighestMs.highestMsDay[4].ms%> minutes
-                                        </p>
-                                    </div>
-                                </div>
+                                
+                                <% } %>
+                                
 
                             </div>
 

@@ -1613,3 +1613,8 @@ span.custom-checkbox {
 .map-controls button:hover {
   background-color: var(--dropdown-selected-hover);
 }
+.map-controls button:active,
+.map-controls button.pressed {
+  transform: scale(0.95);
+  background-color: var(--dropdown-selected-hover);
+}

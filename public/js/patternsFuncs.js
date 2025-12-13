@@ -229,10 +229,21 @@ function refresh_location_map() {
 
         // Add keyboard zoom controls
         const zoomHandler = (e) => {
+            let btnId = null;
             if (e.key === "+" || e.key === "=") {
                 chart.zoomIn();
+                btnId = "zoomInBtn";
             } else if (e.key === "-" || e.key === "_") {
                 chart.zoomOut();
+                btnId = "zoomOutBtn";
+            }
+
+            if (btnId) {
+                const btn = document.getElementById(btnId);
+                if (btn) {
+                    btn.classList.add("pressed");
+                    setTimeout(() => btn.classList.remove("pressed"), 150);
+                }
             }
         };
 

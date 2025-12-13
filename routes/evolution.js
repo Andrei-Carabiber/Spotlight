@@ -10,9 +10,9 @@ router.get('/graphData', async (req, res) => {
         if (!req.user?.data) {
             return res.status(401).json({ message: "Not authenticated or no data available." });
         }
-        const data = await Data.findById(req.user.data);
+        const data = await Data.findById(req.user.data).select('songs').lean();
 
-        const songs = data.songs;
+        const songs = data ? data.songs : [];
         //console.log("before: ",songs)
         let topGenres = analyzer.genreCount(songs).slice(0, 4).map(g => g.genre);
         let years = analyzer.yearArray(songs);
@@ -20,7 +20,7 @@ router.get('/graphData', async (req, res) => {
         for (const year of years) {
             let yearNumber = Number(year) * 10000000000;
             let nextYear = yearNumber + 10000000000;
-            genresYears.push(analyzer.genreCount(analyzer.songsFilters(JSON.parse(JSON.stringify(songs)), yearNumber, nextYear)));
+            genresYears.push(analyzer.genreCount(analyzer.songsFilters(songs, yearNumber, nextYear)));
         }
         let topGenresYearList = [];
         topGenres.forEach(g => {

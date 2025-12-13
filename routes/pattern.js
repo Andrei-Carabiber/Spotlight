@@ -10,7 +10,7 @@ router.get('/graphData', async (req, res) => {
         if (!req.user || !req.user.data) {
             return res.status(401).json({ message: "Not authenticated or no data available." });
         }
-        const data = await Data.findById(req.user.data);
+        const data = await Data.findById(req.user.data).select('songs').lean();
 
         const songs = data ? data.songs : [];
 
@@ -26,7 +26,7 @@ router.get('/graphData', async (req, res) => {
             const year = years[index];
             let yearNumber = Number(year) * 10000000000;
             let nextYear = yearNumber + 10000000000;
-            hoursListenedPerYear.push({ [year]: analyzer.totalHoursListened(analyzer.songsFilters(JSON.parse(JSON.stringify(songs)), yearNumber, nextYear)) });
+            hoursListenedPerYear.push({ [year]: analyzer.totalHoursListened(analyzer.songsFilters(songs, yearNumber, nextYear)) });
         }
 
         const seasonalTrends = {

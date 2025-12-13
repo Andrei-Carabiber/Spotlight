@@ -46,6 +46,7 @@ async function refresh_overview_page() {
     initExpandableLists();
 
     intercept_links(document.querySelector('main'));
+    prefetchData();
 }
 
 async function refresh_evolution_page() {
@@ -811,4 +812,28 @@ async function refresh_page() {
     refresh_overview_page();
     refresh_evolution_page();
     refresh_patterns_page();
+}
+
+function prefetchData() {
+    // Prefetch Evolution Data
+    if (!topGenresYearList) {
+        api.getEvolutionData().then(res => {
+            console.log("Background: Fetched genre data");
+            topGenresYearList = { topGenresYearList: res.topGenresYearList };
+            topGenresYearList.years = res.years
+            topGenresYearList.topGenres = res.topGenres;
+        }).catch(err => console.log("Background fetch evolution failed", err));
+    }
+
+    // Prefetch Patterns Data
+    if (!patterns) {
+        api.getPatternData().then(res => {
+            console.log("Background: Fetched patterns data");
+            patterns = {};
+            let topHoursListened = res.listeningHours;
+            patterns.countsArray = topHoursListened.map(item => item.count);
+            patterns.hoursListenedPerYear = res.hoursListenedPerYear;
+            patterns.seasonalTrends = res.seasonalTrends;
+        }).catch(err => console.log("Background fetch patterns failed", err));
+    }
 }

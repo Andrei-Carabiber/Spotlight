@@ -104,7 +104,7 @@ function refresh_peak_hours_chart() {
                     axisLine: { lineStyle: { color: '#EAEFFE' } },
                     axisLabel: {
                         color: '#EAEFFE',
-                        rotate: -45, 
+                        rotate: 45, 
                         interval: 0 
                     }
                 },

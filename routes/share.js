@@ -32,7 +32,7 @@ router.get("/", async (req, res) => {
         const topGenres = sliced.map(a => {
             const year = Number(a);
         
-            const filtered = analyzer.songsFilters(
+            const filtered = analyzer.songsFilters2(
                 songs,
                 year * 10000000000,
                 year * 10000000000 + 10000000000

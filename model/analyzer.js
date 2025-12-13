@@ -133,7 +133,39 @@ let analyzer = function () {
      * Can be called without dates to ignore time filters, or without remove list to use all songs 
      */
 
-    function songsFilters(
+    function songsFilters(songs, dateStart = 0, dateEnd = 100000000000000, removedElements = null) { // Not tested
+        //console.log(songs)
+        let songList = songs;
+        //console.log(songList);
+        if (removedElements != null) {
+            songList = songs.filter(s =>
+                !removedElements.songs.some(id => id === s.id) &&
+                !removedElements.albums.some(albumName => albumName === s.album) &&
+                !removedElements.authors.some(authorName => authorName === s.author)
+            );
+        }
+        let list = [];
+        for (let i = 0; i < songList.length; i++) {
+            const song = songList[i];
+            let filteredTsStats = song.tsStats.filter(t => t.ts <= dateEnd && t.ts >= dateStart);
+            if (filteredTsStats.length > 0) {
+                // Create a shallow copy to preserve original song properties like genre, author, etc.
+                let s = { ...song };
+                s.count = filteredTsStats.length;
+                s.msPlayed = filteredTsStats.reduce(((a, b) => a + b.ms), 0);
+                s.skipped = filteredTsStats.filter(t => t.skipped).length;
+                s.shuffle = filteredTsStats.filter(t => t.shuffle).length;
+                s.tsStats = filteredTsStats;
+                list.push(s);
+            }
+        }
+        songList = list.filter(s => s.count > 0);
+        //console.log(songList)
+        return songList;
+    }
+    
+
+    function songsFilters2(
         songs,
         dateStart = 0,
         dateEnd = 100000000000000,
@@ -768,7 +800,8 @@ let analyzer = function () {
         getTopFiveShuffle,
         getTopFiveSkipped,
         averageNewSongsPerWeek,
-        calculateRepeatRate
+        calculateRepeatRate,
+        songsFilters2
     };
 };
 

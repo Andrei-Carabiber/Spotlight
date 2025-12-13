@@ -104,8 +104,8 @@ function refresh_peak_hours_chart() {
                     axisLine: { lineStyle: { color: '#EAEFFE' } },
                     axisLabel: {
                         color: '#EAEFFE',
-                        rotate: 45, 
-                        interval: 0 
+                        rotate: 45,
+                        interval: 0
                     }
                 },
                 yAxis: {
@@ -195,6 +195,10 @@ function refresh_location_map() {
     const renderMap = () => {
         // If the chart already exists, dispose it first
         if (chartDom._am5Root) {
+            if (chartDom._zoomHandler) {
+                window.removeEventListener("keydown", chartDom._zoomHandler);
+                chartDom._zoomHandler = null;
+            }
             chartDom._am5Root.dispose();
         }
 
@@ -217,8 +221,49 @@ function refresh_location_map() {
         const chart = root.container.children.push(
             am5map.MapChart.new(root, {
                 projection: am5map.geoMercator(),
+                panX: "translateX",
+                panY: "translateY",
+                wheelY: "none"
             })
         );
+
+        // Add keyboard zoom controls
+        const zoomHandler = (e) => {
+            let btnId = null;
+            if (e.key === "+" || e.key === "=") {
+                chart.zoomIn();
+                btnId = "zoomInBtn";
+            } else if (e.key === "-" || e.key === "_") {
+                chart.zoomOut();
+                btnId = "zoomOutBtn";
+            }
+
+            if (btnId) {
+                const btn = document.getElementById(btnId);
+                if (btn) {
+                    btn.classList.add("pressed");
+                    setTimeout(() => btn.classList.remove("pressed"), 150);
+                }
+            }
+        };
+
+        window.addEventListener("keydown", zoomHandler);
+        chartDom._zoomHandler = zoomHandler;
+
+        // Add button zoom controls
+        const zoomInBtn = document.getElementById("zoomInBtn");
+        const zoomOutBtn = document.getElementById("zoomOutBtn");
+
+        if (zoomInBtn && zoomOutBtn) {
+            // Remove old listeners by cloning (simplest way to clear anonymous listeners of previous closures)
+            const newZoomIn = zoomInBtn.cloneNode(true);
+            const newZoomOut = zoomOutBtn.cloneNode(true);
+            zoomInBtn.parentNode.replaceChild(newZoomIn, zoomInBtn);
+            zoomOutBtn.parentNode.replaceChild(newZoomOut, zoomOutBtn);
+
+            newZoomIn.addEventListener("click", () => chart.zoomIn());
+            newZoomOut.addEventListener("click", () => chart.zoomOut());
+        }
 
         const graticuleSeries = chart.series.unshift(
             am5map.GraticuleSeries.new(root, { step: 10 })

@@ -45,10 +45,10 @@
                     <div class="left-section">
                         <div class="title-logo">
                             <div class="circle">
-                                <a href="/"><img class="logo" src="/icons/logo.png" alt="Logo"></a>
+                                <a href="/analyzer"><img class="logo" src="/icons/logo.png" alt="Logo"></a>
                             </div>
                                 <h2>
-                                    Spotlight | Return to Homepage
+                                    Spotlight | Return to Analysis
                                 </h2>
                         </div>
                     </div>
@@ -517,5 +517,29 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
 </div> <!-- /.share-root -->
+<!-- Share tutorial -->
+<div class="share-tutorial" id="shareTutorial">
+  <div class="tutorial-header">
+    <span>How to Share</span>
+    <button class="tutorial-close" onclick="closeTutorial()">×</button>
+  </div>
+
+  <ol class="tutorial-steps">
+    <li>Swipe through your stats cards</li>
+    <li>Tap <strong>Save JPEG</strong> on each card</li>
+    <li>Send them to your friends</li>
+    <li>Compare your music taste 🎧</li>
+  </ol>
+</div>
+
+<script>
+function closeTutorial() {
+  const tutorial = document.getElementById('shareTutorial');
+  if (tutorial) {
+    tutorial.style.display = 'none';
+  }
+}
+</script>
+
 </body>
 </html>

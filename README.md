@@ -48,7 +48,7 @@ This application is built using Node.js and Express, serving dynamic content via
     yarn dev
     ```
 
-## Group Members
+## Team Members
 
  - Boccella Lidia
  - Carabiber Luca Andrei

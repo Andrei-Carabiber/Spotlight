@@ -1,3 +1,4 @@
+<!-- Top Songs -->
 <div class="top-header">
     <h5>Your Top Songs</h5>
 </div>
@@ -39,13 +40,14 @@
                     <p>Skipped: <%= song.skipped %> times</p>
                 </div>
             </li>
-
-            <% }); %>
+        <% }); %>
     </ol>
+
     <div class="pagination">
         <button class="page-btn prev-page" data-type="songs">«</button>
         <button class="page-btn next-page" data-type="songs">»</button>
     </div>
+    
     <% } else { %>
         <p>No song data available.</p>
-        <% } %>
+    <% } %>

@@ -39,6 +39,13 @@ function refresh_genre_chart() {
                         saveAsImage: {}
                     }
                 },
+                grid: {
+                    left: 60,
+                    right: 20,
+                    top: 40,
+                    bottom: 40,
+                    containLabel: true
+                },
                 xAxis: [
                     {
                         type: 'category',

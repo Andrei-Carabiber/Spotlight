@@ -1023,7 +1023,7 @@ span.custom-checkbox {
   line-height: 1.5;
   flex: 1;
   border-radius: 12px;
-  padding: 1.5% 1.5%;
+  padding: 20px;
   gap: 10px;
 }
 

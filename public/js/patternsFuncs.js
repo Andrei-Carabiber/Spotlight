@@ -1,5 +1,5 @@
 function cssVar(name) {
-  return getComputedStyle(document.body).getPropertyValue(name).trim();
+    return getComputedStyle(document.body).getPropertyValue(name).trim();
 }
 
 function refresh_hours_per_year_chart() {
@@ -196,6 +196,19 @@ function refresh_location_map() {
         value: countryCounts[code],
     }));
 
+    let minVal = Infinity;
+    let maxVal = -Infinity;
+
+    data.forEach(item => {
+        if (item.value < minVal) minVal = item.value;
+        if (item.value > maxVal) maxVal = item.value;
+    });
+
+    // Fallback if no data
+    if (minVal === Infinity) minVal = 0;
+    if (maxVal === -Infinity) maxVal = 0;
+
+
     const renderMap = () => {
         // If the chart already exists, dispose it first
         if (chartDom._am5Root) {
@@ -291,6 +304,7 @@ function refresh_location_map() {
                 min: am5.color(0xb4a7d6),
                 max: am5.color(0x20124d),
                 key: "fill",
+                logarithmic: true,
             },
         ]);
 
@@ -313,14 +327,15 @@ function refresh_location_map() {
                 orientation: "vertical",
                 startColor: am5.color(0xb4a7d6),
                 endColor: am5.color(0x20124d),
-                startText: "Low",
-                endText: "High",
+                startText: minVal,
+                endText: maxVal,
                 stepCount: 8,
                 x: am5.p100,
                 centerX: am5.p100,
                 paddingRight: 20,
                 paddingTop: 20,
                 paddingBottom: 20,
+                tooltipText: `Max: ${maxVal} plays`
             })
         );
 
@@ -332,11 +347,6 @@ function refresh_location_map() {
         heatLegend.endLabel.setAll({
             fontSize: 12,
             fill: heatLegend.get("endColor"),
-        });
-
-        polygonSeries.events.on("datavalidated", () => {
-            heatLegend.set("startValue", polygonSeries.getPrivate("valueLow"));
-            heatLegend.set("endValue", polygonSeries.getPrivate("valueHigh"));
         });
 
         // Switch map/globe

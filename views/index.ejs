@@ -43,7 +43,7 @@
                     <!-- Welcome message -->
                     <% if (user) { %>
                         <span class="welcome-msg">Welcome, <%= user.name %></span>
-                        <% } %>
+                    <% } %>
                 </div>
 
                 <% if (user) { %>
@@ -58,12 +58,13 @@
                             <button class="logout-btn" type="submit">Logout</button>
                         </form>
                     </div>
-                    <% } %>
+                <% } %>
             </section>
 
             <!-- Description -->
             <p class="description" style="margin-top: 80px;">Drop your Spotify data and watch your music story come to life — your top artists,
-                favorite songs, and listening trends, all in one vibe-filled dashboard.</p>
+                favorite songs, and listening trends, all in one vibe-filled dashboard.
+            </p>
 
             <!-- Features -->
             <section class="features">
@@ -93,184 +94,180 @@
                         <button class="redirect-btn" type="submit">Go to Analysis</button>
                     </form>
 
-                    <% } else /*logged in but not processed */ {%>
+                <% } else /*logged in but not processed */ {%>
+                    <section class="upload-section">
+                        <form action="/analyzer" method="POST" enctype="multipart/form-data">
+                            <div id="dropZone" class="upload-box">
+                                <img class="upload-icon" src="/icons/upload-icon.png" alt="Upload icon">
+                                <h4>Upload Your Spotify Data</h4>
 
-                        <section class="upload-section">
-                            <form action="/analyzer" method="POST" enctype="multipart/form-data">
-                                <div id="dropZone" class="upload-box">
-                                    <img class="upload-icon" src="/icons/upload-icon.png" alt="Upload icon">
-                                    <h4>Upload Your Spotify Data</h4>
+                                <!-- Show only before uploading a valid zip file -->
+                                <p id="instructions" class="instructions">
+                                    Drag and drop your Spotify data export file here, or click to browse
+                                </p>
+                                <label for="file-upload" id="chooseFileLabel" class="custom-file-upload">
+                                    Choose ZIP File
+                                </label>
+                                <input id="file-upload" name="spotifyData" type="file" accept=".zip,application/zip" required />
 
-                                    <!-- Show only before uploading a valid zip file -->
-                                    <p id="instructions" class="instructions">Drag and drop your Spotify data export
-                                        file here, or click to browse</p>
-                                    <label for="file-upload" id="chooseFileLabel" class="custom-file-upload">Choose ZIP
-                                        File</label>
-                                    <input id="file-upload" name="spotifyData" type="file" accept=".zip,application/zip"
-                                        required />
+                                <!-- Show only before uploading a valid zip file -->
+                                <p id="file-name" class="file-name">No file selected</p>
 
-                                    <!-- Show only before uploading a valid zip file -->
-                                    <p id="file-name" class="file-name">No file selected</p>
-
-                                    <!-- Show only after having uploaded a valid zip file -->
-                                    <div>
-                                        <button id="upload-button" type="submit" class="upload-button"
-                                            style="display: none;">Analyze</button>
-                                    </div>
+                                <!-- Show only after having uploaded a valid zip file -->
+                                <div>
+                                    <button id="upload-button" type="submit" class="upload-button" style="display: none;">
+                                        Analyze
+                                    </button>
                                 </div>
-                            </form>
-                            <p>Don't have your Spotify data? <a class="request-data"
-                                    href="https://www.spotify.com/it/account/privacy/" target="_blank">Request it from
-                                    Spotify</a></p>
-                        </section>
+                            </div>
+                        </form>
+                        <p>Don't have your Spotify data? 
+                            <a class="request-data" href="https://www.spotify.com/it/account/privacy/" target="_blank">
+                                Request it from Spotify
+                            </a>
+                        </p>
+                    </section>
+                <% } %>
 
-                        <% } %>
-
-                            <% } else /*not logged in */{%>
-
-                                <div class="user-controls">
-                                    <a class="link" href="/login">Login</a>
-                                    <a class="link" href="/register">Register</a>
-                                </div>
-
-                                <% } %>
-
-
-                                <!-- Community Insights -->
-                                <section class="community-insights">
-                                    <div class="title">
-                                        <span class="h8">Community Insights</span>
-                                        <p class="description">Join thousands of music lovers discovering their
-                                            listening patterns and exploring their Spotify data.</p>
-                                    </div>
-
-
-                                    <div class="swiper">
-                                        <div class="card-wrapper">
-                                            <ul class="card-list swiper-wrapper">
-                                                <li class="card-item swiper-slide">
-                                                    <div class="card-content" id="total-users-card">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="var(--community-insights-icon)">
-                                                                <path d="M0-240v-53q0-38.57 41.5-62.78Q83-380 150.38-380q12.16 0 23.39.5t22.23 2.15q-8 17.35-12 35.17-4 17.81-4 37.18v65H0Zm240 0v-65q0-32 17.5-58.5T307-410q32-20 76.5-30t96.5-10q53 0 97.5 10t76.5 30q32 20 49 46.5t17 58.5v65H240Zm540 0v-65q0-19.86-3.5-37.43T765-377.27q11-1.73 22.17-2.23 11.17-.5 22.83-.5 67.5 0 108.75 23.77T960-293v53H780Zm-480-60h360v-6q0-37-50.5-60.5T480-390q-79 0-129.5 23.5T300-305v5ZM149.57-410q-28.57 0-49.07-20.56Q80-451.13 80-480q0-29 20.56-49.5Q121.13-550 150-550q29 0 49.5 20.5t20.5 49.93q0 28.57-20.5 49.07T149.57-410Zm660 0q-28.57 0-49.07-20.56Q740-451.13 740-480q0-29 20.56-49.5Q781.13-550 810-550q29 0 49.5 20.5t20.5 49.93q0 28.57-20.5 49.07T809.57-410ZM480-480q-50 0-85-35t-35-85q0-51 35-85.5t85-34.5q51 0 85.5 34.5T600-600q0 50-34.5 85T480-480Zm.35-60Q506-540 523-557.35t17-43Q540-626 522.85-643t-42.5-17q-25.35 0-42.85 17.15t-17.5 42.5q0 25.35 17.35 42.85t43 17.5ZM480-300Zm0-300Z"/>
-                                                            </svg>
-                                                        <div class="card-title">Total Users</div>
-                                                        <p class="value">...</p>
-                                                        <p class="label">and growing every day</p>
-                                                    </div>
-                                                </li>
-
-                                                <li class="card-item swiper-slide">
-                                                    <div class="card-content" id="new-signups-card">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="var(--community-insights-icon)">
-                                                            <path d="M474-486q26-32 38.5-66t12.5-79q0-45-12.5-79T474-776q76-17 133.5 23T665-631q0 82-57.5 122T474-486Zm216 326v-94q0-51-26-95t-90-74q173 22 236.5 64T874-254v94H690Zm110-289v-100H700v-60h100v-100h60v100h100v60H860v100h-60Zm-485-32q-66 0-108-42t-42-108q0-66 42-108t108-42q66 0 108 42t42 108q0 66-42 108t-108 42ZM0-160v-94q0-35 18.5-63.5T68-360q72-32 128.5-46T315-420q62 0 118 14t128 46q31 14 50 42.5t19 63.5v94H0Zm315-381q39 0 64.5-25.5T405-631q0-39-25.5-64.5T315-721q-39 0-64.5 25.5T225-631q0 39 25.5 64.5T315-541ZM60-220h510v-34q0-16-8-30t-25-22q-69-32-117-43t-105-11q-57 0-104.5 11T92-306q-15 7-23.5 21.5T60-254v34Zm255-411Zm0 411Z"/>
-                                                        </svg>
-                                                        <div class="card-title">New Signups</div>
-                                                        <p class="value">...</p>
-                                                        <p class="label">this week</p>
-                                                    </div>
-                                                </li>
-
-                                                <li class="card-item swiper-slide">
-                                                    <div class="card-content" id="top-artist-card">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="var(--community-insights-icon)">
-                                                            <path d="M748-560h132v60h-83v235q0 47-29 76t-76 29q-47 0-76-29t-29-76q0-47 29-76t76-29q17 0 31 4t25 12v-206ZM80-160v-94q0-32 17-61.5t51-44.5q75-33 133.39-46.5Q339.78-420 400-420q47 0 90.5 7.5T581-388q-12 11-21.09 22.65Q550.82-353.7 544-340q-32-10-68-15t-76-5q-58 0-109 11t-119 43q-16 8-24 22.5t-8 29.5v34h390q4 19 11.5 34t18.5 26H80Zm320-321q-66 0-108-42t-42-108q0-66 42-108t108-42q66 0 108 42t42 108q0 66-42 108t-108 42Zm0-60q39 0 64.5-25.5T490-631q0-39-25.5-64.5T400-721q-39 0-64.5 25.5T310-631q0 39 25.5 64.5T400-541Zm0-90Zm0 411Z"/>
-                                                        </svg>
-                                                        <div class="card-title">Top Artist</div>
-                                                        <p class="artist">...</p>
-                                                        <p class="value">...</p>
-                                                        <p class="label">across all users</p>
-                                                    </div>
-                                                </li>
-
-                                                <li class="card-item swiper-slide">
-                                                    <div class="card-content" id="top-song-card">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" height="40px" viewBox="0 -960 960 960" width="40px" fill="var(--community-insights-icon)">
-                                                            <path d="M641.96-160q-48.63 0-82.63-34.04-34-34.04-34-82.67 0-48.62 33.45-82.62 33.44-34 81.22-34 14.31 0 27.32 2.5T692-382v-338h188v74H758.67v370q0 48.33-34.04 82.17Q690.59-160 641.96-160ZM120-320v-66.67h310.67V-320H120Zm0-166.67v-66.66h475.33v66.66H120Zm0-166.66V-720h475.33v66.67H120Z"/>
-                                                        </svg>
-                                                        <div class="card-title">Top Song</div>
-                                                        <p class="song">...</p>
-                                                        <p class="value">...</p>
-                                                        <p class="label">across all users</p>
-                                                    </div>
-                                                </li>
-
-                                                <li class="card-item swiper-slide">
-                                                    <div class="card-content" id="top-genre-card">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="var(--community-insights-icon)">
-                                                            <path d="M398.12-232Q449-232 484-267.58q35-35.59 35-86.42v-315h122v-60H474v275q-17-11-36.5-16.5T398-476q-50.83 0-86.42 35.62Q276-404.76 276-353.88t35.62 86.38q35.62 35.5 86.5 35.5Zm82.15 152q-82.74 0-155.5-31.5Q252-143 197.5-197.5t-86-127.34Q80-397.68 80-480.5t31.5-155.66Q143-709 197.5-763t127.34-85.5Q397.68-880 480.5-880t155.66 31.5Q709-817 763-763t85.5 127Q880-563 880-480.27q0 82.74-31.5 155.5Q817-252 763-197.68q-54 54.31-127 86Q563-80 480.27-80Zm.23-60Q622-140 721-239.5t99-241Q820-622 721.19-721T480-820q-141 0-240.5 98.81T140-480q0 141 99.5 240.5t241 99.5Zm-.5-340Z"/>
-                                                        </svg>
-                                                        <div class="card-title">Top Genre</div>
-                                                        <p class="genre">...</p>
-                                                        <p class="value">...</p>
-                                                        <p class="label">across all users</p>
-                                                    </div>
-                                                </li>
-
-                                                <li class="card-item swiper-slide">
-                                                    <div class="card-content" id="avg-listen-time-card">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" height="40px" viewBox="0 -960 960 960" width="40px" fill="var(--community-insights-icon)">
-                                                            <path d="M360-853.33V-920h240v66.67H360Zm86.67 444.66h66.66V-642h-66.66v233.33Zm33.33 328q-74 0-139.5-28.5T226-186.67q-49-49-77.5-114.5T120-440.67q0-74 28.5-139.5t77.5-114.5q49-49 114.5-77.5t139.5-28.5q65.33 0 123.67 21.67 58.33 21.67 105.66 61L762-770.67 808.67-724 756-671.33Q792.67-628 816.33-571 840-514 840-440.67q0 74-28.5 139.5T734-186.67q-49 49-114.5 77.5T480-80.67Zm0-66.66q122 0 207.67-85.67 85.66-85.67 85.66-207.67 0-122-85.66-207.66Q602-734 480-734q-122 0-207.67 85.67-85.66 85.66-85.66 207.66T272.33-233Q358-147.33 480-147.33ZM480-440Z"/>
-                                                        </svg>
-                                                        <div class="card-title">Listening Time</div>
-                                                        <p class="value">...</p>
-                                                        <p class="label">avg. per user</p>
-                                                    </div>
-                                                </li>
-
-                                                
-                                            </ul>
-
-                                            <!-- navigation & pagination -->
-                                            <div class="swiper-button-prev"></div>
-                                            <div class="swiper-button-next"></div>
-                                            <div class="swiper-pagination"></div>
-                                        </div>
-                                    </div>
-                                </section>
-        </main>
-
-
-
-        <!-- Footer Start -->
-    <footer>
-        <div class="grid-3">
-            <!-- website -->
-            <div class="footer-box">
-                <div class="footer-title">
-                    <a href="/"><img class="footer-logo" src="/icons/logo.png" alt="Footer Logo"></a>
-                    <span class="h7">Spotlight</span>
+            <% } else /*not logged in */{%>
+                <div class="user-controls">
+                    <a class="link" href="/login">Login</a>
+                    <a class="link" href="/register">Register</a>
                 </div>
-            <p>Discover your listening patterns and how your music taste has evolved over the years.</p>
-            </div>
+            <% } %>
 
-            <!-- about -->
-            <div class="footer-box">
-            <span class="h7">About</span>
-            <p><a href="credits.html">Credits & Attributions</a></p>
-            <p><a href="privacy.html">Privacy policy</a></p>
-            <p><a href="how.html">How it works</a></p>
-            </div>
 
-            <!-- note -->
-            <div class="footer-box">
-            <span class="h7">Note</span>
-            <p>This is an unofficial tool and is not in any way or manner affiliated with Spotify.</p>
+            <!-- Community Insights -->
+            <section class="community-insights">
+                <div class="title">
+                    <span class="h8">Community Insights</span>
+                        <p class="description">Join thousands of music lovers discovering their
+                            listening patterns and exploring their Spotify data.
+                        </p>
+                </div>
+
+
+                <div class="swiper">
+                    <div class="card-wrapper">
+                        <ul class="card-list swiper-wrapper">
+                            <li class="card-item swiper-slide">
+                                <div class="card-content" id="total-users-card">
+                                        <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="var(--community-insights-icon)">
+                                            <path d="M0-240v-53q0-38.57 41.5-62.78Q83-380 150.38-380q12.16 0 23.39.5t22.23 2.15q-8 17.35-12 35.17-4 17.81-4 37.18v65H0Zm240 0v-65q0-32 17.5-58.5T307-410q32-20 76.5-30t96.5-10q53 0 97.5 10t76.5 30q32 20 49 46.5t17 58.5v65H240Zm540 0v-65q0-19.86-3.5-37.43T765-377.27q11-1.73 22.17-2.23 11.17-.5 22.83-.5 67.5 0 108.75 23.77T960-293v53H780Zm-480-60h360v-6q0-37-50.5-60.5T480-390q-79 0-129.5 23.5T300-305v5ZM149.57-410q-28.57 0-49.07-20.56Q80-451.13 80-480q0-29 20.56-49.5Q121.13-550 150-550q29 0 49.5 20.5t20.5 49.93q0 28.57-20.5 49.07T149.57-410Zm660 0q-28.57 0-49.07-20.56Q740-451.13 740-480q0-29 20.56-49.5Q781.13-550 810-550q29 0 49.5 20.5t20.5 49.93q0 28.57-20.5 49.07T809.57-410ZM480-480q-50 0-85-35t-35-85q0-51 35-85.5t85-34.5q51 0 85.5 34.5T600-600q0 50-34.5 85T480-480Zm.35-60Q506-540 523-557.35t17-43Q540-626 522.85-643t-42.5-17q-25.35 0-42.85 17.15t-17.5 42.5q0 25.35 17.35 42.85t43 17.5ZM480-300Zm0-300Z"/>
+                                        </svg>
+                                    <div class="card-title">Total Users</div>
+                                    <p class="value">...</p>
+                                    <p class="label">and growing every day</p>
+                                </div>
+                            </li>
+
+                            <li class="card-item swiper-slide">
+                                <div class="card-content" id="new-signups-card">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="var(--community-insights-icon)">
+                                        <path d="M474-486q26-32 38.5-66t12.5-79q0-45-12.5-79T474-776q76-17 133.5 23T665-631q0 82-57.5 122T474-486Zm216 326v-94q0-51-26-95t-90-74q173 22 236.5 64T874-254v94H690Zm110-289v-100H700v-60h100v-100h60v100h100v60H860v100h-60Zm-485-32q-66 0-108-42t-42-108q0-66 42-108t108-42q66 0 108 42t42 108q0 66-42 108t-108 42ZM0-160v-94q0-35 18.5-63.5T68-360q72-32 128.5-46T315-420q62 0 118 14t128 46q31 14 50 42.5t19 63.5v94H0Zm315-381q39 0 64.5-25.5T405-631q0-39-25.5-64.5T315-721q-39 0-64.5 25.5T225-631q0 39 25.5 64.5T315-541ZM60-220h510v-34q0-16-8-30t-25-22q-69-32-117-43t-105-11q-57 0-104.5 11T92-306q-15 7-23.5 21.5T60-254v34Zm255-411Zm0 411Z"/>
+                                    </svg>
+                                    <div class="card-title">New Signups</div>
+                                    <p class="value">...</p>
+                                    <p class="label">this week</p>
+                                </div>
+                            </li>
+
+                            <li class="card-item swiper-slide">
+                                <div class="card-content" id="top-artist-card">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="var(--community-insights-icon)">
+                                        <path d="M748-560h132v60h-83v235q0 47-29 76t-76 29q-47 0-76-29t-29-76q0-47 29-76t76-29q17 0 31 4t25 12v-206ZM80-160v-94q0-32 17-61.5t51-44.5q75-33 133.39-46.5Q339.78-420 400-420q47 0 90.5 7.5T581-388q-12 11-21.09 22.65Q550.82-353.7 544-340q-32-10-68-15t-76-5q-58 0-109 11t-119 43q-16 8-24 22.5t-8 29.5v34h390q4 19 11.5 34t18.5 26H80Zm320-321q-66 0-108-42t-42-108q0-66 42-108t108-42q66 0 108 42t42 108q0 66-42 108t-108 42Zm0-60q39 0 64.5-25.5T490-631q0-39-25.5-64.5T400-721q-39 0-64.5 25.5T310-631q0 39 25.5 64.5T400-541Zm0-90Zm0 411Z"/>
+                                    </svg>
+                                    <div class="card-title">Top Artist</div>
+                                    <p class="artist">...</p>
+                                    <p class="value">...</p>
+                                    <p class="label">across all users</p>
+                                </div>
+                            </li>
+
+                            <li class="card-item swiper-slide">
+                                <div class="card-content" id="top-song-card">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="40px" viewBox="0 -960 960 960" width="40px" fill="var(--community-insights-icon)">
+                                        <path d="M641.96-160q-48.63 0-82.63-34.04-34-34.04-34-82.67 0-48.62 33.45-82.62 33.44-34 81.22-34 14.31 0 27.32 2.5T692-382v-338h188v74H758.67v370q0 48.33-34.04 82.17Q690.59-160 641.96-160ZM120-320v-66.67h310.67V-320H120Zm0-166.67v-66.66h475.33v66.66H120Zm0-166.66V-720h475.33v66.67H120Z"/>
+                                    </svg>
+                                    <div class="card-title">Top Song</div>
+                                    <p class="song">...</p>
+                                    <p class="value">...</p>
+                                    <p class="label">across all users</p>
+                                </div>
+                            </li>
+
+                            <li class="card-item swiper-slide">
+                                <div class="card-content" id="top-genre-card">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="var(--community-insights-icon)">
+                                        <path d="M398.12-232Q449-232 484-267.58q35-35.59 35-86.42v-315h122v-60H474v275q-17-11-36.5-16.5T398-476q-50.83 0-86.42 35.62Q276-404.76 276-353.88t35.62 86.38q35.62 35.5 86.5 35.5Zm82.15 152q-82.74 0-155.5-31.5Q252-143 197.5-197.5t-86-127.34Q80-397.68 80-480.5t31.5-155.66Q143-709 197.5-763t127.34-85.5Q397.68-880 480.5-880t155.66 31.5Q709-817 763-763t85.5 127Q880-563 880-480.27q0 82.74-31.5 155.5Q817-252 763-197.68q-54 54.31-127 86Q563-80 480.27-80Zm.23-60Q622-140 721-239.5t99-241Q820-622 721.19-721T480-820q-141 0-240.5 98.81T140-480q0 141 99.5 240.5t241 99.5Zm-.5-340Z"/>
+                                    </svg>
+                                    <div class="card-title">Top Genre</div>
+                                    <p class="genre">...</p>
+                                    <p class="value">...</p>
+                                    <p class="label">across all users</p>
+                                </div>
+                            </li>
+
+                            <li class="card-item swiper-slide">
+                                <div class="card-content" id="avg-listen-time-card">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="40px" viewBox="0 -960 960 960" width="40px" fill="var(--community-insights-icon)">
+                                        <path d="M360-853.33V-920h240v66.67H360Zm86.67 444.66h66.66V-642h-66.66v233.33Zm33.33 328q-74 0-139.5-28.5T226-186.67q-49-49-77.5-114.5T120-440.67q0-74 28.5-139.5t77.5-114.5q49-49 114.5-77.5t139.5-28.5q65.33 0 123.67 21.67 58.33 21.67 105.66 61L762-770.67 808.67-724 756-671.33Q792.67-628 816.33-571 840-514 840-440.67q0 74-28.5 139.5T734-186.67q-49 49-114.5 77.5T480-80.67Zm0-66.66q122 0 207.67-85.67 85.66-85.67 85.66-207.67 0-122-85.66-207.66Q602-734 480-734q-122 0-207.67 85.67-85.66 85.66-85.66 207.66T272.33-233Q358-147.33 480-147.33ZM480-440Z"/>
+                                    </svg>
+                                    <div class="card-title">Listening Time</div>
+                                    <p class="value">...</p>
+                                    <p class="label">avg. per user</p>
+                                </div>
+                            </li>              
+                        </ul>
+
+                        <!-- Navigation & Pagination -->
+                        <div class="swiper-button-prev"></div>
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Footer Start -->
+        <footer>
+            <div class="grid-3">
+                <!-- website -->
+                <div class="footer-box">
+                    <div class="footer-title">
+                        <a href="/"><img class="footer-logo" src="/icons/logo.png" alt="Footer Logo"></a>
+                        <span class="h7">Spotlight</span>
+                    </div>
+                <p>Discover your listening patterns and how your music taste has evolved over the years.</p>
+                </div>
+
+                <!-- about -->
+                <div class="footer-box">
+                <span class="h7">About</span>
+                <p><a href="credits.html">Credits & Attributions</a></p>
+                <p><a href="privacy.html">Privacy policy</a></p>
+                <p><a href="how.html">How it works</a></p>
+                </div>
+
+                <!-- note -->
+                <div class="footer-box">
+                <span class="h7">Note</span>
+                <p>This is an unofficial tool and is not in any way or manner affiliated with Spotify.</p>
+                </div>
             </div>
-         </div>
-         <!-- copyright -->
-          <hr class="divider">
-        <div style="margin: 0px 6%;">
-            <p>&copy; 2025 Spotlight — Last updated Dec 14, 2025</p>
-        </div>
- 
-    </footer>
-    <!-- Footer End -->
+            <!-- copyright -->
+            <hr class="divider">
+            <div style="margin: 0px 6%;">
+                <p>&copy; 2025 Spotlight — Last updated Dec 14, 2025</p>
+            </div>
+    
+        </footer>
+        <!-- Footer End -->
 
         <!-- UPLOAD BOX SCRIPT -->
         <script>
             const dropZone = document.getElementById("dropZone");
 
-            // Only run the upload script if the dropZone element exists on the page
             if (dropZone) {
                 const fileInput = document.getElementById("file-upload");
                 const fileNameText = document.getElementById("file-name");
@@ -325,26 +322,26 @@
 
 
                 // File selected through the file input
-                fileInput.addEventListener("change", () => { // "change" is used every time the user selects a file to upload
-                    const file = fileInput.files[0]; // a file list containing all files the user selected, but we take only the first one
-                    handleFile(file); // checks if it's a valid zip file and handles it accordingly
+                fileInput.addEventListener("change", () => {
+                    const file = fileInput.files[0]; 
+                    handleFile(file); 
                 });
 
                 // Drag & drop events
                 dropZone.addEventListener("dragover", (e) => {
-                    e.preventDefault(); // file is dropped in the upload-box, not opened in the browser
+                    e.preventDefault(); 
                     dropZone.classList.add("dragover"); // for css 
                 });
 
                 dropZone.addEventListener("dragleave", () => {
-                    dropZone.classList.remove("dragover"); // recognizes when the user moves the cursor outside the upload box
+                    dropZone.classList.remove("dragover");
                 });
 
                 dropZone.addEventListener("drop", (e) => {
                     e.preventDefault();
                     dropZone.classList.remove("dragover");
 
-                    const droppedFile = e.dataTransfer.files[0]; // list of files that were dropped, but we consider only the first one
+                    const droppedFile = e.dataTransfer.files[0]; 
                     if (droppedFile) {
                         handleFile(droppedFile);
                     }
@@ -354,7 +351,7 @@
                 dropZone.addEventListener("click", (e) => {
                     if (e.target === uploadBtn || e.target === chooseFileLabel) return;
 
-                    fileInput.click(); // lets user select a file
+                    fileInput.click(); 
                 });
             }
         </script>

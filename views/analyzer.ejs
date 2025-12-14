@@ -1,6 +1,6 @@
 <%# This is the file that should open after clicking the "Analyze" button in the homepage (index.ejs) %>
-    <!DOCTYPE html>
-    <html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 
     <head>
         <meta charset="UTF-8">
@@ -32,32 +32,29 @@
                                 <h2>
                                     <%= user.name %>'s Spotify Analysis
                                 </h2>
-                                <% } else { %>
-                                    <h2>Your Spotify Analysis</h2>
-                                    <% } %>
+                            <% } else { %>
+                                <h2>Your Spotify Analysis</h2>
+                            <% } %>
                         </div>
                     </div>
 
                     <div class="right-section">
-                        
                         <form action="/share" method="GET">
                             <button type="submit" id="share" class="share-button">
                                 <img class="share-icon" src="/icons/share-icon.png" alt="Share icon">
                                 Share
                             </button>
                         </form>                        
-                        <!-- <div id="share" style="display:none;" class="hidden-capture">
-                            <%- //include("share/share1", { data: data }) %>
-                        </div>-->
+
                         <a href="/profile">
                             <img class="user-image"
                                 src="<%= user.profilepicture && user.profilepicture.data ? '/profile/pfp/' + user._id : '/icons/profile-icon.png' %>"
                                 alt="Profile Icon" id="profile-img"
-                                data-has-custom="<%= !!(user.profilepicture && user.profilepicture.data) %>" />
+                                data-has-custom="<%= !!(user.profilepicture && user.profilepicture.data) %>" 
+                            >
                         </a>
                     </div>
                 </header>
-
                 <div class="about">Insights from your <%= data.songs.length %> tracks</div>
             </section>
 
@@ -67,39 +64,39 @@
         </div>
 
         <!-- Footer Start -->
-    <footer>
-        <div class="grid-3">
-            <!-- website -->
-            <div class="footer-box">
-                <div class="footer-title">
-                    <a href="/"><img class="footer-logo" src="/icons/logo.png" alt="Footer Logo"></a>
-                    <span class="h7">Spotlight</span>
+        <footer>
+            <div class="grid-3">
+                <!-- website -->
+                <div class="footer-box">
+                    <div class="footer-title">
+                        <a href="/"><img class="footer-logo" src="/icons/logo.png" alt="Footer Logo"></a>
+                        <span class="h7">Spotlight</span>
+                    </div>
+                <p>Discover your listening patterns and how your music taste has evolved over the years.</p>
                 </div>
-            <p>Discover your listening patterns and how your music taste has evolved over the years.</p>
-            </div>
 
-            <!-- about -->
-            <div class="footer-box">
-            <span class="h7">About</span>
-            <p><a href="credits.html">Credits & Attributions</a></p>
-            <p><a href="privacy.html">Privacy policy</a></p>
-            <p><a href="how.html">How it works</a></p>
-            </div>
+                <!-- about -->
+                <div class="footer-box">
+                <span class="h7">About</span>
+                <p><a href="credits.html">Credits & Attributions</a></p>
+                <p><a href="privacy.html">Privacy policy</a></p>
+                <p><a href="how.html">How it works</a></p>
+                </div>
 
-            <!-- note -->
-            <div class="footer-box">
-            <span class="h7">Note</span>
-            <p>This is an unofficial tool and is not in any way or manner affiliated with Spotify.</p>
+                <!-- note -->
+                <div class="footer-box">
+                <span class="h7">Note</span>
+                <p>This is an unofficial tool and is not in any way or manner affiliated with Spotify.</p>
+                </div>
             </div>
-         </div>
-         <!-- copyright -->
-          <hr class="divider">
-        <div style="margin: 0px 6%;">
-            <p>&copy; 2025 Spotlight — Last updated Dec 14, 2025</p>
-        </div>
- 
-    </footer>
-    <!-- Footer End -->
+            <!-- copyright -->
+            <hr class="divider">
+            <div style="margin: 0px 6%;">
+                <p>&copy; 2025 Spotlight — Last updated Dec 14, 2025</p>
+            </div>
+    
+        </footer>
+        <!-- Footer End -->
 
         <script>
             document.addEventListener('DOMContentLoaded', () => {
@@ -114,56 +111,6 @@
         <script src="js/views.js"></script>
         <script src="js/routes.js"></script>
         <script src="js/api-client.js"></script>
-        <!-- <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
-        <script>
-            async function captureAndDownload(elementId, fileName) {
-                const element = document.getElementById(elementId);
-
-                // Clone the element to render it properly without affecting the UI
-                const clone = element.cloneNode(true);
-
-                // Style the clone to be visible but behind everything
-                clone.style.display = "inline-block"; // Ensure it fits the content width
-                clone.style.position = "fixed";
-                clone.style.top = "0";
-                clone.style.left = "0";
-                clone.style.zIndex = "-9999";
-                clone.style.opacity = "0"; // Hide from user
-                clone.style.pointerEvents = "none"; // Prevent interaction
-
-                document.body.appendChild(clone);
-
-                // Wait for layout to settle
-                await new Promise(resolve => setTimeout(resolve, 100));
-
-                try {
-                    const dataUrl = await htmlToImage.toPng(clone, {
-                        pixelRatio: 2,
-                        backgroundColor: "white",
-                        style: { opacity: '1' } // Force visible in the generated image
-                    });
-                    const link = document.createElement("a");
-                    link.download = fileName;
-                    link.href = dataUrl;
-                    link.click();
-                } catch (error) {
-                    console.error('Error generating image:', error);
-                } finally {
-                    document.body.removeChild(clone);
-                }
-            }
-
-            document.getElementById("share").addEventListener("click", async () => {
-                // Download all 3 images sequentially
-                await captureAndDownload("share1", "share1.png");
-                await captureAndDownload("share2", "share2.png");
-                await captureAndDownload("share3", "share3.png");
-            });
-        </script> -->
-
-
-
-
+        
     </body>
-
-    </html>
+</html>

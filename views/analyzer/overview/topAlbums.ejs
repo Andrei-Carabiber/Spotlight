@@ -1,4 +1,4 @@
-
+<!-- Top Albums -->
 <div class="top-header">
     <div class="header-title">
         <h5>Your Top Albums</h5>
@@ -35,12 +35,14 @@
                     <p>Skipped: <%= album.skipped %> times</p>
                 </div>
             </li>
-            <% }); %>
+        <% }); %>
     </ol>
+
     <div class="pagination">
         <button class="page-btn prev-page" data-type="albums">«</button>
         <button class="page-btn next-page" data-type="albums">»</button>
     </div>
+    
     <% } else { %>
         <p>No album data available.</p>
-        <% } %>
+    <% } %>

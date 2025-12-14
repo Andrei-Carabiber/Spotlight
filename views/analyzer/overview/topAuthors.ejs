@@ -1,5 +1,4 @@
-
-
+<!-- Top Authors -->
 <div class="top-header">
     <h5>Your Top Artists</h5>
 </div>
@@ -10,25 +9,24 @@
             
             <li class="list-item expandable">
                 <div class="item-row">
-                <input type="checkbox" class="delete-checkbox">
-                <span class="custom-checkbox"></span>
+                    <input type="checkbox" class="delete-checkbox">
+                    <span class="custom-checkbox"></span>
                 
-                <div class="artist-info-wrapper">
-                    <div class="artist-text-row">
-                        <span class="artist-name">
-                            <%= author.name %>
-                        </span>
-                        <% const percent=(author.hours / totalHours * 100).toFixed(1); %>
-                        <span class="plays">
+                    <div class="artist-info-wrapper">
+                        <div class="artist-text-row">
+                            <span class="artist-name">
+                                <%= author.name %>
+                            </span>
+                            <% const percent=(author.hours / totalHours * 100).toFixed(1); %>
+                            <span class="plays">
                                 <%= (author.hours).toFixed(0) %> hours - <%= percent%>%
-                        </span>
-                    </div>
-                    <div class="progress-bar">
-                        <div class="fill" style="width: <%= percent %>%"></div>
+                            </span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="fill" style="width: <%= percent %>%"></div>
+                        </div>
                     </div>
                 </div>
-            
-            </div>
 
                 <!-- Expandable details -->
                 <div class="author-details">
@@ -37,13 +35,15 @@
                     <p>Skipped: <%= author.skipped %> times</p>
                 </div>
             </li>
-            <% }); %>
+        <% }); %>
     </ol>
+
     <div class="pagination">
         <button class="page-btn prev-page" data-type="artists">«</button>
         <button class="page-btn next-page" data-type="artists">»</button>
     </div>
+
     <% } else { %>
         <p>No artist data available.</p>
-        <% } %>
+    <% } %>
 

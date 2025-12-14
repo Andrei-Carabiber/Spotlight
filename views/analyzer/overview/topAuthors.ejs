@@ -3,24 +3,24 @@
     <h5>Your Top Artists</h5>
 </div>
 
-<% if (topAuthors.length > 0) { %>
+<% if (topAuthors.length> 0) { %>
     <ol class="list-data" id="artists-list">
         <% topAuthors.forEach((author, index)=> { %>
-            
+
             <li class="list-item expandable">
                 <div class="item-row">
                     <input type="checkbox" class="delete-checkbox">
                     <span class="custom-checkbox"></span>
-                
+
                     <div class="artist-info-wrapper">
                         <div class="artist-text-row">
                             <span class="artist-name">
                                 <%= author.name %>
                             </span>
                             <% const percent=(author.hours / totalHours * 100).toFixed(1); %>
-                            <span class="plays">
-                                <%= (author.hours).toFixed(0) %> hours - <%= percent%>%
-                            </span>
+                                <span class="plays">
+                                    <%= (author.hours).toFixed(0) %> hours - <%= percent%>%
+                                </span>
                         </div>
                         <div class="progress-bar">
                             <div class="fill" style="width: <%= percent %>%"></div>
@@ -30,12 +30,12 @@
 
                 <!-- Expandable details -->
                 <div class="author-details">
-                    <p>Hours listened: <%= (author.msPlayed / (1000*60*60)).toFixed(1) %> hours</p>
+                    <p>Played: <%= author.plays %> times</p>
                     <p>Shuffled: <%= author.shuffle %> times</p>
                     <p>Skipped: <%= author.skipped %> times</p>
                 </div>
             </li>
-        <% }); %>
+            <% }); %>
     </ol>
 
     <div class="pagination">
@@ -45,5 +45,4 @@
 
     <% } else { %>
         <p>No artist data available.</p>
-    <% } %>
-
+        <% } %>

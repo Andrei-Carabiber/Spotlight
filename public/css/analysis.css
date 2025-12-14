@@ -50,7 +50,7 @@
   --checkbox-border-color: #302951;
   --card-color: #FAFBFF;
   /* card background (very light) */
-  --confirm-delete-hover: #9085D5;
+  --confirm-delete-hover: #7166B7;
   --detail-panel-color: #CEC5FB;
   /* slightly stronger panel */
   --dropdown-option-selected: #CEC5FB;
@@ -69,7 +69,7 @@
   --card-bar-color: rgba(145, 133, 250, 0.22);
   /* soft translucent highlight */
   --trivia-info-bar: rgba(113, 102, 183, 0.15);
-  --progress-bar-empty: rgba(145, 135, 243, 0.15);
+  --progress-bar-empty: #CEC5FB;
   --detail-expansion-color: #BCB0FC;
   --element-bottom-border: rgba(79, 67, 157, 0.08);
   --pagination-color: 1px solid rgba(48, 41, 81, 0.12);
@@ -642,10 +642,6 @@ nav ul {
   display: none;
 }
 
-#delete-toggle-btn:hover {
-  background: var(--general-button-hover);
-}
-
 /* Checkboxes style */
 .list-item .delete-checkbox {
   opacity: 0;
@@ -691,7 +687,7 @@ span.custom-checkbox {
   content: "";
   position: absolute;
   display: none;
-  left: 3px;
+  left: 4.5px;
   top: 2px;
   width: 3px;
   height: 6px;

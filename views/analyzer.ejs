@@ -111,6 +111,27 @@
         <script src="js/views.js"></script>
         <script src="js/routes.js"></script>
         <script src="js/api-client.js"></script>
+        <script>
+            let lastHoveredScrollable = null;
+
+            document.addEventListener("mousemove", () => {
+                if (lastHoveredScrollable) {
+                    lastHoveredScrollable.scrollLeft = 0;
+                    lastHoveredScrollable = null;
+                }
+            }, { passive: true });
+
+            document.addEventListener("scroll", (e) => {
+                const el = e.target;
+
+                if (
+                    el instanceof HTMLElement &&
+                    el.scrollWidth > el.clientWidth
+                ) {
+                    lastHoveredScrollable = el;
+                }
+            }, true);
+        </script>
         
     </body>
 </html>

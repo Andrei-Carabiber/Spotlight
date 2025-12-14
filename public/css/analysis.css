@@ -1515,7 +1515,9 @@ span.custom-checkbox {
   font-size: clamp(0.75rem, 1.8vw, 0.875rem);
   white-space: nowrap;
   overflow-x: hidden;
+  overflow-y: hidden;
   text-overflow: ellipsis;
+  transition: opacity 0.3s ease;
   flex: 1;
 }
 
@@ -1526,8 +1528,8 @@ span.custom-checkbox {
 .quiz-options .guess:hover {
   opacity: 1;
   overflow-x: auto;
-  text-overflow: clip;
-  scrollbar-width: none;
+  text-overflow: unset;
+  scrollbar-width: thin;
 }
 
 .quiz-options {
@@ -1539,8 +1541,6 @@ span.custom-checkbox {
   max-width: 400px;
   margin: 0 auto;
   transition: all 250ms;
-  white-space: nowrap;
-  overflow: auto;
 }
 
 .guess.correct {

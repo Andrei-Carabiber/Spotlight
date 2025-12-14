@@ -334,8 +334,7 @@ function refresh_location_map() {
                 centerX: am5.p100,
                 paddingRight: 20,
                 paddingTop: 20,
-                paddingBottom: 20,
-                tooltipText: `Max: ${maxVal} plays`
+                paddingBottom: 20
             })
         );
 

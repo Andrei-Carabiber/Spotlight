@@ -26,13 +26,6 @@ body {
   background: transparent;
 }
 
-.share-root h1 {
-  color: #9787F3;
-  -webkit-text-stroke: 0 0;
-  text-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
-}
-
-
 /* container inside the share wrapper */
 .share-root .container {
   width: 100%;
@@ -58,7 +51,6 @@ body {
   min-width: 100%;
   aspect-ratio: 9/16;
   border-radius: 1.5rem;
-  overflow: hidden;
   /* box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); */
   padding: 2rem;
   display: flex;
@@ -107,8 +99,29 @@ body {
   color: #EAEFFE;
 }
 
-.share-root .profile-info span {
+.share-root profile-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5ch;
+}
+
+.share-root .profile-title span {
+  display: inline-block;
+}
+
+.share-root .profile-title .title-main {
+  color: #9787F3;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
+  font-size:34px;
+}
+
+.share-root .profile-title .title-sep {
   font-size: 23px;
+  color: #EAEFFE;
+}
+
+.share-root .profile-title .title-sub {
+  font-size: 22px;
   color: #EAEFFE;
 }
 
@@ -658,13 +671,10 @@ header {
   object-fit: cover;
 }
 
-h1, h2 {
+h2 {
   color: #9787F3;
   -webkit-text-stroke: 0 0;
   text-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
-}
-
-h2 {
   font-size: clamp(1.2rem, 2vw, 1.5rem);
 }
 

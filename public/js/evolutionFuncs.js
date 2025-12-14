@@ -287,16 +287,24 @@ function refresh_genre_trends() {
         //     percent = ((end - start) / start * 100).toFixed(1);
         // }
 
-        const firstYears = series.slice(0, 2);
-        const lastYears = series.slice(-2);
-
-        const startAvg = firstYears.reduce((a, b) => a + b, 0) / firstYears.length;
-        const endAvg = lastYears.reduce((a, b) => a + b, 0) / lastYears.length;
-
+        // Find the first non-zero value index
+        // Find the first non-zero value index to start the meaningful trend
+        const firstNonZeroIndex = series.findIndex(val => val > 0);
         let percent = 0;
 
-        if (startAvg > 0) {
-            percent = ((endAvg - startAvg) / startAvg * 100).toFixed(1);
+        if (firstNonZeroIndex !== -1) {
+            const startVal = series[firstNonZeroIndex];
+            const endVal = series[series.length - 1];
+
+            // Calculate number of years (periods)
+            // If firstNonZeroIndex is 0 and length is 3 (indices 0, 1, 2), periods = 2.
+            const periods = (series.length - 1) - firstNonZeroIndex;
+
+            if (periods > 0 && startVal > 0) {
+                // CAGR Formula: (End/Start)^(1/n) - 1
+                const cagr = Math.pow(endVal / startVal, 1 / periods) - 1;
+                percent = (cagr * 100).toFixed(1);
+            }
         }
 
         // Update genre name in the UI

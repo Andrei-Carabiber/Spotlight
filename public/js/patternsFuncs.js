@@ -1,3 +1,7 @@
+function cssVar(name) {
+  return getComputedStyle(document.body).getPropertyValue(name).trim();
+}
+
 function refresh_hours_per_year_chart() {
     const chartDom = document.getElementById('yearlyHoursChart');
     const years = [];
@@ -33,8 +37,8 @@ function refresh_hours_per_year_chart() {
                 xAxis: {
                     type: 'category',
                     data: years,
-                    axisLine: { lineStyle: { color: '#AFA2F6' } },
-                    axisLabel: { color: '#AFA2F6' }
+                    axisLine: { lineStyle: { color: cssVar('--general-text-color') } },
+                    axisLabel: { color: cssVar('--general-text-color') }
                 },
                 yAxis: {
                     type: 'value',
@@ -43,14 +47,14 @@ function refresh_hours_per_year_chart() {
                     nameGap: 50,
                     nameRotate: 90,
                     nameTextStyle: {
-                        color: '#AFA2F6',
+                        color: cssVar('--general-text-color'),
                         fontSize: 14,
                     },
-                    axisLabel: { color: '#AFA2F6' },
+                    axisLabel: { color: cssVar('--general-text-color') },
                     splitLine: {
                         show: true,
                         lineStyle: {
-                            color: '#AFA2F6',
+                            color: cssVar('--general-text-color'),
                             width: 1,
                             type: 'solid'
                         }
@@ -101,9 +105,9 @@ function refresh_peak_hours_chart() {
                 xAxis: {
                     type: 'category',
                     data: ["12 AM", "1 AM", "2 AM", "3 AM", "4 AM", "5 AM", "6 AM", "7 AM", "8 AM", "9 AM", "10 AM", "11 AM", "12 PM", "1 PM", "2 PM", "3 PM", "4 PM", "5 PM", "6 PM", "7 PM", "8 PM", "9 PM", "10 PM", "11 PM"],
-                    axisLine: { lineStyle: { color: '#AFA2F6' } },
+                    axisLine: { lineStyle: { color: cssVar('--general-text-color') } },
                     axisLabel: {
-                        color: '#AFA2F6',
+                        color: cssVar('--general-text-color'),
                         rotate: 45,
                         interval: 0
                     }
@@ -115,14 +119,14 @@ function refresh_peak_hours_chart() {
                     nameGap: 50,
                     nameRotate: 90,
                     nameTextStyle: {
-                        color: '#AFA2F6',
+                        color: cssVar('--general-text-color'),
                         fontSize: 14,
                     },
-                    axisLabel: { color: '#AFA2F6' },
+                    axisLabel: { color: cssVar('--general-text-color') },
                     splitLine: {
                         show: true,
                         lineStyle: {
-                            color: '#AFA2F6',
+                            color: cssVar('--general-text-color'),
                             width: 1,
                             type: 'solid'
                         }

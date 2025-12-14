@@ -408,8 +408,6 @@
             function updateCommunityInsights(stats) {
                 if (!stats) return;
 
-                console.log("Stats are:", stats)
-
                 // Update Total Users card
                 const totalUsersCard = document.querySelector('#total-users-card .value');
                 if (totalUsersCard) totalUsersCard.textContent = stats.totalUsers.toLocaleString();

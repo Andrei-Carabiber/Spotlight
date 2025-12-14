@@ -183,15 +183,13 @@ async function refresh_trivia_page() {
     if (!trivia) {
         try {
             if (!triviaPromise) {
-                console.log("Fetching trivia data")
                 triviaPromise = api.getTrivia().then(res => {
                     trivia = res;
                     return res;
                 });
             }
             await triviaPromise;
-            //Testing
-            console.log(trivia)
+
         } catch (err) {
             console.log("Couldnt load trivia data, ", err);
             triviaPromise = null;

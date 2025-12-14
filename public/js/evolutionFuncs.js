@@ -1,4 +1,4 @@
-const chartColors = ['#37DAFE', '#53ED84', '#F27460', '#FF0087'];
+const chartColors = ['#37DAFE', '#acf68eff', '#fd7e6bff', '#f93070ff'];
 
 function cssVar(name) {
   return getComputedStyle(document.body).getPropertyValue(name).trim();

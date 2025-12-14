@@ -4,6 +4,8 @@ function cssVar(name) {
   return getComputedStyle(document.body).getPropertyValue(name).trim();
 }
 
+let myChart = null;
+
 function refresh_genre_chart() {
 
     const chartDom = document.getElementById('genreChart');
@@ -11,7 +13,8 @@ function refresh_genre_chart() {
         const echartsScript = document.createElement('script');
         echartsScript.src = 'https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js';
         echartsScript.onload = () => {
-            const myChart = echarts.init(chartDom);
+            myChart = echarts.init(chartDom);
+
 
             const option = {
                 color: chartColors,
@@ -251,6 +254,11 @@ function refresh_genre_chart() {
         document.body.appendChild(echartsScript);
     }
 }
+
+// Device-responsive chart
+window.addEventListener('resize', () => {
+  if (myChart) myChart.resize();
+});
 
 function refresh_genre_trends() {
     // Ensure the dataset exists before processing

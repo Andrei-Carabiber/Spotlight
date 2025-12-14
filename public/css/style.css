@@ -70,9 +70,9 @@
 
   /* minor colors */
   --white-color: #FAFBFF;
-  --small-info-color: #AFA2F6;
-  --purple-color: #7166B7;
-  --other-purple-color: #9085D5;
+  --small-info-color: #736ab1;
+  --purple-color:#AFA2F6;
+  --other-purple-color: #7166B7;
   --dark-purple-color: #302951;
   --glass-brightness: brightness(100%);
   --glass-background: rgba(255, 255, 255, 0.4);

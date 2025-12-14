@@ -109,6 +109,11 @@ let db = function () {
         }
     }
 
+    async function deleteCache(id) {
+        songsCache.delete(id.toString());
+        console.log("Cache cleared");
+    }
+
     async function getSongsByDataID(id) {
         const key = id.toString();
         const now = Date.now();
@@ -135,6 +140,7 @@ let db = function () {
     }
 }
 
+
     return {
         createUser,
         getUserByEmail,
@@ -143,7 +149,8 @@ let db = function () {
         deleteUserByID,
         getUserDataById,
         getUserDataByEmail,
-        getSongsByDataID
+        getSongsByDataID,
+        deleteCache
     };
 };
 

@@ -2,13 +2,13 @@ const express = require('express');
 const multer = require("multer");
 const router = express.Router();
 const { Queue } = require('bullmq'); // Import Queue from bullmq
-const analyzer = require("../model/analyzer");
 const upload = multer({
     storage: multer.memoryStorage(),
     limits: { fileSize: 30 * 1024 * 1024 }, // 50MB max ZIP upload
 });
 const Data = require("../model/dataSchema");
 const AdmZip = require('adm-zip'); // Import AdmZip for ZIP file handling
+const db = require('../model/userAccount')()
 
 router.get("/", async (req, res) => {
 
@@ -49,6 +49,10 @@ router.post('/', (req, res, next) => {
     });
 }, async (req, res) => {
     try {
+        //Delete cache
+        await db.deleteCache(req.user.data);
+
+        //Continue with analysis
         if (!req.user) return res.status(401).send("You must be logged in.");
         if (!req.file) return res.status(400).send("No file uploaded.");
 

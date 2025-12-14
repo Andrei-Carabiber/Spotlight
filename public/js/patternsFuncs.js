@@ -32,9 +32,10 @@ function refresh_hours_per_year_chart() {
                     }
                 },
                 grid: {
-                    left: '4%',
-                    right: '4%',
-                    bottom: '3%',
+                    left: window.innerWidth < 480 ? 40 : 60,
+                    right: 20,
+                    top: 40,
+                    bottom: 40,
                     containLabel: true
                 },
                 xAxis: {
@@ -85,6 +86,12 @@ function refresh_peak_hours_chart() {
 
     const chartDom = document.getElementById('hoursChart');
     if (chartDom) {
+        const isMobile = window.innerWidth < 480;
+
+        const xAxisLabelRotation = isMobile ? 90 : 45;       // vertical on mobile
+        const xAxisLabelInterval = isMobile ? 1 : 0;         // show every 2nd label on mobile
+        const xAxisLabelFormatter = (value) => value;
+
         const echartsScript = document.createElement('script');
         echartsScript.src = 'https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js';
         echartsScript.onload = () => {
@@ -100,9 +107,9 @@ function refresh_peak_hours_chart() {
                     }
                 },
                 grid: {
-                    left: '4%',
-                    right: '4%',
-                    bottom: '3%',
+                    left: window.innerWidth < 480 ? 40 : 60,
+                    right: 20,
+                    bottom: 40,
                     containLabel: true
                 },
                 xAxis: {
@@ -111,8 +118,9 @@ function refresh_peak_hours_chart() {
                     axisLine: { lineStyle: { color: cssVar('--general-text-color') } },
                     axisLabel: {
                         color: cssVar('--general-text-color'),
-                        rotate: 45,
-                        interval: 0
+                        interval: xAxisLabelInterval,
+                        rotate: xAxisLabelRotation,
+                        formatter: xAxisLabelFormatter
                     }
                 },
                 yAxis: {
@@ -146,6 +154,27 @@ function refresh_peak_hours_chart() {
             };
 
             peakHoursChart.setOption(option);
+
+            window.addEventListener('resize', () => {
+                if (!peakHoursChart) return;
+
+                peakHoursChart.resize();
+
+                const isMobile = window.innerWidth < 480;
+                peakHoursChart.setOption({
+                    xAxis: {
+                        axisLabel: {
+                            interval: isMobile ? 1 : 0,
+                            rotate: isMobile ? 90 : 45,
+                            formatter: (value) => value
+
+                        }
+                    },
+                    grid: {
+                        left: isMobile ? 40 : 60
+                    }
+                });
+            });
         };
         document.body.appendChild(echartsScript);
     }

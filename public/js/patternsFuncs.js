@@ -1,3 +1,6 @@
+let peakHoursChart = null;
+let yearlyHoursChart = null;
+
 function cssVar(name) {
     return getComputedStyle(document.body).getPropertyValue(name).trim();
 }
@@ -18,7 +21,7 @@ function refresh_hours_per_year_chart() {
         const echartsScript = document.createElement('script');
         echartsScript.src = 'https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js';
         echartsScript.onload = () => {
-            const myChart = echarts.init(chartDom);
+            yearlyHoursChart = echarts.init(chartDom);
             // Ex
             const option = {
                 color: ['#BAAEFA'],
@@ -29,7 +32,7 @@ function refresh_hours_per_year_chart() {
                     }
                 },
                 grid: {
-                    left: '10%',
+                    left: '4%',
                     right: '4%',
                     bottom: '3%',
                     containLabel: true
@@ -71,7 +74,7 @@ function refresh_hours_per_year_chart() {
                 ]
             };
 
-            myChart.setOption(option);
+            yearlyHoursChart.setOption(option);
         };
         document.body.appendChild(echartsScript);
     }
@@ -85,7 +88,7 @@ function refresh_peak_hours_chart() {
         const echartsScript = document.createElement('script');
         echartsScript.src = 'https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js';
         echartsScript.onload = () => {
-            const myChart = echarts.init(chartDom);
+            peakHoursChart = echarts.init(chartDom);
 
             // Ex
             const option = {
@@ -97,7 +100,7 @@ function refresh_peak_hours_chart() {
                     }
                 },
                 grid: {
-                    left: '10%',
+                    left: '4%',
                     right: '4%',
                     bottom: '3%',
                     containLabel: true
@@ -142,7 +145,7 @@ function refresh_peak_hours_chart() {
                 ]
             };
 
-            myChart.setOption(option);
+            peakHoursChart.setOption(option);
         };
         document.body.appendChild(echartsScript);
     }
@@ -400,6 +403,14 @@ function refresh_location_map() {
                 text: "Globe",
             })
         );
+        window.addEventListener("resize", () => {
+            if (peakHoursChart) {
+                peakHoursChart.resize();
+            }
+            if (yearlyHoursChart) {
+                yearlyHoursChart.resize();
+            }
+        });
     };
 
     Promise.all([

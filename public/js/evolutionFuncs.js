@@ -1,4 +1,8 @@
-const chartColors = ['#37DAFE', '#53ED84', '#F27460', '#FF0087'];
+const chartColors = ['#37DAFE', '#acf68eff', '#fd7e6bff', '#f93070ff'];
+
+function cssVar(name) {
+  return getComputedStyle(document.body).getPropertyValue(name).trim();
+}
 
 function refresh_genre_chart() {
 
@@ -17,14 +21,14 @@ function refresh_genre_chart() {
                     axisPointer: {
                         type: 'cross',
                         label: {
-                            backgroundColor: '#AFA2F6'
+                            backgroundColor: cssVar('--purple-color')
                         }
                     }
                 },
                 legend: {
                     data: topGenresYearList.topGenres,
                     textStyle: {
-                        color: '#AFA2F6'
+                        color: cssVar('--general-text-color')
                     }
                 },
                 toolbox: {
@@ -37,8 +41,8 @@ function refresh_genre_chart() {
                         type: 'category',
                         boundaryGap: false,
                         data: topGenresYearList.years,
-                        axisLine: { lineStyle: { color: '#AFA2F6' } },
-                        axisLabel: { color: '#AFA2F6' }
+                        axisLine: { lineStyle: { color: cssVar('--general-text-color') } },
+                        axisLabel: { color: cssVar('--general-text-color') }
                     }
                 ],
                 yAxis: [
@@ -49,10 +53,10 @@ function refresh_genre_chart() {
                         nameGap: 50,
                         nameRotate: 90,
                         nameTextStyle: {
-                            color: '#AFA2F6',
+                            color: cssVar('--general-text-color'),
                             fontSize: 14,
                         },
-                        axisLabel: { color: '#AFA2F6' }
+                        axisLabel: { color: cssVar('--general-text-color') }
                     }
                 ],
                 series: [

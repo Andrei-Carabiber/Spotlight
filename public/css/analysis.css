@@ -761,8 +761,9 @@ span.custom-checkbox {
 
 .dropdown-selected {
   background: var(--dropdown-color);
-  padding: clamp(0.375rem, 1vw, 0.5rem) clamp(0.625rem, 1.5vw, 0.75rem);
-  border-radius: 8px;
+  padding: clamp(0.45rem, 1vw, 0.55rem)
+           clamp(0.75rem, 1.5vw, 0.9rem);
+  border-radius: 10px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -789,9 +790,11 @@ span.custom-checkbox {
   padding: clamp(0.375rem, 1vw, 0.5rem) clamp(0.5rem, 1vw, 0.75rem);
   cursor: pointer;
   white-space: nowrap;
+  border-radius: 6px;
   justify-content: left;
   font-size: clamp(0.625rem, 1.5vw, 0.75rem);
   transition: all 250ms;
+  margin-bottom: 6px;
 }
 
 .dropdown-menu .option:hover,

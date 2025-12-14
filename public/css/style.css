@@ -173,6 +173,10 @@ h1 {
   color: var(--main-heading-color);
 }
 
+.calendar-modal h1, .modal-content h1 {
+  color: var(--other-minor-heading-color);
+}
+
 header .title-logo h1 {
   font-size: clamp(1.2rem, 2vw, 1.5rem);
 }

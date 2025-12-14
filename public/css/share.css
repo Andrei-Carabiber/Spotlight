@@ -1,3 +1,4 @@
+
 body {
     margin: 0;
     padding: 0;
@@ -736,4 +737,59 @@ h2 {
   .share-tutorial {
     display: none;
   }
+}
+
+/* FOOTER */
+footer {
+  margin-top: clamp(1rem, 4vw, 2rem);
+  text-align: left;
+  padding: clamp(2rem, 6vw, 3.5rem) 0;
+  width: 100%;
+  background: linear-gradient(to top, #131020,#00000000);
+}
+
+footer p {
+  color: #EAEFFEAE;
+}
+
+footer a {
+   color: #EAEFFEAE;
+   text-decoration: underline;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.footer-box {
+  padding: clamp(1rem, 3vw, 2rem);
+  text-align: left;
+  margin: 0 12%;
+}
+
+.footer-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.h7 {
+  margin: 0;
+  color: #EAEFFE;
+  font-size: clamp(1.1rem, 1.8vw, 1.25rem);
+  font-weight: bold;
+}
+
+.footer-logo {
+  width: clamp(1.5rem, 2.5vw, 2.2rem);
+  display: block;
+  margin: 0;
+}
+
+.divider {
+  border: none;               
+  height: clamp(1px, 0.2vw, 2px);
+  margin: clamp(0.75rem, 3vw, 1.25rem) 0;         
+  background: linear-gradient(to right, #00000000, #EAEFFE1E, #00000000);;            
 }

@@ -9,7 +9,7 @@ header {
   justify-content: center;
 }
 
-a, .account-logo {
+.account-logo {
   width: 75px;
   margin-top: 4vh;
 }

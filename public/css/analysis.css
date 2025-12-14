@@ -1517,7 +1517,6 @@ span.custom-checkbox {
   overflow-x: hidden;
   overflow-y: hidden;
   text-overflow: ellipsis;
-  transition: opacity 0.3s ease;
   flex: 1;
 }
 

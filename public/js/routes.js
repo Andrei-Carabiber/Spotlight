@@ -4,10 +4,13 @@ let spotifyOriginalData = null;
 let spotifyData = null; //For overview
 
 let topGenresYearList = null; //For evolution
+let evolutionPromise = null;
 
 let patterns = null; //For patterns
+let patternsPromise = null;
 
 let trivia = null; //All data for trivia
+let triviaPromise = null;
 
 let filterDeletedSet = new Set(); //Set of deleted items
 
@@ -15,8 +18,11 @@ let filterSettings = { start: 0, end: 100000000000000 }
 
 function resetData() {
     if (spotifyOriginalData) {
-        // Use JSON stringify/parse to create a deep copy, not a reference.
-        spotifyData = structuredClone(spotifyOriginalData);
+        // Optimization: Use shallow copy for arrays instead of structuredClone (which is slow)
+        spotifyData = { ...spotifyOriginalData };
+        if (spotifyOriginalData.songs) spotifyData.songs = [...spotifyOriginalData.songs];
+        if (spotifyOriginalData.authors) spotifyData.authors = [...spotifyOriginalData.authors];
+        if (spotifyOriginalData.albums) spotifyData.albums = [...spotifyOriginalData.albums];
     }
 }
 
@@ -90,13 +96,17 @@ async function refresh_evolution_page() {
 
     if (!topGenresYearList) {
         try {
-            let res = await api.getEvolutionData();
-            console.log("Fetched genre data")
-            topGenresYearList = { topGenresYearList: res.topGenresYearList };
-            topGenresYearList.years = res.years
-            topGenresYearList.topGenres = res.topGenres;
+            if (!evolutionPromise) {
+                evolutionPromise = api.getEvolutionData().then(res => {
+                    console.log("Fetched genre data");
+                    topGenresYearList = { topGenresYearList: res.topGenresYearList, years: res.years, topGenres: res.topGenres };
+                    return topGenresYearList;
+                });
+            }
+            await evolutionPromise;
         } catch (err) {
-            console.log("Couldnt load  evolution data, ", err)
+            console.log("Couldnt load evolution data, ", err);
+            evolutionPromise = null;
         }
     }
 
@@ -129,15 +139,21 @@ async function refresh_patterns_page() {
 
     if (!patterns) {
         try {
-            let res = await api.getPatternData();
-            console.log("Fetched patterns data")
-            patterns = {};
-            let topHoursListened = res.listeningHours;
-            patterns.countsArray = topHoursListened.map(item => item.count);
-            patterns.hoursListenedPerYear = res.hoursListenedPerYear;
-            patterns.seasonalTrends = res.seasonalTrends;
+            if (!patternsPromise) {
+                patternsPromise = api.getPatternData().then(res => {
+                    console.log("Fetched patterns data");
+                    patterns = {};
+                    let topHoursListened = res.listeningHours;
+                    patterns.countsArray = topHoursListened.map(item => item.count);
+                    patterns.hoursListenedPerYear = res.hoursListenedPerYear;
+                    patterns.seasonalTrends = res.seasonalTrends;
+                    return patterns;
+                });
+            }
+            await patternsPromise;
         } catch (err) {
             console.log("Couldnt load patterns data, ", err);
+            patternsPromise = null;
         }
     }
 
@@ -166,12 +182,19 @@ async function refresh_trivia_page() {
 
     if (!trivia) {
         try {
-            trivia = await api.getTrivia();
-
+            if (!triviaPromise) {
+                console.log("Fetching trivia data")
+                triviaPromise = api.getTrivia().then(res => {
+                    trivia = res;
+                    return res;
+                });
+            }
+            await triviaPromise;
             //Testing
             console.log(trivia)
         } catch (err) {
             console.log("Couldnt load trivia data, ", err);
+            triviaPromise = null;
         }
     }
 
@@ -821,32 +844,41 @@ async function refresh_page() {
 
 function prefetchData() {
     // Prefetch Evolution Data
-    if (!topGenresYearList) {
-        api.getEvolutionData().then(res => {
+    if (!topGenresYearList && !evolutionPromise) {
+        evolutionPromise = api.getEvolutionData().then(res => {
             console.log("Background: Fetched genre data");
-            topGenresYearList = { topGenresYearList: res.topGenresYearList };
-            topGenresYearList.years = res.years
-            topGenresYearList.topGenres = res.topGenres;
-        }).catch(err => console.log("Background fetch evolution failed", err));
+            topGenresYearList = { topGenresYearList: res.topGenresYearList, years: res.years, topGenres: res.topGenres };
+            return topGenresYearList;
+        }).catch(err => {
+            console.log("Background fetch evolution failed", err);
+            evolutionPromise = null;
+        });
     }
 
     // Prefetch Patterns Data
-    if (!patterns) {
-        api.getPatternData().then(res => {
+    if (!patterns && !patternsPromise) {
+        patternsPromise = api.getPatternData().then(res => {
             console.log("Background: Fetched patterns data");
             patterns = {};
             let topHoursListened = res.listeningHours;
             patterns.countsArray = topHoursListened.map(item => item.count);
             patterns.hoursListenedPerYear = res.hoursListenedPerYear;
             patterns.seasonalTrends = res.seasonalTrends;
-        }).catch(err => console.log("Background fetch patterns failed", err));
+            return patterns;
+        }).catch(err => {
+            console.log("Background fetch patterns failed", err);
+            patternsPromise = null;
+        });
     }
 
-    if (!trivia) {
-        api.getTrivia().then(res => {
+    if (!trivia && !triviaPromise) {
+        triviaPromise = api.getTrivia().then(res => {
             console.log("Background: Fetched trivia data");
             trivia = res;
-        }).catch(err => console.log("Background fetch trivia failed", err));
-
+            return res;
+        }).catch(err => {
+            console.log("Background fetch trivia failed", err);
+            triviaPromise = null;
+        });
     }
 }

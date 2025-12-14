@@ -21,7 +21,7 @@ function refresh_genre_chart() {
                     axisPointer: {
                         type: 'cross',
                         label: {
-                            backgroundColor: cssVar('--general-text-color')
+                            backgroundColor: cssVar('--purple-color')
                         }
                     }
                 },

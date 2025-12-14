@@ -1061,6 +1061,7 @@ span.custom-checkbox {
   display: flex;
   flex-direction: row;
   gap: 25px;
+  flex-wrap: wrap;
 }
 
 .flip-card {
@@ -1108,6 +1109,31 @@ span.custom-checkbox {
 }
 
 @media screen and (max-width: 1023px) {
+  .rows {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .flip-card {
+    flex: 1 1 calc(50% - 20px);
+    max-width: calc(50% - 20px);
+    min-height: 410px;
+  }
+
+  .flip-card .inner {
+    height: 100%;
+  }
+
+  .flip-card .front,
+  .flip-card .back,
+  .flip-card .info-side {
+    height: 100%;
+  }
+}
+
+@media screen and (max-width: 643px) {
   .rows {
     flex-direction: column;
     gap: 20px;

@@ -105,9 +105,9 @@
                     <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.season) { %>
                         <%= patterns.seasonalTrends.season.charAt(0).toUpperCase() +
                             patterns.seasonalTrends.season.slice(1) %>
-                            <% } else { %>
-                                -
-                                <% } %>
+                    <% } else { %>
+                        -
+                    <% } %>
                 </div>
             </div>
 
@@ -117,11 +117,12 @@
                 <div class="month">
                     <% const monthNames=["January", "February" , "March" , "April" , "May" , "June" , "July" , "August"
                         , "September" , "October" , "November" , "December" ]; %>
-                        <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.month !==undefined) { %>
-                            <%= monthNames[patterns.seasonalTrends.month] %>
-                                <% } else { %>
-                                    -
-                                    <% } %>
+
+                    <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.month !==undefined) { %>
+                        <%= monthNames[patterns.seasonalTrends.month] %>
+                    <% } else { %>
+                        -
+                    <% } %>
                 </div>
             </div>
 
@@ -129,12 +130,11 @@
             <div class="trends-info">
                 <div class="info-name">Longest Streak</div>
                 <div class="days">
-                    <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.longestStreak !==undefined) {
-                        %>
+                    <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.longestStreak !==undefined) { %>
                         <%= patterns.seasonalTrends.longestStreak %> days
-                            <% } else { %>
-                                -
-                                <% } %>
+                    <% } else { %>
+                        -
+                    <% } %>
                 </div>
             </div>
 
@@ -142,12 +142,11 @@
             <div class="trends-info">
                 <div class="info-name">Average per Week</div>
                 <div class="days">
-                    <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.averagePerWeek !==undefined) {
-                        %>
+                    <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.averagePerWeek !==undefined) { %>
                         <%= patterns.seasonalTrends.averagePerWeek %> plays
-                            <% } else { %>
-                                -
-                                <% } %>
+                    <% } else { %>
+                        -
+                    <% } %>
                 </div>
             </div>
 
@@ -155,12 +154,11 @@
             <div class="trends-info">
                 <div class="info-name">New Songs per Week</div>
                 <div class="days">
-                    <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.newSongsPerWeek !==undefined)
-                        { %>
+                    <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.newSongsPerWeek !==undefined) { %>
                         <%= patterns.seasonalTrends.newSongsPerWeek %> songs
-                            <% } else { %>
-                                -
-                                <% } %>
+                    <% } else { %>
+                        -
+                    <% } %>
                 </div>
             </div>
 
@@ -170,9 +168,9 @@
                 <div class="days">
                     <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.repeatRate !==undefined) { %>
                         <%= patterns.seasonalTrends.repeatRate %>%
-                            <% } else { %>
-                                -
-                                <% } %>
+                    <% } else { %>
+                        -
+                    <% } %>
                 </div>
             </div>
 
@@ -189,7 +187,5 @@
             </div>
         </div>
     </div>
-
-</section>
 
 </section>

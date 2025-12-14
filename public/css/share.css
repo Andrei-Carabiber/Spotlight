@@ -112,17 +112,19 @@ body {
 .share-root .profile-title .title-main {
   color: #9787F3;
   text-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
-  font-size:34px;
+  font-size:31px;
 }
 
 .share-root .profile-title .title-sep {
   font-size: 23px;
   color: #EAEFFE;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
 }
 
 .share-root .profile-title .title-sub {
-  font-size: 22px;
+  font-size: 23px;
   color: #EAEFFE;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
 }
 
 /* Card 1 - Top artist */
@@ -673,7 +675,6 @@ header {
 
 h2 {
   color: #9787F3;
-  -webkit-text-stroke: 0 0;
   text-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
   font-size: clamp(1.2rem, 2vw, 1.5rem);
 }

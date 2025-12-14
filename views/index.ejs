@@ -265,190 +265,189 @@
     </footer>
     <!-- Footer End -->
 
-        <!-- UPLOAD BOX SCRIPT -->
-        <script>
-            const dropZone = document.getElementById("dropZone");
+    <!-- UPLOAD BOX SCRIPT -->
+    <script>
+        const dropZone = document.getElementById("dropZone");
 
-            if (dropZone) {
-                const fileInput = document.getElementById("file-upload");
-                const fileNameText = document.getElementById("file-name");
-                const uploadBtn = document.getElementById("upload-button");
-                const chooseFileLabel = document.querySelector(".custom-file-upload");
-                const instructions = document.getElementById("instructions");
+        if (dropZone) {
+            const fileInput = document.getElementById("file-upload");
+            const fileNameText = document.getElementById("file-name");
+            const uploadBtn = document.getElementById("upload-button");
+            const chooseFileLabel = document.querySelector(".custom-file-upload");
+            const instructions = document.getElementById("instructions");
 
-                function handleFile(file) {
-                    if (!file) {
-                        fileNameText.textContent = "No file selected";
-                        fileNameText.style.display = "block";
-                        uploadBtn.style.display = "none";
-                        chooseFileLabel.style.display = "inline-block";
-                        instructions.style.display = "block";
-                        return;
-                    }
-
-                    // --- Size limit (30MB) ---
-                    const MAX_ZIP_SIZE = 30 * 1024 * 1024;
-                    if (file.size > MAX_ZIP_SIZE) {
-                        fileNameText.textContent = "File too large (max 30 MB)";
-                        fileNameText.style.color = "#ff6b6b";
-                        fileInput.value = "";
-                        uploadBtn.style.display = "none";
-                        chooseFileLabel.style.display = "inline-block";
-                        instructions.style.display = "block";
-                        return;
-                    }
-
-                    // Invalid ZIP
-                    if (!file.name.endsWith(".zip")) {
-                        fileNameText.textContent = "Only ZIP files are allowed";
-                        fileNameText.style.color = "#ff6b6b";
-                        fileInput.value = "";
-                        uploadBtn.style.display = "none";
-                        chooseFileLabel.style.display = "inline-block";
-                        instructions.style.display = "block";
-                        return;
-                    }
-
-                    // Valid ZIP
-                    fileNameText.textContent = "📁 " + file.name;
-                    fileNameText.style.color = "";
-                    uploadBtn.style.display = "";
-                    chooseFileLabel.style.display = "none";
-                    instructions.style.display = "none";
-
-                    const dt = new DataTransfer();
-                    dt.items.add(file);
-                    fileInput.files = dt.files;
+            function handleFile(file) {
+                if (!file) {
+                    fileNameText.textContent = "No file selected";
+                    fileNameText.style.display = "block";
+                    uploadBtn.style.display = "none";
+                    chooseFileLabel.style.display = "inline-block";
+                    instructions.style.display = "block";
+                    return;
                 }
 
+                // --- Size limit (30MB) ---
+                const MAX_ZIP_SIZE = 30 * 1024 * 1024;
+                if (file.size > MAX_ZIP_SIZE) {
+                    fileNameText.textContent = "File too large (max 30 MB)";
+                    fileNameText.style.color = "#ff6b6b";
+                    fileInput.value = "";
+                    uploadBtn.style.display = "none";
+                    chooseFileLabel.style.display = "inline-block";
+                    instructions.style.display = "block";
+                    return;
+                }
 
-                // File selected through the file input
-                fileInput.addEventListener("change", () => {
-                    const file = fileInput.files[0]; 
-                    handleFile(file); 
-                });
+                // Invalid ZIP
+                if (!file.name.endsWith(".zip")) {
+                    fileNameText.textContent = "Only ZIP files are allowed";
+                    fileNameText.style.color = "#ff6b6b";
+                    fileInput.value = "";
+                    uploadBtn.style.display = "none";
+                    chooseFileLabel.style.display = "inline-block";
+                    instructions.style.display = "block";
+                    return;
+                }
 
-                // Drag & drop events
-                dropZone.addEventListener("dragover", (e) => {
-                    e.preventDefault(); 
-                    dropZone.classList.add("dragover"); // for css 
-                });
+                // Valid ZIP
+                fileNameText.textContent = "📁 " + file.name;
+                fileNameText.style.color = "";
+                uploadBtn.style.display = "";
+                chooseFileLabel.style.display = "none";
+                instructions.style.display = "none";
 
-                dropZone.addEventListener("dragleave", () => {
-                    dropZone.classList.remove("dragover");
-                });
-
-                dropZone.addEventListener("drop", (e) => {
-                    e.preventDefault();
-                    dropZone.classList.remove("dragover");
-
-                    const droppedFile = e.dataTransfer.files[0]; 
-                    if (droppedFile) {
-                        handleFile(droppedFile);
-                    }
-                });
-
-                // Clicking the whole box opens file picker
-                dropZone.addEventListener("click", (e) => {
-                    if (e.target === uploadBtn || e.target === chooseFileLabel) return;
-
-                    fileInput.click(); 
-                });
+                const dt = new DataTransfer();
+                dt.items.add(file);
+                fileInput.files = dt.files;
             }
-        </script>
 
-        <!-- SwiperJS script -->
-        <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
 
-        <script>
-            const swiper = new Swiper('.card-wrapper', {
-                loop: true,
-                spaceBetween: 20,
-                slidesPerView: 1,
-                centeredSlides: false,
+            // File selected through the file input
+            fileInput.addEventListener("change", () => {
+                const file = fileInput.files[0]; 
+                handleFile(file); 
+            });
 
-                pagination: {
-                    el: '.swiper-pagination',
-                    clickable: true,
-                    dynamicBullets: true
-                },
+            // Drag & drop events
+            dropZone.addEventListener("dragover", (e) => {
+                e.preventDefault(); 
+                dropZone.classList.add("dragover"); // for css 
+            });
 
-                navigation: {
-                    nextEl: '.swiper-button-next',
-                    prevEl: '.swiper-button-prev',
-                },
+            dropZone.addEventListener("dragleave", () => {
+                dropZone.classList.remove("dragover");
+            });
 
-                breakpoints: {
-                    640: { slidesPerView: 1 },
-                    768: { slidesPerView: 2 },
-                    1024: { slidesPerView: 3 }
+            dropZone.addEventListener("drop", (e) => {
+                e.preventDefault();
+                dropZone.classList.remove("dragover");
+
+                const droppedFile = e.dataTransfer.files[0]; 
+                if (droppedFile) {
+                    handleFile(droppedFile);
                 }
             });
-        </script>
 
-        <script src="js/api-client.js"></script>
+            // Clicking the whole box opens file picker
+            dropZone.addEventListener("click", (e) => {
+                if (e.target === uploadBtn || e.target === chooseFileLabel) return;
 
-        <!-- SCRIPT TO FETCH AND DISPLAY GLOBAL STATS -->
-        <script>
-            // 1. Declare a global variable to hold the stats
-            let globalStats = null;
+                fileInput.click(); 
+            });
+        }
+    </script>
 
-            // 2. Function to fetch stats from the server using your API client
-            async function getGlobalStats() {
-                try {
-                    // Assuming api.getGlobalStats() fetches and returns the stats object directly
-                    const stats = await api.getGlobalStats();
-                    return stats;
-                } catch (error) {
-                    console.error("Could not fetch global stats:", error);
-                    return null;
-                }
+    <!-- SwiperJS script -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+
+    <script>
+        const swiper = new Swiper('.card-wrapper', {
+            loop: true,
+            spaceBetween: 20,
+            slidesPerView: 1,
+            centeredSlides: false,
+
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+                dynamicBullets: true
+            },
+
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+
+            breakpoints: {
+                640: { slidesPerView: 1 },
+                768: { slidesPerView: 2 },
+                1024: { slidesPerView: 3 }
             }
+        });
+    </script>
+
+    <script src="js/api-client.js"></script>
+
+    <!-- SCRIPT TO FETCH AND DISPLAY GLOBAL STATS -->
+    <script>
+        // 1. Declare a global variable to hold the stats
+        let globalStats = null;
+
+        // 2. Function to fetch stats from the server using your API client
+        async function getGlobalStats() {
+            try {
+                // Assuming api.getGlobalStats() fetches and returns the stats object directly
+                const stats = await api.getGlobalStats();
+                return stats;
+            } catch (error) {
+                console.error("Could not fetch global stats:", error);
+                return null;
+            }
+        }
 
             // 3. Function to update the UI with the fetched stats
             function updateCommunityInsights(stats) {
                 if (!stats) return;
 
-                // Update Total Users card
-                const totalUsersCard = document.querySelector('#total-users-card .value');
-                if (totalUsersCard) totalUsersCard.textContent = stats.totalUsers.toLocaleString();
+            // Update Total Users card
+            const totalUsersCard = document.querySelector('#total-users-card .value');
+            if (totalUsersCard) totalUsersCard.textContent = stats.totalUsers.toLocaleString();
 
-                // Update New Signups card
-                const newSignupsCard = document.querySelector('#new-signups-card .value');
-                if (newSignupsCard) newSignupsCard.textContent = stats.newSignups.toLocaleString();
+            // Update New Signups card
+            const newSignupsCard = document.querySelector('#new-signups-card .value');
+            if (newSignupsCard) newSignupsCard.textContent = stats.newSignups.toLocaleString();
 
-                // Update Top Artist card
-                const topArtistCardName = document.querySelector('#top-artist-card .artist');
-                if (topArtistCardName) topArtistCardName.textContent = stats.mostPopularArtist[0] || 'N/A';
-                const topArtistCardValue = document.querySelector('#top-artist-card .value')
-                if (topArtistCardValue) topArtistCardValue.textContent = `${stats.mostPopularArtist[1] || '0'} hours`;
+            // Update Top Artist card
+            const topArtistCardName = document.querySelector('#top-artist-card .artist');
+            if (topArtistCardName) topArtistCardName.textContent = stats.mostPopularArtist[0] || 'N/A';
+            const topArtistCardValue = document.querySelector('#top-artist-card .value')
+            if (topArtistCardValue) topArtistCardValue.textContent = `${stats.mostPopularArtist[1] || '0'} hours`;
 
-                // Update Top Genre card
-                const topGenreCardName = document.querySelector('#top-genre-card .genre');
-                if (topGenreCardName) topGenreCardName.textContent = stats.mostPopularGenre[0] || 'N/A';
-                const topGenreCardValue = document.querySelector('#top-genre-card .value');
-                if (topGenreCardValue) topGenreCardValue.textContent = `${stats.mostPopularGenre[1] || '0'} hours`;    
+            // Update Top Genre card
+            const topGenreCardName = document.querySelector('#top-genre-card .genre');
+            if (topGenreCardName) topGenreCardName.textContent = stats.mostPopularGenre[0] || 'N/A';
+            const topGenreCardValue = document.querySelector('#top-genre-card .value');
+            if (topGenreCardValue) topGenreCardValue.textContent = `${stats.mostPopularGenre[1] || '0'} hours`;    
 
-                const topSongCardName = document.querySelector('#top-song-card .song');
-                if (topSongCardName) topSongCardName.textContent = stats.mostPopularSong[0] || 'N/A';
-                const topSongCardValue = document.querySelector('#top-song-card .value');
-                if (topSongCardValue) topSongCardValue.textContent = `${stats.mostPopularSong[1] || '0'} hours`;
+            const topSongCardName = document.querySelector('#top-song-card .song');
+            if (topSongCardName) topSongCardName.textContent = stats.mostPopularSong[0] || 'N/A';
+            const topSongCardValue = document.querySelector('#top-song-card .value');
+            if (topSongCardValue) topSongCardValue.textContent = `${stats.mostPopularSong[1] || '0'} hours`;
 
-                // Update Average Listening Time card
-                const avgListenTimeCard = document.querySelector('#avg-listen-time-card .value');
-                if (avgListenTimeCard) avgListenTimeCard.textContent = `${stats.averageListeningTime.toLocaleString()} hours`;
+            // Update Average Listening Time card
+            const avgListenTimeCard = document.querySelector('#avg-listen-time-card .value');
+            if (avgListenTimeCard) avgListenTimeCard.textContent = `${stats.averageListeningTime.toLocaleString()} hours`;
+        }
 
-            }
-
-            // 4. Run the functions when the page loads
-            document.addEventListener('DOMContentLoaded', async () => {
-                globalStats = await getGlobalStats();
-                updateCommunityInsights(globalStats);
-            });
-        </script>
-        <script src="js/ejs.min.js"></script>
-        <script src="js/routes.js"></script>
-        <script src="js/views.js"></script>
+        // 4. Run the functions when the page loads
+        document.addEventListener('DOMContentLoaded', async () => {
+            globalStats = await getGlobalStats();
+            updateCommunityInsights(globalStats);
+        });
+    </script>
+    <script src="js/ejs.min.js"></script>
+    <script src="js/routes.js"></script>
+    <script src="js/views.js"></script>
 
 </body>
 

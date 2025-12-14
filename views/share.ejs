@@ -362,14 +362,22 @@
   // Fetch top authors from server and populate
 
 async function loadTrivia() {
-    const res = await fetch('/trivia/allTrivia');
-    spotifyData = await res.json();
+    try {
+        const res = await fetch('/trivia/allTrivia');
+        if (!res.ok) throw new Error('Failed to fetch trivia');
+        const triviaData = await res.json();
 
-    // Update First Song
-    if (spotifyData?.oldestSongObj.oldestSong) {
-        const firstSong = spotifyData.oldestSongObj.oldestSong;
-        document.getElementById('first-song-title').textContent = firstSong.track;
-        document.getElementById('first-song-artist').textContent = firstSong.artist;
+        if (triviaData?.oldestSongObj?.oldestSong) {
+            const firstSong = triviaData.oldestSongObj.oldestSong;
+
+            document.getElementById('first-song-title').textContent =
+                firstSong.name;
+
+            document.getElementById('first-song-artist').textContent =
+                firstSong.author;
+        }
+    } catch (err) {
+        console.error('Error loading trivia:', err);
     }
 }
 document.addEventListener('DOMContentLoaded', loadTrivia);
@@ -438,12 +446,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             if (mostShuffled) {
                 document.getElementById('most-shuffled-title').textContent = mostShuffled.name;
                 document.getElementById('most-shuffled-artist').textContent = mostShuffled.author;
-            }
-
-            if (spotifyData?.oldestSongObj.oldestSong) {
-                const firstSong = spotifyData.oldestSongObj.oldestSong;
-                document.getElementById('first-song-title').textContent = firstSong.track;
-                document.getElementById('first-song-artist').textContent = firstSong.artist;
             }
         }
     } catch(err) {

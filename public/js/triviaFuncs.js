@@ -9,6 +9,11 @@ function shuffle(arr) {
 }
 
 function triviaQuiz() {
+    // Safety check: Ensure we have enough data to generate the quiz
+    if (!trivia) {
+        console.warn("Not enough data for trivia quiz.");
+        return;
+    }
     const mostSkippedCount = trivia.mostSkipped[0].skipped;
     let r1, r2;
 
@@ -27,20 +32,20 @@ function triviaQuiz() {
             question: "Which of these songs did you play only once?",
             answers: [
                 { text: trivia.playedOnceObj.playedOnce[0]?.name + " - " + trivia.playedOnceObj.playedOnce[0]?.author, correct: true },
-                { text: trivia.playedOnceObj.twoRandoms[0].name + " - " + trivia.playedOnceObj.twoRandoms[0].author, correct: false },
-                { text: trivia.playedOnceObj.twoRandoms[1].name + " - " + trivia.playedOnceObj.twoRandoms[1].author, correct: false }
+                { text: trivia.playedOnceObj.twoRandoms[0]?.name + " - " + trivia.playedOnceObj.twoRandoms[0]?.author, correct: false },
+                { text: trivia.playedOnceObj.twoRandoms[1]?.name + " - " + trivia.playedOnceObj.twoRandoms[1]?.author, correct: false }
             ]
         },
         "2": {
             question: "Which song appeared most often while shuffle was on?",
             answers: [
-                { text: trivia.topFiveShuffleObj.random.name + " - " + trivia.topFiveShuffleObj.random.author, correct: false },
-                { text: trivia.topFiveShuffleObj.topFiveShuffle[3].name + " - " + trivia.topFiveShuffleObj.topFiveShuffle[3].author, correct: false },
-                { text: trivia.topFiveShuffleObj.topFiveShuffle[0].name + " - " + trivia.topFiveShuffleObj.topFiveShuffle[0].author, correct: true }
+                { text: trivia.topFiveShuffleObj.random?.name + " - " + trivia.topFiveShuffleObj.random?.author, correct: false },
+                { text: trivia.topFiveShuffleObj.topFiveShuffle[3]?.name + " - " + trivia.topFiveShuffleObj.topFiveShuffle[3]?.author, correct: false },
+                { text: trivia.topFiveShuffleObj.topFiveShuffle[0]?.name + " - " + trivia.topFiveShuffleObj.topFiveShuffle[0]?.author, correct: true }
             ]
         },
         "3": {
-            question: trivia.mostSkipped[0].name + " is your most interrupted song. How many times was it skipped?",
+            question: trivia.mostSkipped[0]?.name + " is your most interrupted song. How many times was it skipped?",
             answers: [
                 { text: r1, correct: false },
                 { text: mostSkippedCount, correct: true },
@@ -51,7 +56,7 @@ function triviaQuiz() {
             question: "What was the very first song you ever played on Spotify?",
             answers: [
                 { text: trivia.oldestSongObj.twoRandoms[0]?.name + " - " + trivia.oldestSongObj.twoRandoms[0]?.author, correct: false },
-                { text: trivia.oldestSongObj.oldestSong.track + " - " + trivia.oldestSongObj.oldestSong.artist, correct: true },
+                { text: trivia.oldestSongObj.oldestSong?.name + " - " + trivia.oldestSongObj.oldestSong?.author, correct: true },
                 { text: trivia.oldestSongObj.twoRandoms[1]?.name + " - " + trivia.oldestSongObj.twoRandoms[1]?.author, correct: false }
             ]
         },

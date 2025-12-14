@@ -163,7 +163,7 @@ let analyzer = function () {
         //console.log(songList)
         return songList;
     }
-    
+
 
     function songsFilters2(
         songs,
@@ -172,7 +172,7 @@ let analyzer = function () {
         removedElements = null
     ) {
         let songList = songs;
-    
+
         if (removedElements) {
             songList = songList.filter(s =>
                 !removedElements.songs?.includes(s.id) &&
@@ -180,30 +180,30 @@ let analyzer = function () {
                 !removedElements.authors?.includes(s.author)
             );
         }
-    
+
         const list = [];
-    
+
         for (const song of songList) {
             const filteredTsStats = song.tsStats.filter(
                 t => t.ts >= dateStart && t.ts <= dateEnd
             );
-    
+
             if (filteredTsStats.length === 0) continue;
-    
+
             const s = song.toObject();
-    
+
             s.count = filteredTsStats.length;
             s.msPlayed = filteredTsStats.reduce((a, b) => a + b.ms, 0);
             s.skipped = filteredTsStats.filter(t => t.skipped).length;
             s.shuffle = filteredTsStats.filter(t => t.shuffle).length;
             s.tsStats = filteredTsStats;
-    
+
             list.push(s);
         }
-    
+
         return list;
     }
-    
+
 
 
 
@@ -562,12 +562,18 @@ let analyzer = function () {
 
         const oneCountSongs = songs.filter(s => s.count === 1);
 
-        for (let i = oneCountSongs.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [oneCountSongs[i], oneCountSongs[j]] = [oneCountSongs[j], oneCountSongs[i]];
+        // Optimization: Pick random indices instead of shuffling the whole array
+        const selected = [];
+        if (oneCountSongs.length > 0) {
+            const indices = new Set();
+            while (selected.length < 5 && indices.size < oneCountSongs.length) {
+                const idx = Math.floor(Math.random() * oneCountSongs.length);
+                if (!indices.has(idx)) {
+                    indices.add(idx);
+                    selected.push(oneCountSongs[idx]);
+                }
+            }
         }
-
-        const selected = oneCountSongs.slice(0, 5);
 
         selected.forEach(song => {
             if (song.tsStats && song.tsStats.length > 0) {
@@ -594,12 +600,19 @@ let analyzer = function () {
 
         const oneCountSongs = songs.filter(s => s.count === 3);
 
-        for (let i = oneCountSongs.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [oneCountSongs[i], oneCountSongs[j]] = [oneCountSongs[j], oneCountSongs[i]];
+        // Optimization: Pick random indices instead of shuffling the whole array
+        const selected = [];
+        if (oneCountSongs.length > 0) {
+            const indices = new Set();
+            while (selected.length < 2 && indices.size < oneCountSongs.length) {
+                const idx = Math.floor(Math.random() * oneCountSongs.length);
+                if (!indices.has(idx)) {
+                    indices.add(idx);
+                    selected.push(oneCountSongs[idx]);
+                }
+            }
         }
-
-        return oneCountSongs.slice(0, 2);
+        return selected;
 
     }
 
@@ -627,7 +640,7 @@ let analyzer = function () {
 
     function highestMsDay(songs) {
         const dateMap = new Map();
-        dateMap.set(0, {date:0, ms:0})
+        dateMap.set(0, { date: 0, ms: 0 })
         songs.forEach(s => {
             s.tsStats.forEach(x => {
                 let date = Math.floor(x.ts / 1000000);
@@ -679,8 +692,8 @@ let analyzer = function () {
                     const day = ts.slice(6, 8);
 
                     oldest = {
-                        track: song.name,
-                        artist: song.author,
+                        name: song.name,
+                        author: song.author,
                         ts: `${day}/${month}/${year}`
                     };
                 }
@@ -694,12 +707,8 @@ let analyzer = function () {
 
         const filteredByShuffle = songs.filter(s => s.shuffle >= 3);
 
-        for (let i = filteredByShuffle.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [filteredByShuffle[i], filteredByShuffle[j]] = [filteredByShuffle[j], filteredByShuffle[i]];
-        }
-
-        return filteredByShuffle.pop();
+        if (filteredByShuffle.length === 0) return null;
+        return filteredByShuffle[Math.floor(Math.random() * filteredByShuffle.length)];
     }
 
     function getTopFiveShuffle(songs) {
@@ -773,7 +782,7 @@ let analyzer = function () {
         return Math.round(repeatRate); // Return as integer percentage
     }
 
-    function countryMap(country){
+    function countryMap(country) {
         const isoToName = {
             "AF": "🇦🇫Afghanistan",
             "AX": "🇦🇽Aland Islands",
@@ -1025,8 +1034,8 @@ let analyzer = function () {
             "ZM": "🇿🇲Zambia",
             "ZW": "🇿🇼Zimbabwe",
             "XK": "🇽🇰Kosovo"
-          };                    
-          return isoToName[country];
+        };
+        return isoToName[country];
     }
 
     return {

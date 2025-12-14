@@ -818,4 +818,12 @@ function prefetchData() {
             patterns.seasonalTrends = res.seasonalTrends;
         }).catch(err => console.log("Background fetch patterns failed", err));
     }
+
+    if (!trivia) {
+        api.getTrivia().then(res => {
+            console.log("Background: Fetched trivia data");
+            trivia = res;
+        }).catch(err => console.log("Background fetch trivia failed", err));
+    
+    }
 }

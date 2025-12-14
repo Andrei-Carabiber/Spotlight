@@ -24,7 +24,9 @@ p.subtitle {
   font-size: clamp(1rem, 2.5vw, 1.2rem);
 }
 
+
 /* MAIN */
+/* Title and subtitle */
 h2 {
   margin-top: 0;
 }
@@ -34,7 +36,8 @@ h3 {
   text-shadow: var(--heading-text-shadow);
 }
 
-/* Boxes */
+/* -------------------- Sections -------------------- */
+/* General layout */
 .boxholder {
   display: flex;
   justify-content: center;
@@ -48,6 +51,15 @@ h3 {
   display: block;
 }
 
+.glassgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin: 0 6%;
+  padding: 3%;
+}
+
+/* Boxes */
 .glassbox {
   display: flex;
   flex-direction: column;
@@ -73,22 +85,15 @@ h3 {
   color: #9787F3;
   font-weight: 500;
   text-shadow: var(--heading-text-shadow);
+  transition: all 250ms;
 }
 
 .glassbox a:hover {
   text-decoration: underline;
   text-shadow: var(--heading-text-shadow);
-  
 }
 
-.glassgrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-  margin: 0 6%;
-  padding: 3%;
-}
-
+/* Section Header */
 .section-header {
   grid-column: 1 / -1;
   text-align: left;
@@ -102,6 +107,7 @@ h3 {
   text-shadow: var(--heading-text-shadow);
 }
 
+/* Title */
 .category-title {
   grid-column: 1 / -1;
   margin-top: 10px;
@@ -111,6 +117,7 @@ h3 {
   text-shadow: var(--heading-text-shadow);
 }
 
+/* Components */
 .glassbox-smaller {
   display: flex;
   flex-direction: column;
@@ -156,12 +163,12 @@ h3 {
   color: #9787F3;
   font-weight: 500;
   text-shadow: var(--heading-text-shadow);
+  transition: all 250ms;
 }
 
 .glassbox-smaller a:hover {
   text-decoration: underline;
   text-shadow: var(--heading-text-shadow);
-  
 }
 
 .glassbox span {
@@ -171,3 +178,4 @@ h3 {
 .glassbox span, .glassbox-smaller span {
   font-size: smaller;
 }
+/* -------------------------------------------------- */

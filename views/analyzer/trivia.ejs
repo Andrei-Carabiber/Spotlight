@@ -72,9 +72,12 @@
 <!-- Analysis -->
 <section class="analysis overview-content trivia-content">
     <div class="rows">
+        <!-- Trivia 1 -->
         <div class="trivias trivia1 flip-card">
             <div class="inner">
+
                 <div class="front">Songs Played Once</div>
+
                 <div class="back">
                     <span class="trivia-title"><b>Hit-and-Run Tracks</b></span>
                     <div class="quiz-card" data-id="1">
@@ -91,38 +94,27 @@
                     </div>
 
                     <div class="info-side">
-
                         <p><span class="trivia-title"><b>5 Songs Played Only Once</b></span></p>
-
                         <div class="info-content">
-
-
-
                             <div class="top-5">
                                 <% for( let i = 0; i < trivia.playedOnceObj.playedOnce.length; i++ ) { %>
-
                                     <div class="trivia-info">
-                                    <div class="trivia-name">
-                                        <p><a href="https://open.spotify.com/track/<%= trivia.playedOnceObj.playedOnce[i]?.id.split(':')[2] %>"
+                                        <div class="trivia-name">
+                                            <p><a href="https://open.spotify.com/track/<%= trivia.playedOnceObj.playedOnce[i]?.id.split(':')[2] %>"
                                                 target="_blank" rel="noopener noreferrer"
                                                 onclick="event.stopPropagation(); window.open(this.href); return false;">
                                                 <%= trivia.playedOnceObj.playedOnce[i]?.name + " - " +
                                                     trivia.playedOnceObj.playedOnce[i]?.author%>
                                             </a></p>
+                                        </div>
+                                        <div class="trivia-value">
+                                            <p>
+                                                <%= trivia.playedOnceObj.playedOnce[i]?.firstListened %>
+                                            </p>
+                                        </div>
                                     </div>
-                                    <div class="trivia-value">
-                                        <p>
-                                            <%= trivia.playedOnceObj.playedOnce[i]?.firstListened %>
-                                        </p>
-                                    </div>
-                                </div>
-                                
                                 <% } %>
-                                
-
                             </div>
-
-
                         </div>
                         <button class="back-btn">Back</button>
                     </div>
@@ -130,9 +122,14 @@
                 </div>
             </div>
         </div>
+
+
+        <!-- Trivia 2 -->
         <div class="trivias trivia2 flip-card">
             <div class="inner">
+
                 <div class="front">Most Shuffled Song</div>
+
                 <div class="back">
                     <span class="trivia-title"><b>Musical Roulette</b></span>
                     <div class="quiz-card" data-id="2">
@@ -148,35 +145,29 @@
                         <button class="more-btn">Info</button>
                     </div>
 
-
                     <div class="info-side">
                         <p><span class="trivia-title"><b>Top-5 most Shuffled Songs</b></span></p>
                         <div class="info-content">
 
                             <div class="top-5">
                                 <% for( let index = 0; index < trivia.topFiveShuffleObj.topFiveShuffle.length; index++ ) { %>
-
                                     <div class="trivia-info">
-                                    <div class="trivia-name">
-                                        <p><a href="https://open.spotify.com/track/<%= trivia.topFiveShuffleObj.topFiveShuffle[index].id.split(':')[2] %>"
+                                        <div class="trivia-name">
+                                            <p><a href="https://open.spotify.com/track/<%= trivia.topFiveShuffleObj.topFiveShuffle[index].id.split(':')[2] %>"
                                                 target="_blank" rel="noopener noreferrer"
                                                 onclick="event.stopPropagation(); window.open(this.href); return false;">
                                                 <%= trivia.topFiveShuffleObj.topFiveShuffle[index].name %> - <%=
                                                         trivia.topFiveShuffleObj.topFiveShuffle[index].author %>
                                             </a></p>
+                                        </div>
+                                        <div class="trivia-value">
+                                            <p>
+                                                <%= trivia.topFiveShuffleObj.topFiveShuffle[index].shuffle %> times
+                                            </p>
+                                        </div>
                                     </div>
-                                    <div class="trivia-value">
-                                        <p>
-                                            <%= trivia.topFiveShuffleObj.topFiveShuffle[index].shuffle %> times
-                                        </p>
-                                    </div>
-                                </div>
-                                
                                 <% } %>
-                                
-
                             </div>
-
                         </div>
                         <button class="back-btn">Back</button>
                     </div>
@@ -186,10 +177,12 @@
         </div>
 
 
-
+        <!-- Trivia 3 -->
         <div class="trivias trivia3 flip-card">
             <div class="inner">
+
                 <div class="front">Most Interrupted Song</div>
+
                 <div class="back">
                     <span class="trivia-title"><b>Thank you, Next!</b></span>
                     <div class="quiz-card" data-id="3">
@@ -305,12 +298,12 @@
                 </div>
             </div>
         </div>
-    </div>
 
-    <div class="rows">
         <div class="trivias trivia4 flip-card">
             <div class="inner">
+
                 <div class="front">Your First Streamed Song</div>
+
                 <div class="back">
                     <span class="trivia-title"><b>Old but Gold</b></span>
                     <div class="quiz-card" data-id="4">
@@ -327,32 +320,53 @@
                     </div>
 
                     <div class="info-side">
-
                         <p><span class="trivia-title"><b>Fun-fact</b></span></p>
-
                         <div class="info-content">
-                            <% function timeSince(dateStr) { /* Parse DD/MM/YYYY manually */ const [day, month,
-                                year]=dateStr.split("/").map(Number); const past=new Date(year, month - 1, day); const
-                                now=new Date(); let years=now.getFullYear() - past.getFullYear(); let
-                                months=now.getMonth() - past.getMonth(); let days=now.getDate() - past.getDate(); if
-                                (days < 0) { const daysInPrevMonth=new Date(now.getFullYear(), now.getMonth(),
-                                0).getDate(); days +=daysInPrevMonth; months--; } if (months < 0) { months +=12;
-                                years--; } return `${years} years, ${months} months, ${days} days ago`; } %>
+                            <% 
+                            function timeSince(dateStr) {
+                                // Parse DD/MM/YYYY manually
+                                const [day, month, year] = dateStr.split("/").map(Number);
+                                const past = new Date(year, month - 1, day);
+                                const now = new Date();
 
-                                You first streamed "<%= trivia.oldestSongObj.oldestSong.name %>" (by <%= trivia.oldestSongObj.oldestSong.author %>)
-                                        on <%= trivia.oldestSongObj.oldestSong.ts %>, which was <%= timeSince(trivia.oldestSongObj.oldestSong.ts) %>
-                                                .
-                                                <br>
-                                                This song marks the very beginning of your Spotify journey.
+                                let years = now.getFullYear() - past.getFullYear();
+                                let months = now.getMonth() - past.getMonth();
+                                let days = now.getDate() - past.getDate();
+
+                                if (days < 0) {
+                                    const daysInPrevMonth = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+                                    days += daysInPrevMonth;
+                                    months--;
+                                }
+
+                                if (months < 0) {
+                                    months += 12;
+                                    years--;
+                                }
+
+                                return `${years} years, ${months} months, ${days} days ago`;
+                            }
+                            %>
+
+                            You first streamed "<%= trivia.oldestSongObj.oldestSong.track %>" (by <%= trivia.oldestSongObj.oldestSong.artist %>)
+                            on <%= trivia.oldestSongObj.oldestSong.ts %>, which was <%= timeSince(trivia.oldestSongObj.oldestSong.ts) %>.
+                            <br>
+                            This song marks the very beginning of your Spotify journey.
                         </div>
                         <button class="back-btn">Back</button>
                     </div>
+
                 </div>
             </div>
         </div>
+
+
+        <!-- Trivia 5 -->
         <div class="trivias trivia5 flip-card">
             <div class="inner">
+
                 <div class="front">Day with highest minutes</div>
+
                 <div class="back">
                     <span class="trivia-title"><b>Busy day</b></span>
                     <div class="quiz-card" data-id="5">
@@ -369,44 +383,39 @@
                     </div>
 
                     <div class="info-side">
-
                         <p><span class="trivia-title"><b>5 days you listened to music the most</b></span></p>
-
                         <div class="info-content">
-
-
-
                             <div class="top-5">
                                 <% for( let index = 0; index < trivia.highestMsDay.length; index++ ) { %>
-
                                     <div class="trivia-info">
-                                    <div class="trivia-name">
-                                        <p>
-                                            <%= trivia.highestMsDay[index].date %>
-                                        </p>
+                                        <div class="trivia-name">
+                                            <p>
+                                                <%= trivia.highestMsDay[index].date %>
+                                            </p>
+                                        </div>
+                                        <div class="trivia-value">
+                                            <p>
+                                                <%= trivia.highestMsDay[index].ms%> minutes
+                                            </p>
+                                        </div>
                                     </div>
-                                    <div class="trivia-value">
-                                        <p>
-                                            <%= trivia.highestMsDay[index].ms%> minutes
-                                        </p>
-                                    </div>
-                                </div>
-                                
                                 <% } %>
-                                
-
                             </div>
-
-
                         </div>
                         <button class="back-btn">Back</button>
                     </div>
+
                 </div>
             </div>
         </div>
+
+
+        <!-- Trivia 6 -->
         <div class="trivias trivia6 flip-card">
             <div class="inner">
+
                 <div class="front">Most Active Day</div>
+
                 <div class="back">
                     <span class="trivia-title"><b>Hot Off the Headphones</b></span>
                     <div class="quiz-card" data-id="6">
@@ -423,15 +432,9 @@
                     </div>
 
                     <div class="info-side">
-
                         <p><span class="trivia-title"><b>The most 5 listened days</b></span></p>
-
                         <div class="info-content">
-
-
-
                             <div class="top-5">
-                                <!-- 1 -->
                                 <% for( let i=0; i < 5; i++ ) { %>
                                     <div class="trivia-info">
                                         <div class="trivia-name">
@@ -445,16 +448,12 @@
                                             </p>
                                         </div>
                                     </div>
-                                    <% } %>
-
+                                <% } %>
                             </div>
-
-
                         </div>
                         <button class="back-btn">Back</button>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
 </section>

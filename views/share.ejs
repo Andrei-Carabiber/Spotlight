@@ -11,31 +11,6 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=social_leaderboard">
   <!-- html2canvas CDN -->
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-  <style>
-    /* small inline button style so it's always visible */
-    .share-root .share-actions {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      display: flex;
-      gap: 8px;
-      z-index: 1000;
-    }
-    .share-root .share-btn {
-      appearance: none;
-      -webkit-appearance: none;
-      border: none;
-      padding: 8px 12px;
-      border-radius: 10px;
-      background: rgba(234,239,254,0.12);
-      color: #EAEFFE;
-      font-weight: 600;
-      cursor: pointer;
-      backdrop-filter: blur(6px);
-      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
-    }
-    .share-root .share-btn:active { transform: translateY(1px); }
-  </style>
 </head>
 
 <body>
@@ -76,7 +51,11 @@
                 style="background-image: url('<%= user.profilepicture && user.profilepicture.data ? '/profile/pfp/' + user._id : '/icons/profile-icon.png' %>');">
               </div>
               <div class="profile-info">
-                <h1>Spotlight <span>| All-Time Stats</span></h1>
+                <h1 class="profile-title">
+                <span class="title-main">Spotlight</span>
+                <span class="title-sep">|</span>
+                <span class="title-sub">All-Time Stats</span>
+                </h1>
                 <p>@<%= user.name %></p>
               </div>
             </div>
@@ -162,7 +141,11 @@
                 style="background-image: url('<%= user.profilepicture && user.profilepicture.data ? '/profile/pfp/' + user._id : '/icons/profile-icon.png' %>');">
             </div>
               <div class="profile-info">
-                <h1>Spotlight <span>| All-Time Stats</span></h1>
+                <h1 class="profile-title">
+                <span class="title-main">Spotlight</span>
+                <span class="title-sep">|</span>
+                <span class="title-sub">All-Time Stats</span>
+                </h1>
                 <p>@<%= user.name %></p>
               </div>
             </div>
@@ -227,7 +210,11 @@
             style="background-image: url('<%= user.profilepicture && user.profilepicture.data ? '/profile/pfp/' + user._id : '/icons/profile-icon.png' %>');">
         </div>
         <div class="profile-info">
-            <h1>Spotlight <span>| All-Time Stats</span></h1>
+            <h1 class="profile-title">
+            <span class="title-main">Spotlight</span>
+            <span class="title-sep">|</span>
+            <span class="title-sub">All-Time Stats</span>
+            </h1>
             <p>@<%= user.name %></p>
         </div>
     </div>
@@ -358,6 +345,7 @@
       exportWrapper.style.position='fixed'; exportWrapper.style.left='-9999px'; exportWrapper.style.top='0';
       exportWrapper.style.pointerEvents='none'; exportWrapper.appendChild(clone); document.body.appendChild(exportWrapper);
       await new Promise(r=>setTimeout(r,50));
+      
       const canvas=await html2canvas(clone,{scale:3,useCORS:true,allowTaint:false,backgroundColor:null});
       document.body.removeChild(exportWrapper);
       canvas.toBlob(blob=>{
@@ -378,8 +366,8 @@ async function loadTrivia() {
     spotifyData = await res.json();
 
     // Update First Song
-    if (spotifyData?.oldestSong) {
-        const firstSong = spotifyData.oldestSong;
+    if (spotifyData?.oldestSongObj.oldestSong) {
+        const firstSong = spotifyData.oldestSongObj.oldestSong;
         document.getElementById('first-song-title').textContent = firstSong.track;
         document.getElementById('first-song-artist').textContent = firstSong.artist;
     }
@@ -452,8 +440,8 @@ document.addEventListener("DOMContentLoaded", async () => {
                 document.getElementById('most-shuffled-artist').textContent = mostShuffled.author;
             }
 
-            if (spotifyData?.oldestSong) {
-                const firstSong = spotifyData.oldestSong;
+            if (spotifyData?.oldestSongObj.oldestSong) {
+                const firstSong = spotifyData.oldestSongObj.oldestSong;
                 document.getElementById('first-song-title').textContent = firstSong.track;
                 document.getElementById('first-song-artist').textContent = firstSong.artist;
             }
@@ -489,6 +477,39 @@ function closeTutorial() {
   }
 }
 </script>
+<!-- Footer Start -->
+    <footer>
+        <div class="grid-3">
+            <!-- website -->
+            <div class="footer-box">
+                <div class="footer-title">
+                    <a href="/"><img class="footer-logo" src="/icons/logo.png" alt="Footer Logo"></a>
+                    <span class="h7">Spotlight</span>
+                </div>
+            <p>Discover your listening patterns and how your music taste has evolved over the years.</p>
+            </div>
 
+            <!-- about -->
+            <div class="footer-box">
+            <span class="h7">About</span>
+            <p><a href="credits.html">Credits & Attributions</a></p>
+            <p><a href="privacy.html">Privacy policy</a></p>
+            <p><a href="how.html">How it works</a></p>
+            </div>
+
+            <!-- note -->
+            <div class="footer-box">
+            <span class="h7">Note</span>
+            <p>This is an unofficial tool and is not in any way or manner affiliated with Spotify.</p>
+            </div>
+         </div>
+         <!-- copyright -->
+          <hr class="divider">
+        <div style="margin: 0px 6%;">
+            <p>&copy; 2025 Spotlight — Last updated Dec 14, 2025</p>
+        </div>
+ 
+    </footer>
+    <!-- Footer End -->
 </body>
 </html>

@@ -53,7 +53,7 @@ router.get("/", async (req, res) => {
 
 
         res.format({
-            'text/html': () => res.render('share/share1', { user: req.user, data: data, hour: hour, streak: streak, country: country, topGenres: topGenres, years: sliced}),
+            'text/html': () => res.render('share', { user: req.user, data: data, hour: hour, streak: streak, country: country, topGenres: topGenres, years: sliced}),
             'default': () => res.status(404).send('Not existing')
         });
 

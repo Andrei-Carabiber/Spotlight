@@ -22,7 +22,7 @@ function resetData() {
 
 async function refresh_overview_page() {
 
-    document.title = "Spotlight | Songs overview"
+    document.title = "Spotlight | Overview"
 
     //wait for data to be fetched if not already there
     if (!spotifyData) {
@@ -53,7 +53,7 @@ async function refresh_overview_page() {
 
 async function refresh_evolution_page() {
 
-    document.title = "Spotlight | Songs evolution"
+    document.title = "Spotlight | Evolution"
 
     resetData();
 
@@ -92,7 +92,7 @@ async function refresh_evolution_page() {
 
 async function refresh_patterns_page() {
 
-    document.title = "Spotlight | Songs patterns"
+    document.title = "Spotlight | Patterns"
 
     resetData();
 
@@ -131,7 +131,7 @@ async function refresh_trivia_page() {
 
     resetData();
 
-    document.title = "Spotlight | Songs trivia"
+    document.title = "Spotlight | Trivia"
 
     if (!spotifyData) {
         try {

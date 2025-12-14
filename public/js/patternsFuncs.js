@@ -1,3 +1,7 @@
+function cssVar(name) {
+    return getComputedStyle(document.body).getPropertyValue(name).trim();
+}
+
 function refresh_hours_per_year_chart() {
     const chartDom = document.getElementById('yearlyHoursChart');
     const years = [];
@@ -33,8 +37,8 @@ function refresh_hours_per_year_chart() {
                 xAxis: {
                     type: 'category',
                     data: years,
-                    axisLine: { lineStyle: { color: '#EAEFFE' } },
-                    axisLabel: { color: '#EAEFFE' }
+                    axisLine: { lineStyle: { color: cssVar('--general-text-color') } },
+                    axisLabel: { color: cssVar('--general-text-color') }
                 },
                 yAxis: {
                     type: 'value',
@@ -43,14 +47,14 @@ function refresh_hours_per_year_chart() {
                     nameGap: 50,
                     nameRotate: 90,
                     nameTextStyle: {
-                        color: '#EAEFFE',
+                        color: cssVar('--general-text-color'),
                         fontSize: 14,
                     },
-                    axisLabel: { color: '#EAEFFE' },
+                    axisLabel: { color: cssVar('--general-text-color') },
                     splitLine: {
                         show: true,
                         lineStyle: {
-                            color: '#EAEFFE',
+                            color: cssVar('--general-text-color'),
                             width: 1,
                             type: 'solid'
                         }
@@ -101,9 +105,9 @@ function refresh_peak_hours_chart() {
                 xAxis: {
                     type: 'category',
                     data: ["12 AM", "1 AM", "2 AM", "3 AM", "4 AM", "5 AM", "6 AM", "7 AM", "8 AM", "9 AM", "10 AM", "11 AM", "12 PM", "1 PM", "2 PM", "3 PM", "4 PM", "5 PM", "6 PM", "7 PM", "8 PM", "9 PM", "10 PM", "11 PM"],
-                    axisLine: { lineStyle: { color: '#EAEFFE' } },
+                    axisLine: { lineStyle: { color: cssVar('--general-text-color') } },
                     axisLabel: {
-                        color: '#EAEFFE',
+                        color: cssVar('--general-text-color'),
                         rotate: 45,
                         interval: 0
                     }
@@ -115,14 +119,14 @@ function refresh_peak_hours_chart() {
                     nameGap: 50,
                     nameRotate: 90,
                     nameTextStyle: {
-                        color: '#EAEFFE',
+                        color: cssVar('--general-text-color'),
                         fontSize: 14,
                     },
-                    axisLabel: { color: '#EAEFFE' },
+                    axisLabel: { color: cssVar('--general-text-color') },
                     splitLine: {
                         show: true,
                         lineStyle: {
-                            color: '#EAEFFE',
+                            color: cssVar('--general-text-color'),
                             width: 1,
                             type: 'solid'
                         }
@@ -191,6 +195,19 @@ function refresh_location_map() {
         id: code,
         value: countryCounts[code],
     }));
+
+    let minVal = Infinity;
+    let maxVal = -Infinity;
+
+    data.forEach(item => {
+        if (item.value < minVal) minVal = item.value;
+        if (item.value > maxVal) maxVal = item.value;
+    });
+
+    // Fallback if no data
+    if (minVal === Infinity) minVal = 0;
+    if (maxVal === -Infinity) maxVal = 0;
+
 
     const renderMap = () => {
         // If the chart already exists, dispose it first
@@ -287,6 +304,7 @@ function refresh_location_map() {
                 min: am5.color(0xb4a7d6),
                 max: am5.color(0x20124d),
                 key: "fill",
+                logarithmic: true,
             },
         ]);
 
@@ -309,14 +327,14 @@ function refresh_location_map() {
                 orientation: "vertical",
                 startColor: am5.color(0xb4a7d6),
                 endColor: am5.color(0x20124d),
-                startText: "Low",
-                endText: "High",
+                startText: minVal,
+                endText: maxVal,
                 stepCount: 8,
                 x: am5.p100,
                 centerX: am5.p100,
                 paddingRight: 20,
                 paddingTop: 20,
-                paddingBottom: 20,
+                paddingBottom: 20
             })
         );
 
@@ -328,11 +346,6 @@ function refresh_location_map() {
         heatLegend.endLabel.setAll({
             fontSize: 12,
             fill: heatLegend.get("endColor"),
-        });
-
-        polygonSeries.events.on("datavalidated", () => {
-            heatLegend.set("startValue", polygonSeries.getPrivate("valueLow"));
-            heatLegend.set("endValue", polygonSeries.getPrivate("valueHigh"));
         });
 
         // Switch map/globe

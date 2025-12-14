@@ -50,9 +50,9 @@ function triviaQuiz() {
         "4": {
             question: "What was the very first song you ever played on Spotify?",
             answers: [
-                { text: (trivia.oldestSongObj.twoRandoms[0]?.name ?? "Unknown") + " - " + (trivia.oldestSongObj.twoRandoms[0]?.author ?? ""), correct: false },
-                { text: trivia.oldestSongObj.oldestSong.name + " - " + trivia.oldestSongObj.oldestSong.author, correct: true },
-                { text: (trivia.oldestSongObj.twoRandoms[1]?.name ?? "Unknown") + " - " + (trivia.oldestSongObj.twoRandoms[1]?.author ?? ""), correct: false }
+                { text: trivia.oldestSongObj.twoRandoms[0]?.name + " - " + trivia.oldestSongObj.twoRandoms[0]?.author, correct: false },
+                { text: trivia.oldestSongObj.oldestSong.track + " - " + trivia.oldestSongObj.oldestSong.artist, correct: true },
+                { text: trivia.oldestSongObj.twoRandoms[1]?.name + " - " + trivia.oldestSongObj.twoRandoms[1]?.author, correct: false }
             ]
         },
         "5": {

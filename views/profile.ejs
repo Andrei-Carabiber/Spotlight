@@ -26,11 +26,11 @@
 
             <div class="right-section">
                 <button id="theme-switch">
-                    <!-- switch to light mode -->
+                    <!-- Switch to light mode -->
                     <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#2D274B">
                         <path d="M480-280q-83 0-141.5-58.5T280-480q0-83 58.5-141.5T480-680q83 0 141.5 58.5T680-480q0 83-58.5 141.5T480-280ZM200-440H40v-80h160v80Zm720 0H760v-80h160v80ZM440-760v-160h80v160h-80Zm0 720v-160h80v160h-80ZM256-650l-101-97 57-59 96 100-52 56Zm492 496-97-101 53-55 101 97-57 59Zm-98-550 97-101 59 57-100 96-56-52ZM154-212l101-97 55 53-97 101-59-57Z"/>
                     </svg>
-                    <!-- switch to dark mode -->
+                    <!-- Switch to dark mode -->
                     <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#eaeffe">
                         <path d="M480-120q-150 0-255-105T120-480q0-150 105-255t255-105q14 0 27.5 1t26.5 3q-41 29-65.5 75.5T444-660q0 90 63 153t153 63q55 0 101-24.5t75-65.5q2 13 3 26.5t1 27.5q0 150-105 255T480-120Z"/>
                     </svg>
@@ -51,12 +51,12 @@
 
                     <!-- BUTTONS -->
                     <div class="buttons">
-                        <!-- settings -->
+                        <!-- Settings -->
                         <button class="btn" id="open" type="button">Settings</button>
                     </div>
 
                     <div class="buttons">
-                        <!-- logout -->
+                        <!-- Logout -->
                         <form action="/logout?_method=DELETE" method="POST">
                             <button class="btn" type="submit">Logout</button>
                         </form>
@@ -68,7 +68,6 @@
                             <button class="btn">Go to Analysis</button>
                         </form>
                     </div>
-
                 </div>
             </section>
 
@@ -82,27 +81,29 @@
 
                         <h1 style="margin-top: 0px;"> Settings </h1>
 
-                        <!-- change username -->
+                        <!-- Change username -->
                         <form action="" method="">
                         <div id="changeUsernameContainer">
                             <button class="btn" id="chngUsernameBtn">Change Username</button>
                         </div>
                         </form>
-                        <!-- change pfp -->
+
+                        <!-- Change pfp -->
                         <form action="" method="">
                             <div id="changePfpContainer">
                                 <button class="btn" id="chngPfpBtn" type="button">Upload Profile Picture</button>
                             </div>
                         </form>
-                        <!-- delete data -->
+
+                        <!-- Delete data -->
                         <form action="/profile/delData?_method=DELETE" method="POST">
                             <button class="btn-delete" id="deleteDataBtn" type="submit">Delete Your Data</button>
                         </form>
-                        <!-- delete account -->
+
+                        <!-- Delete account -->
                         <form action="/profile/delAccount?_method=DELETE" method="POST">
                             <button class="btn-delete" id="deleteAccountBtn" type="submit">Delete Account</button>
                         </form>
-
                     </div>
 
                 </section>
@@ -131,7 +132,7 @@
                         <% if (data && data.processed) { %>
                             <div class="element">
                                 <div class="left-side">
-                                    <!-- file name -->
+                                    <!-- File name -->
                                     <a class="file-name" href="/analyzer"><%= data.dataName %></a>
                                     <!-- How many days ago it was updated -->
                                     <span class="years">
@@ -147,7 +148,6 @@
                             </div>
                         <% } %>                                           
                         
-
                     </div>
                 </section>
 
@@ -178,7 +178,6 @@
                     <p class="data-request">Don't remember how to get your Spotify data? <a class="request-data"
                             href="https://www.spotify.com/it/account/privacy/" target="_blank">Request it here</a></p>
                 </section>
-
             </div>
         </main>
     </div>
@@ -190,33 +189,32 @@
             <!-- website -->
             <div class="footer-box">
                 <div class="footer-title">
-                    <img class="footer-logo" src="/icons/logo.png" alt="Footer Logo">
+                    <a href="/"><img class="footer-logo" src="/icons/logo.png" alt="Footer Logo"></a>
                     <span class="h7">Spotlight</span>
                 </div>
-                <p>Discover your listening patterns and how your music taste has evolved over the years.</p>
+            <p>Discover your listening patterns and how your music taste has evolved over the years.</p>
             </div>
 
             <!-- about -->
             <div class="footer-box">
-                <span class="h7">About</span>
-                <p><a href="credits.html">Credits & Attributions</a></p>
-                <p><a href="privacy.html">Privacy policy</a></p>
-                <p><a href="how.html">How it works</a></p>
+            <span class="h7">About</span>
+            <p><a href="credits.html">Credits & Attributions</a></p>
+            <p><a href="privacy.html">Privacy policy</a></p>
+            <p><a href="how.html">How it works</a></p>
             </div>
 
             <!-- note -->
             <div class="footer-box">
-                <span class="h7">Note</span>
-                <p>This is an unofficial tool and is not affiliated with Spotify. All data processing happens locally in
-                    your browser.</p>
+            <span class="h7">Note</span>
+            <p>This is an unofficial tool and is not in any way or manner affiliated with Spotify.</p>
             </div>
-        </div>
-        <!-- copyright -->
-        <hr class="divider">
+         </div>
+         <!-- copyright -->
+          <hr class="divider">
         <div style="margin: 0px 6%;">
-            <p>&copy; 2025 Spotlight — Last updated Nov 16, 2025</p>
+            <p>&copy; 2025 Spotlight — Last updated Dec 14, 2025</p>
         </div>
-
+ 
     </footer>
     <!-- Footer End -->
 
@@ -284,28 +282,28 @@
 
         // File selected through the file input
         function attachFileInputListener() {
-            fileInput.addEventListener("change", () => { // "change" is used every time the user selects a file to upload
-                const file = fileInput.files[0]; // a file list containing all files the user selected, but we take only the first one
-                handleFile(file); // checks if it's a valid zip file and handles it accordingly
+            fileInput.addEventListener("change", () => { 
+                const file = fileInput.files[0]; 
+                handleFile(file); 
             });
         }
         attachFileInputListener();
 
         // Drag & drop events
         dropZone.addEventListener("dragover", (e) => {
-            e.preventDefault(); // file is dropped in the upload-box, not opened in the browser
-            dropZone.classList.add("dragover"); // for css 
+            e.preventDefault(); 
+            dropZone.classList.add("dragover");  
         });
 
         dropZone.addEventListener("dragleave", () => {
-            dropZone.classList.remove("dragover"); // recognizes when the user moves the cursor outside the upload box
+            dropZone.classList.remove("dragover"); 
         });
 
         dropZone.addEventListener("drop", (e) => {
             e.preventDefault();
             dropZone.classList.remove("dragover");
 
-            const droppedFile = e.dataTransfer.files[0]; // list of files that were dropped, but we consider only the first one
+            const droppedFile = e.dataTransfer.files[0]; 
             if (droppedFile) {
                 handleFile(droppedFile);
             }
@@ -315,7 +313,7 @@
         dropZone.addEventListener("click", (e) => {
             if (e.target === uploadBtn || e.target === chooseFileLabel) return;
 
-            fileInput.click(); // lets user select a file
+            fileInput.click(); 
         });
     </script>
 
@@ -504,7 +502,7 @@
         }
     </script>
 
-    <!-- delete confirmation script -->
+    <!-- Delete confirmation script -->
     <script>
         const deleteConfirmModal = document.getElementById("deleteConfirmModal");
         const deleteConfirmContent = document.getElementById("deleteConfirmContent");
@@ -560,5 +558,7 @@
             );
         });
     </script>    
+
 </body>
+
 </html>

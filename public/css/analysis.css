@@ -295,7 +295,6 @@ nav ul {
 
   .card {
     flex: 0 0 94%;
-    min-width: 94%;
     scroll-snap-align: center;
     scroll-snap-stop: always;
   }

@@ -11,7 +11,7 @@ let trivia = null; //All data for trivia
 
 let filterDeletedSet = new Set(); //Set of deleted items
 
-let filterSettings = {start: 0, end:100000000000000}
+let filterSettings = { start: 0, end: 100000000000000 }
 
 function resetData() {
     if (spotifyOriginalData) {
@@ -24,30 +24,53 @@ async function refresh_overview_page() {
 
     document.title = "Spotlight | Overview"
 
-    //wait for data to be fetched if not already there
+    const main = document.querySelector("main");
+
+    // 1. Optimistic Render: Show layout/icons immediately
+    // If data isn't ready, render with a skeleton structure so the UI appears instantly.
     if (!spotifyData) {
-        try {
-            console.log("Fetched spotify data from server")
-            spotifyOriginalData = await api.getAllData();
-            resetData();
-        } catch (err) {
-            console.log("Couldnt load data, ", err)
-        }
+        const skeletonData = { totalHours: 0, songs: [], authors: [], albums: [] };
+        main.innerHTML = ejs.analyzer_overview({ data: skeletonData });
+        main.classList.add('loading'); // Optional: for CSS styling
+    } else {
+        main.innerHTML = ejs.analyzer_overview({ data: spotifyData });
     }
 
-    document.querySelector("main").innerHTML = ejs.analyzer_overview({ data: spotifyData });
-
-
-    refresh_columns();
-
+    // Initialize UI components immediately so the sidebar/nav is interactive
+    refresh_columns(); // Will render empty lists initially if no data
     initDropdowns();
     initDeleteMode();
     initDeleteItemSelection();
     initResetButton();
     initPagination();
     initExpandableLists();
+    intercept_links(main);
 
-    intercept_links(document.querySelector('main'));
+    // 2. Fetch Data (if needed) and Re-render
+    if (!spotifyData) {
+        try {
+            console.log("Fetched spotify data from server")
+            spotifyOriginalData = await api.getAllData();
+            resetData();
+
+            // Data arrived: Update the view
+            main.classList.remove('loading');
+            main.innerHTML = ejs.analyzer_overview({ data: spotifyData });
+
+            // Re-initialize components with actual data
+            refresh_columns();
+            initDropdowns();
+            initDeleteMode();
+            initDeleteItemSelection();
+            initResetButton();
+            initPagination();
+            initExpandableLists();
+            intercept_links(main);
+
+        } catch (err) {
+            console.log("Couldnt load data, ", err)
+        }
+    }
     prefetchData();
 }
 
@@ -348,7 +371,7 @@ function initDropdowns() {
                 // Now call the refactored function with correct arguments
                 filterSettings.start = startDate;
 
-                filter_and_delete(startDate,undefined, filterDeletedSet);
+                filter_and_delete(startDate, undefined, filterDeletedSet);
 
                 await refresh_overview_page();
 
@@ -422,7 +445,7 @@ function initDropdowns() {
                     if (customOption) {
                         // Clear any other selections
                         newFilterDropdown.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
-                        
+
                         // Select the "Custom Range" option
                         customOption.classList.add('selected');
                     }
@@ -534,7 +557,7 @@ function initResetButton() {
     resetBtn.addEventListener("click", async () => {
         // Clear the set of deleted items
         filterDeletedSet.clear();
-        filterSettings = {start: 0, end:100000000000000}
+        filterSettings = { start: 0, end: 100000000000000 }
 
         // Reset spotifyData to a fresh copy of the original data
         resetData();
@@ -824,6 +847,6 @@ function prefetchData() {
             console.log("Background: Fetched trivia data");
             trivia = res;
         }).catch(err => console.log("Background fetch trivia failed", err));
-    
+
     }
 }

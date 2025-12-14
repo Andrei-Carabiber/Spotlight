@@ -17,9 +17,12 @@ function refresh_top_authors() {
 
     const container = document.querySelector("main .top-artists.card");
     if (container) {
-
-        container.innerHTML = ejs.analyzer_overview_topAuthors({ topAuthors, totalHours });
-
+        if (topAuthors.length === 0 && !spotifyData) {
+            // Show loading state if data is still being fetched
+            container.innerHTML = '<div class="loading-spinner">Loading artists...</div>';
+        } else {
+            container.innerHTML = ejs.analyzer_overview_topAuthors({ topAuthors, totalHours });
+        }
     }
 }
 
@@ -40,9 +43,11 @@ function refresh_top_albums() {
 
     const container = document.querySelector("main .top-albums.card");
     if (container) {
-
-        container.innerHTML = ejs.analyzer_overview_topAlbums({ topAlbums });
-
+        if (topAlbums.length === 0 && !spotifyData) {
+            container.innerHTML = '<div class="loading-spinner">Loading albums...</div>';
+        } else {
+            container.innerHTML = ejs.analyzer_overview_topAlbums({ topAlbums });
+        }
     }
 }
 
@@ -65,9 +70,11 @@ function refresh_top_songs() {
 
     const container = document.querySelector("main .top-songs.card");
     if (container) {
-
-        container.innerHTML = ejs.analyzer_overview_topSongs({ topSongs });
-
+        if (topSongs.length === 0 && !spotifyData) {
+            container.innerHTML = '<div class="loading-spinner">Loading songs...</div>';
+        } else {
+            container.innerHTML = ejs.analyzer_overview_topSongs({ topSongs });
+        }
     }
 }
 

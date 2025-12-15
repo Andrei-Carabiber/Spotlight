@@ -1,4 +1,4 @@
-
+<!-- Top Albums -->
 <div class="top-header">
     <div class="header-title">
         <h5>Your Top Albums</h5>
@@ -11,21 +11,20 @@
             
             <li class="list-item expandable">
                 <div class="item-row">
-                <input type="checkbox" class="delete-checkbox">
-                <span class="custom-checkbox"></span>
+                    <input type="checkbox" class="delete-checkbox">
+                    <span class="custom-checkbox"></span>
 
-                <div class="album-info">
-                    <span class="album-name">
-                        <%= album.name %>
+                    <div class="album-info">
+                        <span class="album-name">
+                            <%= album.name %>
+                        </span>
+                        <span class="album-artist">
+                            <%= album.artist %>
+                        </span>
+                    </div>
+                    <span class="plays">
+                        <%= album.plays %> plays
                     </span>
-                    <span class="album-artist">
-                        <%= album.artist %>
-                    </span>
-                </div>
-                <span class="plays">
-                    <%= album.plays %> plays
-                </span>
-
                 </div>
 
                 <!-- Expandable details -->
@@ -35,12 +34,14 @@
                     <p>Skipped: <%= album.skipped %> times</p>
                 </div>
             </li>
-            <% }); %>
+        <% }); %>
     </ol>
+
     <div class="pagination">
         <button class="page-btn prev-page" data-type="albums">«</button>
         <button class="page-btn next-page" data-type="albums">»</button>
     </div>
-    <% } else { %>
-        <p>No album data available.</p>
-        <% } %>
+
+<% } else { %>
+    <p>No album data available.</p>
+<% } %>

@@ -9,6 +9,11 @@ function shuffle(arr) {
 }
 
 function triviaQuiz() {
+    // Safety check: Ensure we have enough data to generate the quiz
+    if (!trivia) {
+        console.warn("Not enough data for trivia quiz.");
+        return;
+    }
     const mostSkippedCount = trivia.mostSkipped[0].skipped;
     let r1, r2;
 
@@ -26,21 +31,21 @@ function triviaQuiz() {
         "1": {
             question: "Which of these songs did you play only once?",
             answers: [
-                { text: trivia.playedOnce.playedOneTime[0]?.name, correct: true },
-                { text: trivia.playedOnce.twoRandom[0].name, correct: false },
-                { text: trivia.playedOnce.twoRandom[1].name, correct: false }
+                { text: trivia.playedOnceObj.playedOnce[0]?.name + " - " + trivia.playedOnceObj.playedOnce[0]?.author, correct: true },
+                { text: trivia.playedOnceObj.twoRandoms[0]?.name + " - " + trivia.playedOnceObj.twoRandoms[0]?.author, correct: false },
+                { text: trivia.playedOnceObj.twoRandoms[1]?.name + " - " + trivia.playedOnceObj.twoRandoms[1]?.author, correct: false }
             ]
         },
         "2": {
             question: "Which song appeared most often while shuffle was on?",
             answers: [
-                { text: trivia.topFiveShuffle.random.name + " - " + trivia.topFiveShuffle.random.author, correct: false },
-                { text: trivia.topFiveShuffle.topFiveShuffle[3].name + " - " + trivia.topFiveShuffle.topFiveShuffle[3].author, correct: false },
-                { text: trivia.topFiveShuffle.topFiveShuffle[0].name + " - " + trivia.topFiveShuffle.topFiveShuffle[0].author, correct: true }
+                { text: trivia.topFiveShuffleObj.random?.name + " - " + trivia.topFiveShuffleObj.random?.author, correct: false },
+                { text: trivia.topFiveShuffleObj.topFiveShuffle[3]?.name + " - " + trivia.topFiveShuffleObj.topFiveShuffle[3]?.author, correct: false },
+                { text: trivia.topFiveShuffleObj.topFiveShuffle[0]?.name + " - " + trivia.topFiveShuffleObj.topFiveShuffle[0]?.author, correct: true }
             ]
         },
         "3": {
-            question: trivia.mostSkipped[0].name + " is your most interrupted song. How many times was it skipped?",
+            question: trivia.mostSkipped[0]?.name + " is your most interrupted song. How many times was it skipped?",
             answers: [
                 { text: r1, correct: false },
                 { text: mostSkippedCount, correct: true },
@@ -50,17 +55,17 @@ function triviaQuiz() {
         "4": {
             question: "What was the very first song you ever played on Spotify?",
             answers: [
-                { text: trivia.playedOnce.twoRandom[0].name, correct: false },
-                { text: trivia.oldestSong.track, correct: true },
-                { text: trivia.playedOnce.twoRandom[1].name, correct: false }
+                { text: trivia.oldestSongObj.twoRandoms[0]?.name + " - " + trivia.oldestSongObj.twoRandoms[0]?.author, correct: false },
+                { text: trivia.oldestSongObj.oldestSong?.name + " - " + trivia.oldestSongObj.oldestSong?.author, correct: true },
+                { text: trivia.oldestSongObj.twoRandoms[1]?.name + " - " + trivia.oldestSongObj.twoRandoms[1]?.author, correct: false }
             ]
         },
         "5": {
             question: "What day did you listen to songs the most?",
             answers: [
-                { text: trivia.fiveHighestMs.highestMsDay[4].date, correct: false },
-                { text: trivia.fiveHighestMs.highestMsDay[0].date, correct: true },
-                { text: trivia.fiveHighestMs.highestMsDay[3].date, correct: false }
+                { text: trivia.highestMsDay[4].date, correct: false },
+                { text: trivia.highestMsDay[0].date, correct: true },
+                { text: trivia.highestMsDay[3].date, correct: false }
             ]
         },
         "6": {
@@ -144,20 +149,6 @@ function triviaQuiz() {
                 info.classList.remove("active"); // hide info
             });
         }
-
-        // // Close button on info side flips the card
-        // const infoCloseBtn = card.querySelector(".info-side .close-btn");
-        // if (infoCloseBtn) {
-        //   infoCloseBtn.addEventListener("click", e => {
-        //     card.classList.remove("flipped");
-        //     // const back = card.querySelector(".back");
-        //     const info = card.querySelector(".info-side");
-        //     // info.style.display = "none";
-        //     // back.style.display = "flex"; // ready for next view
-
-        //     info.classList.remove("active");   // hide info
-        //   });
-        // }
     });
 
     // For losing animation

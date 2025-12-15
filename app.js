@@ -119,7 +119,7 @@ function initControllers(app) {
     const publicRoutes = new Set(["login", "register"]);
     const protectedRoutes = new Set([
         "logout", "analyzer", "overview", "profile",
-        "status", "evolution", "pattern", "trivia"
+        "status", "evolution", "pattern", "trivia", "share"
     ]);
 
     // Apply middleware and register routers dynamically

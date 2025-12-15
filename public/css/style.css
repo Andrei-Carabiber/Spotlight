@@ -16,11 +16,19 @@
   --other-minor-heading-color: #9787F3;
   --general-button-color: #9787F3;
   --sub-text-hover: #9787F3;
+  --community-insights-icon: #2D274B;
   --button-text-color: #2D274B;
   --input-text-color: #2D274B;
 
   /* minor colors */
+  --white-color: #FAFBFF;
+  --small-info-color: #2D274B;
+  --purple-color: #9787F3;
+  --other-purple-color: #7A6DCD;
+  --dark-purple-color: #2D274B;
   --glass-brightness: brightness(40%);
+  --glass-background: rgba(209, 215, 224, .1);
+  --glass-blur: blur(10px);
   --heading-outline: 0 0;
   --heading-text-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
   --text-shadow: 2px 2px #2D274B;
@@ -32,10 +40,6 @@
   --footer-divider: linear-gradient(to right, #00000000, #EAEFFE1E, #00000000);
 
   /* non-changeable colors */
-  --non-changeable-white: #EAEFFE;
-  --non-changeable-purple: #9787F3;
-  --non-changeable-other-purple: #7A6DCD;
-  --non-changeable-dark-purple: #2D274B;
   --non-changeable-red: #E85050;
   --non-changeable-dark-red: #D04040;
 
@@ -46,35 +50,46 @@
 /* Light mode colors and images */
 .lightmode {
   /* main color palette */
-  --general-text-color: #2D274B;
-  --general-link-color: #372F6D;
-  --minor-heading-color: #2D274B;
-  --other-button-color: #7A6DCD; 
-  --input-background-color: #372F6D; 
-  --other-button-hover: #9787F3; 
-  --other-link-color: #7A6DCD;
-  --label-color: #2D274B;
-  --sub-text-color: #7A6DCD;
-  --general-button-hover: #372F6D;
-  --main-heading-color: #9787F3;
-  --other-minor-heading-color: #2D274B;
-  --general-button-color: #554A9F;
-  --sub-text-hover: #9787F3;
-  --button-text-color: #EAEFFE;
-  --input-text-color: #EAEFFE; 
+  --general-text-color: #302951;          /* darkest, primary body text */
+  --general-link-color: #4F439D;          /* link color (strong purple) */
+  --minor-heading-color: #4F439D;
+  --other-button-color: #9085D5;          /* light button fill */
+  --input-background-color: #DCD6FF;      /* very light input bg */
+  --other-button-hover: #7166B7;      /* hover for secondary buttons */
+  --other-link-color: #7166B7;            /* alt link / accent */
+  --label-color: #7166B7;
+  --sub-text-color: #9085D5;              /* muted text */
+  --general-button-hover: #9085D5;        /* primary button hover */
+  --main-heading-color: #9787F3;          /* headings */
+  --other-minor-heading-color: #7166B7;
+  --general-button-color: #AFA2F6;        /* primary button background */
+  --sub-text-hover: #AFA2F6;
+  --community-insights-icon: #FAFBFF;
+  --button-text-color: #FAFBFF;           /* text on colored buttons (light) */
+  --input-text-color: #302951;     
 
   /* minor colors */
+  --white-color: #FAFBFF;
+  --small-info-color: #736ab1;
+  --purple-color:#AFA2F6;
+  --other-purple-color: #7166B7;
+  --dark-purple-color: #302951;
   --glass-brightness: brightness(100%);
-  --heading-outline: .8px #372F6D;
-  --heading-text-shadow: 0 0 0;
-  --text-shadow: 0 0 0;
-  --footer-text-color: #7A6DCD;
+  --glass-background: rgba(255, 255, 255, 0.4);
+  --glass-blur: blur(8px);
+  --heading-outline: 0 0;
+  --heading-text-shadow: 0 0 8px rgba(79, 67, 157, 0.06); /* subtle glow */
+  --text-shadow: 0 0 0 rgba(0,0,0,0); /* no heavy shadow on light bg */
+  --footer-text-color: rgba(48, 41, 81, 0.75); /* dark but softened */
 
   /* gradients */
-  --main-background: radial-gradient(125% 125% at 50% 90%, #CDC5FE 0%, #BAAEFA 30%, #A899FB 60%, #9787F3 90%);
-  /* --main-background: radial-gradient(125% 125% at 50% 90%, #BAAEFA 0%, #A899FB 30%, #9787F3 60%, #7A6DCD 90%); */
-  --footer-background: linear-gradient(to top, #EAEFFE, #CDC5FE00);
-  --footer-divider: linear-gradient(to right, #00000024, #EAEFFE1E, #00000024);
+  --main-background: radial-gradient(125% 125% at 50% 90%, #FAFBFF 0%, #DCD6FF 35%, #CEC5FB 65%, #BCB0FC 100%);
+  --footer-background: linear-gradient(to top, rgba(250,251,255,0.95), rgba(250,251,255,0.0));
+  --footer-divider: linear-gradient(to right, #00000000, rgba(48,41,81,0.08), #00000000);
+
+  /* non-changeable colors */
+  --non-changeable-red: #E85050;
+  --non-changeable-dark-red: #D04040;
 
   /* images and icons */
   --upload-icon: url('/icons/share-icon.png');
@@ -108,6 +123,18 @@ header {
   align-items: center;
 }
 
+/* Profile picture */
+.user-image {
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+  width: clamp(2rem, 5vw, 2.8rem); 
+  height: clamp(2rem, 5vw, 2.8rem);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;   
+}
+
 .title-logo {
     display: flex;
     align-items: center;
@@ -130,10 +157,6 @@ header {
   object-fit: cover;
 }
 
-.about {
-  font-size: clamp(0.85rem, 1vw, 1rem);
-}
-
 /* Links */
 a {
   color: var(--general-link-color);
@@ -141,17 +164,26 @@ a {
 }
 
 /* Headlines */
-h1, h2, h3 {
-  color: var(--main-heading-color);
-}
-
 h1, h2 {
   -webkit-text-stroke: var(--heading-outline);
   text-shadow: var(--heading-text-shadow);
 }
 
+h1 {
+  color: var(--main-heading-color);
+}
+
+.calendar-modal h1, .modal-content h1 {
+  color: var(--other-minor-heading-color);
+}
+
+header .title-logo h1 {
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+}
+
 h2 {
   font-size: clamp(1.2rem, 2vw, 1.5rem);
+  color: var(--other-minor-heading-color);
 }
 
 h3, h5 {
@@ -184,11 +216,10 @@ h5 {
   margin-top: clamp(1rem, 3vw, 2rem);
 }
 
-/* Profile picture */
-.user-image {
-  border-radius: 50%;
-  object-fit: cover;
-  cursor: pointer;
+.about {
+  padding: 0 3%;
+  font-size: clamp(0.85rem, 1vw, 1rem);
+  margin: 0;
 }
 
 /* Glass effect */
@@ -203,9 +234,30 @@ nav {
   border-right: 1px solid rgba(209, 215, 224, .2);
   border-bottom: 1px solid rgba(209, 215, 224, .2);
   border-radius: 12px;
-  background: rgba(209, 215, 224, .1);
-  backdrop-filter: blur(10px);
+  background: var(--glass-background);
+  backdrop-filter: var(--glass-blur);
   box-shadow: 0 0 25px rgba(116, 94, 238, 0.2);
+}
+
+/* Buttons */
+.link, .logout-btn, .redirect-btn, 
+.share-button {
+  background-color: var(--general-button-color);
+  padding: clamp(0.6rem, 1.5vw, 0.9rem) clamp(1rem, 3vw, 1.4rem);
+  border-radius: 2rem;
+  font-size: clamp(0.8rem, 1.2vw, 0.9rem);
+  text-decoration: none;
+  color: var(--button-text-color);
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 250ms;
+}
+
+.link:hover, .logout-btn:hover, .redirect-btn:hover, 
+.share-button:hover {
+  background-color: var(--general-button-hover);
 }
 
 /* Upload file section */
@@ -242,11 +294,11 @@ nav {
 
 .custom-file-upload {
   color: var(--sub-text-color);
+  transition: all 250ms;
 }
 
 .custom-file-upload:hover {
   color: var(--sub-text-hover);
-  transition: all 250ms; 
 }
 
 .upload-button {
@@ -254,11 +306,11 @@ nav {
   color: var(--button-text-color);
   border-radius: 6px;
   border: none;
+  transition: all 250ms;
 }
 
 .upload-button:hover {
   background-color: var(--general-button-hover);
-  transition: all 250ms; 
 }
 
 input[type="file"] {
@@ -272,6 +324,7 @@ input[type="file"] {
 .request-data {
   color: var(--sub-text-color);
   text-decoration: underline;
+  transition: all 250ms;
 }
 
 .request-data:hover {
@@ -342,7 +395,6 @@ footer a {
   position: absolute;
   left: -9999px;        /* Move it offscreen */
   top: 0;
-  opacity: 0;           /* Make it invisible */
   pointer-events: none; /* Don’t affect layout */
   transform: scale(1);  /* Required for html2canvas */
 }

@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/icons/logo.png" />
+  <title>Spotlight - Share</title>
+  <!-- Style css-->
+  <link rel="stylesheet" href="/css/share.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=social_leaderboard">
+  <!-- html2canvas CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+
+<body>
+    <div class="header-content">
+            <section class="top-part">
+                <header>
+                    <div class="left-section">
+                        <div class="title-logo">
+                            <div class="circle">
+                                <a href="/analyzer"><img class="logo" src="/icons/logo.png" alt="Logo"></a>
+                            </div>
+                                <h2>
+                                    Spotlight | Return to Analysis
+                                </h2>
+                        </div>
+                    </div>
+
+                    <div class="right-section">
+                        
+                        <!-- share action button(s) -->
+                        <div class="share-actions" aria-hidden="false">
+                        <button class="share-btn" id="saveJpegBtn" title="Save as JPEG">
+                            Save JPEG
+                        </button>
+                        </div>
+                    </div>
+                </header>
+    
+    <div class="share-root">
+    <div class="container">
+      <div class="cards-wrapper">
+        <div class="cards-container" id="cardsContainer">
+
+          <!-- Card 1: Top Artists -->
+          <div class="stats-card card-1 top-artists">
+            <div class="profile-section">
+              <div class="profile-icon"
+                style="background-image: url('<%= user.profilepicture && user.profilepicture.data ? '/profile/pfp/' + user._id : '/icons/profile-icon.png' %>');">
+              </div>
+              <div class="profile-info">
+                <h1 class="profile-title">
+                <span class="title-main">Spotlight</span>
+                <span class="title-sep">|</span>
+                <span class="title-sub">All-Time Stats</span>
+                </h1>
+                <p>@<%= user.name %></p>
+              </div>
+            </div>
+
+            <div class="content">
+              <h1 class="main-title">
+                <span class="material-symbols-outlined">social_leaderboard</span> Your Top Artists
+              </h1>
+              <ol class="list-data" id="artist-list">
+                <% for (let i = 0; i < 5; i++) { %>
+                  <li class="list-item" data-hours="<%= Math.round(data.authors[i].msPlayed / 3600000) %>">
+                    <div class="item-row">
+                      <span class="artist-rank"><%= i + 1 %></span>
+              
+                      <div class="artist-info-wrapper">
+                        <div class="artist-text-row">
+                          <span class="artist-name"><%= data.authors[i].name %></span>
+                          <span class="hours">
+                            <%= (data.authors[i].msPlayed / 3600000).toFixed(1) %> hours -
+                            <span class="percent"><%= (Math.round(data.authors[i].msPlayed / 3600000) / data.totalHours * 100).toFixed(1) %>%</span>
+                          </span>
+                        </div>
+              
+                        <div class="progress-bar">
+                          <div
+                            class="progress-fill-<%= i + 1 %>"
+                            style="width: <%= (Math.round(data.authors[i].msPlayed / 3600000) / data.totalHours * 100).toFixed(1) %>%"
+                          ></div>
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+                <% } %>
+              </ol>              
+            </div>
+
+            <div class="stats-footer">
+              <div class="extra-stats">
+                <div class="block">
+                  <div class="left">
+                    Total Tracks
+                    <p class="num"><%= data.songs.length %></p>
+                  </div>
+                  <div class="right">
+                    <img class="info-icon" src="./icons/tracks-icon.png" alt="Total Tracks Icon" />
+                  </div>
+                </div>
+                <div class="block">
+                  <div class="left">
+                    Unique Artists
+                    <p class="num"><%= data.authors.length %></p>
+                  </div>
+                  <div class="right">
+                    <img class="info-icon" src="./icons/artists-icon.png" alt="Unique Artists Icon" />
+                  </div>
+                </div>
+                <div class="block">
+                  <div class="left">
+                    Albums Played
+                    <p class="num"><%= data.albums.length %></p>
+                  </div>
+                  <div class="right">
+                    <img class="info-icon" src="./icons/albums-icon.png" alt="Albums Played Icon" />
+                  </div>
+                </div>
+                <div class="block">
+                  <div class="left">
+                    Hours Listened
+                    <p class="num"><%= data.totalHours %></p>
+                  </div>
+                  <div class="right">
+                    <img class="info-icon" src="./icons/hours-icon.png" alt="Hours Listened Icon" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div> <!-- /.card-1 -->
+
+          <!-- Card 2: Genre Journey -->
+          <div class="stats-card card-2">
+            <div class="profile-section">
+              <div class="profile-icon"
+                style="background-image: url('<%= user.profilepicture && user.profilepicture.data ? '/profile/pfp/' + user._id : '/icons/profile-icon.png' %>');">
+            </div>
+              <div class="profile-info">
+                <h1 class="profile-title">
+                <span class="title-main">Spotlight</span>
+                <span class="title-sep">|</span>
+                <span class="title-sub">All-Time Stats</span>
+                </h1>
+                <p>@<%= user.name %></p>
+              </div>
+            </div>
+
+            <div class="content">
+              <div class="section-header">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                  <polyline points="17 6 23 6 23 12"></polyline>
+                </svg>
+                <h2 class="section-title">Genre Journey</h2>
+              </div>
+
+              <ol class="list-data" id="genres-list">
+                <% for (let i = 0; i < years.length; i++) { %>
+                  <li class="list-item">
+                    <div class="item-row">
+                      <div class="artist-info-wrapper">
+                        <div class="artist-text-row">
+                          <span class="year-name"><%= years[i] %></span>
+                          <span class="genre">
+                            <%= topGenres[i].genre %> -
+                            <span class="percent"><%= topGenres[i].percentage %>%</span>
+                          </span>
+                        </div>
+                        <div class="progress-bar">
+                          <div class="progress-fill-<%= i + 1 %>" style="width: <%= topGenres[i].percentage %>%"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+                <% } %>
+              </ol>
+              
+
+              <div class="stats-footer">
+                <div class="extra-stats-2">
+                <div class="stats-grid">
+                  <div class="stat-box">
+                    <p class="stat-label">Peak Time</p>
+                    <p class="stat-value"><%= hour %>:00</p>
+                  </div>
+                  <div class="stat-box">
+                    <p class="stat-label">Listening Streak</p>
+                    <p class="stat-value"><%= streak %> days</p>
+                  </div>
+                </div>
+
+                <div class="country-box">
+                  <p class="country-label">Most Listened Country</p>
+                  <p class="country-value"> <%= country.country %> <span class="country-detail">| <%= country.count %> plays</span></p>
+                </div>
+              </div>
+            </div>
+            </div>
+          </div> <!-- /.card-2 -->
+
+          <!-- Card 3: Top Songs & Fun Facts -->
+<div class="stats-card card-3" aria-label="Top songs and fun facts card">
+    <div class="profile-section">
+        <div class="profile-icon"
+            style="background-image: url('<%= user.profilepicture && user.profilepicture.data ? '/profile/pfp/' + user._id : '/icons/profile-icon.png' %>');">
+        </div>
+        <div class="profile-info">
+            <h1 class="profile-title">
+            <span class="title-main">Spotlight</span>
+            <span class="title-sep">|</span>
+            <span class="title-sub">All-Time Stats</span>
+            </h1>
+            <p>@<%= user.name %></p>
+        </div>
+    </div>
+
+    <div class="content">
+        <!-- Top Songs -->
+        <div class="songs-section">
+            <h2 class="section-title-small">Top Songs</h2>
+            <div class="song-list" aria-label="Top songs list">
+                <!-- dynamically populated -->
+            </div>
+        </div>
+
+        <!-- Top Albums -->
+        <div class="albums-section" style="margin-top:1rem;">
+            <h2 class="section-title-small">Top Albums</h2>
+            <div class="album-list" role="list" aria-label="Top albums list">
+                <!-- dynamically populated -->
+            </div>
+        </div>
+
+        <!-- Fun Facts / Trivia -->
+        <div class="stats-footer">
+            <div class="extra-stats" aria-label="Fun facts">
+                <div class="block">
+                    <div class="left" style="display:flex;gap:8px;align-items:center;">
+                        <svg class="mini-icon" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <circle cx="12" cy="12" r="12.3" fill="rgba(255,255,255,0.08)"></circle>
+                            <g class="mini-icon-inner" stroke="#EAEFFE" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" fill="none">
+                                <polyline points="16 3 21 3 21 8"></polyline>
+                                <line x1="4" y1="20" x2="21" y2="3"></line>
+                                <polyline points="21 16 21 21 16 21"></polyline>
+                                <line x1="15" y1="15" x2="21" y2="21"></line>
+                                <line x1="4" y1="4" x2="9" y2="9"></line>
+                            </g>
+                        </svg>
+                        <div>
+                            <div class="trivias-title">Most Shuffled</div>
+                            <p class="trivia-title" id="most-shuffled-title">—</p>
+                            <p class="trivia-detail" id="most-shuffled-artist">—</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="block">
+                    <div class="left" style="display:flex;gap:8px;align-items:center;">
+                        <svg class="mini-icon" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <circle cx="12" cy="12" r="10" fill="rgba(255,255,255,0.08)"></circle>
+                            <path d="M9 8l6 4-6 4V8z" stroke="#EAEFFE" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" fill="none" />
+                        </svg>
+                        <div>
+                            <div class="trivias-title">First Song</div>
+                            <p class="trivia-title" id="first-song-title">—</p>
+                            <p class="trivia-detail" id="first-song-artist">—</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> <!-- /.content -->
+</div> <!-- /.card-3 -->
+
+
+        </div> <!-- /.cards-container -->
+      </div> <!-- /.cards-wrapper -->
+
+      <!-- Navigation Dots -->
+      <div class="navigation-dots" id="navigationDots">
+        <button class="dot active" onclick="goToCard(0)" aria-label="Go to card 1"></button>
+        <button class="dot" onclick="goToCard(1)" aria-label="Go to card 2"></button>
+        <button class="dot" onclick="goToCard(2)" aria-label="Go to card 3"></button>
+      </div>
+
+      <!-- Navigation Arrows -->
+      <div class="navigation-arrows">
+        <button class="nav-btn" onclick="previousCard()" aria-label="Previous card">
+          <svg class="icon" viewBox="0 0 24 24">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button class="nav-btn" onclick="nextCard()" aria-label="Next card">
+          <svg class="icon" viewBox="0 0 24 24">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div> <!-- /.container -->
+
+<!-- Client-side scripts -->
+  <script>
+  // Card navigation
+  let currentCard = 0;
+  const totalCards = 3;
+  const cardsContainer = document.getElementById('cardsContainer');
+  const dots = document.querySelectorAll('.dot');
+
+  function updateCardPosition() {
+    cardsContainer.style.transform = `translateX(${-currentCard * 100}%)`;
+    dots.forEach((dot,i) => dot.classList.toggle('active', i===currentCard));
+  }
+  function goToCard(index){currentCard=index;updateCardPosition();}
+  function nextCard(){currentCard=(currentCard+1)%totalCards;updateCardPosition();}
+  function previousCard(){currentCard=(currentCard-1+totalCards)%totalCards;updateCardPosition();}
+  cardsContainer.addEventListener('touchstart', e=>touchStartX=e.changedTouches[0].screenX);
+  cardsContainer.addEventListener('touchend', e=>{touchEndX=e.changedTouches[0].screenX;handleSwipe();});
+  let touchStartX=0,touchEndX=0;
+  function handleSwipe(){const diff=touchStartX-touchEndX; if(Math.abs(diff)>50){diff>0?nextCard():previousCard();}}
+  document.addEventListener('keydown', e=>{if(e.key==='ArrowLeft') previousCard(); else if(e.key==='ArrowRight') nextCard();});
+
+  // Save as JPEG
+  function setImagesCrossOrigin(node){
+    node.querySelectorAll('img').forEach(img=>{
+      const src=img.getAttribute('src')||'';
+      if(src && !src.startsWith('http')) img.setAttribute('crossorigin','anonymous');
+    });
+  }
+
+  async function saveShareAsJpeg(){
+    const btn=document.getElementById('saveJpegBtn'), original=btn.innerHTML;
+    try{
+      btn.disabled=true; btn.innerHTML='Saving...';
+      const node=document.querySelector('.share-root'); setImagesCrossOrigin(node);
+      const clone=node.cloneNode(true);
+      clone.querySelectorAll('.navigation-dots, .navigation-arrows, .share-actions').forEach(el=>el.remove());
+      const exportWrapper=document.createElement('div');
+      exportWrapper.style.position='fixed'; exportWrapper.style.left='-9999px'; exportWrapper.style.top='0';
+      exportWrapper.style.pointerEvents='none'; exportWrapper.appendChild(clone); document.body.appendChild(exportWrapper);
+      await new Promise(r=>setTimeout(r,50));
+      
+      const canvas=await html2canvas(clone,{scale:3,useCORS:true,allowTaint:false,backgroundColor:null});
+      document.body.removeChild(exportWrapper);
+      canvas.toBlob(blob=>{
+        if(!blob) return alert('Failed to create image blob.');
+        const ts=new Date().toISOString().replace(/[:.]/g,'-');
+        const link=document.createElement('a'); link.href=URL.createObjectURL(blob); link.download=`spotlight-share-${ts}.jpg`;
+        document.body.appendChild(link); link.click(); setTimeout(()=>{URL.revokeObjectURL(link.href); document.body.removeChild(link);},1000);
+      },'image/jpeg',0.92);
+    } catch(err){console.error(err); alert('Error saving image.');}
+    finally{btn.disabled=false; btn.innerHTML=original;}
+  }
+  document.getElementById('saveJpegBtn').addEventListener('click', saveShareAsJpeg);
+
+  // Fetch top authors from server and populate
+
+async function loadTrivia() {
+    try {
+        const res = await fetch('/trivia/allTrivia');
+        if (!res.ok) throw new Error('Failed to fetch trivia');
+        const triviaData = await res.json();
+
+        if (triviaData?.oldestSongObj?.oldestSong) {
+            const firstSong = triviaData.oldestSongObj.oldestSong;
+
+            document.getElementById('first-song-title').textContent =
+                firstSong.name;
+
+            document.getElementById('first-song-artist').textContent =
+                firstSong.author;
+        }
+    } catch (err) {
+        console.error('Error loading trivia:', err);
+    }
+}
+document.addEventListener('DOMContentLoaded', loadTrivia);
+  </script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    try {
+        const res = await fetch('/overview', { headers: { 'Accept': 'application/json' } });
+        if (!res.ok) throw new Error('Failed to fetch user data');
+        const spotifyData = await res.json();
+
+        // --- Top 3 Songs ---
+        const topSongsContainer = document.querySelector('.card-3 .song-list');
+        if (topSongsContainer && spotifyData?.songs) {
+            topSongsContainer.innerHTML = '';
+            const topSongs = spotifyData.songs
+                .sort((a,b) => (b.count||0) - (a.count||0))
+                .slice(0,3);
+            topSongs.forEach((song,i) => {
+                const div = document.createElement('div');
+                div.className = 'song-item';
+                div.setAttribute('role','listitem');
+                div.innerHTML = `
+                    <span class="song-rank" aria-hidden="true">${i+1}</span>
+                    <div class="song-info">
+                        <p class="song-title">${song.name}</p>
+                        <p class="song-artist">${song.author}</p>
+                    </div>
+                    <span class="song-plays" aria-label="Plays">${song.count} plays</span>
+                `;
+                topSongsContainer.appendChild(div);
+            });
+        }
+
+        // --- Top 3 Albums ---
+        const topAlbumsContainer = document.querySelector('.card-3 .album-list');
+        if (topAlbumsContainer && spotifyData?.albums) {
+            topAlbumsContainer.innerHTML = '';
+            const topAlbums = spotifyData.albums
+                .sort((a,b) => (b.count||0) - (a.count||0))
+                .slice(0,3);
+            topAlbums.forEach((album,i) => {
+                const div = document.createElement('div');
+                div.className = 'album-item';
+                div.setAttribute('role','listitem');
+                div.innerHTML = `
+                    <span class="album-rank" aria-hidden="true">${i+1}</span>
+                    <div class="album-info">
+                        <p class="album-title">${album.name}</p>
+                        <p class="album-artist">${album.author}</p>
+                    </div>
+                    <span class="album-plays" aria-label="Plays">${album.count} plays</span>
+                `;
+                topAlbumsContainer.appendChild(div);
+            });
+        }
+
+        // --- Fun Facts ---
+        if (spotifyData?.songs?.length) {
+            const mostShuffled = spotifyData.songs
+                .filter(s => s.shuffle>0)
+                .sort((a,b) => b.shuffle - a.shuffle)[0];
+            const firstSong = spotifyData.songs[0];
+
+            if (mostShuffled) {
+                document.getElementById('most-shuffled-title').textContent = mostShuffled.name;
+                document.getElementById('most-shuffled-artist').textContent = mostShuffled.author;
+            }
+        }
+    } catch(err) {
+        console.error('Error loading top songs/albums:', err);
+    }
+});
+</script>
+
+
+</div> <!-- /.share-root -->
+<!-- Share tutorial -->
+<div class="share-tutorial" id="shareTutorial">
+  <div class="tutorial-header">
+    <span>How to Share</span>
+    <button class="tutorial-close" onclick="closeTutorial()">×</button>
+  </div>
+
+  <ol class="tutorial-steps">
+    <li>Swipe through your stats cards</li>
+    <li>Tap <strong>Save JPEG</strong> on each card</li>
+    <li>Send them to your friends</li>
+    <li>Compare your music taste 🎧</li>
+  </ol>
+</div>
+
+<script>
+function closeTutorial() {
+  const tutorial = document.getElementById('shareTutorial');
+  if (tutorial) {
+    tutorial.style.display = 'none';
+  }
+}
+</script>
+
+<!-- Footer Start -->
+    <footer>
+        <div class="grid-3">
+            <!-- website -->
+            <div class="footer-box">
+                <div class="footer-title">
+                    <a href="/"><img class="footer-logo" src="/icons/logo.png" alt="Footer Logo"></a>
+                    <span class="h7">Spotlight</span>
+                </div>
+              <p>Discover your listening patterns and how your music taste has evolved over the years.</p>
+            </div>
+
+            <!-- about -->
+            <div class="footer-box">
+                <span class="h7">About</span>
+                <p><a href="credits.html">Credits & Attributions</a></p>
+                <p><a href="privacy.html">Privacy policy</a></p>
+                <p><a href="how.html">How it works</a></p>
+            </div>
+
+            <!-- note -->
+            <div class="footer-box">
+                <span class="h7">Note</span>
+                <p>This is an unofficial tool and is not in any way or manner affiliated with Spotify.</p>
+            </div>
+        </div>
+
+        <!-- copyright -->
+        <hr class="divider">
+        <div style="margin: 0px 6%;">
+            <p>&copy; 2025 Spotlight — Last updated Dec 14, 2025</p>
+        </div>
+    </footer>
+    <!-- Footer End -->
+</body>
+</html>

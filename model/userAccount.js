@@ -1,6 +1,10 @@
 const User = require("./userSchema");
 const Data = require("./dataSchema"); // Import the Data model
 
+// Simple in-memory cache for songs
+const songsCache = new Map();
+const CACHE_TTL = 1000 * 60 * 60 * 3; // 3 hours
+
 let db = function () {
 
     /**
@@ -79,9 +83,15 @@ let db = function () {
 
     async function getUserDataById(id) {
         try {
-            const user = await User.findById(id).populate('data');
-            if (!user) return null;
-            return user.data;
+            // Optimization: Fetch user, then fetch data parts separately to utilize songs cache
+            const user = await User.findById(id).lean();
+            if (!user || !user.data) return null;
+
+            const dataDoc = await Data.findById(user.data).select('-songs').lean();
+            if (!dataDoc) return null;
+
+            dataDoc.songs = await getSongsByDataID(user.data);
+            return dataDoc;
         } catch (error) {
             console.error("Error getting user data:", error);
             throw error;
@@ -99,16 +109,37 @@ let db = function () {
         }
     }
 
+    async function deleteCache(id) {
+        songsCache.delete(id.toString());
+        console.log("Cache cleared");
+    }
+
     async function getSongsByDataID(id) {
+        const key = id.toString();
+        const now = Date.now();
+
+        // Check Cache
+        if (songsCache.has(key)) {
+            const cached = songsCache.get(key);
+            if (now - cached.timestamp < CACHE_TTL) {
+                return cached.songs;
+            }
+        }
+
     try {
         // Fetch only the songs field from Data collection using the data ID
-        const data = await Data.findById(id, { songs: 1 });
-        return data ? data.songs : null;
+        const data = await Data.findById(id).select('songs').lean();
+        const songs = data ? data.songs : [];
+
+        // Update Cache
+        songsCache.set(key, { timestamp: now, songs: songs });
+        return songs;
     } catch (error) {
         console.error("Error getting songs by user ID:", error);
         throw error;
     }
 }
+
 
     return {
         createUser,
@@ -118,7 +149,8 @@ let db = function () {
         deleteUserByID,
         getUserDataById,
         getUserDataByEmail,
-        getSongsByDataID
+        getSongsByDataID,
+        deleteCache
     };
 };
 

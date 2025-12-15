@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const analyzer = require("../model/analyzer")
-const Data = require('../model/dataSchema')
+const db = require('../model/userAccount')();
 
 module.exports = router;
 
@@ -10,9 +10,7 @@ router.get('/graphData', async (req, res) => {
         if (!req.user || !req.user.data) {
             return res.status(401).json({ message: "Not authenticated or no data available." });
         }
-        const data = await Data.findById(req.user.data);
-
-        const songs = data ? data.songs : [];
+        const songs = await db.getSongsByDataID(req.user.data);
 
         const offsetHours = -new Date().getTimezoneOffset() / 60;
         const timezone = offsetHours * 10000;
@@ -26,7 +24,7 @@ router.get('/graphData', async (req, res) => {
             const year = years[index];
             let yearNumber = Number(year) * 10000000000;
             let nextYear = yearNumber + 10000000000;
-            hoursListenedPerYear.push({ [year]: analyzer.totalHoursListened(analyzer.songsFilters(JSON.parse(JSON.stringify(songs)), yearNumber, nextYear)) });
+            hoursListenedPerYear.push({ [year]: analyzer.totalHoursListened(analyzer.songsFilters(songs, yearNumber, nextYear)) });
         }
 
         const seasonalTrends = {

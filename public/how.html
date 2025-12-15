@@ -11,102 +11,96 @@
 </head>
 <body onload="init()">
     <div class="content">
-    <header>
+        <header>
             <a href="/"><img class="credits-logo" src="/icons/logo.png" alt="Logo"></a>
             <h1>Spotlight</h1>
-    </header>
+        </header>
 
+        <main>
+            <!-- Description -->
+            <p class="subtitle">How It Works</p>
 
-    <main>
-        <!-- Description -->
-        <p class="subtitle">How It Works</p>
+            <p class="description">Discover how Spotlight transforms your Spotify listening history into meaningful insights.</p>
 
-        <p class="description">Discover how Spotlight transforms your Spotify listening history into meaningful insights.</p>
+            <!-- Credit 1 -->
+            <section class="boxholder">
+                <div class="glassbox">
+                    <h2>Overview</h2>
 
-        
-        <!-- Credit 1 -->
-        <section class="boxholder">
-            <div class="glassbox">
-                <h2>Overview</h2>
+                    <h3>How plays are counted</h3>
+                    <p>
+                        Plays are counted across your entire listening history, but only songs played for more than 30 seconds are included. Anything shorter is ignored.
+                        The ZIP folder you uploaded contains detailed playback information, such as the song title, artist, album, playback date and time, how the song was 
+                        started (shuffle or manual selection), whether it was skipped, the playback source, and more.
+                    </p>
+                    
+                    <h3>Delete Items</h3>
+                    <p>
+                        The delete button allows you to temporarily hide a selected song, album, or artist from the analysis.
+                        The data is not permanently removed, it simply won’t be included in the current calculations. For example, deleting a song will automatically update its song, album, and artist totals.
+                        Refreshing the page restores the full dataset.
+                    </p>
 
-                <h3>How plays are counted</h3>
-                <p>Plays are counted across your entire listening history, but only songs played for more than 30 seconds are included. Anything shorter is ignored.
-                    The ZIP folder you uploaded contains detailed playback information, such as the song title, artist, album, playback date and time, how the song was 
-                    started (shuffle or manual selection), whether it was skipped, the playback source, and more.</p>
-                </p>
-                
-                <h3>Delete Items</h3>
-                <p>The delete button allows you to temporarily hide a selected song, album, or artist from the analysis.
-                    The data is not permanently removed, it simply won’t be included in the current calculations. For example, deleting a song will automatically update its song, album, and artist totals.
-                    Refreshing the page restores the full dataset.</p>
+                    <h3>Filter Items</h3>
+                    <p>
+                        The filter button allows you to temporarily filter songs, albums, and artists by a date range of your choice.
+                        Just like deletion, the data isn’t removed, it’s just hidden from the calculation. Filtering affects all counts for songs, albums, and artists to match the selected time range.
+                        Refreshing the page returns the analysis to the all-time view. Selecting a new filter applies it to the full dataset.
+                    </p>
+                    
+                </div>
+            </section>
 
-                <h3>Filter Items</h3>
-                <p>The filter button allows you to temporarily filter songs, albums, and artists by a date range of your choice.
-                    Just like deletion, the data isn’t removed, it’s just hidden from the calculation. Filtering affects all counts for songs, albums, and artists to match the selected time range.
-                    Refreshing the page returns the analysis to the all-time view. Selecting a new filter applies it to the full dataset.</p>
-                
-            </div>
-        </section>
+            <!-- Credit 2 -->
+            <section class="boxholder">
+                <div class="glassbox">
+                    <h2>Evolution</h2>
 
-        <!-- Credit 2 -->
-        <section class="boxholder">
-            <div class="glassbox">
-                <h2>Evolution</h2>
+                    <h3>Genre Evolution Over Time</h3>
+                    <p>
+                        The genre evolution graph illustrates how your music taste has changed year by year. It determines the genre of each song you listened to and displays the top four genres with the highest total play counts across all years.
+                        Note that genre information is not included in the uploaded ZIP file. Instead, it is retrieved from Spotify’s public API based on the artist of each song. Since not all artists have genre data available, some songs may not appear in the genre analysis.
+                    </p>
+                    
+                    <h3>Genre Trends</h3>
+                    <p>
+                        The genre trends percentages provide a quick overview of how your top genres have shifted over time. 
+                        The calculation compares your listening data from the first year and the most recent year shown in the genre evolution graph.
+                    </p>
+                </div>
+            </section>
 
-                <h3>Genre Evolution Over Time</h3>
-                <p>The genre evolution graph illustrates how your music taste has changed year by year. It determines the genre of each song you listened to and displays the top four genres with the highest total play counts across all years.
-                    Each genre is shown with a different color, and the height of each color segment represents the number of plays for that genre in that specific year.
-                    Note that genre information is not included in the uploaded ZIP file. Instead, it is retrieved from Spotify’s public API based on the artist of each song. Since not all artists have genre data available, some songs may not appear in the genre analysis.</p>
-                
-                <h3>Genre Trends</h3>
-                <p>The genre trends percentages provide a quick overview of how your top genres have shifted over time. Instead of showing the total number of plays, this view focuses on percentage changes, allowing you to see which genres grew in popularity and which ones declined.
-                    The calculation compares your listening data from the first year and the most recent year shown in the genre evolution graph. This makes it easy to identify long-term trends in your music preferences—such as genres you’ve gradually discovered, or ones you’ve moved away from.
-                </p>
+            <!-- Credit 3 -->
+            <section class="boxholder">
+                <div class="glassbox">
+                    <h2>Patterns</h2>
 
-            </div>
-        </section>
+                    <h3>Peak Listening Times</h3>
+                    <p>
+                        The graph shows which hours of the day you were most active across your entire Spotify listening history.
+                        Your uploaded data stores every play using Coordinated Universal Time (UTC). We automatically adjust these timestamps to your local time zone, based on the location from which you’re accessing the website. This ensures that the graph accurately reflects your real listening habits throughout the day.
+                    </p>
 
-        <!-- Credit 3 -->
-        <section class="boxholder">
-            <div class="glassbox">
-                <h2>Patterns</h2>
+                    <h3>Listening Trends</h3>
+                    <p>
+                        The table presents several interesting insights extracted from your ZIP file.
+                        <br>“Most Active Season” identifies the season in which you listened to the most music. 
+                        <br>“Peak Month” highlights the specific month when your listening activity reached its highest point. 
+                        <br>“Longest Streak” represents the longest stretch of consecutive days during which you listened to music without 
+                        missing a single day. 
+                        <br>“Average per Week” shows the average number of plays you made each week across your entire listening history. “New Songs per Week” reveals how many unique songs you discovered on average each week. 
+                        <br>“Song Repeat Rate” indicates the percentage of songs you listened to more than once, offering insight into how often you revisit tracks; a higher percentage means more songs were replayed multiple times.
+                    </p>
 
-                <h3>Peak Listening Times</h3>
-                <p>The peak listening times graph shows which hours of the day you were most active across your entire Spotify listening history. Each bar represents a one-hour period within a 24-hour day, and hovering over a bar reveals the exact number of plays recorded during that hour.
-                    Your uploaded data stores every play using Coordinated Universal Time (UTC). We automatically adjust these timestamps to your local time zone, based on the location from which you’re accessing the website. This ensures that the graph accurately reflects your real listening habits throughout the day.</p>
+                    <h3>Listening Map</h3>
+                    <p>
+                        The listening map is an interactive world map that displays where your plays occurred in each country. In your data, for each song that was played, an acronym of the country where the song was played is included. If you see plays in a country you’ve never visited, this may be due to using a VPN or proxy that routed your connection through that location. 
+                        There is also a small chance that your account was accessed by unauthorized third parties. If anything looks suspicious, it’s a good idea to change your password and review your account’s security settings to ensure everything is secure.
+                    </p>
+                </div>
+            </section>
 
-                <h3>Yearly Listening Hours</h3>
-                <p>The yearly listening hours graph shows, across your whole spotofy data history, the plays you made during each year. By hovering over each bar, you can see the exact number of plays during that year. </p>
-
-                <h3>Listening Trends</h3>
-                <p>The listening trends table presents several interesting insights extracted from your ZIP file. “Most Active Season” identifies the season—Spring, Summer, Fall, or Winter—in which you listened to the most music. 
-                    “Peak Month” highlights the specific month when your listening activity reached its highest point. “Longest Streak” represents the longest stretch of consecutive days during which you listened to music without 
-                    missing a single day. “Average per Week” shows the average number of plays you made each week across your entire listening history. “New Songs per Week” reveals how many unique songs you discovered on average each week. 
-                    “Song Repeat Rate” indicates the percentage of songs you listened to more than once, offering insight into how often you revisit tracks; a higher percentage means more songs were replayed multiple times.</p>
-
-                <h3>Listening Map</h3>
-                <p>The listening map is an interactive world map that displays where your plays occurred in each country. By hovering over a country, you can see the exact number of plays recorded there. Countries are shaded according to activity
-                     levels, with darker colors indicating more plays and lighter colors indicating fewer. If you see plays in a country you’ve never visited, this may be due to using a VPN or proxy that routed your connection through that location. 
-                     There is also a small chance that your account was accessed by unauthorized third parties. If anything looks suspicious, it’s a good idea to change your password and review your account’s security settings to ensure everything is secure.</p>
-                
-            </div>
-        </section>
-
-        <!-- Credit 4 -->
-        <section class="boxholder">
-            <div class="glassbox">
-                <h2>Trivia</h2>
-
-                <h3>Trivia quizzes</h3>
-                <p>Each card represents a different quiz you can take based on your listening data. Every question has only one correct answer, and once you submit your choice, the correct answer will be revealed.
-                    You can also click the info button to see additional context and interesting details related to that trivia fact.</p>   
-            </div>
-        </section>
-
-        
-        
-
-    </main>
+        </main>
     </div>
 
     <!-- Footer Start -->
@@ -118,34 +112,34 @@
                     <a href="/"><img class="footer-logo" src="/icons/logo.png" alt="Footer Logo"></a>
                     <span class="h7">Spotlight</span>
                 </div>
-            <p>Discover your listening patterns and how your music taste has evolved over the years.</p>
+                <p>Discover your listening patterns and how your music taste has evolved over the years.</p>
             </div>
 
             <!-- about -->
             <div class="footer-box">
-            <span class="h7">About</span>
-            <p><a href="credits.html">Credits & Attributions</a></p>
-            <p><a href="privacy.html">Privacy policy</a></p>
-            <p><a href="how.html">How it works</a></p>
+                <span class="h7">About</span>
+                <p><a href="credits.html">Credits & Attributions</a></p>
+                <p><a href="privacy.html">Privacy policy</a></p>
+                <p><a href="how.html">How it works</a></p>
             </div>
 
             <!-- note -->
             <div class="footer-box">
-            <span class="h7">Note</span>
-            <p>This is an unofficial tool and is not affiliated with Spotify. All data processing happens locally in your browser.</p>
+                <span class="h7">Note</span>
+                <p>This is an unofficial tool and is not in any way or manner affiliated with Spotify.</p>
             </div>
-         </div>
-         <!-- copyright -->
-          <hr class="divider">
-        <div style="margin: 0px 6%;">
-            <p>&copy; 2025 Spotlight — Last updated Nov 16, 2025</p>
         </div>
- 
+
+        <!-- copyright -->
+        <hr class="divider">
+        <div style="margin: 0px 6%;">
+            <p>&copy; 2025 Spotlight — Last updated Dec 14, 2025</p>
+        </div>
     </footer>
     <!-- Footer End -->
 
     <script src="js/routes.js"></script>
-</body>
 
+</body>
 
 </html>

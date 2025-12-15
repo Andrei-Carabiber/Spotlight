@@ -2,13 +2,13 @@ const express = require('express');
 const multer = require("multer");
 const router = express.Router();
 const { Queue } = require('bullmq'); // Import Queue from bullmq
-const analyzer = require("../model/analyzer");
 const upload = multer({
     storage: multer.memoryStorage(),
-    limits: { fileSize: 50 * 1024 * 1024 }, // 50MB max ZIP upload
+    limits: { fileSize: 30 * 1024 * 1024 }, // 50MB max ZIP upload
 });
 const Data = require("../model/dataSchema");
 const AdmZip = require('adm-zip'); // Import AdmZip for ZIP file handling
+const db = require('../model/userAccount')()
 
 router.get("/", async (req, res) => {
 
@@ -43,12 +43,16 @@ const analysisQueue = new Queue('analysisQueue', {
 router.post('/', (req, res, next) => {
     upload.single("spotifyData")(req, res, function (err) {
         if (err && err.code === "LIMIT_FILE_SIZE") {
-            return res.status(400).send("Uploaded ZIP file is too large (max 50MB).");
+            return res.status(400).send("Uploaded ZIP file is too large (max 30MB).");
         }
         next(err);
     });
 }, async (req, res) => {
     try {
+        //Delete cache
+        await db.deleteCache(req.user.data);
+
+        //Continue with analysis
         if (!req.user) return res.status(401).send("You must be logged in.");
         if (!req.file) return res.status(400).send("No file uploaded.");
 
@@ -70,14 +74,14 @@ router.post('/', (req, res, next) => {
 
         for (const entry of entries) {
             // prevents zip bombs where zero-byte entry claims huge size
-            if (entry.header.size > 200 * 1024 * 1024) {
+            if (entry.header.size > 300 * 1024 * 1024) {
                 return res.status(400).send("ZIP file contains suspiciously large entries.");
             }
             totalUncompressedSize += entry.header.size;
         }
 
         // Global anti–ZIP bomb limit
-        const MAX_UNCOMPRESSED_SIZE = 1000 * 1024 * 1024; // 100MB
+        const MAX_UNCOMPRESSED_SIZE = 300 * 1024 * 1024; // 300MB
         if (totalUncompressedSize > MAX_UNCOMPRESSED_SIZE) {
             return res.status(400).send("ZIP file is too large when decompressed (potential ZIP bomb).");
         }

@@ -56,39 +56,12 @@ api = function () {
         return fetchJSON('GET', '/pattern/graphData')
     }
 
-    function sendFilter(option) {
-        return fetchJSON('POST', '/overview/filter', { option })
-    }
-    function deleteElements(itemsToDelete) {
-        return fetchJSON("POST", "/overview/deleteElements", { itemsToDelete })
-    }
-
-    function getPeakDay() {
-        return fetchJSON('GET', '/trivia/mostListenedDay')
-    }
-
-    function getFivePlayedOnce() {
-        return fetchJSON('GET', '/trivia/playedOnceSongs')
-    }
-
-    function getOldestListenedSong() {
-        return fetchJSON('GET', '/trivia/oldestListenedSong');
-    }
-
     function getGlobalStats() {
         return fetchJSON('GET', '/globalStatistics');
     }
 
-    function getHighestMsDay() {
-        return fetchJSON('GET', '/trivia/highestMsDay')
-    }
-
-    function getTopFiveShuffle() {
-        return fetchJSON('GET', '/trivia/topFiveShuffle')
-    }
-
-    function getMostSkipped() {
-        return fetchJSON('GET', '/trivia/mostSkipped')
+    function getTrivia() {
+        return fetchJSON('GET', '/trivia/allTrivia')
     }
 
 
@@ -97,14 +70,7 @@ api = function () {
         getLoadingStatus,
         getEvolutionData,
         getPatternData,
-        sendFilter,
-        deleteElements,
-        getPeakDay,
-        getFivePlayedOnce,
-        getOldestListenedSong,
         getGlobalStats,
-        getHighestMsDay,
-        getTopFiveShuffle,
-        getMostSkipped
+        getTrivia
     }
 }();

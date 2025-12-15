@@ -1,3 +1,10 @@
+let peakHoursChart = null;
+let yearlyHoursChart = null;
+
+function cssVar(name) {
+    return getComputedStyle(document.body).getPropertyValue(name).trim();
+}
+
 function refresh_hours_per_year_chart() {
     const chartDom = document.getElementById('yearlyHoursChart');
     const years = [];
@@ -14,7 +21,7 @@ function refresh_hours_per_year_chart() {
         const echartsScript = document.createElement('script');
         echartsScript.src = 'https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js';
         echartsScript.onload = () => {
-            const myChart = echarts.init(chartDom);
+            yearlyHoursChart = echarts.init(chartDom);
             // Ex
             const option = {
                 color: ['#BAAEFA'],
@@ -25,32 +32,33 @@ function refresh_hours_per_year_chart() {
                     }
                 },
                 grid: {
-                    left: '3%',
-                    right: '4%',
-                    bottom: '3%',
+                    left: window.innerWidth < 480 ? 40 : 60,
+                    right: 20,
+                    top: 40,
+                    bottom: 40,
                     containLabel: true
                 },
                 xAxis: {
                     type: 'category',
                     data: years,
-                    axisLine: { lineStyle: { color: '#EAEFFE' } },
-                    axisLabel: { color: '#EAEFFE' }
+                    axisLine: { lineStyle: { color: cssVar('--general-text-color') } },
+                    axisLabel: { color: cssVar('--general-text-color') }
                 },
                 yAxis: {
                     type: 'value',
                     name: 'Hours',
                     nameLocation: 'middle',
-                    nameGap: 32,
+                    nameGap: 50,
                     nameRotate: 90,
                     nameTextStyle: {
-                        color: '#EAEFFE',
+                        color: cssVar('--general-text-color'),
                         fontSize: 14,
                     },
-                    axisLabel: { color: '#EAEFFE' },
+                    axisLabel: { color: cssVar('--general-text-color') },
                     splitLine: {
                         show: true,
                         lineStyle: {
-                            color: '#EAEFFE',
+                            color: cssVar('--general-text-color'),
                             width: 1,
                             type: 'solid'
                         }
@@ -67,7 +75,7 @@ function refresh_hours_per_year_chart() {
                 ]
             };
 
-            myChart.setOption(option);
+            yearlyHoursChart.setOption(option);
         };
         document.body.appendChild(echartsScript);
     }
@@ -78,10 +86,16 @@ function refresh_peak_hours_chart() {
 
     const chartDom = document.getElementById('hoursChart');
     if (chartDom) {
+        const isMobile = window.innerWidth < 480;
+
+        const xAxisLabelRotation = isMobile ? 90 : 45;       // vertical on mobile
+        const xAxisLabelInterval = isMobile ? 1 : 0;         // show every 2nd label on mobile
+        const xAxisLabelFormatter = (value) => value;
+
         const echartsScript = document.createElement('script');
         echartsScript.src = 'https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js';
         echartsScript.onload = () => {
-            const myChart = echarts.init(chartDom);
+            peakHoursChart = echarts.init(chartDom);
 
             // Ex
             const option = {
@@ -93,32 +107,37 @@ function refresh_peak_hours_chart() {
                     }
                 },
                 grid: {
-                    left: '3%',
-                    right: '4%',
-                    bottom: '3%',
+                    left: window.innerWidth < 480 ? 40 : 60,
+                    right: 20,
+                    bottom: 40,
                     containLabel: true
                 },
                 xAxis: {
                     type: 'category',
                     data: ["12 AM", "1 AM", "2 AM", "3 AM", "4 AM", "5 AM", "6 AM", "7 AM", "8 AM", "9 AM", "10 AM", "11 AM", "12 PM", "1 PM", "2 PM", "3 PM", "4 PM", "5 PM", "6 PM", "7 PM", "8 PM", "9 PM", "10 PM", "11 PM"],
-                    axisLine: { lineStyle: { color: '#EAEFFE' } },
-                    axisLabel: { color: '#EAEFFE' }
+                    axisLine: { lineStyle: { color: cssVar('--general-text-color') } },
+                    axisLabel: {
+                        color: cssVar('--general-text-color'),
+                        interval: xAxisLabelInterval,
+                        rotate: xAxisLabelRotation,
+                        formatter: xAxisLabelFormatter
+                    }
                 },
                 yAxis: {
                     type: 'value',
                     name: 'Plays',
                     nameLocation: 'middle',
-                    nameGap: 40,
+                    nameGap: 50,
                     nameRotate: 90,
                     nameTextStyle: {
-                        color: '#EAEFFE',
+                        color: cssVar('--general-text-color'),
                         fontSize: 14,
                     },
-                    axisLabel: { color: '#EAEFFE' },
+                    axisLabel: { color: cssVar('--general-text-color') },
                     splitLine: {
                         show: true,
                         lineStyle: {
-                            color: '#EAEFFE',
+                            color: cssVar('--general-text-color'),
                             width: 1,
                             type: 'solid'
                         }
@@ -128,12 +147,34 @@ function refresh_peak_hours_chart() {
                 series: [
                     {
                         data: patterns.countsArray,
+                        name: 'Plays',
                         type: 'bar'
                     }
                 ]
             };
 
-            myChart.setOption(option);
+            peakHoursChart.setOption(option);
+
+            window.addEventListener('resize', () => {
+                if (!peakHoursChart) return;
+
+                peakHoursChart.resize();
+
+                const isMobile = window.innerWidth < 480;
+                peakHoursChart.setOption({
+                    xAxis: {
+                        axisLabel: {
+                            interval: isMobile ? 1 : 0,
+                            rotate: isMobile ? 90 : 45,
+                            formatter: (value) => value
+
+                        }
+                    },
+                    grid: {
+                        left: isMobile ? 40 : 60
+                    }
+                });
+            });
         };
         document.body.appendChild(echartsScript);
     }
@@ -187,9 +228,26 @@ function refresh_location_map() {
         value: countryCounts[code],
     }));
 
+    let minVal = Infinity;
+    let maxVal = -Infinity;
+
+    data.forEach(item => {
+        if (item.value < minVal) minVal = item.value;
+        if (item.value > maxVal) maxVal = item.value;
+    });
+
+    // Fallback if no data
+    if (minVal === Infinity) minVal = 0;
+    if (maxVal === -Infinity) maxVal = 0;
+
+
     const renderMap = () => {
         // If the chart already exists, dispose it first
         if (chartDom._am5Root) {
+            if (chartDom._zoomHandler) {
+                window.removeEventListener("keydown", chartDom._zoomHandler);
+                chartDom._zoomHandler = null;
+            }
             chartDom._am5Root.dispose();
         }
 
@@ -212,8 +270,49 @@ function refresh_location_map() {
         const chart = root.container.children.push(
             am5map.MapChart.new(root, {
                 projection: am5map.geoMercator(),
+                panX: "translateX",
+                panY: "translateY",
+                wheelY: "none"
             })
         );
+
+        // Add keyboard zoom controls
+        const zoomHandler = (e) => {
+            let btnId = null;
+            if (e.key === "+" || e.key === "=") {
+                chart.zoomIn();
+                btnId = "zoomInBtn";
+            } else if (e.key === "-" || e.key === "_") {
+                chart.zoomOut();
+                btnId = "zoomOutBtn";
+            }
+
+            if (btnId) {
+                const btn = document.getElementById(btnId);
+                if (btn) {
+                    btn.classList.add("pressed");
+                    setTimeout(() => btn.classList.remove("pressed"), 150);
+                }
+            }
+        };
+
+        window.addEventListener("keydown", zoomHandler);
+        chartDom._zoomHandler = zoomHandler;
+
+        // Add button zoom controls
+        const zoomInBtn = document.getElementById("zoomInBtn");
+        const zoomOutBtn = document.getElementById("zoomOutBtn");
+
+        if (zoomInBtn && zoomOutBtn) {
+            // Remove old listeners by cloning (simplest way to clear anonymous listeners of previous closures)
+            const newZoomIn = zoomInBtn.cloneNode(true);
+            const newZoomOut = zoomOutBtn.cloneNode(true);
+            zoomInBtn.parentNode.replaceChild(newZoomIn, zoomInBtn);
+            zoomOutBtn.parentNode.replaceChild(newZoomOut, zoomOutBtn);
+
+            newZoomIn.addEventListener("click", () => chart.zoomIn());
+            newZoomOut.addEventListener("click", () => chart.zoomOut());
+        }
 
         const graticuleSeries = chart.series.unshift(
             am5map.GraticuleSeries.new(root, { step: 10 })
@@ -237,13 +336,19 @@ function refresh_location_map() {
                 min: am5.color(0xb4a7d6),
                 max: am5.color(0x20124d),
                 key: "fill",
+                logarithmic: true,
             },
         ]);
 
         polygonSeries.mapPolygons.template.setAll({
-            tooltipText: "{name} {value} plays",
             fill: polygonColor,
             stroke: am5.color(0xffffff),
+        });
+
+        polygonSeries.mapPolygons.template.adapters.add("tooltipText", function (text, target) {
+            const dataItem = target.dataItem;
+            const value = dataItem.get("value") || 0;
+            return "{name}: " + value + " plays";
         });
 
         polygonSeries.data.setAll(data);
@@ -254,14 +359,14 @@ function refresh_location_map() {
                 orientation: "vertical",
                 startColor: am5.color(0xb4a7d6),
                 endColor: am5.color(0x20124d),
-                startText: "Low",
-                endText: "High",
+                startText: minVal,
+                endText: maxVal,
                 stepCount: 8,
                 x: am5.p100,
                 centerX: am5.p100,
                 paddingRight: 20,
                 paddingTop: 20,
-                paddingBottom: 20,
+                paddingBottom: 20
             })
         );
 
@@ -273,11 +378,6 @@ function refresh_location_map() {
         heatLegend.endLabel.setAll({
             fontSize: 12,
             fill: heatLegend.get("endColor"),
-        });
-
-        polygonSeries.events.on("datavalidated", () => {
-            heatLegend.set("startValue", polygonSeries.getPrivate("valueLow"));
-            heatLegend.set("endValue", polygonSeries.getPrivate("valueHigh"));
         });
 
         // Switch map/globe
@@ -332,6 +432,14 @@ function refresh_location_map() {
                 text: "Globe",
             })
         );
+        window.addEventListener("resize", () => {
+            if (peakHoursChart) {
+                peakHoursChart.resize();
+            }
+            if (yearlyHoursChart) {
+                yearlyHoursChart.resize();
+            }
+        });
     };
 
     Promise.all([

@@ -4,53 +4,85 @@ let spotifyOriginalData = null;
 let spotifyData = null; //For overview
 
 let topGenresYearList = null; //For evolution
+let evolutionPromise = null;
 
 let patterns = null; //For patterns
+let patternsPromise = null;
 
 let trivia = null; //All data for trivia
+let triviaPromise = null;
 
 let filterDeletedSet = new Set(); //Set of deleted items
 
+let filterSettings = { start: 0, end: 100000000000000 }
+
 function resetData() {
     if (spotifyOriginalData) {
-        // Use JSON stringify/parse to create a deep copy, not a reference.
-        spotifyData = structuredClone(spotifyOriginalData);
+        // Optimization: Use shallow copy for arrays instead of structuredClone (which is slow)
+        spotifyData = { ...spotifyOriginalData };
+        if (spotifyOriginalData.songs) spotifyData.songs = [...spotifyOriginalData.songs];
+        if (spotifyOriginalData.authors) spotifyData.authors = [...spotifyOriginalData.authors];
+        if (spotifyOriginalData.albums) spotifyData.albums = [...spotifyOriginalData.albums];
     }
 }
 
 async function refresh_overview_page() {
 
-    document.title = "Spotlight | Songs overview"
+    document.title = "Spotlight | Overview"
 
-    //wait for data to be fetched if not already there
+    const main = document.querySelector("main");
+
+    // 1. Optimistic Render: Show layout/icons immediately
+    // If data isn't ready, render with a skeleton structure so the UI appears instantly.
     if (!spotifyData) {
-        try {
-            console.log("Fetched spotify data from server")
-            spotifyOriginalData = await api.getAllData();
-            resetData();
-        } catch (err) {
-            console.log("Couldnt load data, ", err)
-        }
+        const skeletonData = { totalHours: 0, songs: [], authors: [], albums: [] };
+        main.innerHTML = ejs.analyzer_overview({ data: skeletonData });
+        main.classList.add('loading'); // Optional: for CSS styling
+    } else {
+        main.innerHTML = ejs.analyzer_overview({ data: spotifyData });
     }
 
-    document.querySelector("main").innerHTML = ejs.analyzer_overview({ data: spotifyData });
-
-
-    refresh_columns();
-
+    // Initialize UI components immediately so the sidebar/nav is interactive
+    refresh_columns(); // Will render empty lists initially if no data
     initDropdowns();
     initDeleteMode();
     initDeleteItemSelection();
     initResetButton();
     initPagination();
     initExpandableLists();
+    intercept_links(main);
 
-    intercept_links(document.querySelector('main'));
+    // 2. Fetch Data (if needed) and Re-render
+    if (!spotifyData) {
+        try {
+            console.log("Fetched spotify data from server")
+            spotifyOriginalData = await api.getAllData();
+            resetData();
+
+            // Data arrived: Update the view
+            main.classList.remove('loading');
+            main.innerHTML = ejs.analyzer_overview({ data: spotifyData });
+
+            // Re-initialize components with actual data
+            refresh_columns();
+            initDropdowns();
+            initDeleteMode();
+            initDeleteItemSelection();
+            initResetButton();
+            initPagination();
+            initExpandableLists();
+            intercept_links(main);
+
+        } catch (err) {
+            console.log("Couldnt load data, ", err)
+        }
+    }
+    prefetchData();
 }
 
 async function refresh_evolution_page() {
 
-    document.title = "Spotlight | Songs evolution"
+    document.title = "Spotlight | Evolution"
 
     resetData();
 
@@ -64,13 +96,17 @@ async function refresh_evolution_page() {
 
     if (!topGenresYearList) {
         try {
-            let res = await api.getEvolutionData();
-            console.log("Fetched genre data")
-            topGenresYearList = { topGenresYearList: res.topGenresYearList };
-            topGenresYearList.years = res.years
-            topGenresYearList.topGenres = res.topGenres;
+            if (!evolutionPromise) {
+                evolutionPromise = api.getEvolutionData().then(res => {
+                    console.log("Fetched genre data");
+                    topGenresYearList = { topGenresYearList: res.topGenresYearList, years: res.years, topGenres: res.topGenres };
+                    return topGenresYearList;
+                });
+            }
+            await evolutionPromise;
         } catch (err) {
-            console.log("Couldnt load  evolution data, ", err)
+            console.log("Couldnt load evolution data, ", err);
+            evolutionPromise = null;
         }
     }
 
@@ -89,7 +125,7 @@ async function refresh_evolution_page() {
 
 async function refresh_patterns_page() {
 
-    document.title = "Spotlight | Songs patterns"
+    document.title = "Spotlight | Patterns"
 
     resetData();
 
@@ -103,15 +139,21 @@ async function refresh_patterns_page() {
 
     if (!patterns) {
         try {
-            let res = await api.getPatternData();
-            console.log("Fetched patterns data")
-            patterns = {};
-            let topHoursListened = res.listeningHours;
-            patterns.countsArray = topHoursListened.map(item => item.count);
-            patterns.hoursListenedPerYear = res.hoursListenedPerYear;
-            patterns.seasonalTrends = res.seasonalTrends;
+            if (!patternsPromise) {
+                patternsPromise = api.getPatternData().then(res => {
+                    console.log("Fetched patterns data");
+                    patterns = {};
+                    let topHoursListened = res.listeningHours;
+                    patterns.countsArray = topHoursListened.map(item => item.count);
+                    patterns.hoursListenedPerYear = res.hoursListenedPerYear;
+                    patterns.seasonalTrends = res.seasonalTrends;
+                    return patterns;
+                });
+            }
+            await patternsPromise;
         } catch (err) {
             console.log("Couldnt load patterns data, ", err);
+            patternsPromise = null;
         }
     }
 
@@ -128,7 +170,7 @@ async function refresh_trivia_page() {
 
     resetData();
 
-    document.title = "Spotlight | Songs trivia"
+    document.title = "Spotlight | Trivia"
 
     if (!spotifyData) {
         try {
@@ -140,40 +182,17 @@ async function refresh_trivia_page() {
 
     if (!trivia) {
         try {
-            trivia = {}
-            let peakDayObj = await api.getPeakDay();
-            let peakDays = peakDayObj?.peakDays
-            trivia.peakDays = peakDays;
+            if (!triviaPromise) {
+                triviaPromise = api.getTrivia().then(res => {
+                    trivia = res;
+                    return res;
+                });
+            }
+            await triviaPromise;
 
-            let playedOnceObj = await api.getFivePlayedOnce();
-
-            let playedOnce = playedOnceObj.playedOnce;
-            let twoRandom = playedOnceObj.twoRandoms;
-
-            trivia.playedOnce = { playedOneTime: playedOnce, twoRandom: twoRandom };
-
-            // Oldest Streamed Song
-            let oldestSongObj = await api.getOldestListenedSong();
-
-            trivia.oldestSong = oldestSongObj?.oldestSong;
-
-            // Highest Ms day
-            let fiveHighestMs = await api.getHighestMsDay();
-            trivia.fiveHighestMs = fiveHighestMs;
-
-            // Top 5 shuffled songs
-            let shuffledSongs = await api.getTopFiveShuffle();
-            trivia.topFiveShuffle = shuffledSongs;
-
-            // Most skipped
-            let mostSkipped = await api.getMostSkipped();
-            trivia.mostSkipped = mostSkipped.mostSkipped;
-
-
-            //Testing
-            console.log(trivia)
         } catch (err) {
             console.log("Couldnt load trivia data, ", err);
+            triviaPromise = null;
         }
     }
 
@@ -371,7 +390,9 @@ function initDropdowns() {
                 }
 
                 // Now call the refactored function with correct arguments
-                filter_and_delete(startDate,undefined, filterDeletedSet);
+                filterSettings.start = startDate;
+
+                filter_and_delete(startDate, undefined, filterDeletedSet);
 
                 await refresh_overview_page();
 
@@ -431,6 +452,9 @@ function initDropdowns() {
                 console.log("Start Timestamp:", startTimestamp);
                 console.log("End Timestamp:", endTimestamp);
 
+                filterSettings.start = startTimestamp;
+                filterSettings.end = endTimestamp;
+
                 filter_and_delete(startTimestamp, endTimestamp, filterDeletedSet);
 
                 await refresh_overview_page();
@@ -442,7 +466,7 @@ function initDropdowns() {
                     if (customOption) {
                         // Clear any other selections
                         newFilterDropdown.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
-                        
+
                         // Select the "Custom Range" option
                         customOption.classList.add('selected');
                     }
@@ -524,7 +548,7 @@ function initDeleteMode() {
         });
 
 
-        filter_and_delete(undefined, undefined, filterDeletedSet);
+        filter_and_delete(filterSettings.start, filterSettings.end, filterDeletedSet);
 
         let filterText = document.querySelector(".dropdown.filter-button .option.selected")?.textContent.trim() || "";
 
@@ -554,6 +578,7 @@ function initResetButton() {
     resetBtn.addEventListener("click", async () => {
         // Clear the set of deleted items
         filterDeletedSet.clear();
+        filterSettings = { start: 0, end: 100000000000000 }
 
         // Reset spotifyData to a fresh copy of the original data
         resetData();
@@ -813,4 +838,45 @@ async function refresh_page() {
     refresh_overview_page();
     refresh_evolution_page();
     refresh_patterns_page();
+}
+
+function prefetchData() {
+    // Prefetch Evolution Data
+    if (!topGenresYearList && !evolutionPromise) {
+        evolutionPromise = api.getEvolutionData().then(res => {
+            console.log("Background: Fetched genre data");
+            topGenresYearList = { topGenresYearList: res.topGenresYearList, years: res.years, topGenres: res.topGenres };
+            return topGenresYearList;
+        }).catch(err => {
+            console.log("Background fetch evolution failed", err);
+            evolutionPromise = null;
+        });
+    }
+
+    // Prefetch Patterns Data
+    if (!patterns && !patternsPromise) {
+        patternsPromise = api.getPatternData().then(res => {
+            console.log("Background: Fetched patterns data");
+            patterns = {};
+            let topHoursListened = res.listeningHours;
+            patterns.countsArray = topHoursListened.map(item => item.count);
+            patterns.hoursListenedPerYear = res.hoursListenedPerYear;
+            patterns.seasonalTrends = res.seasonalTrends;
+            return patterns;
+        }).catch(err => {
+            console.log("Background fetch patterns failed", err);
+            patternsPromise = null;
+        });
+    }
+
+    if (!trivia && !triviaPromise) {
+        triviaPromise = api.getTrivia().then(res => {
+            console.log("Background: Fetched trivia data");
+            trivia = res;
+            return res;
+        }).catch(err => {
+            console.log("Background fetch trivia failed", err);
+            triviaPromise = null;
+        });
+    }
 }

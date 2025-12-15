@@ -1,6 +1,6 @@
 <%# This is the file that should open after clicking the "Analyze" button in the homepage (index.ejs) %>
-    <!DOCTYPE html>
-    <html>
+<!DOCTYPE html>
+<html lang="en">
 
     <head>
         <meta charset="UTF-8">
@@ -9,18 +9,17 @@
         <title>Spotlight | Your Spotify Analysis</title>
         <link rel="stylesheet" href="css/style.css">
         <link rel="stylesheet" href="css/analysis.css">
-        <!-- <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" /> -->
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"
+            crossorigin="anonymous">
         <link
             href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
-            rel="stylesheet">
-        <!-- <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script> -->
+            rel="stylesheet" crossorigin="anonymous">
         <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
         <script src="https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/echarts/map/js/world.js"></script>
     </head>
 
-    <body init="refresh_page()">
+    <body>
         <div class="content">
             <section class="top-part">
                 <header>
@@ -30,31 +29,32 @@
                                 <a href="/"><img class="logo" src="/icons/logo.png" alt="Logo"></a>
                             </div>
                             <% if (user) { %>
-                                <h2>
+                                <h1>
                                     <%= user.name %>'s Spotify Analysis
-                                </h2>
-                                <% } else { %>
-                                    <h2>Your Spotify Analysis</h2>
-                                    <% } %>
+                                </h1>
+                            <% } else { %>
+                                <h1>Your Spotify Analysis</h1>
+                            <% } %>
                         </div>
                     </div>
 
                     <div class="right-section">
-                        <!-- share button not yet functional -->
-                        <button id="share" class="share-button"><img class="share-icon" src="/icons/share-icon.png"
-                                alt="Share icon">Share</button>
-                        <div id="shareView" style="display:none;">
-                            <%- include("share", { data: data }) %>
-                        </div>
+                        <form action="/share" method="GET">
+                            <button type="submit" id="share" class="share-button">
+                                <img class="share-icon" src="/icons/share-icon.png" alt="Share icon">
+                                Share
+                            </button>
+                        </form>                        
+
                         <a href="/profile">
                             <img class="user-image"
                                 src="<%= user.profilepicture && user.profilepicture.data ? '/profile/pfp/' + user._id : '/icons/profile-icon.png' %>"
                                 alt="Profile Icon" id="profile-img"
-                                data-has-custom="<%= !!(user.profilepicture && user.profilepicture.data) %>" />
+                                data-has-custom="<%= !!(user.profilepicture && user.profilepicture.data) %>" 
+                            >
                         </a>
                     </div>
                 </header>
-
                 <div class="about">Insights from your <%= data.songs.length %> tracks</div>
             </section>
 
@@ -69,12 +69,11 @@
                 <!-- website -->
                 <div class="footer-box">
                     <div class="footer-title">
-                        <img class="footer-logo" src="/icons/logo.png" alt="Footer Logo">
+                        <a href="/"><img class="footer-logo" src="/icons/logo.png" alt="Footer Logo"></a>
                         <span class="h7">Spotlight</span>
                     </div>
                     <p>Discover your listening patterns and how your music taste has evolved over the years.</p>
                 </div>
-
 
                 <!-- about -->
                 <div class="footer-box">
@@ -87,16 +86,15 @@
                 <!-- note -->
                 <div class="footer-box">
                     <span class="h7">Note</span>
-                    <p>This is an unofficial tool and is not affiliated with Spotify. All data processing happens
-                        locally in your browser.</p>
+                    <p>This is an unofficial tool and is not in any way or manner affiliated with Spotify.</p>
                 </div>
             </div>
+
             <!-- copyright -->
             <hr class="divider">
             <div style="margin: 0px 6%;">
-                <p>&copy; 2025 Spotlight — Last updated Nov 16, 2025</p>
+                <p>&copy; 2025 Spotlight — Last updated Dec 14, 2025</p>
             </div>
-
         </footer>
         <!-- Footer End -->
 
@@ -113,35 +111,27 @@
         <script src="js/views.js"></script>
         <script src="js/routes.js"></script>
         <script src="js/api-client.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-
         <script>
-            document.getElementById("share").addEventListener("click", async () => {
-                const shareElement = document.getElementById("shareView");
-            
-                // Show temporarily to capture it
-                shareElement.style.display = "block";
-            
-                const canvas = await html2canvas(shareElement, {
-                    scale: 2,               // high resolution
-                    useCORS: true,
-                    backgroundColor: "white"
-                });
-            
-                // Hide it again
-                shareElement.style.display = "none";
-            
-                // Convert canvas to image and download
-                const image = canvas.toDataURL("image/png");
-                const link = document.createElement("a");
-                link.href = image;
-                link.download = "share.png";
-                link.click();
-            });
-            </script>            
+            let lastHoveredScrollable = null;
 
+            document.addEventListener("mousemove", () => {
+                if (lastHoveredScrollable) {
+                    lastHoveredScrollable.scrollLeft = 0;
+                    lastHoveredScrollable = null;
+                }
+            }, { passive: true });
 
+            document.addEventListener("scroll", (e) => {
+                const el = e.target;
 
+                if (
+                    el instanceof HTMLElement &&
+                    el.scrollWidth > el.clientWidth
+                ) {
+                    lastHoveredScrollable = el;
+                }
+            }, true);
+        </script>
+        
     </body>
-
-    </html>
+</html>

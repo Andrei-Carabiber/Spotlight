@@ -1,5 +1,4 @@
 <!-- Main information -->
-
 <section class="info">
 
     <div class="block">
@@ -79,7 +78,7 @@
         <div class="top-header">
             <h5> Peak Listening Times </h5>
         </div>
-        <div id="hoursChart" style="width: 50%; height: 550px; margin: 20px auto;"></div>
+        <div id="hoursChart"></div>
     </div>
 
 
@@ -89,7 +88,7 @@
             <div class="top-header">
                 <h5>Yearly Listening Hours</h5>
             </div>
-            <div id="yearlyHoursChart" style="width: 80%; height: 300px; margin: 20px auto;"></div>
+            <div id="yearlyHoursChart" style="width: 100%; height: 300px; margin: 20px auto;"></div>
         </div>
 
 
@@ -106,9 +105,9 @@
                     <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.season) { %>
                         <%= patterns.seasonalTrends.season.charAt(0).toUpperCase() +
                             patterns.seasonalTrends.season.slice(1) %>
-                            <% } else { %>
-                                -
-                                <% } %>
+                    <% } else { %>
+                        -
+                    <% } %>
                 </div>
             </div>
 
@@ -118,11 +117,12 @@
                 <div class="month">
                     <% const monthNames=["January", "February" , "March" , "April" , "May" , "June" , "July" , "August"
                         , "September" , "October" , "November" , "December" ]; %>
-                        <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.month !==undefined) { %>
-                            <%= monthNames[patterns.seasonalTrends.month] %>
-                                <% } else { %>
-                                    -
-                                    <% } %>
+
+                    <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.month !==undefined) { %>
+                        <%= monthNames[patterns.seasonalTrends.month] %>
+                    <% } else { %>
+                        -
+                    <% } %>
                 </div>
             </div>
 
@@ -130,12 +130,11 @@
             <div class="trends-info">
                 <div class="info-name">Longest Streak</div>
                 <div class="days">
-                    <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.longestStreak !==undefined) {
-                        %>
+                    <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.longestStreak !==undefined) { %>
                         <%= patterns.seasonalTrends.longestStreak %> days
-                            <% } else { %>
-                                -
-                                <% } %>
+                    <% } else { %>
+                        -
+                    <% } %>
                 </div>
             </div>
 
@@ -143,12 +142,11 @@
             <div class="trends-info">
                 <div class="info-name">Average per Week</div>
                 <div class="days">
-                    <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.averagePerWeek !==undefined) {
-                        %>
+                    <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.averagePerWeek !==undefined) { %>
                         <%= patterns.seasonalTrends.averagePerWeek %> plays
-                            <% } else { %>
-                                -
-                                <% } %>
+                    <% } else { %>
+                        -
+                    <% } %>
                 </div>
             </div>
 
@@ -156,12 +154,11 @@
             <div class="trends-info">
                 <div class="info-name">New Songs per Week</div>
                 <div class="days">
-                    <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.newSongsPerWeek !==undefined)
-                        { %>
+                    <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.newSongsPerWeek !==undefined) { %>
                         <%= patterns.seasonalTrends.newSongsPerWeek %> songs
-                            <% } else { %>
-                                -
-                                <% } %>
+                    <% } else { %>
+                        -
+                    <% } %>
                 </div>
             </div>
 
@@ -171,9 +168,9 @@
                 <div class="days">
                     <% if (patterns && patterns.seasonalTrends && patterns.seasonalTrends.repeatRate !==undefined) { %>
                         <%= patterns.seasonalTrends.repeatRate %>%
-                            <% } else { %>
-                                -
-                                <% } %>
+                    <% } else { %>
+                        -
+                    <% } %>
                 </div>
             </div>
 
@@ -182,9 +179,13 @@
 
     <div class="map-container">
         <h5> Listening Map </h5>
-        <div id="locationMap" style="width: 50%; height: 550px; margin: 20px auto;"></div>
+        <div class="map-wrapper" style="position: relative; width: 100%; margin: 20px auto;">
+            <div id="locationMap" style="width: 100%; height: 550px;"></div>
+            <div class="map-controls">
+                <button id="zoomInBtn">+</button>
+                <button id="zoomOutBtn">-</button>
+            </div>
+        </div>
     </div>
-
-</section>
 
 </section>

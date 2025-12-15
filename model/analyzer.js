@@ -96,29 +96,6 @@ let analyzer = function () {
     }
 
     /**
-     * Returns detailed statistics about one specific song.
-     * Includes total minutes played, artist, album, count, skips, and shuffle count.
-     */
-    function songDetail(song, data) {
-        let id = song.id, name = "", ms = song.ms, author = "", album = "", count = song.count, skipped = 0, shuffle = 0;
-
-        data.forEach(e => {
-            if (e.spotify_track_uri === id) {
-                name = e.master_metadata_track_name;
-                author = e.master_metadata_album_artist_name;
-                album = e.master_metadata_album_album_name;
-            }
-        });
-
-        skipped = song.tsStats.filter(x => x.skipped).length;
-        shuffle = song.tsStats.filter(x => x.shuffle).length;
-        let stats = song.tsStats;
-        return { id, name, author, album, msPlayed: ms, count, skipped, shuffle, tsStats: stats };
-    }
-
-
-
-    /**
     * Returns total listening time in hours.
     * Counts EVERY playback event (ms_played of all items).
     */
@@ -186,6 +163,47 @@ let analyzer = function () {
         //console.log(songList)
         return songList;
     }
+
+
+    function songsFilters2(
+        songs,
+        dateStart = 0,
+        dateEnd = 100000000000000,
+        removedElements = null
+    ) {
+        let songList = songs;
+
+        if (removedElements) {
+            songList = songList.filter(s =>
+                !removedElements.songs?.includes(s.id) &&
+                !removedElements.albums?.includes(s.album) &&
+                !removedElements.authors?.includes(s.author)
+            );
+        }
+
+        const list = [];
+
+        for (const song of songList) {
+            const filteredTsStats = song.tsStats.filter(
+                t => t.ts >= dateStart && t.ts <= dateEnd
+            );
+
+            if (filteredTsStats.length === 0) continue;
+
+            const s = song.toObject();
+
+            s.count = filteredTsStats.length;
+            s.msPlayed = filteredTsStats.reduce((a, b) => a + b.ms, 0);
+            s.skipped = filteredTsStats.filter(t => t.skipped).length;
+            s.shuffle = filteredTsStats.filter(t => t.shuffle).length;
+            s.tsStats = filteredTsStats;
+
+            list.push(s);
+        }
+
+        return list;
+    }
+
 
 
 
@@ -544,12 +562,18 @@ let analyzer = function () {
 
         const oneCountSongs = songs.filter(s => s.count === 1);
 
-        for (let i = oneCountSongs.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [oneCountSongs[i], oneCountSongs[j]] = [oneCountSongs[j], oneCountSongs[i]];
+        // Optimization: Pick random indices instead of shuffling the whole array
+        const selected = [];
+        if (oneCountSongs.length > 0) {
+            const indices = new Set();
+            while (selected.length < 5 && indices.size < oneCountSongs.length) {
+                const idx = Math.floor(Math.random() * oneCountSongs.length);
+                if (!indices.has(idx)) {
+                    indices.add(idx);
+                    selected.push(oneCountSongs[idx]);
+                }
+            }
         }
-
-        const selected = oneCountSongs.slice(0, 5);
 
         selected.forEach(song => {
             if (song.tsStats && song.tsStats.length > 0) {
@@ -559,7 +583,7 @@ let analyzer = function () {
                 const month = ts.slice(4, 6);
                 const day = ts.slice(6, 8);
 
-                song.firstListened = `${month}/${day}/${year}`;
+                song.firstListened = `${day}/${month}/${year}`;
             } else {
                 song.firstListened = null;
             }
@@ -576,12 +600,19 @@ let analyzer = function () {
 
         const oneCountSongs = songs.filter(s => s.count === 3);
 
-        for (let i = oneCountSongs.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [oneCountSongs[i], oneCountSongs[j]] = [oneCountSongs[j], oneCountSongs[i]];
+        // Optimization: Pick random indices instead of shuffling the whole array
+        const selected = [];
+        if (oneCountSongs.length > 0) {
+            const indices = new Set();
+            while (selected.length < 2 && indices.size < oneCountSongs.length) {
+                const idx = Math.floor(Math.random() * oneCountSongs.length);
+                if (!indices.has(idx)) {
+                    indices.add(idx);
+                    selected.push(oneCountSongs[idx]);
+                }
+            }
         }
-
-        return oneCountSongs.slice(0, 2);
+        return selected;
 
     }
 
@@ -609,7 +640,7 @@ let analyzer = function () {
 
     function highestMsDay(songs) {
         const dateMap = new Map();
-        dateMap.set(0, {date:0, ms:0})
+        dateMap.set(0, { date: 0, ms: 0 })
         songs.forEach(s => {
             s.tsStats.forEach(x => {
                 let date = Math.floor(x.ts / 1000000);
@@ -627,9 +658,11 @@ let analyzer = function () {
 
         function helper(s) {
             let day = s.date % 100;
-            let month = Math.floor(s.date / 100) % 100;
+            let monthNumber = Math.floor(s.date / 100) % 100;
+            let months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+            let month = months[monthNumber - 1];
             let year = Math.floor(s.date / 10000);
-            return { date: `${day}/${month}/${year}`, ms: Math.floor(s.ms / 60000) }
+            return { date: `${day} ${month} ${year}`, ms: Math.floor(s.ms / 60000) }
         }
 
         let result = sorted.slice(0, 5).map(s => helper(s));
@@ -659,8 +692,8 @@ let analyzer = function () {
                     const day = ts.slice(6, 8);
 
                     oldest = {
-                        track: song.name,
-                        artist: song.author,
+                        name: song.name,
+                        author: song.author,
                         ts: `${day}/${month}/${year}`
                     };
                 }
@@ -674,12 +707,8 @@ let analyzer = function () {
 
         const filteredByShuffle = songs.filter(s => s.shuffle >= 3);
 
-        for (let i = filteredByShuffle.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [filteredByShuffle[i], filteredByShuffle[j]] = [filteredByShuffle[j], filteredByShuffle[i]];
-        }
-
-        return filteredByShuffle.pop();
+        if (filteredByShuffle.length === 0) return null;
+        return filteredByShuffle[Math.floor(Math.random() * filteredByShuffle.length)];
     }
 
     function getTopFiveShuffle(songs) {
@@ -753,10 +782,265 @@ let analyzer = function () {
         return Math.round(repeatRate); // Return as integer percentage
     }
 
+    function countryMap(country) {
+        const isoToName = {
+            "AF": "🇦🇫Afghanistan",
+            "AX": "🇦🇽Aland Islands",
+            "AL": "🇦🇱Albania",
+            "DZ": "🇩🇿Algeria",
+            "AS": "🇦🇸American Samoa",
+            "AD": "🇦🇩Andorra",
+            "AO": "🇦🇴Angola",
+            "AI": "🇦🇮Anguilla",
+            "AQ": "🇦🇶Antarctica",
+            "AG": "🇦🇬Antigua and Barbuda",
+            "AR": "🇦🇷Argentina",
+            "AM": "🇦🇲Armenia",
+            "AW": "🇦🇼Aruba",
+            "AU": "🇦🇺Australia",
+            "AT": "🇦🇹Austria",
+            "AZ": "🇦🇿Azerbaijan",
+            "BS": "🇧🇸Bahamas",
+            "BH": "🇧🇭Bahrain",
+            "BD": "🇧🇩Bangladesh",
+            "BB": "🇧🇧Barbados",
+            "BY": "🇧🇾Belarus",
+            "BE": "🇧🇪Belgium",
+            "BZ": "🇧🇿Belize",
+            "BJ": "🇧🇯Benin",
+            "BM": "🇧🇲Bermuda",
+            "BT": "🇧🇹Bhutan",
+            "BO": "🇧🇴Bolivia",
+            "BQ": "🇧🇶Bonaire, Sint Eustatius and Saba",
+            "BA": "🇧🇦Bosnia and Herzegovina",
+            "BW": "🇧🇼Botswana",
+            "BV": "🇧🇻Bouvet Island",
+            "BR": "🇧🇷Brazil",
+            "IO": "🇮🇴British Indian Ocean Territory",
+            "BN": "🇧🇳Brunei",
+            "BG": "🇧🇬Bulgaria",
+            "BF": "🇧🇫Burkina Faso",
+            "BI": "🇧🇮Burundi",
+            "KH": "🇰🇭Cambodia",
+            "CM": "🇨🇲Cameroon",
+            "CA": "🇨🇦Canada",
+            "CV": "🇨🇻Cape Verde",
+            "KY": "🇰🇾Cayman Islands",
+            "CF": "🇨🇫Central African Republic",
+            "TD": "🇹🇩Chad",
+            "CL": "🇨🇱Chile",
+            "CN": "🇨🇳China",
+            "CX": "🇨🇽Christmas Island",
+            "CC": "🇨🇨Cocos (Keeling) Islands",
+            "CO": "🇨🇴Colombia",
+            "KM": "🇰🇲Comoros",
+            "CG": "🇨🇬Congo",
+            "CD": "🇨🇩Congo (DRC)",
+            "CK": "🇨🇰Cook Islands",
+            "CR": "🇨🇷Costa Rica",
+            "CI": "🇨🇮Côte d'Ivoire",
+            "HR": "🇭🇷Croatia",
+            "CU": "🇨🇺Cuba",
+            "CW": "🇨🇼Curacao",
+            "CY": "🇨🇾Cyprus",
+            "CZ": "🇨🇿Czech Republic",
+            "DK": "🇩🇰Denmark",
+            "DJ": "🇩🇯Djibouti",
+            "DM": "🇩🇲Dominica",
+            "DO": "🇩🇴Dominican Republic",
+            "EC": "🇪🇨Ecuador",
+            "EG": "🇪🇬Egypt",
+            "SV": "🇸🇻El Salvador",
+            "GQ": "🇬🇶Equatorial Guinea",
+            "ER": "🇪🇷Eritrea",
+            "EE": "🇪🇪Estonia",
+            "SZ": "🇸🇿Eswatini",
+            "ET": "🇪🇹Ethiopia",
+            "FK": "🇫🇰Falkland Islands",
+            "FO": "🇫🇴Faroe Islands",
+            "FJ": "🇫🇯Fiji",
+            "FI": "🇫🇮Finland",
+            "FR": "🇫🇷France",
+            "GF": "🇬🇫French Guiana",
+            "PF": "🇵🇫French Polynesia",
+            "TF": "🇹🇫French Southern Territories",
+            "GA": "🇬🇦Gabon",
+            "GM": "🇬🇲Gambia",
+            "GE": "🇬🇪Georgia",
+            "DE": "🇩🇪Germany",
+            "GH": "🇬🇭Ghana",
+            "GI": "🇬🇮Gibraltar",
+            "GR": "🇬🇷Greece",
+            "GL": "🇬🇱Greenland",
+            "GD": "🇬🇩Grenada",
+            "GP": "🇬🇵Guadeloupe",
+            "GU": "🇬🇺Guam",
+            "GT": "🇬🇹Guatemala",
+            "GG": "🇬🇬Guernsey",
+            "GN": "🇬🇳Guinea",
+            "GW": "🇬🇼Guinea-Bissau",
+            "GY": "🇬🇾Guyana",
+            "HT": "🇭🇹Haiti",
+            "HM": "🇭🇲Heard Island and McDonald Islands",
+            "VA": "🇻🇦Holy See",
+            "HN": "🇭🇳Honduras",
+            "HK": "🇭🇰Hong Kong",
+            "HU": "🇭🇺Hungary",
+            "IS": "🇮🇸Iceland",
+            "IN": "🇮🇳India",
+            "ID": "🇮🇩Indonesia",
+            "IR": "🇮🇷Iran",
+            "IQ": "🇮🇶Iraq",
+            "IE": "🇮🇪Ireland",
+            "IM": "🇮🇲Isle of Man",
+            "IL": "🇮🇱Israel",
+            "IT": "🇮🇹Italy",
+            "JM": "🇯🇲Jamaica",
+            "JP": "🇯🇵Japan",
+            "JE": "🇯🇪Jersey",
+            "JO": "🇯🇴Jordan",
+            "KZ": "🇰🇿Kazakhstan",
+            "KE": "🇰🇪Kenya",
+            "KI": "🇰🇮Kiribati",
+            "KP": "🇰🇵North Korea",
+            "KR": "🇰🇷South Korea",
+            "KW": "🇰🇼Kuwait",
+            "KG": "🇰🇬Kyrgyzstan",
+            "LA": "🇱🇦Laos",
+            "LV": "🇱🇻Latvia",
+            "LB": "🇱🇧Lebanon",
+            "LS": "🇱🇸Lesotho",
+            "LR": "🇱🇷Liberia",
+            "LY": "🇱🇾Libya",
+            "LI": "🇱🇮Liechtenstein",
+            "LT": "🇱🇹Lithuania",
+            "LU": "🇱🇺Luxembourg",
+            "MO": "🇲🇴Macao",
+            "MG": "🇲🇬Madagascar",
+            "MW": "🇲🇼Malawi",
+            "MY": "🇲🇾Malaysia",
+            "MV": "🇲🇻Maldives",
+            "ML": "🇲🇱Mali",
+            "MT": "🇲🇹Malta",
+            "MH": "🇲🇭Marshall Islands",
+            "MQ": "🇲🇶Martinique",
+            "MR": "🇲🇷Mauritania",
+            "MU": "🇲🇺Mauritius",
+            "YT": "🇾🇹Mayotte",
+            "MX": "🇲🇽Mexico",
+            "FM": "🇫🇲Micronesia",
+            "MD": "🇲🇩Moldova",
+            "MC": "🇲🇨Monaco",
+            "MN": "🇲🇳Mongolia",
+            "ME": "🇲🇪Montenegro",
+            "MS": "🇲🇸Montserrat",
+            "MA": "🇲🇦Morocco",
+            "MZ": "🇲🇿Mozambique",
+            "MM": "🇲🇲Myanmar",
+            "NA": "🇳🇦Namibia",
+            "NR": "🇳🇷Nauru",
+            "NP": "🇳🇵Nepal",
+            "NL": "🇳🇱Netherlands",
+            "NC": "🇳🇨New Caledonia",
+            "NZ": "🇳🇿New Zealand",
+            "NI": "🇳🇮Nicaragua",
+            "NE": "🇳🇪Niger",
+            "NG": "🇳🇬Nigeria",
+            "NU": "🇳🇺Niue",
+            "NF": "🇳🇫Norfolk Island",
+            "MK": "🇲🇰North Macedonia",
+            "MP": "🇲🇵Northern Mariana Islands",
+            "NO": "🇳🇴Norway",
+            "OM": "🇴🇲Oman",
+            "PK": "🇵🇰Pakistan",
+            "PW": "🇵🇼Palau",
+            "PS": "🇵🇸Palestine",
+            "PA": "🇵🇦Panama",
+            "PG": "🇵🇬Papua New Guinea",
+            "PY": "🇵🇾Paraguay",
+            "PE": "🇵🇪Peru",
+            "PH": "🇵🇭Philippines",
+            "PN": "🇵🇳Pitcairn",
+            "PL": "🇵🇱Poland",
+            "PT": "🇵🇹Portugal",
+            "PR": "🇵🇷Puerto Rico",
+            "QA": "🇶🇦Qatar",
+            "RE": "🇷🇪Reunion",
+            "RO": "🇷🇴Romania",
+            "RU": "🇷🇺Russia",
+            "RW": "🇷🇼Rwanda",
+            "BL": "🇧🇱Saint Barthelemy",
+            "SH": "🇸🇭Saint Helena",
+            "KN": "🇰🇳Saint Kitts and Nevis",
+            "LC": "🇱🇨Saint Lucia",
+            "MF": "🇲🇫Saint Martin",
+            "PM": "🇵🇲Saint Pierre and Miquelon",
+            "VC": "🇻🇨Saint Vincent and the Grenadines",
+            "WS": "🇼🇸Samoa",
+            "SM": "🇸🇲San Marino",
+            "ST": "🇸🇹Sao Tome and Principe",
+            "SA": "🇸🇦Saudi Arabia",
+            "SN": "🇸🇳Senegal",
+            "RS": "🇷🇸Serbia",
+            "SC": "🇸🇨Seychelles",
+            "SL": "🇸🇱Sierra Leone",
+            "SG": "🇸🇬Singapore",
+            "SX": "🇸🇽Sint Maarten",
+            "SK": "🇸🇰Slovakia",
+            "SI": "🇸🇮Slovenia",
+            "SB": "🇸🇧Solomon Islands",
+            "SO": "🇸🇴Somalia",
+            "ZA": "🇿🇦South Africa",
+            "GS": "🇬🇸South Georgia and South Sandwich Islands",
+            "SS": "🇸🇸South Sudan",
+            "ES": "🇪🇸Spain",
+            "LK": "🇱🇰Sri Lanka",
+            "SD": "🇸🇩Sudan",
+            "SR": "🇸🇷Suriname",
+            "SJ": "🇸🇯Svalbard and Jan Mayen",
+            "SE": "🇸🇪Sweden",
+            "CH": "🇨🇭Switzerland",
+            "SY": "🇸🇾Syria",
+            "TW": "🇹🇼Taiwan",
+            "TJ": "🇹🇯Tajikistan",
+            "TZ": "🇹🇿Tanzania",
+            "TH": "🇹🇭Thailand",
+            "TL": "🇹🇱Timor-Leste",
+            "TG": "🇹🇬Togo",
+            "TK": "🇹🇰Tokelau",
+            "TO": "🇹🇴Tonga",
+            "TT": "🇹🇹Trinidad and Tobago",
+            "TN": "🇹🇳Tunisia",
+            "TR": "🇹🇷Turkey",
+            "TM": "🇹🇲Turkmenistan",
+            "TC": "🇹🇨Turks and Caicos Islands",
+            "TV": "🇹🇻Tuvalu",
+            "UG": "🇺🇬Uganda",
+            "UA": "🇺🇦Ukraine",
+            "AE": "🇦🇪United Arab Emirates",
+            "GB": "🇬🇧United Kingdom",
+            "US": "🇺🇸United States",
+            "UM": "🇺🇲United States Minor Outlying Islands",
+            "UY": "🇺🇾Uruguay",
+            "UZ": "🇺🇿Uzbekistan",
+            "VU": "🇻🇺Vanuatu",
+            "VE": "🇻🇪Venezuela",
+            "VN": "🇻🇳Vietnam",
+            "VG": "🇻🇬Virgin Islands (British)",
+            "VI": "🇻🇮Virgin Islands (U.S.)",
+            "WF": "🇼🇫Wallis and Futuna",
+            "EH": "🇪🇭Western Sahara",
+            "YE": "🇾🇪Yemen",
+            "ZM": "🇿🇲Zambia",
+            "ZW": "🇿🇼Zimbabwe",
+            "XK": "🇽🇰Kosovo"
+        };
+        return isoToName[country];
+    }
+
     return {
         getData,
         mostStreamedSongs,
-        songDetail,
         totalHoursListened,
         genreCount,
         songsFilters,
@@ -781,7 +1065,9 @@ let analyzer = function () {
         getTopFiveShuffle,
         getTopFiveSkipped,
         averageNewSongsPerWeek,
-        calculateRepeatRate
+        calculateRepeatRate,
+        songsFilters2,
+        countryMap
     };
 };
 

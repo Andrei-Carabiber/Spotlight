@@ -1,13 +1,20 @@
-const chartColors = ['#80FFA5', '#00DDFF', '#37A2FF', '#FF0087', '#FFBF00'];
+const chartColors = ['#37DAFE', '#acf68eff', '#fd7e6bff', '#f93070ff'];
 
-function refresh_genre_chart() {    
+function cssVar(name) {
+  return getComputedStyle(document.body).getPropertyValue(name).trim();
+}
+
+let myChart = null;
+
+function refresh_genre_chart() {
 
     const chartDom = document.getElementById('genreChart');
     if (chartDom) {
         const echartsScript = document.createElement('script');
         echartsScript.src = 'https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js';
         echartsScript.onload = () => {
-            const myChart = echarts.init(chartDom);
+            myChart = echarts.init(chartDom);
+
 
             const option = {
                 color: chartColors,
@@ -17,14 +24,14 @@ function refresh_genre_chart() {
                     axisPointer: {
                         type: 'cross',
                         label: {
-                            backgroundColor: '#6a7985'
+                            backgroundColor: cssVar('--purple-color')
                         }
                     }
                 },
                 legend: {
                     data: topGenresYearList.topGenres,
                     textStyle: {
-                        color: '#EAEFFE'
+                        color: cssVar('--general-text-color')
                     }
                 },
                 toolbox: {
@@ -32,13 +39,20 @@ function refresh_genre_chart() {
                         saveAsImage: {}
                     }
                 },
+                grid: {
+                    left: 60,
+                    right: 20,
+                    top: 40,
+                    bottom: 40,
+                    containLabel: true
+                },
                 xAxis: [
                     {
                         type: 'category',
                         boundaryGap: false,
                         data: topGenresYearList.years,
-                        axisLine: { lineStyle: { color: '#EAEFFE' } },
-                        axisLabel: { color: '#EAEFFE' }
+                        axisLine: { lineStyle: { color: cssVar('--general-text-color') } },
+                        axisLabel: { color: cssVar('--general-text-color') }
                     }
                 ],
                 yAxis: [
@@ -49,10 +63,10 @@ function refresh_genre_chart() {
                         nameGap: 50,
                         nameRotate: 90,
                         nameTextStyle: {
-                            color: '#EAEFFE',
+                            color: cssVar('--general-text-color'),
                             fontSize: 14,
                         },
-                        axisLabel: { color: '#EAEFFE' }
+                        axisLabel: { color: cssVar('--general-text-color') }
                     }
                 ],
                 series: [
@@ -70,11 +84,11 @@ function refresh_genre_chart() {
                             color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
                                 {
                                     offset: 0,
-                                    color: 'rgba(74, 143, 255, 1)'
+                                    color: '#4A8FFF'
                                 },
                                 {
                                     offset: 1,
-                                    color: 'rgba(55, 218, 254, 1)'
+                                    color: '#37DAFE'
                                 }
                             ])
                         },
@@ -97,7 +111,7 @@ function refresh_genre_chart() {
                             color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
                                 {
                                     offset: 0,
-                                    color: '#53ed84ff'
+                                    color: '#53ED84'
                                 },
                                 {
                                     offset: 1,
@@ -151,7 +165,7 @@ function refresh_genre_chart() {
                             color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
                                 {
                                     offset: 0,
-                                    color: 'rgb(255, 0, 135)'
+                                    color: '#FF0087'
                                 },
                                 {
                                     offset: 1,
@@ -169,30 +183,89 @@ function refresh_genre_chart() {
 
             myChart.setOption(option);
 
-            // Synchronize hover with Genre Trends box
+            let hoveredSeries = null;
+
+            // Synchronize hover with Genre Trends box AND Tooltip
             myChart.on('mouseover', function (params) {
-                const seriesName = params.seriesName;
+                hoveredSeries = params.seriesName;
+
+                // Update Genre Trends box
                 const trendItems = document.querySelectorAll(".genre-trends .genre-info");
                 for (const item of trendItems) {
                     const nameEl = item.querySelector(".genre-name");
-                    if (nameEl && nameEl.textContent.trim() === seriesName) {
+                    if (nameEl && nameEl.textContent.trim() === hoveredSeries) {
                         item.style.opacity = '1';
+                        item.style.filter = 'none';
                     } else {
-                        item.style.opacity = '0.3';
+                        item.style.opacity = '0.5';
+                        item.style.filter = 'grayscale(100%)';
                     }
                 };
             });
 
             myChart.on('mouseout', function () {
+                hoveredSeries = null;
+
+                // Reset Genre Trends box
                 const trendItems = document.querySelectorAll(".genre-trends .genre-info");
                 for (const item of trendItems) {
                     item.style.opacity = '1';
+                    item.style.filter = 'none';
                 };
+            });
+
+            // Update formatter to respond to hoveredSeries
+            myChart.setOption({
+                tooltip: {
+                    formatter: function (params) {
+                        // params is an array in 'axis' trigger
+                        if (!Array.isArray(params)) {
+                            params = [params];
+                        }
+
+                        let html = `<div style="margin-bottom: 5px; font-weight: bold;">${params[0].axisValueLabel}</div>`;
+
+                        params.forEach(item => {
+                            const seriesName = item.seriesName;
+                            const value = item.value;
+                            const color = item.color;
+
+                            // Determine style based on hover state
+                            let opacity = '1';
+                            let filter = 'none';
+                            let weight = 'normal';
+
+                            if (hoveredSeries) {
+                                if (hoveredSeries === seriesName) {
+                                    weight = 'bold';
+                                } else {
+                                    opacity = '0.4';
+                                    filter = 'grayscale(100%)';
+                                }
+                            }
+
+                            const marker = `<span style="display:inline-block;margin-right:5px;border-radius:10px;width:10px;height:10px;background-color:${color};"></span>`;
+
+                            html += `<div style="display: flex; align-items: center; opacity: ${opacity}; filter: ${filter}; font-weight: ${weight}; margin-top: 3px;">
+                                ${marker}
+                                <span style="flex: 1; margin-right: 15px;">${seriesName}</span>
+                                <span>${value}</span>
+                            </div>`;
+                        });
+
+                        return html;
+                    }
+                }
             });
         };
         document.body.appendChild(echartsScript);
     }
 }
+
+// Device-responsive chart
+window.addEventListener('resize', () => {
+  if (myChart) myChart.resize();
+});
 
 function refresh_genre_trends() {
     // Ensure the dataset exists before processing
@@ -233,16 +306,24 @@ function refresh_genre_trends() {
         //     percent = ((end - start) / start * 100).toFixed(1);
         // }
 
-        const firstYears = series.slice(0, 2);
-        const lastYears = series.slice(-2);
-
-        const startAvg = firstYears.reduce((a, b) => a + b, 0) / firstYears.length;
-        const endAvg = lastYears.reduce((a, b) => a + b, 0) / lastYears.length;
-
+        // Find the first non-zero value index
+        // Find the first non-zero value index to start the meaningful trend
+        const firstNonZeroIndex = series.findIndex(val => val > 0);
         let percent = 0;
 
-        if (startAvg > 0) {
-            percent = ((endAvg - startAvg) / startAvg * 100).toFixed(1);
+        if (firstNonZeroIndex !== -1) {
+            const startVal = series[firstNonZeroIndex];
+            const endVal = series[series.length - 1];
+
+            // Calculate number of years (periods)
+            // If firstNonZeroIndex is 0 and length is 3 (indices 0, 1, 2), periods = 2.
+            const periods = (series.length - 1) - firstNonZeroIndex;
+
+            if (periods > 0 && startVal > 0) {
+                // CAGR Formula: (End/Start)^(1/n) - 1
+                const cagr = Math.pow(endVal / startVal, 1 / periods) - 1;
+                percent = (cagr * 100).toFixed(1);
+            }
         }
 
         // Update genre name in the UI
